@@ -1,0 +1,558 @@
+<!doctype html><html lang=en><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SnapPanel • Twin-row console study</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f5f4ee;font:15px/1.45 Arial,sans-serif;color:#172f36}
+header{background:#102a30;color:#fff;padding:16px max(calc((100vw - 1420px)/2),3vw);display:flex;gap:16px;align-items:center}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.6px} .tag{font:bold 11px monospace;letter-spacing:1px;color:#8ce4cd}
+header div:last-child{margin-left:auto;font-size:13px;color:#e4eee9}h1,h2,h3,p{margin:0}
+main{max-width:1480px;margin:auto;padding:17px 3vw 22px}
+nav,.switch,footer{display:flex;align-items:center;flex-wrap:wrap;gap:10px}nav{margin-bottom:15px}h1{font-size:clamp(21px,2.2vw,34px);line-height:1.18;letter-spacing:-1px;margin-right:auto}
+button{font:inherit;color:inherit;cursor:pointer;background:transparent;border:1px solid #c4d0c9;padding:8px 13px;border-radius:5px;font-weight:600;font-size:14px}
+button[aria-pressed=true]{background:#086656;color:white;border-color:#086656}
+button:hover{border-color:#086656}button:focus-visible,select:focus-visible{outline:3px solid #b05823}
+label{font-size:14px;display:inline-flex;align-items:center;gap:6px;padding-left:6px;font-weight:bold;cursor:pointer}input{accent-color:#086656;width:18px;height:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(303px,26vw,378px);gap:22px;align-items:start}
+#plan{display:block;width:100%;max-height:calc(100vh - 205px);min-height:510px;background:#e4ebe5;border-radius:8px;border:1px solid #d0dad5}
+g.pick{cursor:pointer}g.pick:hover .tile,g.pick:focus .tile{stroke:#ffb868;stroke-width:5}g.pick:focus{outline:none}
+g.chosen .tile{stroke:#f8b060;stroke-width:6}
+svg text{pointer-events:none;user-select:none}
+#insight{background:#fffefb;border-radius:8px;border:1px solid #ced8d0;padding:20px}
+#info{min-height:285px}select{font:600 15px Arial;width:100%;background:white;border-radius:5px;padding:9px;color:#16373a;border:1px solid #bbcac6;margin:0 0 16px}
+h2{font-size:23px;letter-spacing:-.6px;line-height:1.16;margin:8px 0 11px}h3{font-size:16px;margin:15px 0 5px}
+.kicker{color:#096656;font:bold 12px/1.4 monospace;letter-spacing:.7px;text-transform:uppercase}
+p{color:#3f5555;margin:7px 0 10px} .data{color:#065d53;background:#e1f1e8;border-radius:5px;padding:11px 12px;font-size:14px}
+#summary{border-top:1px solid #cdd8d3;margin-top:14px;padding-top:15px}#summary p{font-size:14px}#summary strong{font-size:18px}
+footer{justify-content:space-between;font-size:13px;color:#435750;margin-top:12px}.mini{font-size:13px;color:#465d61}
+#info svg{width:100%;display:block} #frameNote{color:#904012} b{font-weight:bold}
+@media(max-width:950px){.grid{grid-template-columns:minmax(0,1fr)}#plan{min-height:0;max-height:none}header div:last-child{display:none}
+#info{min-height:0}#info svg{max-height:135px}#insight{padding:15px}.grid{gap:12px}h1{width:100%;margin-bottom:6px}}
+@media(max-width:540px){label{display:flex;width:100%;padding:0}button{padding:8px 10px}.switch{gap:6px} main{padding:14px} #plan{min-height:0}}
+@media print{body{background:#fff}header,button,label,#chooser{display:none}.grid{display:block}#plan{max-height:68vh;min-height:0}#summary{display:none}#info{min-height:0}#info svg{display:none}*{print-color-adjust:exact}}
+</style>
+<header><div class=logo>SnapPanel</div><div class=tag>R3.6 &nbsp; / &nbsp; DESIGN REVIEW</div><div>Home simulator &nbsp;·&nbsp; Preliminary layout</div></header>
+<main><nav><h1>Twin-row cockpit</h1><div class=switch><button data-m=deck aria-pressed=true>Controls</button><button data-m=wire aria-pressed=false>Wiring</button><button data-m=frame aria-pressed=false>Structure</button><label><input id=outer type=checkbox checked>Outboard rows</label></div></nav>
+<div class=grid>
+<svg id=plan viewBox="0 0 1460 1150" xmlns="http://www.w3.org/2000/svg" aria-label="Top view of cockpit. Aircraft nose up. Select a station to see details."></svg>
+<aside id=insight><select id=chooser aria-label="Inspect a component"></select><div id=info aria-live=polite></div><div id=summary></div></aside>
+</div><footer><span>Top view from above the seat. The front, accessories and grip shapes are schematic.</span><span id=frameNote>Fit, loads and entry locks still need physical verification.</span></footer></main>
+<script>
+const D=[
+  {
+    "id": "LI1",
+    "board": "L",
+    "name": "FLAPS",
+    "first": 1,
+    "rows": 8,
+    "start": 1,
+    "icon": "switch",
+    "title": "Flap controls",
+    "detail": "Use a three-position lever with two contacts and a center detent. Reserve the two spare inputs for the next panel revision."
+  },
+  {
+    "id": "LI2",
+    "board": "L",
+    "name": "TRIM",
+    "first": 9,
+    "rows": 8,
+    "start": 5,
+    "icon": "hat",
+    "title": "Trim controls",
+    "detail": "A four-way trim hat can use the four switch inputs. Keep the hat return on this board. Check diagonal operation."
+  },
+  {
+    "id": "LI3",
+    "board": "L",
+    "name": "THROTTLE",
+    "first": 17,
+    "rows": 32,
+    "start": 0,
+    "icon": "throttle",
+    "title": "Warthog throttle",
+    "detail": "Recess the switch deck flush into an adjustable metal tray. Allow 304.8 mm along the rails and target 150 mm clear across. This moves the center 38.1 mm forward. Verify full lever travel, cable exit and the rear grip together."
+  },
+  {
+    "id": "LI4",
+    "board": "L",
+    "name": "AUX STICK",
+    "first": 49,
+    "rows": 24,
+    "start": 0,
+    "icon": "stick",
+    "title": "Left weapon control stick",
+    "detail": "Optional simulator grip aft of the throttle. Use a separate metal bridge and device adapter. Mock up the two grips together before cutting. Use a separate cover over an unused bay. Keep the rear lock reachable."
+  },
+  {
+    "id": "LO1",
+    "board": "L",
+    "name": "ENGINE",
+    "first": 1,
+    "rows": 12,
+    "start": 9,
+    "icon": "switch",
+    "title": "Engine controls",
+    "detail": "Allow one starter and one run input per engine. Add another block for additional detents or guards with contacts."
+  },
+  {
+    "id": "LO2",
+    "board": "L",
+    "name": "FUEL",
+    "first": 13,
+    "rows": 12,
+    "start": 13,
+    "icon": "knob",
+    "title": "Fuel panel",
+    "detail": "Use two pump switches and a selector with two active positions. Gauges or lamps need separate output hardware."
+  },
+  {
+    "id": "LO3",
+    "board": "L",
+    "name": "REFUEL",
+    "first": 25,
+    "rows": 12,
+    "start": 17,
+    "icon": "switch",
+    "title": "Refueling panel",
+    "detail": "Use dry contacts for the refuel door and disconnect commands. Leave room for a guard and clear separation from the fuel selector."
+  },
+  {
+    "id": "LO4",
+    "board": "L",
+    "name": "INT LIGHTS",
+    "first": 37,
+    "rows": 12,
+    "start": 21,
+    "icon": "knob",
+    "title": "Interior lighting",
+    "detail": "Use one encoder and two buttons for simulated lights. Put real flood controls on an independent dimmer, with a different connector."
+  },
+  {
+    "id": "LO5",
+    "board": "L",
+    "name": "EXT LIGHTS",
+    "first": 49,
+    "rows": 12,
+    "start": 25,
+    "icon": "switch",
+    "title": "Exterior lights",
+    "detail": "Reserve four simulator inputs for position, formation, beacon and landing lights. Do not route lighting current through this board."
+  },
+  {
+    "id": "LO6",
+    "board": "L",
+    "name": "CANOPY",
+    "first": 61,
+    "rows": 12,
+    "start": 29,
+    "icon": "switch",
+    "title": "Canopy closure",
+    "detail": "Two momentary commands and an optional guard input. This is solely a game control. Keep the physical console releases mechanically independent."
+  },
+  {
+    "id": "RI1",
+    "board": "R",
+    "name": "WEAPONS",
+    "first": 1,
+    "rows": 10,
+    "start": 1,
+    "icon": "proof",
+    "title": "Weapon controls",
+    "detail": "Try the four-button bench fascia here. Check clearance to the forward crossmember. Its four unlit buttons are generic game inputs. Assign commands only after the USB test."
+  },
+  {
+    "id": "RI2",
+    "board": "R",
+    "name": "MAV STICK",
+    "first": 11,
+    "rows": 10,
+    "start": 5,
+    "icon": "hat",
+    "title": "Maverick mini joystick",
+    "detail": "Use a separate keyed six-way lead for two passive axes X and Y, or a native USB device. Route a dry push contact through this digital port. Check the forward stick envelope."
+  },
+  {
+    "id": "RI3",
+    "board": "R",
+    "name": "SIDESTICK",
+    "first": 21,
+    "rows": 32,
+    "start": 0,
+    "icon": "stick",
+    "title": "Right Warthog sidestick",
+    "detail": "Use a lowered, rigid metal adapter for the moving gimbal. Verify the four underside threads on the actual base. A compact force-sensor tray cannot establish gimbal fit. Check full deflection with your hand on the grip."
+  },
+  {
+    "id": "RI4",
+    "board": "R",
+    "name": "ARMREST",
+    "first": 53,
+    "rows": 20,
+    "start": 0,
+    "icon": "rest",
+    "title": "Adjustable forearm support",
+    "detail": "Set height and fore-aft position with your shoulder relaxed. Attach the support to the moving inner frame and prove clearance in the raised position. Never use it as a grab rail."
+  },
+  {
+    "id": "RO1",
+    "board": "R",
+    "name": "RADIO 1",
+    "first": 1,
+    "rows": 12,
+    "start": 9,
+    "icon": "radio",
+    "title": "Radio 1",
+    "detail": "One tuning encoder, its push switch and a transfer key consume four inputs. A working frequency display requires separate electronics."
+  },
+  {
+    "id": "RO2",
+    "board": "R",
+    "name": "RADIO 2",
+    "first": 13,
+    "rows": 12,
+    "start": 13,
+    "icon": "radio",
+    "title": "Radio 2",
+    "detail": "Use the same tuning, push and transfer assignments as Radio 1. Label both ends RO2 to prevent swaps."
+  },
+  {
+    "id": "RO3",
+    "board": "R",
+    "name": "RADIO 3",
+    "first": 25,
+    "rows": 12,
+    "start": 17,
+    "icon": "radio",
+    "title": "Radio 3",
+    "detail": "A two-encoder variant uses all four digital inputs for rotation alone. Add capacity for push switches. Test reach across the sidestick."
+  },
+  {
+    "id": "RO4",
+    "board": "R",
+    "name": "TACAN",
+    "first": 37,
+    "rows": 12,
+    "start": 21,
+    "icon": "knob",
+    "title": "TACAN",
+    "detail": "Allow two encoders for the first test. Band, mode and display functions need additional capacity."
+  },
+  {
+    "id": "RO5",
+    "board": "R",
+    "name": "IFF",
+    "first": 49,
+    "rows": 12,
+    "start": 25,
+    "icon": "knob",
+    "title": "IFF panel",
+    "detail": "Allow two incremental encoders. A multi-position selector may require more inputs. Assign simulated modes in software."
+  },
+  {
+    "id": "RO6",
+    "board": "R",
+    "name": "ECM",
+    "first": 61,
+    "rows": 12,
+    "start": 29,
+    "icon": "switch",
+    "title": "ECM",
+    "detail": "Allow four simulator switch signals. Keep wiring clear of the rear parking pin and the damper. Use remote electronics for indications."
+  },
+  {
+    "id": "F1",
+    "board": "F",
+    "name": "GEAR",
+    "first": 1,
+    "rows": 0,
+    "start": 1,
+    "icon": "switch",
+    "title": "Landing gear handle",
+    "detail": "Reserve two end-position contacts. Keep the lever clear of knees and the keyboard. Drive status lights separately."
+  },
+  {
+    "id": "F2",
+    "board": "F",
+    "name": "JETTISON",
+    "first": 1,
+    "rows": 0,
+    "start": 5,
+    "icon": "switch",
+    "title": "Jettison control",
+    "detail": "Guarded simulator switch on the fixed front support. Route only passive game inputs through this plug."
+  },
+  {
+    "id": "F3",
+    "board": "F",
+    "name": "RWR",
+    "first": 1,
+    "rows": 0,
+    "start": 9,
+    "icon": "radio",
+    "title": "RWR",
+    "detail": "Use up to four inputs for controls. A live display or threat lights need a separate simulator data path and output driver."
+  },
+  {
+    "id": "F4",
+    "board": "F",
+    "name": "HOOK",
+    "first": 1,
+    "rows": 0,
+    "start": 13,
+    "icon": "switch",
+    "title": "Tail hook panel",
+    "detail": "Two end-position contacts for the handle. Check interference with the sidestick at full forward travel."
+  },
+  {
+    "id": "F5",
+    "board": "F",
+    "name": "EJECT / ARM",
+    "first": 1,
+    "rows": 0,
+    "start": 17,
+    "icon": "handle",
+    "title": "Ejection handle and arming switch",
+    "detail": "Inert simulator prop on a fixed mount. Use separate handle and guarded arming contacts. Require both in game logic. Never connect to a release, actuator or entry lock."
+  },
+  {
+    "id": "X1",
+    "board": "X",
+    "name": "MFD 1",
+    "first": 1,
+    "rows": 0,
+    "start": 0,
+    "icon": "display",
+    "title": "Left outer MFD",
+    "detail": "Put all four displays and the UFC on a separate fixed front beam. Use replaceable adapter plates. Budget USB, video and power per device."
+  },
+  {
+    "id": "X2",
+    "board": "X",
+    "name": "MFD 2",
+    "first": 1,
+    "rows": 0,
+    "start": 0,
+    "icon": "display",
+    "title": "Left inner MFD",
+    "detail": "Angle toward the pilot. Check seat travel, line of sight and clearance above both lift arcs before sizing the front beam."
+  },
+  {
+    "id": "X3",
+    "board": "X",
+    "name": "UFC",
+    "first": 1,
+    "rows": 0,
+    "start": 0,
+    "icon": "ufc",
+    "title": "Up-front controller",
+    "detail": "Center between the inner displays on the fixed front beam. Reserve separate USB and display connections. Check that it remains reachable over the keyboard."
+  },
+  {
+    "id": "X4",
+    "board": "X",
+    "name": "MFD 3",
+    "first": 1,
+    "rows": 0,
+    "start": 0,
+    "icon": "display",
+    "title": "Right inner MFD",
+    "detail": "A custom button bezel can exceed one input block. Prefer a native USB frame and a separate video connection where required."
+  },
+  {
+    "id": "X5",
+    "board": "X",
+    "name": "MFD 4",
+    "first": 1,
+    "rows": 0,
+    "start": 0,
+    "icon": "display",
+    "title": "Right outer MFD",
+    "detail": "Plan rear cable access and ventilated space behind the displays. Secure the harness entirely to the fixed structure."
+  },
+  {
+    "id": "X6",
+    "board": "X",
+    "name": "DESK",
+    "first": 1,
+    "rows": 0,
+    "start": 0,
+    "icon": "desk",
+    "title": "Keyboard and mouse",
+    "detail": "Use a fixed-frame sliding tray with a positive stow catch, keyboard lip and mouse pad. Park it forward beyond both lift arcs. Test emergency exit with it deployed."
+  },
+  {
+    "id": "X7",
+    "board": "X",
+    "name": "CUP",
+    "first": 1,
+    "rows": 0,
+    "start": 0,
+    "icon": "cup",
+    "title": "Right cupholder",
+    "detail": "Attach a removable cup ring to the dry, fixed right upright. Use a drip tray, keep it away from electronics and the moving deck, and remove the cup before entry."
+  },
+  {
+    "id": "X8",
+    "board": "X",
+    "name": "AIR",
+    "first": 1,
+    "rows": 0,
+    "start": 0,
+    "icon": "air",
+    "title": "Pilot and equipment fans",
+    "detail": "Use two guarded pilot fans at the front. Give electronics their own filtered inlet and exhaust. Use prewired four-pin PWM fans with a compatible supply and controller."
+  },
+  {
+    "id": "X9",
+    "board": "X",
+    "name": "FLOOD",
+    "first": 1,
+    "rows": 0,
+    "start": 0,
+    "icon": "light",
+    "title": "White, green and red flood lighting",
+    "detail": "Shield dimmable low-voltage strips under the lip of each row. A five-pad RGBW strip gives an independent white channel. Use matching clip leads and an RGBW dimmer. Disable blue and check for screen glare."
+  }
+]
+;
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),find=id=>D.find(d=>d.id==id)
+let mode='deck',id='RI1',mass=1; const names={LI:'Left inner',LO:'Left outer',RI:'Right inner',RO:'Right outer',F:'Fixed front',X:'Fixed frame'}
+const zone=d=>names[d.id.slice(0,-1)],shown=d=>$('#outer').checked||!['LO','RO'].includes(d.id.slice(0,2))
+const rect=(x,y,w,h,f,r=5,s='none',lw=1,cl='')=>'<rect class="'+cl+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+lw+'"/>'
+const circ=(x,y,r,f,s='none',w=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>'
+const tx=(x,y,t,n=18,c='#172f36',wt=700)=>'<text x="'+x+'" y="'+y+'" font-family="Arial,sans-serif" text-anchor="middle" fill="'+c+'" font-size="'+n+'" font-weight="'+wt+'">'+t+'</text>'
+const ln=(x,y,a,b,c,w=2,d='')=>'<line x1="'+x+'" x2="'+a+'" y1="'+y+'" y2="'+b+'" stroke-linecap="round" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'
+const group=(x,y,z,a=1)=>'<g transform="translate('+x+' '+y+') scale('+a+')">'+z+'</g>'
+const path=(d,f,s='none',w=1)=>'<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>'
+const metal='#708785',white='#eaf3ed',jade='#88e1c4',copper='#ffb765',steel='#b0c3be',dark='#102329'
+const ink='#1c393d',teal='#0c7363',rust='#994822',light='#d3dfda',soft='#345258'
+const rep=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const knob=(x,y,r=16)=>circ(x,y,r+4,dark)+circ(x,y,r,'url(#dial)',steel,1.3)+ln(x,y-3,x+r*.35,y-r+3,white,3)
+const bolts=(w,h)=>[-1,1].map(j=>[-1,1].map(i=>{const x=j*(w/2-10),y=i*(h/2-12);return circ(x,y,4.6,metal,dark)+ln(x-2,y+2,x+2,y-2,dark,1.7)}).join('')).join('')
+function icon(d,h){
+ const n=d.icon
+ if(n=='proof')return [-1,1].map(i=>[-1,1].map(j=>circ(i*20,j*13,10,'#0b181e')+circ(i*20,j*13,7,j==1?steel:copper)).join('')).join('')
+ if(n=='knob')return knob(-30,0,17)+knob(30,0,17)
+ if(n=='switch')return rep(3,i=>group(38*(i-1),0,circ(0,3,10,dark,metal,2)+ln(0,3,0,i==1?14:-11,steel,6)+circ(0,i==1?14:-11,3.8,white)))
+ if(n=='hat')return knob(0,0,16)+ln(-8,0,8,0,dark,5)+ln(0,-8,0,8,dark,5)
+ if(n=='radio')return rect(-58,-14,70,28,dark,4,metal)+tx(-23,6,d.id=='F3'?'◉':('1'+(1+Number(d.id[2]))+'5.0'),17,jade)+knob(39,0)
+ if(n=='throttle')return rect(-65,-112,130,223,'#172a2d',10,metal,2)+[-1,1].map(j=>group(j*27,-22,rect(-12,-78,24,153,'#080f13',10,soft,2)+ln(-8,43,-8,74,metal,3)+rect(-25,-35,50,68,'url(#dial)',13,dark,3)+rect(-18,-24,36,10,'#111d20',4)+circ(5*j,15,8,j==1?'#b9654a':metal,dark,3))).join('')+rep(5,i=>circ(-46+i*23,80,7,i==4?copper:steel,dark,2))
+ if(n=='stick')return circ(0,8,64,dark,metal,2)+rep(4,i=>circ(0,8,53-i*8,'none','#405558',3))+path('M -29 35 Q -39 31 -31 7 L -43 -30 Q -45 -61 -24 -65 L 20 -64 Q 49 -57 40 -24 L 24 1 L 32 38 Q 30 54 2 57 Q -20 57 -29 35Z','url(#dial)',steel,2)+circ(-18,-41,12,'#994d40',dark,3)+knob(15,-37,13)+knob(-5,-8,12)+ln(-15,30,13,30,metal,3)
+ if(n=='rest')return rect(-56,-59,112,118,'url(#pad)',22,metal,1.6)+rect(-48,-51,96,102,'none',19,soft,2)
+ if(n=='display')return rect(-79,-63,158,126,'#0b2026',3,soft,2)+circ(0,0,48,'none','#42665a',2)+ln(-60,0,60,0,teal)+ln(0,-49,0,49,teal)+circ(0,0,10,'none',jade,2)+rep(5,i=>[-1,1].map(j=>rect(j*96-7,-56+i*25,14,12,metal,2)+rect(i*32-70,71*j-4,14,8,metal,2)).join(''))
+ if(n=='ufc')return rect(-67,-72,134,26,dark,3,metal)+tx(0,-53,'•   •   •   •   •',20,jade)+rep(16,i=>rect((i%4)*34-65,Math.floor(i/4)*28-34,28,21,i<3?metal:soft,3,steel,1))
+ if(n=='handle')return path('M-52 10 Q-63 -11 -33 -11 L33 -11 Q63 -11 52 10','none',copper,10)+rep(5,i=>ln(-42+i*20,-15,-36+i*20,-7,dark,6))+circ(86,0,10,'#b75e43',dark,2)
+ if(n=='air')return circ(0,0,43,dark,metal,3)+rep(6,i=>'<g transform="rotate('+i*60+')">'+path('M0 -3 Q-4 -34 21 -29 Q27 -18 0 -3',metal)+'</g>')+circ(0,0,10,soft)
+ if(n=='light')return rep(3,i=>rect(-38,-30+24*i,76,10,['#fffef2','#8ae2a2','#fa8566'][i]))
+ if(n=='cup')return circ(0,0,38,dark,metal,5)+circ(0,0,29,'none',soft,2)
+ if(n=='desk')return rect(-178,-31,236,70,dark,4,metal)+rep(39,i=>rect(-170+i%13*17,-24+Math.floor(i/13)*14,14,11,metal,2))+rect(-139,20,130,11,metal,2)+rect(75,-32,102,72,soft,5,metal)+rect(109,-21,32,50,steel,16)+ln(125,-15,125,-2,dark,3)
+ return ''
+}
+function tile(d,x,y,w,h){
+ let io=mode=='wire',a=d.start,sub=a?d.board+'  '+a+'–'+(a+3):({desk:'PERIPHERAL',cup:'DRY',air:'PWM',light:'RGBW',rest:'SUPPORT',display:'USB / VIDEO'}[d.icon]||'USB')
+ let t=rect(-w/2,-h/2,w,h,'#0c2025',6)+rect(-w/2+2,-h/2+2,w-4,h-4,io?(a?'#164943':'#203942'):'url(#panel)',6,'#77908c',1.6,'tile')+bolts(w,h)
+ t+=tx(0,-h/2+(h>150?30:25),d.name,h>150?21:17,white)
+ if(io){
+  t+=tx(0,h>150?5:17,sub,19,a?jade:copper)
+  if(h>100&&a)t+=rep(8,i=>rect(-51+i*13,h/2-24,10,10,i%2?metal:jade,1))
+  if(d.id=='RI2')t+=tx(0,34,'+ X / Y',14,copper)
+  if(h>150)t+=tx(0,44,d.rows?d.rows+' ROWS':'FIXED',15,steel)
+ }else t+=group(0,13,icon(d,h),d.icon=='switch'&&h<80?.8:1)
+ return group(x,y,'<g class="pick '+(id==d.id?'chosen':'')+'" data-id="'+d.id+'" tabindex="0" role="button" aria-label="'+d.title+'" aria-pressed="'+(d.id==id)+'"><title>'+d.title+'</title>'+t+'</g>')
+}
+function frame(sign,two){
+ let c=730+sign*344,q=c+(two?sign*103:0),w=two?372:166,lo=q-w/2,hi=q+w/2
+ let s=rect(lo,375,w,696,'#c6d9d3',6,metal,2)
+ const plate=(x,y,w,h,f)=>rect(x-w/2,y-h/2,w,h,f,2,dark,1.4)
+ for(const center of two?[c,c+sign*206]:[c])for(const u of [-1,1]){
+  s+=plate(center+u*70,723,24,696,ink)
+  for(let j=0;j<72;j++)s+=circ(center+u*68.135,380.1+9.525*(j+.5),2.4,steel)
+ }
+ let ys=sign==1?[397,570.6,875.4,1029]:[397,532.5,837.3,1029]
+ if(two)for(let i=1;i<4;i++)s+=ln(c+sign*74,ys[i-1]+8,c+sign*274,ys[i]-8,teal,8)+ln(c+sign*274,ys[i-1]+8,c+sign*74,ys[i]-8,teal,8)
+ for(let y of [...ys,489])s+=plate(q,y,w-4,16,soft)
+ for(let y of [489,1029]){
+ s+=plate(c,y,150,36,dark)+circ(c,y,12,copper)+circ(c,y,6,ink)
+ s+=ln(c+sign*12,y,c+sign*(two?282:75),y,rust,5,'9 6')
+ }
+ s+=plate(c,(ys[1]+ys[2])/2,112,211,'#8fb8ab')+tx(c,676+(sign*18),'METAL',19)+tx(c,699+(sign*18),'TRAY',19)
+ if(two)s+=rect(q-18,810,36,194,'#edc896',4,rust,2)+group(q,903,'<g transform="rotate(-90)">'+tx(0,6,'SERVICE GAP',18,rust)+'</g>')
+ return s
+}
+const defs='<defs><linearGradient id="panel" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#354e51"/><stop offset="1" stop-color="#1b2b31"/></linearGradient><linearGradient id="pad" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#101d23"/><stop offset=".5" stop-color="#344447"/><stop offset="1" stop-color="#152329"/></linearGradient><radialGradient id="dial" cx=".35" cy=".25" r=".85"><stop stop-color="#516469"/><stop offset="1" stop-color="#0c191d"/></radialGradient></defs>'
+function draw(){
+ let two=$('#outer').checked,wire=mode=='wire',f=mode=='frame'
+ let s=defs+rect(0,0,1460,1150,'#e4ebe5',0)+rect(107,41,1246,189,metal,18)+rect(245,199,970,119,metal,9)
+ for(let i=0;i<5;i++)s+=tile(find('X'+(i+1)),248+241*i,132,228,209)
+ s+=tile(find('X8'),66,111,122,150)+tile(find('X9'),1394,111,122,150)+tile(find('X7'),1397,263,121,139)
+ for(let i=0;i<4;i++)s+=tile(find('F'+(i+1)),[380,568,892,1080][i],283,183,81)
+ s+=tx(730,283,'FRONT',22)+tx(730,305,'FIXED',15,soft)
+ s+=rect(555,548,350,517,'#5e7374',82,ink,3)+rect(577,571,306,466,'url(#pad)',67,dark,4)
+ for(let i=0;i<7;i++)s+=rect(606,677+i*40,248,35,'none',10,soft,2)
+ s+=tx(730,800,'PILOT',24,steel)+path('M730 713 L719 730 L741 730 Z',steel)+ln(730,725,730,766,steel,3)
+ s+=tile(find('X6'),730,437,385,139)+tile(find('F5'),730,600,260,83)
+ for(let sign of [-1,1]){
+ let b=sign>0?'R':'L',c=730+sign*344
+ for(let o of two?[0,1]:[0]){
+ let x=c+o*sign*206,k=b+(o?'O':'I')
+ s+=tx(x,359,(sign==1?'R':'L')+'   /   '+(o?'OUTER':'INNER'),20,ink)
+ if(f)continue
+ s+=rect(x-83,375,166,696,dark,4)
+ for(let d of D.filter(d=>d.id.startsWith(k)))s+=tile(d,x,380.1+9.525*(d.first-1+d.rows/2),163,9.525*d.rows-2)
+ }
+ if(f)s+=frame(sign,two)
+ else if(two){
+ let ch=c+sign*103
+ s+=rect(ch-14,377,28,692,wire?soft:'#9bafa7',6)
+ s+=ln(ch,388,ch,1057,wire?jade:'#fdf5cf',wire?6:4)
+ if(wire)for(let d of D.filter(d=>d.board==b&&d.start)){
+ let y=380.1+9.525*(d.first-1+d.rows/2)
+ s+=ln(ch,y,ch+(d.id[1]=='I'?-sign:sign)*20,y,jade,4)+circ(ch,y,5,jade)
+ }
+ }
+ s+=tx(c,1105,wire?'USB  /  '+b:f?'REAR PIVOT':'LIFT  /  '+(b=='L'?'LEFT':'RIGHT'),20,teal)
+ if(f)s+=tx(c+sign*(two?206:0),1132,two?'X BRACING':'INNER ONLY',17,teal)
+ }
+ if(f){
+ s+='<g class="pick '+(id==='FR'?'chosen':'')+'" data-id="FR" role="button" aria-label="Review frame and outer row loading" tabindex="0">'+rect(552,661,356,327,'#f9f8f2',16,metal,2,'tile')
+ let j=0; for(let [label,desc,col] of [['Closed beams','60 mm closed section',ink],['Crossmembers','Bridge the two rows',soft],['Diagonal braces',two?'Below the outer deck':'Removed with outer row',teal],['Service access','Latch and pivot pin paths',rust]]){
+ const y=704+74*j++
+ s+=ln(575,y-6,604,y-6,col,8)+tx(750,y,label,22)+tx(750,y+25,desc,17,soft)}
+ s+='</g>'
+ }else if(wire)s+=tx(730,910,'FIXED USB HUB',21,jade)+tx(730,940,'Host connection',18,steel)
+ s+=tx(730,1103,(two?'1,266':'854')+' mm',22,ink)+tx(730,1128,'CONSOLE SPAN',16,soft)
+ $('#plan').innerHTML=s
+ all('.pick').forEach(g=>{g.onclick=()=>select(g.dataset.id);g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();select(g.dataset.id)}}})
+}
+function select(q){
+ id=q;$('#chooser').value=id
+ all('.pick').forEach(g=>{let on=g.dataset.id==id;g.classList.toggle('chosen',on);g.setAttribute('aria-pressed',String(on))})
+ detail()
+}
+function detail(){
+ let d=find(id),dual=$('#outer').checked
+ if(id==='FR'){
+ $('#info').innerHTML='<div class=kicker>Structure / one side</div><h2>Outboard cantilever</h2><p>The 60 mm metal sections carry the trays. The face sits 121 mm above the hinge. Tie both ends and the heavy tray boundaries together. Keep the throttle and grips on the inner beams.</p>'+(dual?'<div class=data><b>Added mass per outer row</b><div><input id=mass type=range min=0 max=8 step=0.1 aria-label="Example mass per outboard row, kilograms" style="width:100%;margin:12px 0 2px"><div id=moment></div></div></div><p class=mini>Static roll moment when level, measured about the inner row center. Assumes all added mass is 206 mm outboard. The slider is illustrative and gives no load rating.</p>':'<div class=data>Outer row removed. Turn it on to explore the added twisting moment.</div>')
+ if(dual){let m=$('#mass');m.value=mass;m.oninput=()=>{mass=Number(m.value);$('#moment').innerHTML='<b>'+mass.toFixed(1)+' kg &nbsp; · &nbsp; '+(mass*.206*9.81).toFixed(2)+' N·m</b>'};m.oninput()}
+ $('#summary').innerHTML='<div class=kicker>Two handles on each side</div><h3>Lock upright and closed</h3><p>Link guarded seat-side and aisle-side handles to the local mechanism. Require a deliberate release, automatic engagement and visible confirmation. Keep the opposite console locked.</p><p>Use an independent parking pin and mid-travel anti-drop protection. A damper only slows descent. Reserve clear withdrawal along the amber paths. Test on a guarded fixture.</p>'
+ return
+ }
+ let a=d.start
+ let s='<div class="kicker">'+zone(d)+' &nbsp;/&nbsp; '+id+'</div><h2>'+d.title+'</h2><p>'+d.detail+'</p>'
+ let loc=d.rows?'Rows '+d.first+'–'+(d.first+d.rows-1)+' &nbsp;·&nbsp; '+(d.rows*9.525).toFixed(1)+' mm allocated':'Fixed installation'
+ s+='<div class="data"><b>'+loc+'</b>'+(a?'<br>Board '+d.board+' &nbsp;·&nbsp; Inputs '+a+'–'+(a+3)+(id=='RI2'?' plus X and Y':''):'<br>Outside the passive input budget')+'</div>'
+ if(a&&mode!='frame'){
+ s+='<h3>Eight-position plug</h3><svg viewBox="0 0 336 90" aria-label="Odd pins are inputs and even pins are returns.">'+rect(1,1,334,87,'#eff2ec')+rep(8,i=>rect(7+i*41,8,35,40,i%2?soft:teal,3)+tx(24+i*41,34,i+1,18,'white')+tx(24+i*41,72,i%2?'GND':'D'+(a+i/2),15))+'</svg><p class="mini">Logical pin order. Label pin 1 on both halves and verify continuity. No external voltage.</p>'
+ }
+ $('#info').innerHTML=s
+ let n=D.filter(d=>d.start&&shown(d)).length
+ $('#summary').innerHTML=mode=='frame'?'<div class=kicker>Entry and service</div><h3>Independent left and right lift</h3><p>Support each deck. Use guarded releases reachable from the seat and aisle. Require a closed latch, automatic open catch, independent parking pin and anti-drop protection through travel.</p><p>Amber paths need unobstructed pin withdrawal. The raised beam model clears the pin path. Check tool and finger access.</p>':'<div class=kicker>Digital input budget</div><strong>'+n+' plugs &nbsp;·&nbsp; '+(4*n)+' of 96 reserved</strong><p>Left '+(dual?32:8)+'/32 &nbsp; · &nbsp; Right '+(dual?32:8)+'/32 &nbsp; · &nbsp; Front 20/32</p><p>'+(dual?'Both side boards are fully allocated. Count actual encoder contacts before adding modules.':'The outer panels are removed in this view. Their functions need another location if required.')+'</p><p>Each board stays with its frame. Unplug and stow crossing leads before lifting.</p>'
+}
+function refresh(){
+ if(mode=='frame'&&(id=='FR'||find(id).rows))id='FR'
+ else if(id=='FR'||!shown(find(id)))id='RI1'
+ $('#chooser').innerHTML=(mode=='frame'?'<option value="FR">Frame / Load and entry</option>':'')+D.filter(d=>shown(d)&&(mode!='frame'||!d.rows)).map(d=>'<option value="'+d.id+'">'+d.id+' / '+d.title+'</option>').join('')
+ draw();select(id)
+}
+all('button[data-m]').forEach(btn=>btn.onclick=()=>{mode=btn.dataset.m;if(mode=='frame')id='FR';all('button[data-m]').forEach(e=>e.setAttribute('aria-pressed',String(e==btn)));refresh()})
+$('#outer').onchange=refresh
+$('#chooser').onchange=e=>select(e.target.value);refresh()
+</script></html>

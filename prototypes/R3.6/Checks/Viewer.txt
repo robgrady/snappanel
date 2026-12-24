@@ -1,0 +1,1 @@
+Chrome and Playwright. WebGL2 cockpit on desktop with a narrow-screen spot check. Both releases previewed, left and right hinge selection, side positions, optional outer rows, color selection, auxiliary grip, drawer and automatic stow. No browser errors detected. Station map exercised across its three views with and without both extensions.

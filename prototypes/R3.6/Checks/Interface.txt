@@ -1,0 +1,13 @@
+PASS | Four fascia centers match R3.2 metal wing tap centers on 114 x 66.675 mm.
+PASS | Stud centers on 136.27 x 66.675 mm. Zero nominal gap and zero overlapping volume between face and wings.
+Does not verify actual button clips, posts, fasteners, leads or installed clearances.
+PASS | LI = 72 allocated rows, no repeated rows.
+PASS | LO = 72 allocated rows, no repeated rows.
+PASS | RI = 72 allocated rows, no repeated rows.
+PASS | RO = 72 allocated rows, no repeated rows.
+PASS | Board L reserves 32 digital inputs once each.
+PASS | Board R reserves 32 digital inputs once each.
+PASS | Board F reserves 20 digital inputs once each.
+PASS | 8-row insert alignment to nominal M7 wing.
+PASS | 10-row insert alignment to nominal M7 wing.
+PASS | 12-row insert alignment to nominal M7 wing.

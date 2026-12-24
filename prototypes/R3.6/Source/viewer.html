@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SnapPanel R3.6 · Integrated cockpit</title>
+<style>
+:root{--ink:#193437;--jade:#006552;--line:#ced9d5;--paper:#f6f6f1;--sub:#46615f}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{margin:auto;width:94%;max-width:1680px}
+header,.nav,.tool,.pair,.line,.bottom{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#112e33;color:white;padding:14px 3vw}header>strong{font-size:21px;letter-spacing:-.9px}header small{color:#a3e5ce}small{font:700 11px/1.4 ui-monospace,monospace;color:var(--jade);letter-spacing:.9px;text-transform:uppercase}header span,.bottom span:last-child{margin-left:auto;font-size:13px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(21px,2.3vw,34px);line-height:1.15;letter-spacing:-1px;margin-right:auto}h2{font-size:22px;letter-spacing:-.6px;line-height:1.15;margin:5px 0 9px}h3{font-size:15px}p{font-size:14px;margin:6px 0 10px;color:var(--sub)}
+.nav{margin:18px 0 14px;gap:6px}button,select{font:600 14px/1.25 inherit;font-family:inherit;font-weight:600;color:inherit;background:#fffefa;border:1px solid #b9cbc6;cursor:pointer;padding:9px 12px;border-radius:5px;font-size:14px}
+button:hover:not(:disabled),select:hover{border-color:var(--jade)}:focus-visible{outline:3px solid #af6320}button[aria-pressed=true]{background:var(--jade);border-color:var(--jade);color:white}
+button:disabled{cursor:default;opacity:.55}select{max-width:100%;width:100%}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(302px,25vw,354px);gap:17px}
+#stage{position:relative;height:clamp(610px,calc(100vh - 195px),1050px);background:radial-gradient(ellipse at 55% 40%,#f8faf7,#d5dfda);border:1px solid #d0dad5;border-radius:9px;overflow:hidden;align-self:start}
+canvas{display:block;height:100%;width:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.tool{position:absolute;bottom:14px;left:14px;gap:4px}.tool button{padding:7px 10px;font-size:13px}
+.flag{position:absolute;top:16px;left:17px;right:17px;display:flex;align-items:center;gap:8px;pointer-events:none}
+#strap{color:#173838;font:700 12px ui-monospace,monospace;letter-spacing:.6px;background:#fffefaeb;border-radius:4px;padding:6px 10px}
+aside{border:1px solid var(--line);border-radius:9px;background:#fffefa;padding:15px 18px;align-self:start}
+hr{border:0;border-top:1px solid var(--line);margin:13px 0}
+.row{display:grid;grid-template-columns:47px 1fr 35px;gap:6px;align-items:center;margin:9px 0;font-size:14px;font-weight:600}
+input{accent-color:var(--jade);cursor:pointer}input[type=range]{margin:0;width:100%}input[type=checkbox]{height:17px;width:17px;margin:0}
+label{display:inline-flex;gap:6px;align-items:center;font-size:14px;cursor:pointer}
+output{text-align:right;font-size:14px;color:var(--jade)}.line{gap:6px;margin-top:8px}.line button{flex:1;padding:7px 5px;font-size:13px}
+#status{font-size:13px;background:#e7f1eb;padding:9px 10px;color:#174d42;border-radius:5px;margin:10px 0}
+#readout{margin-bottom:4px}#readout p{font-size:13px} .pair{justify-content:space-between;gap:8px;margin:10px 0}
+.bottom{font-size:13px;color:var(--sub);margin:12px 0 18px}.bottom span:last-child{color:#8d4417}
+#error{position:absolute;inset:24%;height:fit-content;background:white;border-radius:9px;padding:15px} .lamp{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:var(--c);border:1px solid #b7c4bc}
+@media(max-width:1060px){h1{width:100%;margin-bottom:5px}.grid{grid-template-columns:minmax(0,1fr) 294px;gap:12px}aside{padding:13px}#stage{min-height:580px}header span{display:none}.bottom span:last-child{margin:0}}
+@media(max-width:800px){.grid{grid-template-columns:1fr}#stage{height:65vw;min-height:350px;max-height:570px}button{padding:7px 8px}.nav{margin:11px 0}#strap{font-size:10px}.flag{top:9px;left:9px}.tool{bottom:9px;left:9px}.tool button{padding:6px 9px}.bottom{gap:6px}.nav button{font-size:13px}}
+</style></head><body>
+<header><strong>SnapPanel</strong><small>R3.6 &nbsp; / &nbsp; INTEGRATED COCKPIT</small><span>Home simulator &nbsp; · &nbsp; Mechanical fit study</span></header>
+<main><nav class=nav><h1>Modular flight deck</h1>
+<button data-v=all>Overview</button><button data-v=pilot>Pilot</button><button data-v=top>Plan</button><button data-v=frame>Frame</button><button data-v=rear>Locks</button><button data-v=wire>Wiring</button><button data-v=door>Entry</button></nav>
+<div class=grid>
+<div id=stage>
+<canvas id=view aria-label="Interactive twin-row cockpit with independent console rotation"></canvas>
+<div class=flag><span id=strap></span></div>
+<div class=tool><button id=plus aria-label="Zoom in">＋</button><button id=minus aria-label="Zoom out">−</button><button id=reset>Reset view</button><button id=whole>Fit cockpit</button></div>
+<div hidden id=error>WebGL 2 is unavailable here. Open the included review PDF for views of the assembly and the station map for the wiring.</div>
+</div>
+<aside>
+<small id=tag>Layout</small><h2 id=topic>Two lifting consoles</h2><p id=desc></p>
+<div hidden id=lockpanel><div class=line><button data-side=L>Left hinge</button><button data-side=R>Right hinge</button></div><div class=line><button data-pin=seat>Seat release</button><button data-pin=aisle>Aisle release</button><button data-pin=closed>Reset</button></div><p id=bolt style="font-size:13px"></p></div>
+<div class=pair><label><input type=checkbox checked id=left>Left outer row</label><label><input type=checkbox checked id=right>Right outer row</label></div>
+<div class=pair><label><input type=checkbox checked id=aux>Left grip</label><label><input type=checkbox id=desk>Extend desk</label></div>
+<hr>
+<h3>Entry position</h3>
+<label class=row>Left <input type=range min=0 max=90 value=0 id=L><output id=la>0°</output></label>
+<label class=row>Right <input type=range min=0 max=90 value=0 id=R><output id=ra>0°</output></label>
+<div class=line><button data-a=left>Left up</button><button data-a=level>Both down</button><button data-a=right>Right up</button></div>
+<div id=status aria-live=polite></div>
+<h3>Flood strips</h3><div class=line><button data-lit=off>Off</button><button data-lit=white>White</button><button data-lit=green>Green</button><button data-lit=red>Red</button></div>
+<hr>
+<div id=readout><div class=pair><h3>Inspect a station</h3><small id=port></small></div><select id=chooser aria-label="Select a cockpit station"></select>
+<p id=details></p><button id=locate>Locate in 3D</button></div>
+</aside>
+</div>
+<div class=bottom><span>Drag to orbit · Scroll to zoom · Select a part to inspect</span><span>Prototype geometry only. Physical clearance and load testing are pending.</span></div>
+</main>
+<script type=application/json id=inventory>@@DATA@@</script><script type=application/json id=stations>@@STATIONS@@</script>
+<script>try{@@CODE@@
+}catch(e){document.getElementById('error').hidden=false;console.error(e);throw e}</script>
+<!-- @@LICENSE@@ -->
+</body></html>

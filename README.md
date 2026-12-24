@@ -9,6 +9,20 @@ Whether you're building a single desktop module or a full-blown cockpit, SnapPan
 - 💡 **Electronics-Ready** – Compatible with controllers like Leo Bodnar boards, Raspberry Pi Pico, and DCS-BIOS.
 - ✈️ **Aircraft-Specific or Generic** – Build panels that replicate real aircraft layouts or create your own functional controls.
 
+## R3.6 integrated cockpit prototype
+
+Rob and Brian designed this aircraft-neutral cockpit with two independently lifting consoles, optional outboard panel rows and a fixed front bridge for four displays and a UFC.
+
+[![SnapPanel R3.6 cockpit with both rows installed](prototypes/R3.6/SnapPanel-R36-Overview.png)](prototypes/R3.6/)
+
+[Download the project ZIP](https://github.com/robgrady/snappanel/archive/refs/heads/main.zip) · [Read the build guide](prototypes/R3.6/SnapPanel-R36-Guide.pdf) · [Browse the prototype](prototypes/R3.6/)
+
+1. Extract the ZIP and open `prototypes/R3.6/SnapPanel-R36-Cockpit.html` locally in a WebGL 2 browser. Use **Entry** to raise a console or **Locks** to inspect the release positions.
+2. Open `SnapPanel-R36-Station-Map.html` in the same folder to review the switch assignments and panel positions.
+3. For a bench trial, start with the [fit coupon and four-button panel](prototypes/R3.6/Print/) and pages 7–10 of the guide. The [STEP models](prototypes/R3.6/STEP/), [editable source](prototypes/R3.6/Source/) and [check results](prototypes/R3.6/Checks/) are available for review.
+
+**Prototype status** — The printed faces and fit coupon are for bench testing. The lifting frame, locks and fall protection still require physical verification before occupied use.
+
 ---
 
 ## 🔧 What’s Inside

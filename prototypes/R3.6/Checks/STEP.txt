@@ -1,0 +1,7 @@
+370 groups checked. Meshes ready.
+STEP/Integrated_cockpit.step
+PASS cockpit STEP readback
+PASS L_Frame STEP readback
+PASS L_Upright STEP readback
+PASS R_Frame STEP readback
+PASS R_Upright STEP readback
