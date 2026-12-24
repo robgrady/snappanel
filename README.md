@@ -11,15 +11,17 @@ Whether you're building a single desktop module or a full-blown cockpit, SnapPan
 
 ## R3.6 integrated cockpit prototype
 
+**[Open the interactive 3D cockpit](https://robgrady.github.io/snappanel/)** · [Station map](https://robgrady.github.io/snappanel/stations.html) · [Build guide](https://robgrady.github.io/snappanel/guide.pdf)
+
 Rob and Brian designed this aircraft-neutral cockpit with two independently lifting consoles, optional outboard panel rows and a fixed front bridge for four displays and a UFC.
 
-[![SnapPanel R3.6 cockpit with both rows installed](prototypes/R3.6/SnapPanel-R36-Overview.png)](prototypes/R3.6/)
+[![SnapPanel R3.6 cockpit with both rows installed](prototypes/R3.6/SnapPanel-R36-Overview.png)](https://robgrady.github.io/snappanel/)
 
-[Download the project ZIP](https://github.com/robgrady/snappanel/archive/refs/heads/main.zip) · [Read the build guide](prototypes/R3.6/SnapPanel-R36-Guide.pdf) · [Browse the prototype](prototypes/R3.6/)
+1. Open the cockpit in your browser. Try **Entry** to raise either console or **Locks** for a close look at the mechanism. No account or installation is needed to explore.
+2. Use **Copy view link** to share your setup, or choose **Give feedback** to include it with a public GitHub issue or an email to Rob. Only posting an issue requires a GitHub account.
+3. For a bench trial, start with the [fit coupon and four-button panel](prototypes/R3.6/Print/) and pages 7–10 of the guide.
 
-1. Extract the ZIP and open `prototypes/R3.6/SnapPanel-R36-Cockpit.html` locally in a WebGL 2 browser. Use **Entry** to raise a console or **Locks** to inspect the release positions.
-2. Open `SnapPanel-R36-Station-Map.html` in the same folder to review the switch assignments and panel positions.
-3. For a bench trial, start with the [fit coupon and four-button panel](prototypes/R3.6/Print/) and pages 7–10 of the guide. The [STEP models](prototypes/R3.6/STEP/), [editable source](prototypes/R3.6/Source/) and [check results](prototypes/R3.6/Checks/) are available for review.
+[Browse the full prototype](prototypes/R3.6/) · [Download the project ZIP](https://github.com/robgrady/snappanel/archive/refs/heads/main.zip) · [STEP models](prototypes/R3.6/STEP/) · [Editable source](prototypes/R3.6/Source/) · [Check results](prototypes/R3.6/Checks/)
 
 **Prototype status** — The printed faces and fit coupon are for bench testing. The lifting frame, locks and fall protection still require physical verification before occupied use.
 

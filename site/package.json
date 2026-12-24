@@ -1,0 +1,11 @@
+{
+  "name": "snappanel-review",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.5",
+    "three": "0.176.0"
+  }
+}

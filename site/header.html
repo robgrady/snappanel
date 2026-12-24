@@ -1,0 +1,27 @@
+<header class="site-head">
+  <a class="brand" href="./"><img alt="" width="34" height="34" src="./icon.svg">SnapPanel <span>R3.6</span></a>
+  <nav aria-label="Review resources">
+    <a href="./stations.html">Station map</a>
+    <a href="./guide.pdf" target="_blank" rel="noopener">Build guide</a>
+    <a href="https://github.com/robgrady/snappanel" class="repo" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+  <button type="button" class="give" id="give"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2 3h16v11H9l-5 4v-4H2zM6 7h8M6 10h5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Give feedback</button>
+</header>
+<dialog id="feedback" aria-labelledby="feedTitle">
+  <div class="dialogHead"><span>SnapPanel &nbsp; / &nbsp; R3.6</span><button id="close" aria-label="Close feedback">×</button></div>
+  <h2 id="feedTitle">What would you change?</h2>
+  <p id="attached"></p>
+  <label for="note">Your feedback <span id="count"></span></label>
+  <textarea id="note" rows="5" maxlength="500" placeholder="Tell Rob and Brian what you noticed, where it happens and what would work better." autofocus></textarea>
+  <p class="explanation">We’ll include a link to this view. GitHub issues are public and require sign-in. You can also email Rob directly. Review your draft before posting or sending.</p>
+  <div class="routes">
+    <a id="issue" target="_blank" rel="noopener noreferrer">Continue on GitHub ↗</a>
+    <a id="email">Open email draft</a>
+  </div>
+  <p id="hint" role="status"></p>
+  <div class="more">
+    <button id="copyNote">Copy feedback</button>
+    <a href="https://github.com/robgrady/snappanel/issues" target="_blank" rel="noopener noreferrer">Read existing issues ↗</a>
+  </div>
+</dialog>
+<div hidden id="notice" role="status"></div>
