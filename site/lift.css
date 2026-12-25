@@ -1,0 +1,16 @@
+
+#retrofit .line{gap:4px;margin:8px 0;justify-content:space-between}
+#retrofit button,#retrofit select,#retrofit label{font-size:13px}
+#retrofit button{padding:8px 4px}
+#retrofit .row{grid-template-columns:38px 1fr 46px;margin:7px 0}
+#retrofit .pair{margin:12px 0}
+#retrofit p{font-size:13px;line-height:1.45;margin:9px 0}
+#retrofit a{color:#006552;font-weight:650;font-size:14px}
+#chooseDesk{display:flex;align-items:center;gap:5px}
+#chooseDesk select{flex:1;min-width:0;padding:7px 3px;margin:0}
+#ownKit{min-width:90px}
+#retrofit #entry38{border-left:3px solid #b86519;padding:7px 10px;background:#fff2dc;color:#69410c}
+.nav button[data-v=retrofit]:not([aria-pressed=true]),#try38{color:#095c50;background:#c6efe1}
+#try38{width:100%;margin:0 0 12px}
+
+#clearLine{display:flex;align-items:center;margin-bottom:10px;gap:5px}#clearLine.muted38{color:#586f6b}

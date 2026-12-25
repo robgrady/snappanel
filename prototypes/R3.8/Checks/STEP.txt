@@ -1,0 +1,6 @@
+647 CAD groups
+Right_module 598 valid solids on STEP readback
+Front_bridge 151 valid solids on STEP readback
+MTS_Big_closed 1258 valid solids on STEP readback
+SimFab_right_up 1157 valid solids on STEP readback
+MTS_Standard_left_up 1259 valid solids on STEP readback

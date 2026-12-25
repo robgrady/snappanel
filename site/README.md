@@ -2,6 +2,12 @@
 
 [Open the cockpit](https://robgrady.github.io/snappanel/) or [inspect the station map](https://robgrady.github.io/snappanel/stations.html). Select **Copy view link** to share a camera position and console configuration. **Give feedback** attaches a link to the reviewer's view. The draft stays in the open tab until the reviewer chooses GitHub or an email app. The reviewer finishes submission there.
 
+## R3.8 retrofit
+
+The full rigs open on Lift retrofit. Use [an equipped MTS](https://robgrady.github.io/snappanel/?rig=mts&gear=11u11#view=retrofit&lift=0,90) or [SimFab](https://robgrady.github.io/snappanel/?rig=simfab#view=retrofit&lift=90,0). The R3.7 assembly is still available at #view=all. The retrofit consumes the same aircraft plan, gear and station data. It adds the [R3.8 CAD inventory](../prototypes/R3.8/Source/) plus lift.html, lift.css and lift.js. Its unknown-desk option reserves the larger outline.
+
+After building and serving dist, run `node tests/lift.cjs http://localhost:8000/` with Playwright and Chrome. This checks both rigs, independent lift, the equipment editor, camera and removal views, feedback draft, shared links and mobile width. Run tests/equipment.cjs and tests/aircraft.cjs against the same URL for regression coverage.
+
 ## Run locally
 
 Use a recent Node.js LTS with npm. From this directory, run the following commands and open [the local preview](http://localhost:8000/).
@@ -16,7 +22,7 @@ The build reuses the exported geometry and editable viewer in `prototypes/R3.7`.
 
 ## Publish
 
-The [Pages workflow](../.github/workflows/pages.yml) publishes only the built site on changes to this directory, the R3.7 prototype or the workflow on `main`. For a manual rebuild use **Actions → Publish SnapPanel review → Run workflow** with `main`. The feedback destinations are in `review.js`. There is no server-side collection or automatic issue submission.
+The [Pages workflow](../.github/workflows/pages.yml) publishes only the built site on changes to this directory, either the R3.7 or R3.8 prototype or the workflow on `main`. For a manual rebuild use **Actions → Publish SnapPanel review → Run workflow** with `main`. The feedback destinations are in `review.js`. There is no server-side collection or automatic issue submission.
 
 To check a deployment, use a signed-out browser. Try the Entry view, adjust the lift, change the light color, then reopen a copied link in a new tab. Check that the view matches. Open **Give feedback** on the cockpit and on the station map. Confirm the draft includes the expected view. A WebGL 2 failure should leave the station map, guide and feedback available.
 

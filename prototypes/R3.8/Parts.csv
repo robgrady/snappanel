@@ -1,0 +1,33 @@
+﻿ID,Assembly,Both sides or one bridge,Unit,Study geometry in mm,Disposition,Review before purchase or fabrication
+P01,Platform,1,assembly,1680 × 1800 × 40 envelope,Engineer,Provide a level structural deck with local hard points and positive host retention. Thickness only illustrates the footprint.
+P02,Backing and retention,1,system,Six footprints plus host-specific restraints,Engineer,Analyze overturning at every pose. Check floors and access at platform edges. Keep host travel clear.
+P03,Feet,6,plates,160 × 160 × 10 with four trial Ø11 at 120 square,Metal concept,Two posts per side and two for bridge. Hole pattern is provisional.
+P04,Anchor stations,24,locations,Four per foot,Engineer,Select grade length backing and locking method after deck design. No fastener rating assumed.
+S01,Side posts,4,tubes,60 × 60 × 3 wall × 334.5,Metal concept,Head cap at 344.5 above platform. Verify pivot and pilot datum.
+S02,Post caps,4,plates,166 × 130 × 6 with four Ø5.2 at 100 square,Metal concept,Match receiver stack and check fastener access.
+S03,Receiver interface,4,sets,170 × 170 × 4 top plate and matching saddle,Adapt R3.7,Use two hinge saddles and two front saddles. Type D label denotes plate heritage.
+S04,Main rails,4,tubes,8 × 60 × 1.8 wall × 888,Metal concept,Custom thin section. Confirm sourcing and structural sizing before cutting.
+S05,Rail webs,4,strips,3.588 × 18 × 888,Metal concept,Match measured angle stock.
+S06,Panel angles,4,lengths,888 long • 92 positions at 9.525 pitch • 136.27 gauge,Fit sample first,Trial Ø6.15 pattern. Verify actual rail receptacle spring stud grip and panel stack.
+S07,Crossmembers,8,tubes,166 long × 28 × 20 with 2 wall,Metal concept,Four per side at 0 / 260 / 522 / 782 from pivot.
+S08,X straps,4,straps,14 × 4 with projected span 262 by 124,Metal concept,Two per carrier. Add four 10 × 10 × 5 stand-offs total. Connection details open.
+S09,Lift head pairs,2,sets,166 × 36 × 6 risers plus pivot and nose heads,Adapt R3.7,Two risers and one pair of heads per side. Confirm stop faces.
+S10,Damper arm,2,sets,40 × 40 × 3 wall. Stub 89 plus arm 153,Metal concept,Outboard clevis on rear post. Verify bracket joints and clearance.
+S11,Control bays,16,panels,L 8 + 8 + 4 blank + 6 × 12. R 10 + 10 + 6 × 12,Reuse modules,One additional four-position filler on left. 64 modeled panel stud positions excluding filler.
+S12,WAGO 231,8,pairs,231-608 and 231-108 reference,Fit sample first,Right inputs only. Retain module carrier and tie windows. Check actual keying and termination.
+S13,Phoenix,8,pairs,MC and IMC envelopes,Fit sample first,Left inputs only. Verify mating variants before sourcing.
+S14,Signal and light service,2,sets,One moving loom and one flood strip per side,Design routing,Keep connector families separate. Provide strain relief and guarded loops. Home runs and power excluded from CAD.
+S15,Filler and covers,1,kit,4-pitch blank plus trim and labels,Print mockups,Nonstructural cosmetics and connector fit aids only.
+L01,Pivot,2,assemblies,Nominal Ø12 pin with grip 70,Specify rated metal,Verify shear retention bearing fit fatigue and withdrawal room.
+L02,Index and safety,2,systems,Ø10 index bolt with 16 withdrawal plus Ø8 nose and park pin positions,Specify rated metal,Two guarded paddles per side. Linkage and positive retention need design. Provide end stops.
+L03,Motion damper,2,units,Eye centers 303.64–371.21 plus operating margin,Engineer,Measure mass moment and speed. Check force curve travel limits temperature and joint misalignment.
+L04,Independent arrest,2,systems,Full arc protection including loss of damping,Required design,Specify a rated independent anti-drop mechanism plus guarding. Excluded from CAD.
+F01,Bridge posts,2,tubes,60 × 60 × 3 wall × 790.5,Metal concept,Centers at ±665 and Y 805 for all rigs.
+F02,Bridge beam,1,tube,1390 × 60 × 76 with 3 wall,Metal concept,Verify end joints and stiffening under actual displays.
+F03,Stack supports,2,envelopes,86 × 31 × 412,Engineer,Back plates or formed brackets. Reserve rear connectors and cooling.
+F04,Center returns,3,tubes,60 × 60 × 3 wall × 150,Metal concept,Under the center bays at X -201 / 0 / 201.
+F05,Control backplates,3,envelopes,2 × 98 × 20 × 206 and 1 × 110 × 20 × 192,Engineer,Choose actual device attachment patterns. Check desk and hand clearance.
+F06,Instrument modules,9,bays,4 display positions and 1 center UFC plus 4 function panels,Reuse layout,Body envelopes only. Confirm mounting ears backs plugs and cable exits.
+H01,MTS installed kit,1,existing rig,March 2025 base with two HOTAS and desk plus monitor,Keep on host,Identify desk. Measure actual plate offsets and release route. No SnapPanel loads on factory crossarms.
+H02,SimFab option,2,trays,156 × 570 × 8 proxy on #13 style supports,Alternative host,Measure both sides. Engineer removable tray fastening. Reference supports remain after tray removal.
+H03,Controls,2,existing devices,Throttle left and stick right with illustrative spacers,Keep on host,Verify bolt and head locations full throw and cable routing. Plate interface unsized.

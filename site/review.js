@@ -14,7 +14,7 @@
   }
   function snapshot(){
     const current=window.reviewState?.() || {label:'Cockpit preview',details:'3D was unavailable'}
-    const url=new URL(location.pathname,location.origin)
+    const url=location.protocol==='file:'?new URL('https://robgrady.github.io/snappanel/'+(location.pathname.endsWith('stations.html')?'stations.html':'')):new URL(location.pathname,location.origin)
     const rig=current.rig||new URLSearchParams(location.search).get('rig')
     if(['simfab','mts','desk'].includes(rig))url.searchParams.set('rig',rig)
     context(url.searchParams,current)
@@ -23,7 +23,7 @@
     return {...current,link:url.href}
   }
   function draft(){
-    const title='SnapPanel R3.7 · '+state.label
+    const title='SnapPanel R3.8 · '+state.label
     const text=note.value.trim()
     const body=(text||'What would you change?')+'\n\n'+title+'\n'+state.details+'\n\n'+state.link
     return {title,body}

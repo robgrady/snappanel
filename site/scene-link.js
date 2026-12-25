@@ -1,6 +1,12 @@
 // Bundled in the same scope as the cockpit. Only the review pose goes in a link.
 function sceneState(){
   const q = new URLSearchParams({view:mode})
+  if(mode==='retrofit'){
+    q.set('look',look38)
+    q.set('aside',$('#setAside').checked?'1':'0')
+    q.set('faces',$('#bare').checked?'0':'1')
+    q.set('devices',$('#devices').checked?'1':'0')
+  }
   if(mode==='equipment'){q.set('layer',layer);q.set('seat',seatOn?'1':'0')}
   if(mode==='arrange'){q.set('pick',unit.value);q.set('bay',destBay.value)}
   if(layout!=='glass'||mode==='front'||aircraft!=='standard')q.set('panel',layout)
@@ -19,7 +25,7 @@ function sceneState(){
   const station = target || q.get('station')
   const panel = station ? ' · '+station+' '+info(station).title : ''
   const angles = 'L '+$('#L').value+'° / R '+$('#R').value+'°'
-  const detail=mode==='equipment'?gearText()+' · '+layer:mode==='front'?layouts[layout]:mode==='wago'?'RI1 · '+$('#gap').value+' mm separation':rig==='desk'?$('#thick').value+' mm top':angles+' · '+lit+' lighting'
+  const detail=mode==='retrofit'?angles+' · '+(rig==='mts'?gearText():'SimFab #13')+' · '+look38:mode==='equipment'?gearText()+' · '+layer:mode==='front'?layouts[layout]:mode==='wago'?'RI1 · '+$('#gap').value+' mm separation':rig==='desk'?$('#thick').value+' mm top':angles+' · '+lit+' lighting'
   return {rig,gear:gearCode,aircraft,grip,layout,aux:$('#aux').checked,plan:plan.code()||(aircraft!=='standard'?plan.ids.join('.') : ''),hash:q.toString(),label:(aircraft==='standard'?'':starters[aircraft].name+' · ')+hosts[rig]+' · '+name+panel,details:detail}
 }
 function restoreScene(){
@@ -41,6 +47,12 @@ function restoreScene(){
  if(key==='arrange'){
     if(Object.hasOwn(plan.available,q.get('pick')))unit.value=q.get('pick')
     let b=q.get('bay');if(plan.ids.includes(b)){sidePick.value=b[0];bayList(b)}
+ }
+ if(mode==='retrofit'){
+   $('#setAside').checked=q.get('aside')==='1'
+   $('#bare').checked=q.get('faces')==='0'
+   $('#devices').checked=q.get('devices')!=='0'
+   retroLook(q.get('look'))
  }
  const kit=q.get('kit')
  if(/^[01]{4}$/.test(kit)) ['left','right','aux','desk'].forEach((k,j)=>$('#'+k).checked=kit[j]==='1')

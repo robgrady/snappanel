@@ -9,6 +9,12 @@ Whether you're building a single desktop module or a full-blown cockpit, SnapPan
 - 💡 **Electronics-Ready** – Compatible with controllers like Leo Bodnar boards, Raspberry Pi Pico, and DCS-BIOS.
 - ✈️ **Aircraft-Specific or Generic** – Build panels that replicate real aircraft layouts or create your own functional controls.
 
+## R3.8 · Lift retrofit for occupied rigs
+
+[Try MTS with both HOTAS, desk and monitor](https://robgrady.github.io/snappanel/?rig=mts&gear=11u11#view=retrofit&lift=0,90) · [Try SimFab](https://robgrady.github.io/snappanel/?rig=simfab#view=retrofit&lift=90,0) · [Mounting study](prototypes/R3.8/) · [Fit guide](https://robgrady.github.io/snappanel/lift.pdf) · [Parts list](https://robgrady.github.io/snappanel/lift.csv) · [STEP files](https://robgrady.github.io/snappanel/lift-step.zip)
+
+The new shared platform supports two independent lifting rows and a fixed front bridge. Each side keeps eight switch bays. The rig carries the flight controls. **Lift retrofit** allows for the Big Desk until you confirm the size. Raise a side and preview the control assembly removed to see what remains in the opening. Check the actual seat, release path, reach, anchoring and anti-drop protection before considering an occupied system. The model is for fit review.
+
 ## Configure your MTS rig
 
 [My MTS](https://robgrady.github.io/snappanel/?rig=mts&gear=11u10#view=equipment) · [Check the occupied slots](https://robgrady.github.io/snappanel/?rig=mts&gear=11u10#view=equipment&layer=compare&seat=0) · [March 2025 frame](https://robgrady.github.io/snappanel/?rig=mts#view=mount&fit=base) · [Fit sheet](https://robgrady.github.io/snappanel/MTS-Fit.html)
@@ -29,9 +35,9 @@ Each instrument type has its own folder. For example, [MFD](https://robgrady.git
 
 ## R3.7 · Three mounting options and a removable right-side harness
 
-**[Open the interactive 3D cockpit](https://robgrady.github.io/snappanel/)** · [Station map](https://robgrady.github.io/snappanel/stations.html) · [Build guide](https://robgrady.github.io/snappanel/guide.pdf)
+**[Open the R3.7 cockpit](https://robgrady.github.io/snappanel/#view=all)** · [Station map](https://robgrady.github.io/snappanel/stations.html) · [Build guide](https://robgrady.github.io/snappanel/guide.pdf)
 
-[SimFab](https://robgrady.github.io/snappanel/?rig=simfab) · [MONSTERTECH MTS supports](https://robgrady.github.io/snappanel/?rig=mts#view=mount) · [Desk clamps](https://robgrady.github.io/snappanel/?rig=desk) · [Explore the WAGO 231 pair](https://robgrady.github.io/snappanel/#view=wago) · [Compare parts](https://robgrady.github.io/snappanel/parts.html)
+[SimFab](https://robgrady.github.io/snappanel/?rig=simfab#view=all) · [MONSTERTECH MTS supports](https://robgrady.github.io/snappanel/?rig=mts#view=mount) · [Desk clamps](https://robgrady.github.io/snappanel/?rig=desk) · [Explore the WAGO 231 pair](https://robgrady.github.io/snappanel/#view=wago) · [Compare parts](https://robgrady.github.io/snappanel/parts.html)
 
 The full rigs share the console geometry. The compact desk version reuses four stations across two fixed plates. Inspect **Mounts** to see what changes. Each assembly has its own STEP file. The previous [R3.6 study](prototypes/R3.6/) remains available.
 

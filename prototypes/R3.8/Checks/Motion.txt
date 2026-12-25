@@ -1,0 +1,12 @@
+R3.8 | Nominal web meshes in mm | original 16-panel load and nine glass-layout front bays
+MTS March 2025 + HOTAS left and right at 160–350, desk slide 0–160, monitor and sample screen. SimFab #13 proxy plus R3.7 reference tubes. Includes seat and sample controls.
+Intervals enclose all translated positions. Pivot rotation about X leaves lateral bounds unchanged.
+SimFab | X = ±580 | host half-width 465.00 | innermost lift hardware 479.00 | lateral separation ≥ 14.00 | fixed bridge vs host boxes clear
+Standard | X = ±580 | host half-width 439.00 | innermost lift hardware 479.00 | lateral separation ≥ 40.00 | fixed bridge vs host boxes clear
+Big | X = ±665 | host half-width 545.00 | innermost lift hardware 564.00 | lateral separation ≥ 19.00 | fixed bridge vs host boxes clear
+L | 102 moving groups | 181 poses at 0.5°. World bounds Y -307.2 to 684.0, Z max 674.4. At wing height Y ≤ 631.2 vs Y ≥ 677. No sampled interference with supports, working cylinder, front bridge or indexed ends.
+L | Release-pin extraction sampled every 2 mm through 120 mm outboard, one pin at a time with the carrier supported.
+R | 192 moving groups | 181 poses at 0.5°. World bounds Y -307.2 to 684.0, Z max 674.4. At wing height Y ≤ 631.2 vs Y ≥ 677. No sampled interference with supports, working cylinder, front bridge or indexed ends.
+R | Release-pin extraction sampled every 2 mm through 120 mm outboard, one pin at a time with the carrier supported.
+Eye-center range 303.64 to 371.21. No force, speed or dynamic model. Body radius 11.4 and exposed rod radius 5, joint eyes excluded.
+Thresholds 0.04 mm for box overlap, 0.05 mm³ for mesh intersection. Excludes host-to-host contacts, internal part pairs, accessory motion or removal, cables, guards, anchor design, deformation, hands, reach and human entry. This is a geometry study only.
