@@ -1,0 +1,11 @@
+Item,Qty,Source,When needed,Specification
+RW-01-Coupon,1,Print,First check,87 x 85 mm with raised features up
+RW-01-Bezel,1,Print,All,72 mm rim with smooth face down
+RW-01-Back,1,Print,All,72 mm disc with recess up
+Pan head machine screw,4,Buy,All,M2.5 x 14 mm with trial head diameter 5 mm
+Plain hex nut,4,Buy,All,M2.5 with trial height 2 mm
+Target,1,Paper,All,55 mm disc from page 1 of RW-01-Targets.pdf
+Thin double-sided tape,1,Optional,All,Paper and tape at most 0.4 mm thick together
+PH-X4,1,Reuse or print,Phantom only,194 x 204 x 3 mm pilot face with 67 mm opening
+PH-X4 card,1,Paper,Phantom only,Page 2 with a 73 mm cutout in paper
+C03-F3,1,Print,Universal only,181 x 102 x 3 mm lower face with 67 mm opening

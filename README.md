@@ -1,5 +1,9 @@
 # SnapPanel
 
+**Front panel and RWR** &nbsp; [Phantom in 3D](https://robgrady.github.io/snappanel/front/lab/) · [Universal F3](https://robgrady.github.io/snappanel/front/lab/?mode=std) · [Exploded assembly](https://robgrady.github.io/snappanel/front/lab/?view=parts) · [Printable kit](https://robgrady.github.io/snappanel/front/lab/RW-01-Kit.zip) · [OpenPhantom comparison](https://robgrady.github.io/snappanel/front/lab/?view=op)
+
+The RW-01 bezel and back clamp through the existing PH-X4 aperture or a dedicated F3 face. Start with the coupon and a paper target. [Fit evidence and build notes](prototypes/R3.7/Front-Panel/RWR/).
+
 **Open floor in 3D** &nbsp; [MTS](https://robgrady.github.io/snappanel/entry/?rig=mts&side=R) · [SimFab](https://robgrady.github.io/snappanel/entry/?rig=sf&side=L) · [Compare bases](https://robgrady.github.io/snappanel/entry/?view=frame&p=1) · [26-second video](https://robgrady.github.io/snappanel/entry/floor.mp4) · [Geometry and checks](site/entry/)
 
 E2 carries the structure under the seat and at the ends of the opening. Choose **Open + test** to raise both rows and the beam, park the HOTAS and slide a shoe gauge in from the side. Select **E1** to see where the earlier design blocks the gauge. Both E2 bases require custom supports and physical validation. The R3.7 release below retains its original motion.

@@ -132,11 +132,11 @@ Support powered panels, dimmable white, green and red lighting, and pilot and eq
 
 Replace one static card at a time with a documented working instrument.
 
-**Front panel** · Static inserts · Follows SP-09, SP-10
+**Front panel** · RWR fit study · Follows SP-09, SP-10
 
-- **Trial** — Start with an MFD, RWR or round gauge. Record product or community build, adapter, clearance, native USB or video cable, driver and DCS export configuration.
+- **Trial** — Check the RW-01 paper target on PH-X4 or C03-F3, then select a display and measure the complete stack. Record product or community build, adapter, clearance, native USB or video cable, driver and DCS export configuration.
 - **Pass condition** — A second builder reproduces the installation and the indication follows a documented simulator event after restart. Keep each adapter tied to its measured device.
-- [Reference](https://robgrady.github.io/snappanel/front/) · [Report a result](https://robgrady.github.io/snappanel/roadmap/#test=SP-12)
+- [Reference](https://robgrady.github.io/snappanel/front/lab/) · [Report a result](https://robgrady.github.io/snappanel/roadmap/#test=SP-12)
 
 ### SP-13 · Reach and everyday use
 

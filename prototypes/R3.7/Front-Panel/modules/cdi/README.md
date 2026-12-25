@@ -10,6 +10,10 @@ Steam gauges · X5 upper · Steam
 
 ## References
 
+[OpenPhantom · pilot VOR-ILS controls](https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Pilot/VOR-ILS) · Community project
+
+Related tuning controls for PH-06. This work in progress covers the navigation control panel. The CDI needle and drive need a separate design.
+
 [SIMKITS · navigation instruments](https://www.simkits.com/product-category/fsx_prepar3d_compatible_gauges/navigation-instruments/) · Commercial hardware
 
 Compare the course needle, flags and selector arrangements of the VOR gauges.

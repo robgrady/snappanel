@@ -4,6 +4,10 @@
 
 This subproject owns the fixed bridge, five upper instrument bays and four lower control stations. The cockpit project owns the host uprights, lifting consoles, seat, keyboard, fans and electrical distribution. Its default integrated assemblies use the glass layout. FP 0.1 is an aircraft-neutral simulator fit study. The illustrated dials have no live data or calibrated indications.
 
+**Front panel and RWR** &nbsp; [Phantom in 3D](https://robgrady.github.io/snappanel/front/lab/) · [Universal F3](https://robgrady.github.io/snappanel/front/lab/?mode=std) · [Exploded assembly](https://robgrady.github.io/snappanel/front/lab/?view=parts) · [Printable kit](https://robgrady.github.io/snappanel/front/lab/RW-01-Kit.zip) · [OpenPhantom comparison](https://robgrady.github.io/snappanel/front/lab/?view=op)
+
+See the [RW-01 build and measurements](RWR/) for the two carriers, paper inserts and current gauge clearance limits.
+
 ## Aircraft fascia kits
 
 [Browse the pilot workshop](https://robgrady.github.io/snappanel/pilot/). The aircraft kits apply these bay envelopes to simulator prototypes with mounting holes, instrument cutouts and printed inserts. See the [build notes](../Pilot/) for the proposed backing pattern. G1 is an additional sight card with a separate mount.

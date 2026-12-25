@@ -4,11 +4,19 @@ Controls and alerts · F3 · All · envelope
 
 **Interface**  F D9–12 + display driver
 
-**Fit check**  Measure the display mask, visible circle and rear connector. Verify centered imagery on a simulator test pattern, then check dimming and clearance to neighboring studs.
+**Fit check**  Test the RW-01 coupon, then check the visible circle on PH-X4 or C03-F3. Record bezel seating, access to all four nuts and clipping at eye level. Check any powered candidate separately for mask, cable clearance, image centering and dimming.
 
 [Review in browser](https://robgrady.github.io/snappanel/front/rwr/) · [Propose a reference](https://github.com/robgrady/snappanel/issues/new?title=C03+%C2%B7+Radar+warning+receiver+%28RWR%29+%E2%80%94+hardware+reference&body=https%3A%2F%2Frobgrady.github.io%2Fsnappanel%2Ffront%2Frwr%2F%0A%0AMaker%2C+model+and+revision%0A%0AOriginal+link+and+reuse+license%0A%0AIntended+side%2C+bay+and+carrier%0A%0AMeasured+dimensions%2C+hole+pattern%2C+mass+and+cable+exit%0A%0APower%2C+data+and+simulator%0A%0AAdapter+revision%2C+checks+and+evidence%0A)
 
 ## References
+
+[SnapPanel · RW-01 in 3D](https://robgrady.github.io/snappanel/front/lab/) · Printable prototype
+
+Try the same removable paper target on PH-X4 and the universal F3 plate. Review the stack, download the printable parts and log a fit result.
+
+[Heatblur · F-4E radar warning receiver](https://f4.manuals.heatblur.se/systems/defensive_systems/radar_warning_receiver.html) · Simulator manual
+
+DCS cockpit reference for the receiver and its housing. The SnapPanel test disc uses simplified graphics.
 
 [Simgears · F16 RWR](https://www.simgears.com/products/f16-rwr-radar-warning-receiver/) · Commercial hardware
 
@@ -24,6 +32,6 @@ Community simulator project. Start with the applicable assembly drawing and chec
 
 ## Adapter evidence
 
-No adapter has verified fit. A product listing or a community build alone cannot establish compatibility.
+rw-01 / PH-X4 / RW-01 / modeled / 67 mm opening, 72 mm rim. Six nominal interference checks passed. Paper target only. Physical fit remains open. • rw-01 / C03-F3 / RW-01 / modeled / 67 mm opening, 72 mm rim. Six nominal interference checks passed. Paper target only. Physical fit remains open.
 
 Edit [module.json](module.json) for this function. Reuse the [reference library](../../references.json) and record each tested combination in the [adapter log](../../adapters.json).

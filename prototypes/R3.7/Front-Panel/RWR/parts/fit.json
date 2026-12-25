@@ -1,0 +1,26 @@
+{
+  "reference": "Pilot / PH-X4",
+  "plate_sha256": "b76e286637e6fbb0caf8f8ee74a897a78b873be6f2cc286b780fe8622047a146",
+  "opening_mm": 67,
+  "register_mm": 66,
+  "sight_mm": 52,
+  "screw_pitch_circle_mm": 60,
+  "trial": [
+    {
+      "plate": "PH-X4",
+      "pairs": 6,
+      "max_intersection_mm3": 0.0
+    },
+    {
+      "plate": "C03-F3",
+      "pairs": 6,
+      "max_intersection_mm3": 0.0
+    },
+    {
+      "plate": "Coupon",
+      "pairs": 6,
+      "max_intersection_mm3": 0.0
+    }
+  ],
+  "oversize_rim_control_mm3": 3.5
+}

@@ -276,6 +276,8 @@ assert.equal(models.filter(([m])=>m.name==='Panel_231_608').length,8)
 assert.equal(models.filter(([m])=>m.name==='Loom_231_108').length,8)
 console.log('Packed',models.length,'geometry groups and',stations.length,'stations')
 
+import {lab} from './front-lab/build.mjs'
+lab()
 import {entry} from './entry/build.mjs'
 entry()
 import {roadmap} from './roadmap-build.mjs'

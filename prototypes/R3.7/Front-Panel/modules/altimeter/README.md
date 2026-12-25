@@ -10,6 +10,14 @@ Steam gauges · X4 upper · Hybrid / Steam
 
 ## References
 
+[OpenPhantom · Altitude Indicator](https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator) · Community project
+
+On the PH-X2 centerline the base reaches about 126 mm behind the face. Only 56 mm separates the face and beam where they overlap. Review the carrier before printing.
+
+[OpenPhantom · X27 stepper board](https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/PCB%20Gerbers/Microcontroller-agnostic/X27%20stepper%20board) · Community project
+
+Optional gauge driver reference. Check motor, driver, power and firmware separately before any electrical trial.
+
 [SIMKITS · TRC Basic Six](https://www.simkits.com/product/trc-basic-six-starter-pack/) · Commercial hardware
 
 Physical instrument reference. Measure each case and shaft separately and check the controller and simulator version.

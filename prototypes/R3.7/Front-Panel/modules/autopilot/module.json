@@ -8,6 +8,7 @@
   "slug": "autopilot",
   "review": "Mark the width across the lower bays. Verify each mode light follows simulator state after commands from another device.",
   "references": [
+    "op-afcs",
     "afcs",
     "multi"
   ]

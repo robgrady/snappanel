@@ -6,8 +6,10 @@
   "interface": "F D9–12 + display driver",
   "layout": "All · envelope",
   "slug": "rwr",
-  "review": "Measure the display mask, visible circle and rear connector. Verify centered imagery on a simulator test pattern, then check dimming and clearance to neighboring studs.",
+  "review": "Test the RW-01 coupon, then check the visible circle on PH-X4 or C03-F3. Record bezel seating, access to all four nuts and clipping at eye level. Check any powered candidate separately for mask, cable clearance, image centering and dimming.",
   "references": [
+    "rw-01",
+    "heatblur-rwr",
     "rwr-simgears",
     "rwr-holder",
     "oh"

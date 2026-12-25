@@ -1,11 +1,13 @@
 import * as T from 'three'
+import {makePanel} from '../front-lab/panel.js'
 import {makePath} from './walk.js'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 const $=id=>document.getElementById(id)
 const q=new URLSearchParams(location.search)
 const choice=(key,choices)=>choices.includes(q.get(key))?q.get(key):choices[0]
-let rig=choice('rig',['mts','sf']),side=choice('side',['R','L','both']),view=choice('view',['entry','frame','rig','side','top','joint','pilot'])
+let rig=choice('rig',['mts','sf']),side=choice('side',['R','L','both']),view=choice('view',['entry','frame','rig','side','top','joint','pilot','front'])
+const front=choice('front',['original','ph','std'])
 let base=choice('base',['E2','E1'])
 let u=Math.min(1,Math.max(0,Number(q.get('p'))||0)),dir=1,playing=false,last=0
 $('big').checked=q.get('desk')==='big'
@@ -178,6 +180,7 @@ function buildGeometry(){
   let mfd=0
   const batches=new Map()
   for(const d of data.items){
+    if(front!=='original'&&d.g==='front'&&d.t)continue
     const key=d.r+(d.ed||d.lower?'~'+(d.ed||'all')+'~'+(d.lower?'base':'body'):'')+'|'+(d.g==='hot'||d.g==='lift'?d.g+d.s:'fixed')
     if(!batches.has(key))batches.set(key,[])
     const g=shape(d)
@@ -200,6 +203,20 @@ function buildGeometry(){
   }
 }
 buildGeometry()
+if(front!=='original'){
+  const fascia=makePanel(data.front,front,true)
+  fascia.root.rotation.x=Math.PI/2
+  fascia.root.position.set(0,716,350)
+  parent('all|fixed').add(fascia.root)
+  fascia.ready.then(()=>{draw();document.body.dataset.front=front})
+  $('chooseFront').value=front
+}
+$('chooseFront').onchange=()=>{
+  const url=new URL(location.href)
+  url.searchParams.set('front',$('chooseFront').value)
+  url.searchParams.set('view','front')
+  location.href=url
+}
 function active(s){return side==='both'||s===side}
 const paths=['L','R'].map(s=>makePath(scene,data.shoe,s))
 const groundZ=()=>data.floor[rig][base]
@@ -325,6 +342,10 @@ function anchors(){
   const point=(g,x,y,z)=>parts.get('all|'+g+s).localToWorld(V(sign*x,y,z))
   const flip=view==='top'?-sign:sign
   const hot=point('hot',411,184,121),beam=point('lift',586,108,40)
+  if(view==='front'){
+    if(front!=='original')label(front==='ph'?'RW-01 · PH-X4':'RW-01 · F3',V(front==='ph'?161:93,front==='ph'?711:697,front==='ph'?303:181),87,88,teal)
+    return
+  }
   if(view==='entry'||view==='frame'){
     const z=groundZ(),old=base==='E1',frame=baseView()
     const marker=paths.find(p=>p.s===s).center()
@@ -390,6 +411,7 @@ function framing(w,h){
   const before=!mts&&base==='E1'
   const targetX=side==='both'?0:sign*118
   const config={
+    front:[[0,725,313],[0,-1,.23],76,1400,805],
     entry:[[targetX,310,before?155:32],[sign,.32,.39],28,mts?2320:2010,before?1880:2200],
     frame:[[side==='both'?0:sign*133,mts?493:321,groundZ()+82],[sign*.92,.20,1.08],26,side==='both'?2350:1920,side==='both'?2000:1810],
     rig:[[0,mts?390:260,mts?-42:before?127:-24],[1.18*sign,-.73,.67],31,mts?2340:2010,mts?2160:before?1700:2050],
@@ -400,10 +422,10 @@ function framing(w,h){
   }[view]
   const [target,direction,fov,bw,bh]=config
   const distance=Math.max(bw/a,bh)/(2*Math.tan(fov*Math.PI/360))*(h<520?1.12:1)
-  camera.aspect=a;camera.fov=fov;camera.updateProjectionMatrix()
+  camera.aspect=a;camera.fov=view==='front'?2*Math.atan(Math.max(805,1350/a)/1390)*180/Math.PI:fov;camera.updateProjectionMatrix()
   orbit.maxDistance=Math.max(8400,distance*1.5)
   orbit.target.set(...target)
-  camera.position.copy(orbit.target).addScaledVector(V(...direction).normalize(),view==='pilot'?610:distance)
+  camera.position.copy(orbit.target).addScaledVector(V(...direction).normalize(),view==='pilot'?610:view==='front'?690:distance)
   orbit.update()
 }
 function resize(){
@@ -430,7 +452,7 @@ function textUpdate(){
 }
 function share(){
   if(location.protocol==='file:')return
-  const args=new URLSearchParams({rig,side,view,base,p:String(+u.toFixed(3))})
+  const args=new URLSearchParams({rig,side,view,base,front,p:String(+u.toFixed(3))})
   if($('big').checked)args.set('desk','big')
   history.replaceState(null,'','?'+args)
 }

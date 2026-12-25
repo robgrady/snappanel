@@ -8,6 +8,8 @@
   "slug": "vertical-speed",
   "review": "Record the rate scale and pointer zero. Verify positive and negative indications and return to level.",
   "references": [
+    "op-vvi",
+    "op-x27",
     "simkits-six"
   ]
 }

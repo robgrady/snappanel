@@ -1,5 +1,6 @@
 import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
+import {frontData} from '../front-lab/build.mjs'
 import {buildSync} from 'esbuild'
 
 // Keep the offline page and the published page byte-identical.
@@ -8,6 +9,7 @@ export function entry(){
   const base='../prototypes/R3.7/'
   const inventory=JSON.parse(read(base+'SnapPanel-R37-Cockpit.html').match(/id=inventory>(.*?)<\/script>/s)[1])
   const data=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-B','entry/floor.py'],{encoding:'utf8'}))
+  data.front=frontData()
   data.mesh={}
   for(const {b} of data.items) if(Number.isInteger(b)){
     const [d,v,t]=inventory[b]

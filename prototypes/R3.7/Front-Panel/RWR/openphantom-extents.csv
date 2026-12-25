@@ -1,0 +1,8 @@
+Revision,Upstream relative path,Git blob,X span (mm),Y span (mm),Z span (mm),Z min (mm),Z max (mm),Closed volume in trimesh
+1e88154644d8ccc0b458b6a366ce9adecfe1e06b,Shared/Altitude Indicator/AI_BASE.stl,a7c6673553d1164f351d7e372cc4272fe82f9ffb,82.6,82.6,4.6,-126.0,-121.4,True
+1e88154644d8ccc0b458b6a366ce9adecfe1e06b,Shared/Altitude Indicator/AI_FACE.stl,22772258943a5e7e492185798aa2c32ded68c0c4,74.0,74.0,8.7,-14.7,-6.0,True
+1e88154644d8ccc0b458b6a366ce9adecfe1e06b,Shared/Altitude Indicator/AI_SHELL.stl,41b8aec03d9a19fbc1f252de5422365cf23de9ce,82.6,82.6,111.7,-121.4,-9.7,True
+1e88154644d8ccc0b458b6a366ce9adecfe1e06b,Shared/Altitude Indicator/AI_Top_chassis.stl,1919c144a80ac45a0b6c675eb236d957a57753cf,83.5,83.5,9.5,-9.5,0.0,False
+1e88154644d8ccc0b458b6a366ce9adecfe1e06b,Shared/Vertical Velocity Indicator/Chassis.stl,3a8d1bc9963306c2b2ea0dfd1cfa06aecf6b6183,57.0,57.0,88.2,-89.9,-1.7,True
+1e88154644d8ccc0b458b6a366ce9adecfe1e06b,Shared/Vertical Velocity Indicator/Face.stl,52237daca9fa1755e20c80e6e51d0e2c72b1ab45,51.6,51.6,8.0,-13.5,-5.5,True
+1e88154644d8ccc0b458b6a366ce9adecfe1e06b,Shared/Vertical Velocity Indicator/VVI_Top_chassis.stl,39f806721d3f115a7e261baa4bf3516d643200d3,60.3,60.3,9.5,-9.5,0.0,True

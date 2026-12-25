@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "module": "C03",
+    "reference": "rw-01",
+    "carrier": "PH-X4",
+    "revision": "RW-01",
+    "status": "modeled",
+    "evidence": "67 mm opening, 72 mm rim. Six nominal interference checks passed. Paper target only. Physical fit remains open."
+  },
+  {
+    "module": "C03",
+    "reference": "rw-01",
+    "carrier": "C03-F3",
+    "revision": "RW-01",
+    "status": "modeled",
+    "evidence": "67 mm opening, 72 mm rim. Six nominal interference checks passed. Paper target only. Physical fit remains open."
+  }
+]

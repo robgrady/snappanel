@@ -1,0 +1,17 @@
+Part,Format,Program,Machine,Layer (mm),PLA (g),Estimated time,Check
+C03-F3,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,35.43,58m 42s,Slice only
+C03-F3,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,35.43,58m 42s,Slice only
+RW-01-Back,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,10.29,24m 11s,Slice only
+RW-01-Back,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,10.29,24m 11s,Slice only
+RW-01-Bezel,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,8.21,25m 47s,Slice only
+RW-01-Bezel,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,8.21,25m 47s,Slice only
+RW-01-Coupon,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,10.02,24m 22s,Slice only
+RW-01-Coupon,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,10.02,24m 22s,Slice only
+C03-F3,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,35.59,55m 32s,Slice only
+C03-F3,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,35.59,55m 35s,Slice only
+RW-01-Back,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,10.18,17m 40s,Slice only
+RW-01-Back,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,10.18,17m 43s,Slice only
+RW-01-Bezel,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,8.57,18m 22s,Slice only
+RW-01-Bezel,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,8.57,18m 25s,Slice only
+RW-01-Coupon,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,10.04,18m 29s,Slice only
+RW-01-Coupon,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,10.04,18m 29s,Slice only

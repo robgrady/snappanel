@@ -42,6 +42,9 @@ section{display:flex;flex-direction:column;min-width:0;min-height:0}#stage{posit
 @media(max-width:850px){.compare{order:1;padding:0 12px 7px;background:white}.compare h2{display:none}.compare button{padding:7px}.viewnav{gap:4px}.viewnav button{padding:7px 5px;font-size:11px}.viewnav label{font-size:11px;padding:7px}.picks{padding-bottom:6px}#stage{height:clamp(364px,56dvh,670px)}#state{left:5px;bottom:4px}#state b{font-size:13px}.stops button{font-size:10px}.player{gap:8px}}
 @media(max-width:520px){.viewnav{justify-content:center}.viewnav .segments{width:100%}.viewnav label{position:absolute;top:42px;right:0}.viewnav button{font-size:11px;padding:7px 3px}.viewnav label input{width:12px;height:12px}.compare{padding:0 8px 7px}.timeline input{height:26px}.primary{min-width:107px;font-size:12px}.stops button:nth-child(2){left:35%}.stops button:nth-child(3){left:64%}}
 @media(max-width:375px){.viewnav button{font-size:10px;padding:7px 2px}.player{padding:8px 6px}}
+.frontSelect{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:14px;font-weight:600}.frontSelect select{font:inherit;font-size:13px;background:#eef5f4;border:1px solid #c3d6d6;padding:7px;border-radius:7px;color:#143a43}.gotoLab{font-size:13px}
+@media(min-width:851px){.viewnav .segments button{padding:8px 8px}}
+@media(max-width:520px){.viewnav .segments button{font-size:10px;padding:6px 1px}}
 </style></head>
 <body><header>
 <a class="brand" href="https://robgrady.github.io/snappanel/"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#153d48"/><path stroke="#63d2c9" stroke-width="3" d="M8 7v18M24 7v18"/><path stroke="white" stroke-width="3" d="M12 11h8m-8 5h8m-8 5h8"/></svg>SnapPanel <em>FLOOR / E2</em></a>
@@ -57,6 +60,7 @@ section{display:flex;flex-direction:column;min-width:0;min-height:0}#stage{posit
 <div class="lower">
 <label id="deskRow"><input id="big" type="checkbox">Larger MTS desk</label>
 <p id="mount"></p>
+<label class="frontSelect">Front panel <select id="chooseFront"><option value="original">Original glass</option><option value="ph">F-4E · PH-X4</option><option value="std">Universal · C03</option></select></label><a class="gotoLab" href="https://robgrady.github.io/snappanel/front/lab/">Inspect the RWR in 3D ↗</a>
 <div class="sub"><h2>Moving parts</h2>
 <div class="readout"><i class="dot" style="--d:#048a88"></i><span>Console + beam</span><b id="alpha"></b></div>
 <div class="readout"><i class="dot" style="--d:#d98a22"></i><span id="device">HOTAS tray</span><b id="beta"></b></div>
@@ -69,7 +73,7 @@ section{display:flex;flex-direction:column;min-width:0;min-height:0}#stage{posit
 <canvas id="scene" aria-label="Interactive 3D cockpit. Use the view presets or drag to orbit."></canvas>
 <div id="overlay" aria-hidden="true"></div>
 <div class="viewnav"><div class="segments" role="group" aria-label="Camera">
-<button data-view="entry">Entry</button><button data-view="frame">Base only</button><button data-view="rig">Full rig</button><button data-view="side">Side</button><button data-view="top">Top</button><button data-view="joint">Pivot</button><button data-view="pilot">Seat</button>
+<button data-view="entry">Entry</button><button data-view="frame">Base only</button><button data-view="rig">Full rig</button><button data-view="side">Side</button><button data-view="top">Top</button><button data-view="joint">Pivot</button><button data-view="pilot">Seat</button><button data-view="front">Front</button>
 </div><label><input id="labels" type="checkbox" checked>Labels</label></div>
 <div id="state"><b id="phase">Loading geometry…</b><span id="subline"></span></div><div class="hint">Drag to orbit &nbsp;·&nbsp; Scroll to zoom &nbsp;·&nbsp; Right-drag to pan</div>
 <div id="fault" hidden><a href="https://robgrady.github.io/snappanel/entry/floor.mp4">Watch the 26-second video</a>. This interactive model requires WebGL 2. Enable hardware acceleration or open it in a WebGL 2 browser.</div>

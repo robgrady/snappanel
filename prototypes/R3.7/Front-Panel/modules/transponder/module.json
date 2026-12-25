@@ -8,6 +8,7 @@
   "slug": "transponder",
   "review": "Confirm code entry and mode control. Test leading zeros on the chosen simulator.",
   "references": [
+    "op-xpdr",
     "radio"
   ]
 }

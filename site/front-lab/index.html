@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SnapPanel · Front panel and RWR</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle fill='%23035f60' cx='16' cy='16' r='16'/%3E%3Ccircle stroke='white' fill='none' cx='16' cy='16' r='10'/%3E%3C/svg%3E">
+<!-- @@LICENSE@@ -->
+<style>
+*{box-sizing:border-box}body{margin:0;color:#16323a;background:#edf2f1;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:#056969;font-weight:610;text-underline-offset:3px}header,.row,nav,.actions,.seg,.spread,footer,.status,.rail{display:flex;align-items:center;gap:12px}
+header{height:65px;justify-content:space-between;background:#102f37;color:white;padding:0 2.8vw}
+header a{color:#deeeeb;text-decoration:none;font-size:14px;white-space:nowrap}header a:hover{text-decoration:underline}
+.brand{font-size:20px;font-weight:730;letter-spacing:-.6px;display:flex;align-items:center;gap:12px;color:white}.brand span{font-size:14px;font-weight:500;letter-spacing:0;color:#bddbd9}
+nav{gap:23px}.wrap{max-width:1900px;margin:0 auto}
+button,input{font:inherit;cursor:pointer;color:inherit}button{border:none;border-radius:7px;background:none;font-weight:610;padding:10px 14px;font-size:14px}
+button:not([aria-pressed=true]):hover{background:#d8e9e6}[aria-pressed=true]{background:#17454a;color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e49a31;outline-offset:3px}
+.seg{background:#eef3f2;padding:3px;border:1px solid #ccdad9;border-radius:10px;gap:2px}.seg button{flex:1;white-space:nowrap}
+main{display:grid;grid-template-columns:minmax(0,1fr) 336px;background:#fff;border-bottom:1px solid #cad9d8}
+figure{margin:0;min-width:0;display:flex;flex-direction:column}
+#stage{position:relative;min-height:545px;height:clamp(565px,calc(100dvh - 175px),960px);flex:1;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#fff 0,#e2ebea 76%,#d9e4e4)}
+canvas{width:100%;height:100%;display:block;touch-action:none}#view{position:absolute;inset:0;cursor:grab}#view:active{cursor:grabbing}
+.views{position:absolute;top:18px;left:50%;transform:translateX(-50%);background:#ffffffed;box-shadow:0 3px 14px #173c4611}.views button{font-size:13px}
+.badge{position:absolute;bottom:20px;left:22px;pointer-events:none;max-width:88%;color:#243f47;background:#f9fcf9ed;border-radius:9px;border-left:4px solid #118179;padding:10px 14px;box-shadow:0 6px 18px #1239390c}.badge b{display:block;font-size:16px}.badge span{color:#4a6468;font-size:13px}
+#pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}#pins svg{width:100%;height:100%;position:absolute;inset:0}.tag{position:absolute;transform:translate(-50%,-50%);font-size:12px;white-space:nowrap;font-weight:600;padding:6px 10px;background:#163841;color:white;border-radius:6px}
+#pins button{pointer-events:auto;color:#fff;background:#007870}
+#fault{position:absolute;inset:35% 10% auto;padding:24px;background:white;border-radius:12px}
+.rail{padding:14px 21px;background:#f8faf9;border-top:1px solid #d6dfdf;min-height:69px;justify-content:space-between;flex-wrap:wrap}
+.rail label,.rail span{font-size:13px;color:#496268}.rail input{margin:0}
+input{accent-color:#007772}#space{flex:1;min-width:95px}.spread{min-width:205px;flex:1;max-width:440px}
+aside{border-left:1px solid #d5e0e0;padding:25px 23px 21px;min-width:0}aside .seg button{padding:9px 6px;font-size:13px}
+small,h2,.mono{display:block;text-transform:uppercase;letter-spacing:1.2px;font:650 11px/1.45 ui-monospace,Menlo,monospace;color:#0c716d}
+h1{font-size:30px;letter-spacing:-.95px;line-height:1.14;margin:7px 0 13px}
+h2{margin:20px 0 9px;color:#4a6469}
+p{font-size:14px;margin:9px 0;color:#405b62}
+.status{background:#eff6f4;border-radius:10px;padding:12px 14px;margin:15px 0}
+.status b{font-size:14px}.status p{font-size:13px;line-height:1.4;margin:4px 0 0}.status.warn{background:#fff2e3}
+.rail label,.range{display:flex;align-items:center;gap:7px}.range{margin:12px 0;font-size:13px;gap:12px}.range input{flex:1;width:85px}
+#pulse{border:1px solid #bfd1cf;padding:7px 11px;font-size:13px;color:#105958}
+#pulse[aria-pressed=true]{color:white;background:#075f5b}
+.actions{margin-top:16px;align-items:stretch;gap:6px}
+.actions a{flex:1;text-align:center;text-decoration:none;background:#e5f2ef;border-radius:8px;font-size:14px;padding:12px 6px}
+a.primary{background:#08746d;color:white;flex:1.4}.actions a:hover{filter:brightness(.94)}
+.links{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-top:13px}
+#info{line-height:1.48}#op p{font-size:13px}#op ul{font-size:13px;padding-left:16px}#op b{font-size:14px}
+footer{padding:15px 2.5%;justify-content:space-between;color:#496369;font-size:13px;flex-wrap:wrap}.footlink{font-size:13px;border:1px solid #bfd1cf;padding:7px 10px}
+[hidden]{display:none!important}
+@media(max-width:1050px){main{grid-template-columns:minmax(0,1fr) 297px}.views button{font-size:12px;padding:9px}.badge{bottom:13px;left:13px}.rail{padding:11px 13px}.rail span{display:none}aside{padding:19px 16px}.brand span{display:none}h1{font-size:27px}}
+@media(max-width:860px){main{display:flex;flex-direction:column}aside,figure{display:contents}.selection{order:1;padding:11px 15px;display:flex;align-items:center;justify-content:space-between;gap:9px}.selection small,.selection h2{display:none}.selection h1{margin:0;font-size:19px}
+#stage{order:2;flex:none;min-height:0;height:clamp(390px,55dvh,630px)}.rail{order:3;min-height:57px}.lower{order:4;padding:8px 18px 23px}
+#info{margin:0}header{height:55px;padding:0 13px}.brand{font-size:17px;gap:7px}nav{gap:12px}nav a{font-size:13px}.optional{display:none}
+.views{top:10px}.badge{max-width:95%;padding:7px 10px;bottom:7px;left:9px}.badge b{font-size:14px}.badge span{font-size:12px}.tag{font-size:11px;padding:5px 7px}.actions{max-width:500px}.links{max-width:500px}
+}
+@media(max-width:540px){.selection{padding:7px 10px}.selection h1{font-size:17px}.selection button{font-size:12px!important}.views{width:97%}.views button{padding:8px 3px;font-size:11px}.rail{gap:8px}.rail label{font-size:12px}.spread{min-width:140px;gap:6px}#space{min-width:47px;width:71px}.brand svg{width:23px}nav a{font-size:12px}.selection h1{letter-spacing:-.6px}}
+@media(max-width:365px){.views button{font-size:10px}.selection h1{font-size:15px}nav{gap:7px}.brand{font-size:15px}.rail{padding:8px}.selection button{font-size:11px!important}}
+</style></head>
+<body>
+<header><a class="brand" href="https://robgrady.github.io/snappanel/"><svg viewBox="0 0 32 32" width="31" height="31"><rect x="1" y="1" width="30" height="30" rx="7" fill="#28545f"/><path stroke="#6be1cd" stroke-width="3" d="M8 7v18M24 7v18"/><path stroke="white" stroke-width="3" d="M12 11h8m-8 5h8m-8 5h8"/></svg>SnapPanel <span>/ &nbsp;Front panel</span></a>
+<nav><a href="https://robgrady.github.io/snappanel/front/">Catalog</a><a id="pit" href="https://robgrady.github.io/snappanel/entry/?front=ph&view=front">Cockpit</a><a class="optional" href="https://github.com/Biggus22/OpenPhantom">OpenPhantom ↗</a></nav></header>
+<div class="wrap"><main>
+<figure><div id="stage">
+<canvas id="view" aria-label="3D front panel with removable simulator scope. Drag to orbit or use the view controls."></canvas>
+<div id="pins" aria-hidden="true"></div>
+<div class="seg views" role="group" aria-label="Camera"><button data-view="panel">Full front</button><button data-view="scope">RWR</button><button data-view="parts">Exploded</button><button data-view="rear">Rear</button><button data-view="op">OpenPhantom</button></div>
+<div class="badge"><b id="status">Loading panel…</b><span id="desc"></span></div>
+<div hidden id="fault">WebGL 2 is required for the interactive panel. The build guide and print files are available below.</div>
+</div>
+<div class="rail"><div class="spread"><label for="space">Separate parts</label><input id="space" type="range" min="0" max="100" step="1" value="0"><small id="pct">0%</small></div><span>Drag to orbit · Scroll to zoom</span><label><input id="label" type="checkbox" checked>Labels</label></div>
+</figure>
+<aside>
+<div class="selection">
+<small>FP 0.1 &nbsp; / &nbsp; C03 &nbsp; / &nbsp; RW-01</small><h1>Front panel</h1>
+<h2>Choose a layout</h2>
+<div class="seg" role="group" aria-label="Layout"><button data-mode="ph">F-4E pilot</button><button data-mode="std">Universal</button></div></div>
+<div class="lower">
+<div id="op" hidden><h2>OpenPhantom · X2 check</h2>
+<p>SnapPanel places ALT and VVI in the right column of PH-X2. The orange fronts and red bodies are dimension envelopes from selected files. The dark crossbar is the existing bridge.</p>
+<div class="status warn"><div><b>Both need more room</b><p>56 mm available to the beam. The measured altimeter stack spans about 126 mm. The VVI spans about 90 mm.</p></div></div>
+<p>The 66 mm holes also need different mounts. The altimeter shell is too wide. The VVI top chassis is smaller than the opening.</p>
+<p><a href="https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared">Open the gauge sources ↗</a></p>
+<p><a href="https://github.com/robgrady/snappanel/tree/main/prototypes/R3.7/Front-Panel/RWR">See measurements and panel options ↗</a></p>
+</div>
+<div id="normal">
+<p id="info"></p>
+<h2>Scope preview</h2>
+<div class="seg" role="group" aria-label="Display pattern"><button data-display="sample">Sample</button><button data-display="align">Alignment</button><button data-display="off">Off</button></div>
+<div class="range"><label for="level">Brightness</label><input id="level" type="range" min="0" max="100" value="95"><button id="pulse" aria-pressed="false">Run test</button></div>
+<p>Browser test graphics only. The printed module uses a paper target. It receives no simulator data.</p>
+<div class="status"><div><b>First fit · no display required</b><p>72 mm bezel · 67 mm cutout · 52 mm view. Four M2.5 screws clamp through the opening. Start with the small coupon.</p></div></div>
+<a href="https://robgrady.github.io/snappanel/entry/?front=ph&view=front" id="rigA">View on MTS</a> &nbsp;·&nbsp; <a href="https://robgrady.github.io/snappanel/entry/?rig=sf&front=ph&view=front" id="rigB">SimFab</a>
+</div>
+<div class="actions"><a class="primary" href="https://robgrady.github.io/snappanel/front/lab/RW-01-Kit.zip">↓ Print kit</a><a href="https://robgrady.github.io/snappanel/front/lab/RW-01-Guide.pdf">Build guide</a></div>
+<div class="links"><a href="https://robgrady.github.io/snappanel/front/lab/RW-01-Targets.pdf">1:1 targets</a><a id="feedback" href="https://robgrady.github.io/snappanel/roadmap/#test=SP-12">Report fit ↗</a></div>
+</div></aside>
+</main>
+<footer><span>Simulation hardware · CAD and slicer checks only · Assembly and DCS tests pending</span><button class="footlink" id="copy">Copy view link</button></footer></div>
+<script type="application/json" id="data">@@PARTS@@</script><script>if(!document.getElementById('view').getContext('webgl2',{alpha:true,antialias:true}))document.getElementById('fault').hidden=false</script>
+<script>@@APP@@</script></body></html>

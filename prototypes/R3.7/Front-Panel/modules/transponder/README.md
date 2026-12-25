@@ -10,6 +10,10 @@ Navigation and radios · Lower · Candidate
 
 ## References
 
+[OpenPhantom · pilot transponder](https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Pilot/Transponder) · Community project
+
+Compare panel geometry and Gerbers with PH-12. Connector compatibility has not been checked.
+
 [Logitech G · Flight Radio Panel](https://www.logitechg.com/en-us/shop/p/flight-simulator-cockpit-radio-panel.945-000029) · Commercial hardware
 
 Shared control for multiple radio functions. Count a combined unit once across COM, NAV, DME and transponder functions.

@@ -10,6 +10,10 @@ Navigation and radios · Lower pair · Candidate
 
 ## References
 
+[OpenPhantom · pilot AFCS](https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Pilot/AFCS) · Community project
+
+Compare this work in progress with PH-04. Check the switch bodies and fastener pattern separately.
+
 [RealSimGear · GFC500](https://realsimgear.com/products/realsimgear-gfc500-autopilot-for-x-plane-p3d-fsx) · Commercial hardware
 
 Compare control width, mode indications and aircraft support.

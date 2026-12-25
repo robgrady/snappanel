@@ -10,6 +10,14 @@ Steam gauges · X4 lower · Hybrid / Steam
 
 ## References
 
+[OpenPhantom · Vertical Velocity Indicator](https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Vertical%20Velocity%20Indicator) · Community project
+
+The chassis reaches about 90 mm into a 56 mm gap at PH-X2. A new support and front adapter would be needed here.
+
+[OpenPhantom · X27 stepper board](https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/PCB%20Gerbers/Microcontroller-agnostic/X27%20stepper%20board) · Community project
+
+Optional gauge driver reference. Check motor, driver, power and firmware separately before any electrical trial.
+
 [SIMKITS · TRC Basic Six](https://www.simkits.com/product/trc-basic-six-starter-pack/) · Commercial hardware
 
 Physical instrument reference. Measure each case and shaft separately and check the controller and simulator version.

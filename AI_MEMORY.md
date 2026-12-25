@@ -20,6 +20,7 @@ Rob and Brian are designing an open standard that lets a simulator builder move 
 - Next test — Measure one stud and printed wing pair, then compare VP-04 with HG-02 TACAN at RO5. Check all three connector pairs, latch access and wiring clearance before power.
 - Roadmap — Prove panel fit, WAGO service access, input transfer and equipped MTS clearances first. Collect hands-on results separately by host, revision and stage. Link fixes to retests before changing compatibility claims.
 - Build guides — Start with the 44-step VP-04 autopilot or the 83-step HG-02 TACAN. Both cover unpowered bench assembly and service. Use Print for the paper guide, individual steps and separate STL and 3MF packs. Link test reports to steps.
+- Front panel — RW-01 uses the 67 mm PH-X4 opening or the C03-F3 plate. It takes a paper target. Four new parts passed 16 slicer checks. The OpenPhantom altimeter and VVI exceed bay depth in the model. Bench and DCS tests remain open.
 
 ## Start a new session
 
@@ -69,6 +70,10 @@ Use PH-06 VOR/ILS for the F-4E. PH-03 represents an F-4N naval alternative. The 
 Keep R3.7 as the comparison. E1 moves both rows, the full beam and the armrest up first. The separate HOTAS tray stays level, swings outward and must return before the beam descends. The proposed upper swivel retains the MTS lower mast and assumes a raised plate and 160 mm forward desk adjustment. SimFab has a separate side tube clamp. The sampled model leaves about 380 mm front to back beside the seat, narrowing to about 320 mm low on SimFab. Both retain low obstacles. These projections do not establish personal clearance. Confirm release access, cable slack, independent fall protection, positive locks, motion sequence and load capacity on a restrained fixture before occupied trials.
 
 E2 is the default [floor comparison](https://robgrady.github.io/snappanel/entry/?view=frame&p=1). Select E1 for the blocked control. Both versions retain the two-stage motion. E2 repositions the MTS long members, changes the lower HOTAS interface and uses a new SimFab tube base with risers. The projected 360 mm lane and the shoe sweep stop at the seat edge. The center structure is still present. The SimFab floor changes with the proposed cradle. Do not infer step height or personal access from a comparison between rigs. Check [assumptions and results](site/entry/README.md) before any hardware work.
+
+## Front panel and RWR
+
+[Review RW-01 in 3D](https://robgrady.github.io/snappanel/front/lab/) or see the [parts, fit evidence and OpenPhantom measurements](prototypes/R3.7/Front-Panel/RWR/). PH-X4 retains the pilot F3 controls. The universal alternative occupies F3. The scope has a 52 mm sight and a paper target. Its browser pattern is synthetic. No physical panel, display, driver or DCS export has been validated for this insert. Use SP-12 for results.
 
 ## Hardware and evidence
 

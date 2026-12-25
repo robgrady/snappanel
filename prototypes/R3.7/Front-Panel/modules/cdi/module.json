@@ -8,6 +8,7 @@
   "slug": "cdi",
   "review": "Check course knob reach, centered needle, flag visibility and left or right deflection.",
   "references": [
+    "op-vor",
     "simkits-nav"
   ]
 }
