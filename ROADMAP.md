@@ -90,7 +90,7 @@ Raise each complete console and keep the front fixed without exposing a pilot to
 
 **Structure** · Motion study · Follows SP-07
 
-- **Trial** — Use qualified review and a restrained, unoccupied fixture only. Document independent fall protection, damping, open and closed locks, seat and aisle releases, viewing adjustment, cable travel and exit clearance.
+- **Trial** — Use qualified review and a restrained, unoccupied fixture only. Document independent fall protection, damping, open and closed locks, seat and aisle releases, viewing adjustment, cable travel and exit clearance. For E2, measure seat height, toe room and the complete approach. Check stability and load paths after changing the base.
 - **Pass condition** — A competent reviewer records the load and fault tests and accepts the safeguards for the specific host before occupied use. Stop for any drop, latch fault, pinch or strain. A community vote cannot clear this item.
 - [Reference](https://robgrady.github.io/snappanel/entry/) · [Report a result](https://robgrady.github.io/snappanel/roadmap/#test=SP-08)
 

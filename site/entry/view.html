@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SnapPanel · Side entry in 3D</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23153d48'/%3E%3Cpath stroke='%235ed7ce' stroke-width='4' d='M8 6v20M24 6v20M12 10h8m-8 6h8m-8 6h8'/%3E%3C/svg%3E"><title>SnapPanel · Open floor in 3D</title>
 <!-- @@LICENSE@@ -->
 <style>
 *{box-sizing:border-box}body{margin:0;background:#ecf1f2;color:#152d38;font:15px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -31,50 +31,65 @@ section{display:flex;flex-direction:column;min-width:0;min-height:0}#stage{posit
 @media(max-height:800px) and (min-width:851px){aside{padding:14px 19px}h1{font-size:27px}h2{margin-top:13px}.sub{margin-top:13px;padding-top:11px}.measure{margin-top:13px;padding:11px}.warn{margin-top:10px}.hint{display:none}}
 @media(max-width:850px){header{padding:0 14px;height:54px}.brand{font-size:16px;gap:6px}.brand em,.hint,.wide{display:none}.tools{gap:10px}.tools a,.tools button{font-size:12px;padding:5px 0}main{display:flex;flex-direction:column;height:auto;min-height:0}aside{display:contents}section{order:2}.intro{display:none}.picks{order:1;display:flex;gap:10px;background:white;padding:0 12px 10px;align-items:center}.picks h2{display:none}.picks .segments{flex:1}.segments button{font-size:12px;padding:9px 6px}#stage{height:clamp(370px,59dvh,670px);flex:none}.viewnav{top:9px;left:10px;right:10px;gap:4px}.viewnav button{font-size:12px;padding:7px}.viewnav label{font-size:12px;padding:8px}.player{padding:10px;gap:12px}.primary{font-size:13px;min-width:116px;padding:15px 6px}.stops button{font-size:11px}.stops button:nth-child(2){left:53%}#state{left:13px;bottom:9px}#state b{font-size:15px}.lower{order:3;padding:0 16px 14px;background:white}.sub{border:0;padding:0}.badge{font-size:11px;padding:6px}.measure{margin-top:12px}#deskRow{margin-top:16px}}
 @media(max-width:410px){.tools a:not(.movie){display:none}.viewnav button{padding:7px 5px}.viewnav label{font-size:11px;padding:7px 4px}.segments{gap:1px}.picks{gap:6px;padding:0 7px 8px}.stops button{font-size:10px}.primary{min-width:104px;font-size:12px}.badge{font-size:10px}.viewnav{left:5px;right:5px}}
+
+.compare h2,.picks h2{margin-top:14px}
+.compare button{font-size:13px}
+.measure strong{font-size:20px}.blocked{background:#fbeee6}.blocked strong,.blocked small{color:#9a4627}
+.viewnav{gap:5px}.viewnav button{padding:8px 10px}
+.stops button:nth-child(2){left:38.5%}.stops button:nth-child(3){left:66%;transform:translateX(-50%)}
+#state{background:#eef4f4de;padding:6px 10px;border-radius:7px}.hint{background:#eef4f4db;padding:3px;border-radius:4px}
+@media(max-width:1100px){.viewnav button{padding:8px 6px;font-size:12px}.viewnav label{padding:8px}.hint{display:none}}
+@media(max-width:850px){.compare{order:1;padding:0 12px 7px;background:white}.compare h2{display:none}.compare button{padding:7px}.viewnav{gap:4px}.viewnav button{padding:7px 5px;font-size:11px}.viewnav label{font-size:11px;padding:7px}.picks{padding-bottom:6px}#stage{height:clamp(364px,56dvh,670px)}#state{left:5px;bottom:4px}#state b{font-size:13px}.stops button{font-size:10px}.player{gap:8px}}
+@media(max-width:520px){.viewnav{justify-content:center}.viewnav .segments{width:100%}.viewnav label{position:absolute;top:42px;right:0}.viewnav button{font-size:11px;padding:7px 3px}.viewnav label input{width:12px;height:12px}.compare{padding:0 8px 7px}.timeline input{height:26px}.primary{min-width:107px;font-size:12px}.stops button:nth-child(2){left:35%}.stops button:nth-child(3){left:64%}}
+@media(max-width:375px){.viewnav button{font-size:10px;padding:7px 2px}.player{padding:8px 6px}}
 </style></head>
 <body><header>
-<a class="brand" href="https://robgrady.github.io/snappanel/"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#153d48"/><path stroke="#63d2c9" stroke-width="3" d="M8 7v18M24 7v18"/><path stroke="white" stroke-width="3" d="M12 11h8m-8 5h8m-8 5h8"/></svg>SnapPanel <em>ENTRY / E1</em></a>
-<div class="tools"><a class="wide" href="https://robgrady.github.io/snappanel/">R3.7 cockpit ↗</a><a class="movie" href="https://robgrady.github.io/snappanel/entry/motion.mp4">Video</a><button id="info">Design notes</button><a id="feedback" href="https://robgrady.github.io/snappanel/roadmap/#test=SP-08&amp;part=Side%20entry%20E1&amp;stage=Rig">Give feedback ↗</a></div></header>
+<a class="brand" href="https://robgrady.github.io/snappanel/"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#153d48"/><path stroke="#63d2c9" stroke-width="3" d="M8 7v18M24 7v18"/><path stroke="white" stroke-width="3" d="M12 11h8m-8 5h8m-8 5h8"/></svg>SnapPanel <em>FLOOR / E2</em></a>
+<div class="tools"><a class="wide" href="https://robgrady.github.io/snappanel/">R3.7 cockpit ↗</a><a class="movie" href="https://robgrady.github.io/snappanel/entry/floor.mp4">Video</a><button id="info">Design notes</button><a id="feedback" href="https://robgrady.github.io/snappanel/roadmap/#test=SP-08&amp;part=Floor%20entry%20E2&amp;stage=Rig">Give feedback ↗</a></div></header>
 <main>
 <aside>
-<div class="intro"><div class="eyebrow">Motion study &nbsp;/&nbsp; E1</div><h1>Side entry</h1><p>Lift both rows and their support beam together. Then swing the HOTAS outboard.</p></div>
+<div class="intro"><div class="eyebrow">Motion study &nbsp;/&nbsp; E2</div><h1>Open floor</h1><p>Lift the console, park the control and slide the gauge to the seat.</p></div>
+<div class="compare"><h2>Lower frame</h2><div class="segments" role="group" aria-label="Lower frame"><button data-base="E1">E1 · Previous</button><button data-base="E2">E2 · Open floor</button></div></div>
 <div class="picks">
 <h2>Rig</h2><div class="segments" role="group" aria-label="Rig"><button data-rig="mts" aria-label="MONSTERTECH MTS">MTS</button><button data-rig="sf">SimFab</button></div>
 <h2>Entry side</h2><div class="segments" role="group" aria-label="Entry side"><button data-side="L">Left</button><button data-side="R">Right</button><button data-side="both">Both</button></div>
 </div>
 <div class="lower">
-<label id="deskRow"><input id="big" type="checkbox">Show the larger MTS desk</label>
+<label id="deskRow"><input id="big" type="checkbox">Larger MTS desk</label>
 <p id="mount"></p>
 <div class="sub"><h2>Moving parts</h2>
 <div class="readout"><i class="dot" style="--d:#048a88"></i><span>Console + beam</span><b id="alpha"></b></div>
 <div class="readout"><i class="dot" style="--d:#d98a22"></i><span id="device">HOTAS tray</span><b id="beta"></b></div>
-<div class="readout"><i class="dot"></i><span>Front bridge + posts</span><small>Fixed</small></div></div>
-<div class="measure"><small>Parked · front to back</small><strong>≈ 380 mm</strong><p id="low"></p></div>
-<p class="warn"><b>Concept only.</b> Locks, damping, loads, cables and occupied clearance still need verification.</p>
+<div class="readout"><i class="dot"></i><span>Front bridge</span><small>Fixed</small></div></div>
+<div class="measure" id="measure"><small>Floor test · parked</small><strong id="result"></strong><p id="low"></p></div>
+<p class="warn"><b>Concept only.</b> Replacement base. Strength, stability and personal fit remain unverified.</p>
 </div></aside>
 <section>
 <div id="stage">
 <canvas id="scene" aria-label="Interactive 3D cockpit. Use the view presets or drag to orbit."></canvas>
 <div id="overlay" aria-hidden="true"></div>
 <div class="viewnav"><div class="segments" role="group" aria-label="Camera">
-<button data-view="rig">Full rig</button><button data-view="side">Side</button><button data-view="top">Top</button><button data-view="joint">Pivot</button><button data-view="pilot">Seat</button>
+<button data-view="entry">Entry</button><button data-view="frame">Base only</button><button data-view="rig">Full rig</button><button data-view="side">Side</button><button data-view="top">Top</button><button data-view="joint">Pivot</button><button data-view="pilot">Seat</button>
 </div><label><input id="labels" type="checkbox" checked>Labels</label></div>
 <div id="state"><b id="phase">Loading geometry…</b><span id="subline"></span></div><div class="hint">Drag to orbit &nbsp;·&nbsp; Scroll to zoom &nbsp;·&nbsp; Right-drag to pan</div>
-<div id="fault" hidden><a href="https://robgrady.github.io/snappanel/entry/motion.mp4">Watch the 24-second video</a>. This interactive model requires WebGL 2. Enable hardware acceleration or open it in a WebGL 2 browser.</div>
+<div id="fault" hidden><a href="https://robgrady.github.io/snappanel/entry/floor.mp4">Watch the 26-second video</a>. This interactive model requires WebGL 2. Enable hardware acceleration or open it in a WebGL 2 browser.</div>
 </div>
 <div class="player">
-<button class="primary" id="play">▶ &nbsp;Open for entry</button>
+<button class="primary" id="play">▶ &nbsp;Open + test</button>
 <div class="timeline"><input aria-label="Entry sequence" type="range" min="0" max="1000" step="1" value="0" id="scrub"><div class="stops">
-<button data-stop="0">Flight</button><button data-stop="590">Console up</button><button data-stop="1000">Parked</button>
+<button data-stop="0">Flight</button><button data-stop="385">Lifted</button><button data-stop="660">Parked</button><button data-stop="1000">Test</button>
 </div></div></div>
 </section>
 </main>
 <dialog id="notes"><form method="dialog"><button>Close</button></form><h1>What changes for entry</h1>
-<h2>01 &nbsp; Raise the whole side</h2><p>Both panel rows, the armrest and the full-length beam rotate about one rear axle. The front saddle stays on its post. The front instruments stay put. A compact damper would sit at the pivot to keep the opening free of a diagonal strut.</p>
+<h2>01 &nbsp; Raise the whole side</h2><p>Both panel rows, the armrest and the full-length beam rotate about one rear axle. The saddle stays on a short arm from the front post in E2. The front instruments stay put. A compact damper would sit at the pivot to keep the opening free of a diagonal strut.</p>
 <h2>02 &nbsp; Park the control</h2><p>Only after the deck reaches its upright stop does the stick or throttle swing out horizontally. Closing reverses the order. The fixed mast stays behind the marked opening. The sequence is simulated. Physical interlocks, positive locks at both ends, release from either side and independent fall protection still need design and testing.</p>
-<h2>Two mounts</h2><p>The March 2025 MTS study keeps the lower mount, mast, desk and monitor. It adds a proposed swivel above the mast and raises the plate. The desk surface is modeled 160 mm forward. Real adjustment travel is unknown. The SimFab study uses a proposed tube clamp and short post on a simplified frame.</p>
-<h2>Reading the opening</h2><p>The shaded strip is a front-to-back projection from the parked tray to the front saddle. The lower SimFab tee intrudes into that span. A low rail or tube remains on each rig. These values do not establish room for a person's feet, knees or hips. View the outer swing with the Top camera.</p>
-<p>Check the real rig, room beside the seat, overhead space and service loops before planning hardware. Use a restrained, unoccupied mock-up for initial fit checks.</p>
+<h2>03 &nbsp; Compare the floor</h2>
+<p>Choose <b>Base only</b> to isolate the chassis and <b>Test</b> to see the final position. Switch between E1 and E2 at the same point in the motion. The shoe represents a rigid 300 mm long, 120 mm wide and 110 mm high check block. It moves sideways 530 mm without lifting or turning. Red shows a blocked approach in E1. The green strip is a 360 mm wide test lane in E2. It adds no raised floor.</p>
+<h2>MONSTERTECH MTS</h2><p>The E2 concept reuses the two 1,400 mm profiles inboard. New front runners, cross plates and aft supports carry the cockpit. The lower HOTAS interface needs a new handed arrangement. The mast positions, desk and monitor match the entry study. Both desks assume 160 mm forward adjustment. Verify actual travel.</p>
+<h2>SimFab</h2><p>A custom tube cradle carries the seat, with wider supports at the two ends. The HOTAS post mounts at the rear. Both frame variants are approximate. The concept adds seat risers so the seat-to-floor height differs from E1. Measure your own installation.</p>
+<h2>Limits</h2><p>Both hosts require a replacement lower structure. The narrowest modeled opening above the floor is still about 380 mm from the tray to the saddle. The shoe test covers the outside approach to the seat edge. Turning, sitting and transferring feet to pedals are untested. The original upper mechanism still requires interlocks, locks, damping and independent fall protection.</p>
+<p>These models are for review only. No structural capacity or occupied fit is established. A restrained, unoccupied fixture and independent engineering review are needed before any occupied test.</p>
 <a href="https://github.com/robgrady/snappanel/tree/main/site/entry">Geometry and sweep method ↗</a>
 </dialog>
 <script id="model" type="application/json">@@DATA@@</script>

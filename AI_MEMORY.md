@@ -9,7 +9,7 @@ Rob and Brian are designing an open standard that lets a simulator builder move 
 ## Shared project memory
 
 - Active design — Use integrated R3.7 with interface draft 0.2 and Hardware B. R3.8 and R3.9 are separate lift studies. Keep each side continuous and the front bridge fixed.
-- Entry study — E1 raises the full deck and support beam before swinging the HOTAS tray outboard. Keep the front fixed. The MTS swivel and SimFab clamp are proposals. Verify lower obstructions, interlocks, load and real fit.
+- Entry study — E2 moves the base rails under the seat and keeps the E1 deck lift and HOTAS swing. The floor test clears the modeled approach on both sides. Both rigs require replacement supports. Check stability, interlocks, seat height and personal fit.
 - Interchange — The panel, wings and keyed plug travel together. MTS, SimFab and desk rigs supply their own mounts and harnesses. The user chooses the side and can save a personal layout.
 - Pilot kits — F-4E has 39 designs, F-14B(U) has 36, F-100D has 32 and A-10C II has 47. Each starter fits 26 positions. F-16C has a five-panel set. Instrument cards are static.
 - A-10C II — The 21 alternatives include the UFC at X3 and CDU at X5. Keeping the displaced instruments requires extra supports.
@@ -62,11 +62,13 @@ These are compact simulator adaptations. Instruments use static inserts. Some fu
 
 Use PH-06 VOR/ILS for the F-4E. PH-03 represents an F-4N naval alternative. The first Tomcat ACLS remote combines controls. The Viper uses ILS. Keep these distinctions when extending the library.
 
-## Side entry study E1
+## Side entry studies E1 and E2
 
 [Try MTS](https://robgrady.github.io/snappanel/entry/) · [Try SimFab](https://robgrady.github.io/snappanel/entry/?rig=sf&side=L) · [Motion and limits](site/entry/) · [Test SP-08](https://robgrady.github.io/snappanel/roadmap/#SP-08)
 
 Keep R3.7 as the comparison. E1 moves both rows, the full beam and the armrest up first. The separate HOTAS tray stays level, swings outward and must return before the beam descends. The proposed upper swivel retains the MTS lower mast and assumes a raised plate and 160 mm forward desk adjustment. SimFab has a separate side tube clamp. The sampled model leaves about 380 mm front to back beside the seat, narrowing to about 320 mm low on SimFab. Both retain low obstacles. These projections do not establish personal clearance. Confirm release access, cable slack, independent fall protection, positive locks, motion sequence and load capacity on a restrained fixture before occupied trials.
+
+E2 is the default [floor comparison](https://robgrady.github.io/snappanel/entry/?view=frame&p=1). Select E1 for the blocked control. Both versions retain the two-stage motion. E2 repositions the MTS long members, changes the lower HOTAS interface and uses a new SimFab tube base with risers. The projected 360 mm lane and the shoe sweep stop at the seat edge. The center structure is still present. The SimFab floor changes with the proposed cradle. Do not infer step height or personal access from a comparison between rigs. Check [assumptions and results](site/entry/README.md) before any hardware work.
 
 ## Hardware and evidence
 

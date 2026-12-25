@@ -1,8 +1,8 @@
 # SnapPanel
 
-**Side entry in 3D** &nbsp; [Open the MTS](https://robgrady.github.io/snappanel/entry/) · [Try SimFab](https://robgrady.github.io/snappanel/entry/?rig=sf&side=L) · [Watch the 24-second motion](https://robgrady.github.io/snappanel/entry/motion.mp4) · [Read the E1 assumptions](site/entry/)
+**Open floor in 3D** &nbsp; [MTS](https://robgrady.github.io/snappanel/entry/?rig=mts&side=R) · [SimFab](https://robgrady.github.io/snappanel/entry/?rig=sf&side=L) · [Compare bases](https://robgrady.github.io/snappanel/entry/?view=frame&p=1) · [26-second video](https://robgrady.github.io/snappanel/entry/floor.mp4) · [Geometry and checks](site/entry/)
 
-E1 lifts both rows and the support beam together, then parks the HOTAS tray outboard. Choose either side or both. The front bridge stays fixed. Lower rig members remain beside the seat. This concept needs physical validation. The R3.7 release below retains its original motion.
+E2 carries the structure under the seat and at the ends of the opening. Choose **Open + test** to raise both rows and the beam, park the HOTAS and slide a shoe gauge in from the side. Select **E1** to see where the earlier design blocks the gauge. Both E2 bases require custom supports and physical validation. The R3.7 release below retains its original motion.
 
 **Build your first panel in 3D** &nbsp; [VP-04 autopilot · 44 steps](https://robgrady.github.io/snappanel/build/) · [HG-02 TACAN · 83 steps](https://robgrady.github.io/snappanel/build/HG-02.html) · [Bench guide and offline files](site/bench/)
 

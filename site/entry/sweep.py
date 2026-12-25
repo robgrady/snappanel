@@ -8,12 +8,16 @@ def envelopes(d):
     if isinstance(b,int):
         m,v,t=items[b]
         a=np.frombuffer(base64.b64decode(v),dtype='<i2').reshape(-1,3)/m.get('scale',32)+d['d']
+        if 'inset' in d: a[:,0]-=np.sign(a[:,0])*d['inset']
+        if 'reverseY' in d:a[:,1]=d['reverseY']-a[:,1]
         if d['n'].startswith('SF_') and d['s']=='L': a[:,0]*=-1
         # Keep the front and aft tees and all six frame caps separate.
         group_id=np.zeros(len(a),dtype=int)
         if d['n']=='SF_tee': group_id=(a[:,1]>200).astype(int)
         if d['n']=='MTS_cap':
             group_id=(a[:,0]>0).astype(int)+2*(a[:,1]>0)+4*(a[:,2]>0)
+        if d['n']=='MTS_base':group_id=(a[:,0]>0).astype(int)
+        if d['n'] in ('MTS_pad','MTS_leveler'):group_id=(a[:,0]>0).astype(int)+2*np.digitize(a[:,1],[200,900])
         for block in np.unique(group_id):
             p=a[group_id==block]
             yield (p.min(0)+p.max(0))/2,(p.max(0)-p.min(0))/2
@@ -68,25 +72,26 @@ def window(parts,sign,level):
     front=min((a,n) for a,b,n in obstacles if b>250)
     return round(float(front[0]-aft[0]),1),aft[1],front[1]
 
-total=0
-for host in ('small','large','sf'):
-    rig=['all',host,'mts' if host!='sf' else 'sf']
-    fixed=group(rig,['fixed','seat','desk','front'])
-    for side in ['L','R']:
-        lift=[part for part in group(rig,['lift']) if part[0]['s']==side]
-        hot=[part for part in group(rig,['hot']) if part[0]['s']==side]
-        upright=parked(lift,True)
-        swung=parked(hot,False)
-        a,_=interference(lift,fixed+hot,True,side)
-        b,far=interference(hot,fixed+upright,False,side)
-        total+=a+b
-        print(host,side,a+b,'pairs, max |X|',round(far,1),'mm, projected Y spans (mm)',
-              *[window(fixed+upright+swung,1 if side=='R' else -1,level) for level in (-240,-300)])
-if total: raise SystemExit('Review overlaps')
+if __name__=='__main__':
+    total=0
+    for host in ('small','large','sf'):
+        rig=['all',host,'mts' if host!='sf' else 'sf']
+        fixed=group(rig,['fixed','seat','desk','front'])
+        for side in ['L','R']:
+            lift=[part for part in group(rig,['lift']) if part[0]['s']==side]
+            hot=[part for part in group(rig,['hot']) if part[0]['s']==side]
+            upright=parked(lift,True)
+            swung=parked(hot,False)
+            a,_=interference(lift,fixed+hot,True,side)
+            b,far=interference(hot,fixed+upright,False,side)
+            total+=a+b
+            print(host,side,a+b,'pairs, max |X|',round(far,1),'mm, projected Y spans (mm)',
+                  *[window(fixed+upright+swung,1 if side=='R' else -1,level) for level in (-240,-300)])
+    if total: raise SystemExit('Review overlaps')
 
-# Negative control. With the console down, trying to swing first must hit its side rail.
-for side in ('L','R'):
-    tray=[p for p in boxes if p[0]['s']==side and p[0]['n']=='Tray_stiffener']
-    rail=[p for p in boxes if p[0]['s']==side and p[0]['n']=='Side_rail']
-    print('Expected overlap with deck down',side)
-    if not interference(tray,rail,False,side)[0]:raise SystemExit('Negative control failed')
+    # Negative control. With the console down, trying to swing first must hit its side rail.
+    for side in ('L','R'):
+        tray=[p for p in boxes if p[0]['s']==side and p[0]['n']=='Tray_stiffener']
+        rail=[p for p in boxes if p[0]['s']==side and p[0]['n']=='Side_rail']
+        print('Expected overlap with deck down',side)
+        if not interference(tray,rail,False,side)[0]:raise SystemExit('Negative control failed')

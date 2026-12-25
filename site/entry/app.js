@@ -1,10 +1,12 @@
 import * as T from 'three'
+import {makePath} from './walk.js'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 const $=id=>document.getElementById(id)
 const q=new URLSearchParams(location.search)
 const choice=(key,choices)=>choices.includes(q.get(key))?q.get(key):choices[0]
-let rig=choice('rig',['mts','sf']),side=choice('side',['R','L','both']),view=choice('view',['rig','side','top','joint','pilot'])
+let rig=choice('rig',['mts','sf']),side=choice('side',['R','L','both']),view=choice('view',['entry','frame','rig','side','top','joint','pilot'])
+let base=choice('base',['E2','E1'])
 let u=Math.min(1,Math.max(0,Number(q.get('p'))||0)),dir=1,playing=false,last=0
 $('big').checked=q.get('desk')==='big'
 $('info').onclick=()=>$('notes').showModal()
@@ -85,8 +87,13 @@ function shape(d){
     g.setAttribute('position',new T.BufferAttribute(Float32Array.from(new Int16Array(bin(v)),x=>x/k),3))
     const indices=new Uint16Array(bin(t))
     g.translate(...d.d)
-    if(d.n.startsWith('SF_')&&d.s==='L'){
-      g.scale(-1,1,1)
+    if(d.inset){
+      const pos=g.attributes.position
+      for(let i=0;i<pos.count;i++)pos.setX(i,pos.getX(i)-Math.sign(pos.getX(i))*d.inset)
+    }
+    if(d.reverseY||d.n.startsWith('SF_')&&d.s==='L'){
+      if(d.reverseY){g.scale(1,-1,1);g.translate(0,d.reverseY,0)}
+      else g.scale(-1,1,1)
       for(let i=0;i<indices.length;i+=3){
         const x=indices[i];indices[i]=indices[i+1];indices[i+1]=x
       }
@@ -98,7 +105,7 @@ function shape(d){
     else{
       g=new T.CylinderGeometry(w,w,h,40)
       if(ax==='x')g.rotateZ(Math.PI/2)
-      else g.rotateX(Math.PI/2)
+      else if(ax==='z')g.rotateX(Math.PI/2)
     }
     g.translate(x,y,z)
     g.deleteAttribute('normal')
@@ -171,7 +178,7 @@ function buildGeometry(){
   let mfd=0
   const batches=new Map()
   for(const d of data.items){
-    const key=d.r+'|'+(d.g==='hot'||d.g==='lift'?d.g+d.s:'fixed')
+    const key=d.r+(d.ed||d.lower?'~'+(d.ed||'all')+'~'+(d.lower?'base':'body'):'')+'|'+(d.g==='hot'||d.g==='lift'?d.g+d.s:'fixed')
     if(!batches.has(key))batches.set(key,[])
     const g=shape(d)
     batches.get(key).push(g)
@@ -194,12 +201,16 @@ function buildGeometry(){
 }
 buildGeometry()
 function active(s){return side==='both'||s===side}
+const paths=['L','R'].map(s=>makePath(scene,data.shoe,s))
+const groundZ=()=>data.floor[rig][base]
+const baseView=()=>view==='frame'
 function chooseHost(){
   for(const [k,g] of parts){
-    const host=k.split('|')[0]
-    g.visible=host==='all'||host===rig||(rig==='mts'&&host===($('big').checked?'large':'small'))
+    const [host,ed,level]=k.split('|')[0].split('~')
+    g.visible=(host==='all'||host===rig||(rig==='mts'&&host===($('big').checked?'large':'small')))
+      && (!ed||ed==='all'||ed===base) && (!baseView()||level==='base')
   }
-  const z=rig==='mts'?-566:-344
+  const z=groundZ()
   grid.position.set(0,480,z+1)
   ao.position.set(0,rig==='mts'?495:260,z+2)
   ao.scale.set(1,rig==='mts'?1:.64,1)
@@ -208,8 +219,11 @@ function chooseHost(){
 const smooth=t=>t<=0?0:t>=1?1:t*t*(3-2*t)
 let lift=0,turn=0
 function pose(){
-  lift=smooth(u/.56)*90
-  turn=smooth((u-.62)/.38)*90
+  const opening=Math.min(1,u/.65)
+  lift=smooth(opening/.56)*90
+  turn=smooth((opening-.62)/.38)*90
+  const walk=smooth((u-.70)/.30)
+  for(const path of paths)path.update(active(path.s),walk,groundZ(),rig,base==='E1')
   for(const [k,g] of parts){
     if(k.endsWith('fixed'))continue
     const rising=k.includes('lift'),s=k.slice(-1),sign=s==='R'?1:-1
@@ -311,6 +325,28 @@ function anchors(){
   const point=(g,x,y,z)=>parts.get('all|'+g+s).localToWorld(V(sign*x,y,z))
   const flip=view==='top'?-sign:sign
   const hot=point('hot',411,184,121),beam=point('lift',586,108,40)
+  if(view==='entry'||view==='frame'){
+    const z=groundZ(),old=base==='E1',frame=baseView()
+    const marker=paths.find(p=>p.s===s).center()
+    if(frame){
+      if(old){
+        label(rig==='mts'?'Side profile':'Side tube + tee',V(sign*(rig==='mts'?278:440),300,rig==='mts'?-490:-300),-154*sign,-90,'#aa422c')
+      }else{
+        label(rig==='mts'?'Inboard profiles':'Inboard tubes',V(sign*(rig==='mts'?110:130),242,rig==='mts'?-485:-468),-148*sign,-78,'#16658a')
+      }
+      if(!tiny)label(old?'Forward support':'Front crossmember',V(sign*485,old?520:650,z+54),116*sign,-57,navy)
+    }else if(u<.39){
+      label('Deck + beam',beam,-136*sign,-73,teal)
+    }else if(u<.69){
+      label(s==='L'?'Throttle tray':'Stick tray',hot,129*sign,-80,amber)
+    }else{
+      label('Parked HOTAS',hot,-125*sign,-95,amber)
+    }
+    if(u<.995)label('Shoe gauge',V(marker,300,z+62),116*sign,-61,navy)
+    else label(old?'Blocked here':'At seat edge',V(marker,300,z+64),109*sign,-86,old?'#ad4b2c':teal)
+    if(!frame&&!tiny&&u>=.67)label(old?'Old threshold':'360 mm test lane',V(sign*(old?(rig==='mts'?317:456):661),old?370:480,z+(old?75:4)),138*sign,-56,old?'#ad4b2c':teal)
+    return
+  }
   if(view==='joint'){
     label('Rear axle',V(sign*627,-214,44),-130*sign,80,teal)
     label('Upper swivel',V(sign*399,40,-68),140*sign,84,amber)
@@ -323,9 +359,9 @@ function anchors(){
       label(tiny?'Deck + beam':'Console + support beam',beam,-143*flip,-98,teal)
       label(s==='L'?'Throttle tray':'Stick tray',hot,view==='top'?118*sign:120*flip,u<.4?-124:84,amber)
     }
-    if(u>.996&&view!=='pilot'){
+    if(u>=.65&&view!=='pilot'){
       label('≈ 380 mm',V(sign*663,304,-84),85*flip,-73,teal)
-      if(rig==='sf'&&view!=='top')label('≈ 320 mm low',V(sign*663,275,-284),132*flip,24,amber)
+      if(base==='E1'&&rig==='sf'&&view!=='top')label('≈ 320 mm low',V(sign*663,275,-284),132*flip,24,amber)
     }else if(!tiny&&view!=='pilot'){
       label('Fixed front saddle',V(sign*605,520,5),130*flip,55,navy)
     }
@@ -336,11 +372,12 @@ function draw(){
   if(frozen)return
   pose()
   for(const {s,strip,low,path} of guides){
-    strip.visible=active(s)&&$('labels').checked&&u>.996
-    low.visible=strip.visible&&rig==='sf'
-    path.visible=active(s)&&$('labels').checked&&u<.997&&view!=='joint'&&view!=='pilot'
-    path.children[0].visible=u<.56
-    path.children[1].visible=u>=.56
+    strip.visible=active(s)&&$('labels').checked&&u>=.65&&!['entry','frame','pilot','joint'].includes(view)
+    low.visible=strip.visible&&rig==='sf'&&base==='E1'
+    if(strip.visible)strip.children[0].visible=strip.children[1].visible=base==='E1'
+    path.visible=active(s)&&$('labels').checked&&u<.65&&!['entry','frame','joint','pilot'].includes(view)
+    path.children[0].visible=u<.364
+    path.children[1].visible=u>=.364
   }
   renderer.render(scene,camera)
   anchors()
@@ -350,10 +387,14 @@ function framing(w,h){
   const mts=rig==='mts'
   const a=w/h
   // Direction from target, vertical field, and minimum width / height in mm.
+  const before=!mts&&base==='E1'
+  const targetX=side==='both'?0:sign*118
   const config={
-    rig:[[0,mts?390:260,mts?-42:127],[1.18*sign,-.73,.67],31,mts?2340:2010,mts?2160:1700],
-    side:[[0,251,mts?121:207],[sign,-.04,.17],16,1920,mts?1800:1560],
-    top:[[0,mts?470:260,55],[0,-.001,1],17,1770,mts?2150:1700],
+    entry:[[targetX,310,before?155:32],[sign,.32,.39],28,mts?2320:2010,before?1880:2200],
+    frame:[[side==='both'?0:sign*133,mts?493:321,groundZ()+82],[sign*.92,.20,1.08],26,side==='both'?2350:1920,side==='both'?2000:1810],
+    rig:[[0,mts?390:260,mts?-42:before?127:-24],[1.18*sign,-.73,.67],31,mts?2340:2010,mts?2160:before?1700:2050],
+    side:[[0,290,before?207:94],[sign,-.04,.17],16,2190,before?1600:1860],
+    top:[[0,mts?470:260,55],[0,-.001,1],17,2110,mts?2150:1700],
     joint:[[sign*479,-60,18],[sign,-.12,-.20],27,860,700],
     pilot:[[sign*363,292,109],[-sign*340,-324,406],73,910,790]
   }[view]
@@ -376,29 +417,34 @@ function resize(){
 function textUpdate(){
   const s=side==='R'?'Right':side==='L'?'Left':'Both sides'
   const name=rig==='sf'?'SimFab':'MONSTERTECH MTS'
-  $('phase').textContent=u===0?'Flight position':u>=1?'Parked for entry':
-    u<.56?(dir===1?'01   Lift console and beam':'02   Lower console and beam'):
-    u<=.62?'Console upright':dir===1?'02   Swing HOTAS out':'01   Return HOTAS'
-  $('subline').textContent=name+'   ·   '+s
+  const old=base==='E1'
+  $('phase').textContent=u>=1?(old?'Gauge stopped by the rail':'Gauge reaches the seat'):
+    u>.7?(dir>0?'Floor test · moving in':'Floor test · moving out'):
+    baseView()?'Lower frame only':u===0?'Flight position':u<.364?(dir>0?'Lift console + beam':'Lower console + beam'):
+    u<.403?'Console upright':u<.65?(dir>0?'Swing HOTAS out':'Return HOTAS'):'Ready for floor test'
+  $('subline').textContent=name+'   ·   '+s+'   ·   '+base
   $('alpha').textContent=Math.round(lift)+'°'
   $('beta').textContent=Math.round(turn)+'°'
   $('scrub').value=Math.round(u*1000)
-  $('play').textContent=playing?'Ⅱ   Pause':(u>=1||dir===-1&&u>0?'◀   Close for flight':u===0?'▶   Open for entry':'▶   Continue')
+  $('play').textContent=playing?'Ⅱ   Pause':(u>=1||dir===-1&&u>0?(baseView()?'◀   Reset gauge':'◀   Close for flight'):u===0?(baseView()?'▶   Test path':'▶   Open + test'):'▶   Continue')
 }
 function share(){
   if(location.protocol==='file:')return
-  const args=new URLSearchParams({rig,side,view,p:String(+u.toFixed(3))})
+  const args=new URLSearchParams({rig,side,view,base,p:String(+u.toFixed(3))})
   if($('big').checked)args.set('desk','big')
   history.replaceState(null,'','?'+args)
 }
 function configure(){
   const mts=rig==='mts'
-  $('feedback').href='https://robgrady.github.io/snappanel/roadmap/#test=SP-08&part=Side%20entry%20E1%20'+side+'&stage=Rig&rig='+(mts?'mts':'simfab')
+  const old=base==='E1'
+  $('feedback').href='https://robgrady.github.io/snappanel/roadmap/#test=SP-08&part=Floor%20entry%20'+base+'%20'+side+'&stage=Rig&rig='+(mts?'mts':'simfab')
   $('deskRow').hidden=!mts
-  $('mount').textContent=mts?'March 2025 frame · existing mast, new upper swivel. Desk shown 160 mm forward.':'Side tube · new clamp, short post and upper swivel. The seat frame is approximate.'
-  $('low').textContent=mts?'Between tray and saddle. The lower HOTAS mount and base rails still occupy foot space.':'At the lower cross fitting this narrows to ≈ 320 mm. The side tube remains below.'
+  $('mount').textContent=old?(mts?'E1 · original side profiles and lower HOTAS bracket.':'E1 · side tube and transverse fittings across the approach.'):(mts?'Two full-length profiles under the seat. The lower HOTAS bracket moves aft.':'Twin tubes run beneath the seat. The front and rear supports span the ends.')
+  $('result').textContent=old?'Bar in the way':'No bar across the lane'
+  $('measure').classList.toggle('blocked',old)
+  $('low').textContent=old?(mts?'The gauge meets the long base profile.':'The front fitting catches the toe before it reaches the side tube.'):'360 mm front to back, checked from the floor to 1,600 mm high. The shoe gauge is 300 × 120 × 110 mm.'
   $('device').textContent=side==='R'?'Stick tray':side==='L'?'Throttle tray':'HOTAS trays'
-  for(const [attr,value] of Object.entries({rig,side,view})){
+  for(const [attr,value] of Object.entries({rig,side,view,base})){
     for(const b of document.querySelectorAll('[data-'+attr+']'))b.setAttribute('aria-pressed',b.dataset[attr]===value)
   }
   chooseHost()
@@ -412,7 +458,8 @@ function stop(){
 }
 function frame(now){
   if(!playing)return
-  u=T.MathUtils.clamp(u+(now-last)*dir/5700,0,1)
+  u=T.MathUtils.clamp(u+(now-last)*dir/8200,0,1)
+  if(baseView()&&u<.7)u=dir===1?.7:0
   last=now
   if(u===0&&dir===-1||u===1&&dir===1){stop();share()}
   draw();textUpdate()
@@ -433,6 +480,7 @@ function seek(n){
 }
 $('scrub').oninput=e=>seek(+e.target.value)
 for(const b of document.querySelectorAll('[data-stop]'))b.onclick=()=>seek(+b.dataset.stop)
+for(const b of document.querySelectorAll('[data-base]'))b.onclick=()=>{base=b.dataset.base;configure()}
 for(const b of document.querySelectorAll('[data-rig]'))b.onclick=()=>{rig=b.dataset.rig;configure()}
 for(const b of document.querySelectorAll('[data-side]'))b.onclick=()=>{side=b.dataset.side;configure()}
 for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{view=b.dataset.view;configure()}
@@ -447,7 +495,7 @@ new ResizeObserver(resize).observe(stage)
 configure()
 if(q.get('capture')==='1'&&location.protocol==='file:'){
   window.e1Frame=(host,s,v,p,w,h,opts={})=>{
-    frozen=true;rig=host;side=s;view=v;u=p
+    frozen=true;rig=host;side=s;view=v;u=p;base=opts.base||'E2'
     $('labels').checked=opts.guides!==false
     chooseHost()
     renderer.setPixelRatio(1)
@@ -464,6 +512,6 @@ if(q.get('capture')==='1'&&location.protocol==='file:'){
       a.project(camera)
       return [(a.x+1)*w/2,(1-a.y)*h/2]
     }
-    return {canvas,lift,turn,world}
+    return {canvas,lift,turn,world,ground:groundZ(),shoe:Math.abs(paths[0].center())}
   }
 }

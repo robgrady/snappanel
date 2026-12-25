@@ -101,7 +101,7 @@ function routeStudy(){
 if(location.protocol!=='file:'){routeStudy();addEventListener('hashchange',routeStudy)}
 </script>`)
 cockpit=insert(cockpit,'<h3>Entry position</h3>',`<h3>Entry position</h3>
-<p><a href="./entry/">New 3D entry study · Lift the beam and swing the HOTAS ↗</a></p>
+<p><a href="./entry/">Open floor in 3D · Compare chassis and test the approach ↗</a></p>
 <div class="line" id="motion"><button id="wholeRight">Play right entry</button><button id="checkMts">Check MTS fit</button></div>`)
 cockpit=insert(cockpit,'<p id="gearStatus"',`<div class="line"><button id="rightFit">Right HOTAS detail</button><button id="assembled">Overview</button></div>
 <p id="gearStatus"`)

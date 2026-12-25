@@ -7,7 +7,7 @@ export function entry(){
   const read=p=>readFileSync(p,'utf8')
   const base='../prototypes/R3.7/'
   const inventory=JSON.parse(read(base+'SnapPanel-R37-Cockpit.html').match(/id=inventory>(.*?)<\/script>/s)[1])
-  const data=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-B','entry/geometry.py'],{encoding:'utf8'}))
+  const data=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-B','entry/floor.py'],{encoding:'utf8'}))
   data.mesh={}
   for(const {b} of data.items) if(Number.isInteger(b)){
     const [d,v,t]=inventory[b]
@@ -19,5 +19,6 @@ export function entry(){
     .replace('@@APP@@',()=>js.replaceAll('</script','<\\/script'))
   mkdirSync('dist/entry',{recursive:true})
   writeFileSync('dist/entry/index.html',page)
+  copyFileSync('media/Entry-E2.mp4','dist/entry/floor.mp4')
   copyFileSync('media/Entry-E1.mp4','dist/entry/motion.mp4')
 }
