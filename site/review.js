@@ -23,7 +23,7 @@
     return {...current,link:url.href}
   }
   function draft(){
-    const title='SnapPanel R3.9 · '+state.label
+    const title='SnapPanel · '+state.label
     const text=note.value.trim()
     const body=(text||'What would you change?')+'\n\n'+title+'\n'+state.details+'\n\n'+state.link
     return {title,body}

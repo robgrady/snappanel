@@ -65,3 +65,9 @@ body:has(#feedback[open]){overflow:hidden}
 .fallback .rigbar{display:none}
 
 @media(max-width:940px){.site-head nav{gap:10px;flex-wrap:wrap}.site-head nav .repo{display:none}}
+
+#motion{margin:10px 0;justify-content:flex-start;gap:6px}
+#motion button{font-size:13px}
+#wholeRight{background:#006552;color:#fff}
+.archive-note{padding:10px 12px;background:#fff2da;color:#794614;font-size:14px;border-radius:6px;margin:9px 0}
+.archive-note a{color:#006552;font-weight:bold}

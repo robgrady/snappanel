@@ -9,21 +9,15 @@ Whether you're building a single desktop module or a full-blown cockpit, SnapPan
 - 💡 **Electronics-Ready** – Compatible with controllers like Leo Bodnar boards, Raspberry Pi Pico, and DCS-BIOS.
 - ✈️ **Aircraft-Specific or Generic** – Build panels that replicate real aircraft layouts or create your own functional controls.
 
-## R3.9 · Direct mounts for MTS and SimFab
+## Integrated cockpit · R3.7
 
-**MTS right rear bracket** · [Rotate the printed parts](https://robgrady.github.io/snappanel/bracket.html) · [Illustrated guide and 1:1 template](https://robgrady.github.io/snappanel/right-bracket.pdf) · [First print](https://robgrady.github.io/snappanel/first-fit.3mf) · [Complete fit kit](https://robgrady.github.io/snappanel/right-bracket.zip)
+[Open the cockpit](https://robgrady.github.io/snappanel/) · [Play the right console motion](https://robgrady.github.io/snappanel/MTS-Integrated-Entry.mp4) · [See the MTS hardware overlay](https://robgrady.github.io/snappanel/MTS-Fit-Overlay.png) · [Compare equipment in 3D](https://robgrady.github.io/snappanel/?rig=mts&gear=11u11#view=equipment&layer=cockpit&cam=0.64577,0.50615,1,2510,0,472,18)
 
-[Your MTS with both HOTAS, desk and monitor](https://robgrady.github.io/snappanel/?rig=mts&gear=11u11#view=direct&lift=0,90) · [SimFab #13](https://robgrady.github.io/snappanel/?rig=simfab#view=direct&lift=90,0) · [Mounting details](prototypes/R3.9/) · [Fit guide and full-size plate check](https://robgrady.github.io/snappanel/direct.pdf) · [BOM](https://robgrady.github.io/snappanel/direct.csv) · [STEP files](https://robgrady.github.io/snappanel/direct-step.zip)
+[![Closed and raised positions of the integrated right console](site/media/MTS-Integrated.png)](https://robgrady.github.io/snappanel/)
 
-**Direct mount** is the default view on both full rigs. Each side row lifts independently. The fixed front bridge and both rows connect to six posts using the same flanges. The MTS uses the lower frame slots. SimFab uses split clamps on the #13 side assemblies. Inspect **Rig joint** and **Front mounts** for the attachment details. Real mounting dimensions, entry clearance, stability and load capacity require validation.
+The cockpit opens on the March 2025 MTS base frame. Both rows on each side share a frame with the flight controls. The right stick and forearm rest travel with the right console while the front panel stays in place. Choose **Play right entry** in Overview to see the motion.
 
-Workshop descriptions include units and use nominal whole millimeters or one decimal where useful. Preserve the unrounded CAD and exact master rail pitch for templates.
-
-## R3.8 · Freestanding alternative
-
-[Try MTS with both HOTAS, desk and monitor](https://robgrady.github.io/snappanel/?rig=mts&gear=11u11#view=retrofit&lift=0,90) · [Try SimFab](https://robgrady.github.io/snappanel/?rig=simfab#view=retrofit&lift=90,0) · [Mounting study](prototypes/R3.8/) · [Fit guide](https://robgrady.github.io/snappanel/lift.pdf) · [Parts list](https://robgrady.github.io/snappanel/lift.csv) · [STEP files](https://robgrady.github.io/snappanel/lift-step.zip)
-
-The new shared platform supports two independent lifting rows and a fixed front bridge. Each side keeps eight switch bays. The rig carries the flight controls. **Lift retrofit** allows for the Big Desk until you confirm the size. Raise a side and preview the control assembly removed to see what remains in the opening. Check the actual seat, release path, reach, anchoring and anti-drop protection before considering an occupied system. The model is for fit review.
+**Check MTS fit** shows the installed HOTAS mounts, desk and monitor in a static comparison. Orange marks accessory parts that overlap the original supports at the selected settings. **Right HOTAS detail** isolates the connection below the controller. The example uses a standard desk outline pending measurement. Keep the printed R3.9 gauge off this assembly. It belongs to a different bracket study. Verify real fit, load capacity and entry protection before any occupied use.
 
 ## Configure your MTS rig
 
@@ -62,6 +56,16 @@ Rob and Brian designed this aircraft-neutral cockpit with two independently lift
 [Browse the full prototype](prototypes/R3.7/) · [Download the project ZIP](https://github.com/robgrady/snappanel/archive/refs/heads/main.zip) · [STEP models](prototypes/R3.7/STEP/) · [Editable source](prototypes/R3.7/Source/) · [Check results](prototypes/R3.7/Checks/)
 
 **Prototype status** — The faces, tray and fit coupon are for bench testing. The lifting frame, locks and fall protection still require physical verification before occupied use.
+
+## Archived mounting studies
+
+R3.8 and R3.9 moved the panel rows onto separate lift frames. The main viewer uses the integrated R3.7 cockpit. Previous study links still open their own models.
+
+- [R3.8 platform](prototypes/R3.8/) · [3D study](https://robgrady.github.io/snappanel/studies.html?rig=mts&gear=11u11#view=retrofit)
+- [R3.9 direct mounts](prototypes/R3.9/) · [3D study](https://robgrady.github.io/snappanel/studies.html?rig=mts&gear=11u11#view=direct) · [Printed gauge](prototypes/R3.9/Right-Bracket/)
+
+Workshop descriptions include units and use whole millimeters or one decimal when needed. Use the unrounded CAD for reference geometry.
+
 
 ---
 

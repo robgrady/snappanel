@@ -59,7 +59,7 @@ function restoreScene(){
  const kit=q.get('kit')
  if(/^[01]{4}$/.test(kit)) ['left','right','aux','desk'].forEach((k,j)=>$('#'+k).checked=kit[j]==='1')
  const lift=(q.get('lift')||'').split(',').map(Number)
- if(rig!=='desk'&&!['mount','wago'].includes(mode)&&lift.length===2&&lift.every(a=>Number.isInteger(a)&&a>=0&&a<=90)){
+ if(rig!=='desk'&&!['mount','wago','equipment'].includes(mode)&&lift.length===2&&lift.every(a=>Number.isInteger(a)&&a>=0&&a<=90)){
     $('#L').value=lift[0];$('#R').value=lift[1]
  }
  if(grip==='center'||+$('#L').value||+$('#R').value)$('#desk').checked=false

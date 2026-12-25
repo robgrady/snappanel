@@ -2,17 +2,15 @@
 
 [Open the cockpit](https://robgrady.github.io/snappanel/) or [inspect the station map](https://robgrady.github.io/snappanel/stations.html). Select **Copy view link** to share a camera position and console configuration. **Give feedback** attaches a link to the reviewer's view. The draft stays in the open tab until the reviewer chooses GitHub or an email app. The reviewer finishes submission there.
 
-## R3.9 direct mounts
+## Integrated view
 
-Full rigs default to [Direct mount](https://robgrady.github.io/snappanel/?rig=mts&gear=11u11#view=direct). Select Frame, Rig joint or Front mounts for the fixed hardware. Links retain the split view and controller removal settings. The previous platform view remains available under Lift retrofit. R3.9 adds its own direct.json inventory to shared R3.7 equipment and R3.8 carrier geometry. The new adapter inventory excludes the old platform, legs and SimFab proxies when rendered. See [model documentation](../prototypes/R3.9/).
+The main page contains only the original R3.7 inventory. It starts on MTS, with both inner and outer rows connected. **Play right entry** moves the right console with its stick and armrest. **Check MTS fit** opens a static comparison with the factory mounts, desk and monitor. **Right HOTAS detail** shows the rear attachment conflicts. Returning to Overview keeps the equipment settings and clears the overlay. The motion view represents the base frame alone.
 
-After building, run `node tests/direct.cjs http://localhost:8000/` for the direct-mount review and the other browser checks below. The build checks parts descriptions for common missing units and excess decimal places. Apply the same convention to new drawings and guide text.
+After a build, run `node tests/integrated.cjs http://localhost:8000/` with Playwright and Chrome. The equipment and aircraft tests cover saved setups and sharing. The motion clip and fit illustrations in `media/` use the integrated model.
 
-## R3.8 retrofit
+## Archive
 
-Open Lift retrofit from Direct mount. Use [an equipped MTS](https://robgrady.github.io/snappanel/?rig=mts&gear=11u11#view=retrofit&lift=0,90) or [SimFab](https://robgrady.github.io/snappanel/?rig=simfab#view=retrofit&lift=90,0). The R3.7 assembly is still available at #view=all. The retrofit consumes the same aircraft plan, gear and station data. It adds the [R3.8 CAD inventory](../prototypes/R3.8/Source/) plus lift.html, lift.css and lift.js. Its unknown-desk option reserves the larger outline.
-
-After building and serving dist, run `node tests/lift.cjs http://localhost:8000/` with Playwright and Chrome. This checks both rigs, independent lift, the equipment editor, camera and removal views, feedback draft, shared links and mobile width. Run tests/equipment.cjs and tests/aircraft.cjs against the same URL for regression coverage.
+Explicit links with `#view=direct` or `#view=retrofit` open `studies.html` with the original query and hash. This page holds the separate lift hardware and controls. Its downloads and the R3.9 printed gauge remain available for reference. The archived mount studies use different parts from the main assembly. Run tests/direct.cjs, tests/lift.cjs and tests/bracket.cjs against the same server to check the old links.
 
 ## Run locally
 

@@ -37,7 +37,7 @@ assert.deepEqual(stations, JSON.parse(file.match(/id=stations>(.*?)<\/script>/s)
 const head = `<meta name="description" content="Explore Rob and Brian’s modular home simulator in 3D. Try the consoles, inspect the panel wiring and share design feedback.">
 <meta name="theme-color" content="#112e33">
 <meta name="referrer" content="no-referrer">
-<meta property="og:title" content="SnapPanel R3.9 · Interactive cockpit">
+<meta property="og:title" content="SnapPanel R3.7 · Integrated cockpit">
 <meta property="og:description" content="Try the folding consoles and review the modular flight deck with Rob and Brian.">
 <meta property="og:image" content="${url}overview.png">
 <link rel="icon" href="./icon.svg">
@@ -49,10 +49,66 @@ main = insert(main,'Front-Panel/index.html','./front/')
 main = insert(main, '</head>',head+'\n</head>')
 main = insert(main,'<button id=whole>Fit cockpit</button>', '<button id=whole>Fit cockpit</button><button id=share>Copy view link</button>')
 main = insert(main,'<div hidden id=error>WebGL 2 is unavailable here. Open the included review PDF for views of the assembly and the station map for the wiring.</div>',`
- <div id="poster"><img alt="SnapPanel cockpit with the right row raised" src="./overview.png">
+ <div id="poster"><img alt="Integrated twin-row cockpit" src="./overview.png">
  <p id="loadNote" role="status">Loading the 3D cockpit…</p></div>
- <div hidden id="error">3D requires WebGL 2. Try the <a href="./stations.html">interactive station map</a> or <a href="./direct.pdf">read the direct mount guide</a>.</div>
+ <div hidden id="error">3D requires WebGL 2. Try the <a href="./stations.html">interactive station map</a> or <a href="./guide.pdf">read the integrated cockpit guide</a>.</div>
  <noscript><style>#loadNote,.nav button,.tool,aside,.give{display:none!important}</style><p>Enable JavaScript for the interactive cockpit.</p></noscript>`)
+main = insert(main,'@@STATIONS@@',JSON.stringify(stations).replaceAll('<','\\u003c'))
+main = insert(main,'@@LICENSE@@',src('Three-license.txt'))
+
+// Keep the original cockpit free of the experimental lift assemblies.
+// Explicit links from those reviews still open their original geometry and poses.
+function bundle(view, scene){
+ const code = buildSync({
+  stdin:{contents:scene.replaceAll('../Front-Panel/',dir+'Front-Panel/').replace('./gear_hits.json',dir+'Source/gear_hits.json').replace('./aircraft.js',dir+'Source/aircraft.js').replace('./placements.js',dir+'Source/placements.js')+'\n;\n'+read('scene-link.js'),resolveDir:process.cwd()},
+  bundle:true,minify:true,write:false,target:'es2020'
+ }).outputFiles[0].text
+ view = insert(view,'@@CODE@@',code)
+ view = insert(view,"document.getElementById('error').hidden=false;", "document.body.classList.add('fallback');document.getElementById('error').hidden=false;")
+ assert(!view.includes('@@') && view.includes('id="feedback"'))
+ return view
+}
+let cockpit=insert(main,'@@DATA@@',inventory)
+cockpit=insert(cockpit,'<head>',`<head><script>
+function routeStudy(){
+ if(['direct','retrofit'].includes(new URLSearchParams(location.hash.slice(1)).get('view'))){
+   location.replace('./studies.html'+location.search+location.hash)
+ }
+}
+if(location.protocol!=='file:'){routeStudy();addEventListener('hashchange',routeStudy)}
+</script>`)
+cockpit=insert(cockpit,'<h3>Entry position</h3>',`<h3>Entry position</h3>
+<div class="line" id="motion"><button id="wholeRight">Play right entry</button><button id="checkMts">Check MTS fit</button></div>`)
+cockpit=insert(cockpit,'<p id="gearStatus"',`<div class="line"><button id="rightFit">Right HOTAS detail</button><button id="assembled">Overview</button></div>
+<p id="gearStatus"`)
+cockpit=insert(cockpit,'<b>635</b>','<b>635 mm</b>')
+cockpit=insert(cockpit,'<b>345</b>','<b>345 mm</b>')
+cockpit=insert(cockpit,'<b>540</b>','<b>540 mm</b>')
+let connected=src('scene.js')
+connected=insert(connected,"if(!Object.hasOwn(hosts,rig))rig='simfab'","if(!Object.hasOwn(hosts,rig))rig='mts'")
+connected=insert(connected,"if(k==='all'&&gearParts.monitor!==undefined)return [-39,28,2510,[0,495,28],'MTS • Equipment comparison','Combined layout','Use My MTS to check the factory equipment and proposed adapter conflicts.']","")
+connected=insert(connected,"[-39,31,2320,[0,456,-49],'March 2025 • MTS','Two independent consoles','Choose Mounts to inspect the base, three lower brackets per side and the separate instrument bridge.']","[34,40,2250,[0,426,-56],'March 2025 • MTS','Integrated twin-row cockpit','The right stick, armrest and both panel rows share one frame. The front instruments stay fixed. My MTS overlays the factory HOTAS mounts, desk and monitor for a separate fit check.']")
+connected=insert(connected,"[50,18,2430,[0,438,10]","[58,23,2370,[0,390,26]")
+connected=insert(connected,"'Two independent consoles'","'Integrated twin-row cockpit'")
+connected=insert(connected,"'Clear the entry path'","'One moving assembly'")
+// Viewing the equipment study must not leave a second set of control mounts on the main model.
+connected=insert(connected,"&&['equipment','all','top','pilot','door'].includes(mode)","&&mode==='equipment'")
+connected=insert(connected,"const combined=rig==='mts'&&Object.keys(gearParts).length>0&&['all','top','door','pilot'].includes(mode)","const combined=mode==='equipment'&&layer==='cockpit'")
+connected=insert(connected,"'MTS comparison • Known adapter conflicts. Open My MTS for details.'","'Fit overlay only. Orange shows clashes between the factory equipment and proposed supports. Check clearances before building.'")
+connected=insert(connected,"'MTS comparison • Full motion and device clearances unverified.'","'Static overlay only. Device clearance and motion need a physical check.'")
+connected=insert(connected,"mode=key;let a=preset(mode)","stopMotion();mode=key;prepareControls();let a=preset(mode)")
+connected=insert(connected,"sampleKit='11u10'","sampleKit='11u11'")
+connected=insert(connected,"470 × 250 mm.","470 mm × 250 mm.")
+connected=insert(connected,"724 × 424 mm","724 mm × 424 mm")
+connected=insert(connected,"const views={",read('integrated.js')+'\nconst views={')
+connected=insert(connected,"function draw(){","function draw(){updateMotionButton()")
+cockpit=insert(cockpit,'<p id="gearLog"','<p><a href="./MTS-Fit-Overlay.png" target="_blank" rel="noopener">Annotated right mount ↗</a></p><p id="gearLog"')
+connected=insert(connected,"$('#gearSeat').setAttribute", "$('#rightFit').disabled=!$('#hotR').checked; $('#gearSeat').setAttribute")
+connected=insert(connected,"all('[data-layer]').forEach(b=>b.onclick=()=>{layer=b.dataset.layer;equipmentRefresh()})","all('[data-layer]').forEach(b=>b.onclick=()=>{layer=b.dataset.layer;equipmentRefresh();reset()})")
+out('index.html',bundle(cockpit,connected))
+for(const f of ['MTS-Integrated-Entry.mp4','MTS-Integrated.png','MTS-Fit-Overlay.png'])copyFileSync('media/'+f,'dist/'+f)
+
+
 main = insert(main,'@@DATA@@',JSON.stringify(models))
 main = insert(main,'<button data-v=all>', '<button data-v=direct>Direct mount</button><button data-v=all>')
 main = insert(main,'<div id="equipment" hidden>',read('lift.html')+'<div id="equipment" hidden><button id="try38">Try direct mounts with my equipment →</button>')
@@ -62,8 +118,6 @@ main = insert(main,'SnapPanel fit comparison','R3.7 legacy support comparison')
 main = insert(main,'</style>',read('lift.css')+'</style>')
 main = insert(main,'Interactive twin-row cockpit with independent console rotation','Interactive cockpit with independent console rotation')
 main = insert(main,'SnapPanel R3.7 · Integrated','SnapPanel R3.9 · Integrated')
-main = insert(main,'@@STATIONS@@',JSON.stringify(stations).replaceAll('<','\\u003c'))
-main = insert(main,'@@LICENSE@@',src('Three-license.txt'))
 // Mount the R3.8 viewer on the existing station, rig and sharing controls.
 let scene = src('scene.js')
 scene = insert(scene,'const views={',read('lift.js')+`
@@ -86,14 +140,10 @@ scene = insert(scene,"$('#whole').onclick=()=>selectView('all')","$('#whole').on
 scene = insert(scene,'Known adapter conflicts. Open My MTS for details.', 'R3.7 conflicts. Try Direct mount with this equipment.')
 
 scene = insert(scene,"selectView(Object.hasOwn(views,entry)?entry:'all')","selectView(Object.hasOwn(views,entry)?entry:rig==='desk'?'all':'direct')")
-const code = buildSync({
-  stdin:{contents:scene.replaceAll('../Front-Panel/',dir+'Front-Panel/').replace('./gear_hits.json',dir+'Source/gear_hits.json').replace('./aircraft.js',dir+'Source/aircraft.js').replace('./placements.js',dir+'Source/placements.js')+'\n;\n'+read('scene-link.js'),resolveDir:process.cwd()},
-  bundle:true,minify:true,write:false,target:'es2020'
-}).outputFiles[0].text
-main = insert(main,'@@CODE@@',code)
-main = insert(main,"document.getElementById('error').hidden=false;", "document.body.classList.add('fallback');document.getElementById('error').hidden=false;")
-assert(!main.includes('@@') && main.includes('id="feedback"'))
-out('index.html',main)
+main=insert(main,'<main>',`<main><div class="archive-note">Archived lift studies · <a href="./">Return to the integrated cockpit</a></div>`)
+main=insert(main,'<span>R3.7</span>','<span>Archive</span>')
+main=insert(main,'SnapPanel R3.9 · Integrated cockpit</title>','SnapPanel R3.9 · Archived mount studies</title>')
+out('studies.html',bundle(main,scene))
 copyFileSync(direct+'Fit-guide.pdf','dist/direct.pdf')
 copyFileSync(direct+'Parts.csv','dist/direct.csv')
 copyFileSync(direct+'SnapPanel-R39-STEP.zip','dist/direct-step.zip')
@@ -120,7 +170,7 @@ map = insert(map,'</script></html>', read('map-link.js')+'\n</script></html>')
 assert(map.includes('id="feedback"') && map.includes('>3D cockpit</a>'))
 out('stations.html',map)
 for(const name of ['review.css','review.js','icon.svg']) copyFileSync(name,'dist/'+name)
-copyFileSync(direct+'Overview.png','dist/overview.png')
+copyFileSync(dir+'SnapPanel-R37-Overview.png','dist/overview.png')
 copyFileSync(dir+'SnapPanel-R37-Guide.pdf','dist/guide.pdf')
 copyFileSync(dir+'SnapPanel-R37-BOM.xlsx','dist/bom.xlsx')
 mkdirSync('dist/front')

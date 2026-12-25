@@ -13,7 +13,8 @@ const base=process.argv[2]||'http://127.0.0.1:18769/'
    return p
  }
  const home=await tab(base)
- A(await home.isVisible('#retrofit'))
+ A.equal(await home.locator('#retrofit').count(),0)
+ A.equal(await home.getAttribute('[data-v=all]','aria-pressed'),'true')
  await home.close()
  const p=await tab(base+'?rig=mts&gear=11u11#view=direct')
  const read=p=>p.evaluate(()=>window.reviewState())
