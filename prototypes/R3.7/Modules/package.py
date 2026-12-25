@@ -34,6 +34,13 @@ def pack(dest,group=''):
   return [r for r in json.loads((root/file).read_text()) if take(r.get('name',r.get('code')))]
  files={'LICENSE':(root.parents[2]/'LICENSE').read_bytes()}
  for name in ['Workshop.pdf','README.md']:files[name]=(root/name).read_bytes()
+ if group:
+  with zipfile.ZipFile(root/'SnapPanel-Modules.zip') as z:
+   files.update({n:z.read(n) for n in z.namelist() if n.startswith('Hardware/')})
+ else:
+  with zipfile.ZipFile(root.parent/'Hardware'/'SnapPanel-Hardware-B.zip') as z:
+   files.update({'Hardware/'+n:z.read(n) for n in z.namelist() if n.startswith(('SP12-Tray.','SP-Stud-Check.','Fit-guide.','BOM.csv','06_WAGO_tray.'))})
+ assert 'Hardware/Fit-guide.pdf' in files
  for name in ['Parts.csv','Wiring.csv','Slices.csv','Plates.csv','Sets.csv']:
   h,*rows=read(name)
   if group:

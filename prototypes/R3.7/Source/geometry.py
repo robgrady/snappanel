@@ -64,13 +64,22 @@ BACK=HALF+3.277
 LOOM_Y=[-29,76,185,290,399,497,610]
 def striprows():
     return [row(0)-4.764-i*PITCH for i in range(0,71,5)]
-def wing(n):
+# The historical layout uses a nominal metal cup. Printed wings use
+# a separate non-captive trial bore and the same 100 degree relief.
+FDM_BORE=6.9
+def relief(x,y,z,bore):
+    r=bore/2
+    assert 6.1 <= bore <= 7.3
+    return cq.Solid.makeCone(4.1656,r,(4.1656-r)/math.tan(math.radians(50)),(x,y,z))
+def print_wing(n,bore=FDM_BORE):
+    return wing(n,bore)
+def wing(n,bore=6.5278):
     # One side of a module, in assembly XZ, centered in Y.
     a=box(63.25,0,66.5,22.5,n*PITCH-.6,3,.9)
     for t in [-1,1]:
         y=t*(n-3)*PITCH/2
-        a=a.cut(cyl(57,y,64,1.25,5)).cut(cyl(HALF,y,64,3.2639,5))
-        a=a.cut(cq.Solid.makeCone(4.1656,3.2639,(4.1656-3.2639)/math.tan(math.radians(50)),(HALF,y,65)))
+        a=a.cut(cyl(57,y,64,1.25,5)).cut(cyl(HALF,y,64,bore/2,5))
+        a=a.cut(relief(HALF,y,65,bore))
     return a.clean()
 def stud(x,y):
     return cyl(x,y,56,2.7,10).fuse(cyl(x,y,65,3.24,3)).fuse(cyl(x,y,68,4.826,7.24)).cut(box(x,y,75.3,12,1.3,2.6)).clean()

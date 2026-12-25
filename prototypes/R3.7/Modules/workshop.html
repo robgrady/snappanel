@@ -47,9 +47,9 @@ sheet('02 &nbsp; / &nbsp; FIRST PRINT',`
 <h1>Print one bay before the batch</h1>
 <p>Start with SP-Fit, then one face and two copies of SP12-Wing. Files use millimeters. Choose one format for each part. All geometry is flat on the build plane. Keep 100% scale.</p>
 `+table(['File or feature','Nominal size','Bench check'],[
- ['SP-Fit','98 mm × 34 mm','Test your screws, switch bushings and D shaft first.'],
+ ['SP-Fit','98 mm × 34 mm','Add SP-Stud-Check for the actual stud.'],
  ['Face','122 mm × 113.7 mm','3 mm base plus 0.4 mm raised markings.'],
- ['Wing, print twice','22.5 mm × 113.7 mm','3 mm thick, M3 pilot holes and flared stud seats.'],
+ ['Wing, print twice','22.5 mm × 113.7 mm','3 mm thick, M3 pilots and 6.9 mm trial holes.'],
  ['Face screws','Ø3.5 mm clearance','114 mm across. Use four low-profile M3 screws.'],
  ['Rail attachment','136.3 mm across','Use positions 2 and 11, about 85.7 mm apart.'],
  ['SP-D6 knob','19 mm diameter','Trial 6 mm D shaft, 4.5 mm across flat. Socket depth 12 mm.']
@@ -61,7 +61,7 @@ sheet('02 &nbsp; / &nbsp; FIRST PRINT',`
 <li><b>Print the face flat, legends up.</b> The reference slice uses generic PLA, a 0.4 mm nozzle, 0.2 mm layers, three walls and no support. For white markings, swap filament after the 3 mm body, immediately before the first 3.2 mm path. The last two layers form the markings. Alternatively, dry-brush the tops.</li>
 <li><b>Fit the controls.</b> Use prewired or terminal-mounted parts without locating lugs. Check washer diameter and thread length. Fit knobs after the nuts. SP-D6 prints pointer down and socket up. The pointer is recessed. Verify the flat orientation and retention before use.</li>
 <li><b>Fit the wings.</b> Turn the second wing 180° in the plane. Put the flares toward the rails. Carefully tap the two 2.5 mm pilot holes per wing M3 × 0.5. Test short M3 screws for engagement and projection. A trial length is 6 mm. Replace worn wings.</li>
-<li><b>Trial the rail hardware.</b> Offer up all four stud locations with the controls disconnected. Check receptacle type and actual grip. Ensure cables are supported and clear of adjacent bays. Remove the face to finish wiring.</li>
+<li><b>Trial the rail hardware.</b> Use the Hardware gauge and one wing first. Check all four locations. Do not flare captive cups into plastic. The wider bore is for fit testing.</li>
 </ol>
 <div class="warn"><b>Prototype for home simulation.</b> Fit the correct studs and receptacles for your actual rail. The wing pattern alone does not establish compatibility with a commercial fastener. Keep loads off printed test parts. No physical print, travel test or controller binding is certified.</div>`)
 sheet('03 &nbsp; / &nbsp; WIRING',`
@@ -77,7 +77,7 @@ sheet('03 &nbsp; / &nbsp; WIRING',`
 <div><h2>Analog inputs</h2><p>A6 pins 1/2/3 carry X excitation, wiper and return. Pins 4/5/6 carry Y in the same order. Use the respective axis block’s 5 V and ground. Leave unused pins open. A 3.3 V-only controller needs a suitable interface.</p>
 <p>These lighting modules send simulator inputs. No LED power, backlighting current, USB supply or external voltage belongs on D8 or a pot wiper. The optional B4 and P2 ports are separate.</p></div></div>
 <h2>Proposed host addresses</h2>
-<p>D8-A uses the existing L or R board. D8-B uses the same numbers on a separate L-EXT or R-EXT input board. Each outer bay reserves four consecutive inputs. LO1 and RO1 start at D9, then D13, D17, D21, D25 and D29. The bay’s original single tray holds only D8-A. Support additional plugs separately on the rig.</p>
+<p>D8-A uses the existing L or R board. D8-B uses the same numbers on a separate L-EXT or R-EXT input board. Each outer bay reserves four consecutive inputs. LO1 and RO1 start at D9, then D13, D17, D21, D25 and D29. Use SP12-Tray for multiple side plugs. See Hardware/Fit-guide.pdf.</p>
 <p>For bays 1–4, A6 uses expansion axis pairs 1/2 through 7/8. Bays 5 and 6 reserve the main board’s axis pairs 5/6 and 7/8. Check for conflicts with your other hardware. After a move, use the live wiring export for the new addresses. The bundled CSV assumes the suggested bay.</p>
 <div class="warn"><b>Disconnect USB and every supply before rewiring.</b> Look into the male panel mating face with spring tool openings up. Logical pin 1 is on the left. The opposite face mirrors it. Mark both halves while mated. Physically key A and B independently. Verify continuity, isolation and strain relief before connection. Follow the terminal maker’s wire and strip specifications.</div>
 <p class="smol"><a href="https://robgrady.github.io/snappanel/interface.html#ports">Pinouts and current budgets</a> &nbsp; / &nbsp; <a href="https://www.leobodnar.com/shop/index.php?cPath=94&amp;main_page=product_info&amp;products_id=180">BU0836X reference</a> &nbsp; / &nbsp; <a href="https://www.wago.com/global/products/electrical-interconnections/discover-pluggable-connectors/mcs">WAGO MCS</a></p>`)

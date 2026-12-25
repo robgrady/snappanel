@@ -9,7 +9,7 @@ sys.path.extend([str(src),str(home.parent/'Source')])
 import design as d, fabricate as f, strokes as st, art, plates, records
 import numpy as np
 from shapely import union_all,Point
-from geometry import wing,fascia,cyl
+from geometry import print_wing as wing,fascia,cyl
 import cadquery as cq
 out=Path(os.environ.get('ST','build')).resolve()
 out.mkdir(exist_ok=True,parents=True)

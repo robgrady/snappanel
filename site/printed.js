@@ -35,9 +35,14 @@ function printPatch(b){
 function printPins(p){
  return p.controls.map(c=>c.ref+' '+c.label+' '+c.sub+' = '+c.wiring.join(' + ')).join(' | ')
 }
+function sideTray(b){
+ const p=printCatalog[b.unit]
+ if(!p||b.status!=='Matching size')return ''
+ return p.rows===12&&p.ports.length>1?'SP12-Tray':'06_WAGO_tray'
+}
 function printSummary(b){
  const p=printCatalog[b.unit];if(!p)return ''
  const patch=printPatch(b)
  return '<b>'+p.code+' · '+p.ports.join(' + ')+'</b><br>'+(patch?patch+'. Verify spare channels and cable space.':'Layout only. Choose a matching '+p.rows+'-row bay.')+
- '<br><a href="'+printPage(p)+'">Print files and wiring ↗</a>'
+ '<br><a href="'+printPage(p)+'">Print files and wiring ↗</a>'+(sideTray(b)?'<br><a href="./hardware/">'+sideTray(b)+' · fit guide ↗</a>':'')
 }

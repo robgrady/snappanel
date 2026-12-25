@@ -99,7 +99,7 @@ def coupon():
 def cad():
  import cadquery as cq
  sys.path.insert(0,str(root.parent/'Source'))
- from geometry import wing,fascia,cyl
+ from geometry import print_wing as wing,fascia,cyl
  w=wing(12).translate((-63.25,0,-65))
  assert w.isValid()
  cq.exporters.export(w,str(step/'SP12-Wing.step'))

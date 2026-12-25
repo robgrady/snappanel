@@ -21,7 +21,7 @@ def main():
   add('Print',p['code'],1,'Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.')
   add('Print','SP12-Wing',2,'Turn the second wing 180 degrees in the plane. Tap M3 pilots after coupon testing.')
   add('Buy','M3 face screw',4,'Low head. Try 6 mm long. Check engagement and projection against your rail.')
-  add('Buy','Stud and matching receptacle',4,'Use a compatible set for your actual rails and 3 mm wing. Verify grip and fit on the bench.')
+  add('Buy','Stud and matching receptacle',4,'3 mm wing, 6.9 mm trial bore. Verify on gauge. No captive cup installation in plastic.')
   for key,part in PARTS.items():
    add('Buy',part[0],sum(c['type']==key for c in p['controls']),f'Prewired, no tab or locating pin. Hole {part[1]:.1f} mm. Bezel up to {part[2]} mm. Body up to {part[3]} mm across including terminals. Rear projection up to {part[4]} mm before a cable bend. Verify 3 mm grip.')
   add('Print or buy','SP-D6 knob',sum(c['type'] in 'PE' for c in p['controls']),'Optional 6 mm D shaft with 4.5 mm across flat. Match the shaft or use a factory knob, maximum OD 19 mm.')
@@ -29,8 +29,14 @@ def main():
    add('Buy',part,p['blocks'],side+' D8 half. Isolate and physically code A and B separately.')
   for part,side in [('231-606','Panel'),('231-106/037-000','Host')]:
    add('Buy',part,int(p['analog']>0),side+' A6 passive axes. Use a 5 V compatible host.')
-  add('Host','D8-A',1,'Reserve four board inputs on the original bay. The first tray takes this one pair.')
-  add('Host','D8-B',p['blocks']-1,'Additional independent four-input block on a separate expansion board. Remote harness and cable support required.')
+  extra=len(p['ports'])>1
+  if extra:
+   assert p['rows']==12
+   add('Print','SP12-Tray',1,'Hardware folder. One per multi-port side bay, in place of the original tray. Reuse both bars.')
+   add('Buy','Tray ties',4+3*len(p['ports']),'Trial 2.5 mm wide, up to 1 mm thick. Four bar ties plus a band and two lead ties per pair. Check closure and length.')
+  else:add('Host','06_WAGO_tray',1,'Keep the original single-pair tray. Reuse rig supports and ties.')
+  add('Host','D8-A',1,'Reserve four board inputs on the original bay. Mark the A socket.')
+  add('Host','D8-B',p['blocks']-1,'Additional independent four-input block on a separate expansion board. Use B on the SP12-Tray.')
   add('Host','5 V analog input',p['analog'],'One compatible input per pot on the specified board. Confirm unused channels.')
   add('Supply','Lead set, identification and strain relief',1,'Size conductors and clamps for actual terminals. Use existing rig strain relief or add one before service.')
   used=set()

@@ -61,5 +61,20 @@ export function commonInputs(items,stations,profile) {
  for(const b of bays)for(const n of ['Panel_231_608','Loom_231_108','Carrier']){
    assert.equal(active.filter(([m])=>wiring(m,b.id)&&m.name===n).length,1,b.id+' '+n)
  }
- return active
+ // The enlarged tray occupies the former drop position. Move the trunk
+ // inboard and leave the off-tray downlink for the measured host harness.
+ for(const part of active){
+  const [m,v]=part
+  if(m.lane!=='outer'||!['Outer_signal_trunk','Drop'].includes(m.name))continue
+  const pts=Buffer.from(v,'base64'),scale=m.scale||32,s=m.side==='L'?-1:1
+  for(let i=0;i<pts.length;i+=6){
+   let x=pts.readInt16LE(i)/scale,z=pts.readInt16LE(i+4)/scale
+   if(m.name==='Outer_signal_trunk'){x-=s*27;z+=4}
+   else if(Math.abs(x)<530){x-=s*27;z+=4}
+   pts.writeInt16LE(Math.round(x*scale),i)
+   pts.writeInt16LE(Math.round(z*scale),i+4)
+  }
+  part[1]=pts.toString('base64')
+ }
+ return active.filter(([m])=>m.name!=='Outer_link')
 }

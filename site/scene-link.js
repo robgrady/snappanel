@@ -27,7 +27,12 @@ function sceneState(){
   const panel = station ? ' · '+station+' '+info(station).title : ''
   const angles = 'L '+$('#L').value+'° / R '+$('#R').value+'°'
   const detail=liftView(mode)?angles+' · '+(rig==='mts'?gearText():'SimFab #13')+' · '+look38:mode==='equipment'?gearText()+' · '+layer:mode==='front'?layouts[layout]:mode==='wago'?'RI1 · '+$('#gap').value+' mm separation':rig==='desk'?$('#thick').value+' mm top':angles+' · '+lit+' lighting'
-  return {rig,gear:gearCode,aircraft,grip,layout,aux:$('#aux').checked,plan:plan.code()||(aircraft!=='standard'?plan.ids.join('.') : ''),hash:q.toString(),label:(aircraft==='standard'?'':starters[aircraft].name+' · ')+hosts[rig]+' · '+name+panel,details:detail}
+  const trays={}
+  for(const o of fitted){
+    const {tray,tag,name,port}=o.userData
+    if(tray&&name.startsWith('Panel_231_'))(trays[tag]??=[]).push(port)
+  }
+  return {trays,rig,gear:gearCode,aircraft,grip,layout,aux:$('#aux').checked,plan:plan.code()||(aircraft!=='standard'?plan.ids.join('.') : ''),hash:q.toString(),label:(aircraft==='standard'?'':starters[aircraft].name+' · ')+hosts[rig]+' · '+name+panel,details:detail}
 }
 function restoreScene(){
  const q=new URLSearchParams(location.hash.slice(1))

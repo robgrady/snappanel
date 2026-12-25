@@ -37,7 +37,12 @@ def build(k):
     if c['type'] in 'EP':picks['Fit','Rotary knob','Up to 19 mm across. Use SP-D6 only with a matching shaft.']+=1
    if not front:
     picks['Source','M3 face screw','Trial length 6 mm. Verify thread engagement.']+=4
-    picks['Source','Side stud pair','Stud and receptacle to suit the rig and 3 mm wing.']+=4
+    picks['Source','Side stud pair','Check 3 mm grip and 6.9 mm trial bore. No captive flaring in plastic.']+=4
+    if len(p['ports'])>1:
+     assert p['rows']==12
+     picks['Print','SP12-Tray','Hardware folder. Multi-port bays replace the original tray. Reuse both bars.']+=1
+     picks['Source','Tray ties','2.5 mm wide, up to 1 mm thick. Four plus three per populated pair. Verify fit.']+=4+3*len(p['ports'])
+    else:picks['Reuse','06_WAGO_tray','Existing single tray for D8-A only. Keep its ties and bars.']+=1
    elif stn[0]=='F':picks['Source','Lower stud pair','Confirm actual FP stud grip and receptacle.']+=4
    else:picks['Fit','M3 front hardware','Custom backing required. Check grip after measuring carrier.']+=4
    for port in p['ports']:

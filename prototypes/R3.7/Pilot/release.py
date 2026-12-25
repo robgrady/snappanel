@@ -3,6 +3,7 @@ from pathlib import Path
 import json,zipfile,os,sys,hashlib,shutil
 here=Path(__file__).resolve().parent
 names={'PH':'F-4E','BU':'F-14B-U','HU':'F-100D','HG':'A-10C-II'}
+def content(f):return f if isinstance(f,bytes) else f.read_bytes()
 def release(out,dest):
  for key,name in names.items():
   folder=out/key
@@ -12,6 +13,9 @@ def release(out,dest):
     if f.suffix in ['.pdf','.svg','.step','.stl','.3mf']:files[sub+'/'+f.name]=f
   for f in folder.iterdir():
    if f.suffix in ['.json','.csv','.pdf']:files[f.name]=f
+  with zipfile.ZipFile(here.parent/'Hardware'/'SnapPanel-Hardware-B.zip') as z:
+   files.update({'Hardware/'+n:z.read(n) for n in z.namelist() if n.startswith(('SP12-Tray.','SP-Stud-Check.','Fit-guide.','BOM.csv','06_WAGO_tray.'))})
+  assert 'Hardware/Fit-guide.pdf' in files
   files['LICENSE']=here.parents[2]/'LICENSE';files['README.md']=here/'README.md'
   assert all(t+'.pdf' in files for t in ['Workshop','Templates','Inserts'])
   members=json.loads(files['catalog.json'].read_text())
@@ -19,12 +23,14 @@ def release(out,dest):
    code=c['code'];stem=('Print/' if 'rows' in c else 'Front/')+code
    assert all(i in files for i in [c['file'],stem+'.stl',stem+'.3mf','STEP/'+code+'.step','Templates/'+code+'.svg','Images/'+code+'.svg'])
   fn=here/('SnapPanel-'+name+'-Pilot.zip')
-  with zipfile.ZipFile(fn,'w') as z:
+  stage=fn.with_suffix('.partial')
+  with zipfile.ZipFile(stage,'w') as z:
    for n,f in sorted(files.items()):
     info=zipfile.ZipInfo(n);info.external_attr=0o100644<<16
-    z.writestr(info,f.read_bytes(),compress_type=zipfile.ZIP_DEFLATED,compresslevel=7)
-  with zipfile.ZipFile(fn) as z:
-   assert z.testzip() is None and all(z.read(n)==f.read_bytes() for n,f in files.items())
+    z.writestr(info,content(f),compress_type=zipfile.ZIP_DEFLATED,compresslevel=7)
+  with zipfile.ZipFile(stage) as z:
+   assert z.testzip() is None and all(z.read(n)==content(f) for n,f in files.items())
+  stage.replace(fn)
   dest.mkdir(exist_ok=True,parents=True);shutil.copyfile(fn,dest/fn.name)
   for n in ['Workshop.pdf','Templates.pdf','Inserts.pdf','Shopping.csv','Manifest.csv']:
    shutil.copyfile(files[n],dest/(name+'-'+n))

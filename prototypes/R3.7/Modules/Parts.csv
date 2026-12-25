@@ -2,7 +2,7 @@
 PH-01,F-4E,Radio,Print,PH-01,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
 PH-01,F-4E,Radio,Print,SP12-Wing,2,Turn the second wing 180 degrees in the plane. Tap M3 pilots after coupon testing.
 PH-01,F-4E,Radio,Buy,M3 face screw,4,Low head. Try 6 mm long. Check engagement and projection against your rail.
-PH-01,F-4E,Radio,Buy,Stud and matching receptacle,4,Use a compatible set for your actual rails and 3 mm wing. Verify grip and fit on the bench.
+PH-01,F-4E,Radio,Buy,Stud and matching receptacle,4,"3 mm wing, 6.9 mm trial bore. Verify on gauge. No captive cup installation in plastic."
 PH-01,F-4E,Radio,Buy,"Quadrature encoder, no push",1,"Prewired, no tab or locating pin. Hole 7.4 mm. Bezel up to 19 mm. Body up to 20 mm across including terminals. Rear projection up to 22 mm before a cable bend. Verify 3 mm grip."
 PH-01,F-4E,Radio,Buy,Linear 10 kΩ potentiometer,2,"Prewired, no tab or locating pin. Hole 7.4 mm. Bezel up to 19 mm. Body up to 20 mm across including terminals. Rear projection up to 22 mm before a cable bend. Verify 3 mm grip."
 PH-01,F-4E,Radio,Buy,Momentary NO pushbutton,1,"Prewired, no tab or locating pin. Hole 12.4 mm. Bezel up to 16 mm. Body up to 18 mm across including terminals. Rear projection up to 24 mm before a cable bend. Verify 3 mm grip."
@@ -12,14 +12,16 @@ PH-01,F-4E,Radio,Buy,231-608,2,Panel D8 half. Isolate and physically code A and 
 PH-01,F-4E,Radio,Buy,231-108/037-000,2,Host D8 half. Isolate and physically code A and B separately.
 PH-01,F-4E,Radio,Buy,231-606,1,Panel A6 passive axes. Use a 5 V compatible host.
 PH-01,F-4E,Radio,Buy,231-106/037-000,1,Host A6 passive axes. Use a 5 V compatible host.
-PH-01,F-4E,Radio,Host,D8-A,1,Reserve four board inputs on the original bay. The first tray takes this one pair.
-PH-01,F-4E,Radio,Host,D8-B,1,Additional independent four-input block on a separate expansion board. Remote harness and cable support required.
+PH-01,F-4E,Radio,Print,SP12-Tray,1,"Hardware folder. One per multi-port side bay, in place of the original tray. Reuse both bars."
+PH-01,F-4E,Radio,Buy,Tray ties,13,"Trial 2.5 mm wide, up to 1 mm thick. Four bar ties plus a band and two lead ties per pair. Check closure and length."
+PH-01,F-4E,Radio,Host,D8-A,1,Reserve four board inputs on the original bay. Mark the A socket.
+PH-01,F-4E,Radio,Host,D8-B,1,Additional independent four-input block on a separate expansion board. Use B on the SP12-Tray.
 PH-01,F-4E,Radio,Host,5 V analog input,2,One compatible input per pot on the specified board. Confirm unused channels.
 PH-01,F-4E,Radio,Supply,"Lead set, identification and strain relief",1,Size conductors and clamps for actual terminals. Use existing rig strain relief or add one before service.
 PH-02,F-4E,TACAN,Print,PH-02,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
 PH-02,F-4E,TACAN,Print,SP12-Wing,2,Turn the second wing 180 degrees in the plane. Tap M3 pilots after coupon testing.
 PH-02,F-4E,TACAN,Buy,M3 face screw,4,Low head. Try 6 mm long. Check engagement and projection against your rail.
-PH-02,F-4E,TACAN,Buy,Stud and matching receptacle,4,Use a compatible set for your actual rails and 3 mm wing. Verify grip and fit on the bench.
+PH-02,F-4E,TACAN,Buy,Stud and matching receptacle,4,"3 mm wing, 6.9 mm trial bore. Verify on gauge. No captive cup installation in plastic."
 PH-02,F-4E,TACAN,Buy,"Quadrature encoder, no push",3,"Prewired, no tab or locating pin. Hole 7.4 mm. Bezel up to 19 mm. Body up to 20 mm across including terminals. Rear projection up to 22 mm before a cable bend. Verify 3 mm grip."
 PH-02,F-4E,TACAN,Buy,Linear 10 kΩ potentiometer,1,"Prewired, no tab or locating pin. Hole 7.4 mm. Bezel up to 19 mm. Body up to 20 mm across including terminals. Rear projection up to 22 mm before a cable bend. Verify 3 mm grip."
 PH-02,F-4E,TACAN,Buy,Momentary NO pushbutton,1,"Prewired, no tab or locating pin. Hole 12.4 mm. Bezel up to 16 mm. Body up to 18 mm across including terminals. Rear projection up to 24 mm before a cable bend. Verify 3 mm grip."
@@ -29,35 +31,40 @@ PH-02,F-4E,TACAN,Buy,231-608,2,Panel D8 half. Isolate and physically code A and 
 PH-02,F-4E,TACAN,Buy,231-108/037-000,2,Host D8 half. Isolate and physically code A and B separately.
 PH-02,F-4E,TACAN,Buy,231-606,1,Panel A6 passive axes. Use a 5 V compatible host.
 PH-02,F-4E,TACAN,Buy,231-106/037-000,1,Host A6 passive axes. Use a 5 V compatible host.
-PH-02,F-4E,TACAN,Host,D8-A,1,Reserve four board inputs on the original bay. The first tray takes this one pair.
-PH-02,F-4E,TACAN,Host,D8-B,1,Additional independent four-input block on a separate expansion board. Remote harness and cable support required.
+PH-02,F-4E,TACAN,Print,SP12-Tray,1,"Hardware folder. One per multi-port side bay, in place of the original tray. Reuse both bars."
+PH-02,F-4E,TACAN,Buy,Tray ties,13,"Trial 2.5 mm wide, up to 1 mm thick. Four bar ties plus a band and two lead ties per pair. Check closure and length."
+PH-02,F-4E,TACAN,Host,D8-A,1,Reserve four board inputs on the original bay. Mark the A socket.
+PH-02,F-4E,TACAN,Host,D8-B,1,Additional independent four-input block on a separate expansion board. Use B on the SP12-Tray.
 PH-02,F-4E,TACAN,Host,5 V analog input,1,One compatible input per pot on the specified board. Confirm unused channels.
 PH-02,F-4E,TACAN,Supply,"Lead set, identification and strain relief",1,Size conductors and clamps for actual terminals. Use existing rig strain relief or add one before service.
 PH-03,F-4N,ACLS,Print,PH-03,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
 PH-03,F-4N,ACLS,Print,SP12-Wing,2,Turn the second wing 180 degrees in the plane. Tap M3 pilots after coupon testing.
 PH-03,F-4N,ACLS,Buy,M3 face screw,4,Low head. Try 6 mm long. Check engagement and projection against your rail.
-PH-03,F-4N,ACLS,Buy,Stud and matching receptacle,4,Use a compatible set for your actual rails and 3 mm wing. Verify grip and fit on the bench.
+PH-03,F-4N,ACLS,Buy,Stud and matching receptacle,4,"3 mm wing, 6.9 mm trial bore. Verify on gauge. No captive cup installation in plastic."
 PH-03,F-4N,ACLS,Buy,"Quadrature encoder, no push",1,"Prewired, no tab or locating pin. Hole 7.4 mm. Bezel up to 19 mm. Body up to 20 mm across including terminals. Rear projection up to 22 mm before a cable bend. Verify 3 mm grip."
 PH-03,F-4N,ACLS,Buy,Maintained two-position toggle,2,"Prewired, no tab or locating pin. Hole 6.6 mm. Bezel up to 12 mm. Body up to 18 mm across including terminals. Rear projection up to 23 mm before a cable bend. Verify 3 mm grip."
 PH-03,F-4N,ACLS,Print or buy,SP-D6 knob,1,"Optional 6 mm D shaft with 4.5 mm across flat. Match the shaft or use a factory knob, maximum OD 19 mm."
 PH-03,F-4N,ACLS,Buy,231-608,1,Panel D8 half. Isolate and physically code A and B separately.
 PH-03,F-4N,ACLS,Buy,231-108/037-000,1,Host D8 half. Isolate and physically code A and B separately.
-PH-03,F-4N,ACLS,Host,D8-A,1,Reserve four board inputs on the original bay. The first tray takes this one pair.
+PH-03,F-4N,ACLS,Host,06_WAGO_tray,1,Keep the original single-pair tray. Reuse rig supports and ties.
+PH-03,F-4N,ACLS,Host,D8-A,1,Reserve four board inputs on the original bay. Mark the A socket.
 PH-03,F-4N,ACLS,Supply,"Lead set, identification and strain relief",1,Size conductors and clamps for actual terminals. Use existing rig strain relief or add one before service.
 PH-04,F-4E,Autopilot,Print,PH-04,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
 PH-04,F-4E,Autopilot,Print,SP12-Wing,2,Turn the second wing 180 degrees in the plane. Tap M3 pilots after coupon testing.
 PH-04,F-4E,Autopilot,Buy,M3 face screw,4,Low head. Try 6 mm long. Check engagement and projection against your rail.
-PH-04,F-4E,Autopilot,Buy,Stud and matching receptacle,4,Use a compatible set for your actual rails and 3 mm wing. Verify grip and fit on the bench.
+PH-04,F-4E,Autopilot,Buy,Stud and matching receptacle,4,"3 mm wing, 6.9 mm trial bore. Verify on gauge. No captive cup installation in plastic."
 PH-04,F-4E,Autopilot,Buy,Maintained two-position toggle,5,"Prewired, no tab or locating pin. Hole 6.6 mm. Bezel up to 12 mm. Body up to 18 mm across including terminals. Rear projection up to 23 mm before a cable bend. Verify 3 mm grip."
 PH-04,F-4E,Autopilot,Buy,231-608,2,Panel D8 half. Isolate and physically code A and B separately.
 PH-04,F-4E,Autopilot,Buy,231-108/037-000,2,Host D8 half. Isolate and physically code A and B separately.
-PH-04,F-4E,Autopilot,Host,D8-A,1,Reserve four board inputs on the original bay. The first tray takes this one pair.
-PH-04,F-4E,Autopilot,Host,D8-B,1,Additional independent four-input block on a separate expansion board. Remote harness and cable support required.
+PH-04,F-4E,Autopilot,Print,SP12-Tray,1,"Hardware folder. One per multi-port side bay, in place of the original tray. Reuse both bars."
+PH-04,F-4E,Autopilot,Buy,Tray ties,10,"Trial 2.5 mm wide, up to 1 mm thick. Four bar ties plus a band and two lead ties per pair. Check closure and length."
+PH-04,F-4E,Autopilot,Host,D8-A,1,Reserve four board inputs on the original bay. Mark the A socket.
+PH-04,F-4E,Autopilot,Host,D8-B,1,Additional independent four-input block on a separate expansion board. Use B on the SP12-Tray.
 PH-04,F-4E,Autopilot,Supply,"Lead set, identification and strain relief",1,Size conductors and clamps for actual terminals. Use existing rig strain relief or add one before service.
 PH-05,F-4E,Lighting,Print,PH-05,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
 PH-05,F-4E,Lighting,Print,SP12-Wing,2,Turn the second wing 180 degrees in the plane. Tap M3 pilots after coupon testing.
 PH-05,F-4E,Lighting,Buy,M3 face screw,4,Low head. Try 6 mm long. Check engagement and projection against your rail.
-PH-05,F-4E,Lighting,Buy,Stud and matching receptacle,4,Use a compatible set for your actual rails and 3 mm wing. Verify grip and fit on the bench.
+PH-05,F-4E,Lighting,Buy,Stud and matching receptacle,4,"3 mm wing, 6.9 mm trial bore. Verify on gauge. No captive cup installation in plastic."
 PH-05,F-4E,Lighting,Buy,Linear 10 kΩ potentiometer,2,"Prewired, no tab or locating pin. Hole 7.4 mm. Bezel up to 19 mm. Body up to 20 mm across including terminals. Rear projection up to 22 mm before a cable bend. Verify 3 mm grip."
 PH-05,F-4E,Lighting,Buy,Momentary NO pushbutton,1,"Prewired, no tab or locating pin. Hole 12.4 mm. Bezel up to 16 mm. Body up to 18 mm across including terminals. Rear projection up to 24 mm before a cable bend. Verify 3 mm grip."
 PH-05,F-4E,Lighting,Buy,Maintained two-position toggle,1,"Prewired, no tab or locating pin. Hole 6.6 mm. Bezel up to 12 mm. Body up to 18 mm across including terminals. Rear projection up to 23 mm before a cable bend. Verify 3 mm grip."
@@ -67,13 +74,15 @@ PH-05,F-4E,Lighting,Buy,231-608,1,Panel D8 half. Isolate and physically code A a
 PH-05,F-4E,Lighting,Buy,231-108/037-000,1,Host D8 half. Isolate and physically code A and B separately.
 PH-05,F-4E,Lighting,Buy,231-606,1,Panel A6 passive axes. Use a 5 V compatible host.
 PH-05,F-4E,Lighting,Buy,231-106/037-000,1,Host A6 passive axes. Use a 5 V compatible host.
-PH-05,F-4E,Lighting,Host,D8-A,1,Reserve four board inputs on the original bay. The first tray takes this one pair.
+PH-05,F-4E,Lighting,Print,SP12-Tray,1,"Hardware folder. One per multi-port side bay, in place of the original tray. Reuse both bars."
+PH-05,F-4E,Lighting,Buy,Tray ties,10,"Trial 2.5 mm wide, up to 1 mm thick. Four bar ties plus a band and two lead ties per pair. Check closure and length."
+PH-05,F-4E,Lighting,Host,D8-A,1,Reserve four board inputs on the original bay. Mark the A socket.
 PH-05,F-4E,Lighting,Host,5 V analog input,2,One compatible input per pot on the specified board. Confirm unused channels.
 PH-05,F-4E,Lighting,Supply,"Lead set, identification and strain relief",1,Size conductors and clamps for actual terminals. Use existing rig strain relief or add one before service.
 PH-06,F-4E,VOR / ILS,Print,PH-06,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
 PH-06,F-4E,VOR / ILS,Print,SP12-Wing,2,Turn the second wing 180 degrees in the plane. Tap M3 pilots after coupon testing.
 PH-06,F-4E,VOR / ILS,Buy,M3 face screw,4,Low head. Try 6 mm long. Check engagement and projection against your rail.
-PH-06,F-4E,VOR / ILS,Buy,Stud and matching receptacle,4,Use a compatible set for your actual rails and 3 mm wing. Verify grip and fit on the bench.
+PH-06,F-4E,VOR / ILS,Buy,Stud and matching receptacle,4,"3 mm wing, 6.9 mm trial bore. Verify on gauge. No captive cup installation in plastic."
 PH-06,F-4E,VOR / ILS,Buy,"Quadrature encoder, no push",2,"Prewired, no tab or locating pin. Hole 7.4 mm. Bezel up to 19 mm. Body up to 20 mm across including terminals. Rear projection up to 22 mm before a cable bend. Verify 3 mm grip."
 PH-06,F-4E,VOR / ILS,Buy,Linear 10 kΩ potentiometer,2,"Prewired, no tab or locating pin. Hole 7.4 mm. Bezel up to 19 mm. Body up to 20 mm across including terminals. Rear projection up to 22 mm before a cable bend. Verify 3 mm grip."
 PH-06,F-4E,VOR / ILS,Buy,Momentary NO pushbutton,1,"Prewired, no tab or locating pin. Hole 12.4 mm. Bezel up to 16 mm. Body up to 18 mm across including terminals. Rear projection up to 24 mm before a cable bend. Verify 3 mm grip."
@@ -82,14 +91,16 @@ PH-06,F-4E,VOR / ILS,Buy,231-608,2,Panel D8 half. Isolate and physically code A 
 PH-06,F-4E,VOR / ILS,Buy,231-108/037-000,2,Host D8 half. Isolate and physically code A and B separately.
 PH-06,F-4E,VOR / ILS,Buy,231-606,1,Panel A6 passive axes. Use a 5 V compatible host.
 PH-06,F-4E,VOR / ILS,Buy,231-106/037-000,1,Host A6 passive axes. Use a 5 V compatible host.
-PH-06,F-4E,VOR / ILS,Host,D8-A,1,Reserve four board inputs on the original bay. The first tray takes this one pair.
-PH-06,F-4E,VOR / ILS,Host,D8-B,1,Additional independent four-input block on a separate expansion board. Remote harness and cable support required.
+PH-06,F-4E,VOR / ILS,Print,SP12-Tray,1,"Hardware folder. One per multi-port side bay, in place of the original tray. Reuse both bars."
+PH-06,F-4E,VOR / ILS,Buy,Tray ties,13,"Trial 2.5 mm wide, up to 1 mm thick. Four bar ties plus a band and two lead ties per pair. Check closure and length."
+PH-06,F-4E,VOR / ILS,Host,D8-A,1,Reserve four board inputs on the original bay. Mark the A socket.
+PH-06,F-4E,VOR / ILS,Host,D8-B,1,Additional independent four-input block on a separate expansion board. Use B on the SP12-Tray.
 PH-06,F-4E,VOR / ILS,Host,5 V analog input,2,One compatible input per pot on the specified board. Confirm unused channels.
 PH-06,F-4E,VOR / ILS,Supply,"Lead set, identification and strain relief",1,Size conductors and clamps for actual terminals. Use existing rig strain relief or add one before service.
 TC-01,F-14B,Radio,Print,TC-01,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
 TC-01,F-14B,Radio,Print,SP12-Wing,2,Turn the second wing 180 degrees in the plane. Tap M3 pilots after coupon testing.
 TC-01,F-14B,Radio,Buy,M3 face screw,4,Low head. Try 6 mm long. Check engagement and projection against your rail.
-TC-01,F-14B,Radio,Buy,Stud and matching receptacle,4,Use a compatible set for your actual rails and 3 mm wing. Verify grip and fit on the bench.
+TC-01,F-14B,Radio,Buy,Stud and matching receptacle,4,"3 mm wing, 6.9 mm trial bore. Verify on gauge. No captive cup installation in plastic."
 TC-01,F-14B,Radio,Buy,"Quadrature encoder, no push",1,"Prewired, no tab or locating pin. Hole 7.4 mm. Bezel up to 19 mm. Body up to 20 mm across including terminals. Rear projection up to 22 mm before a cable bend. Verify 3 mm grip."
 TC-01,F-14B,Radio,Buy,Linear 10 kΩ potentiometer,1,"Prewired, no tab or locating pin. Hole 7.4 mm. Bezel up to 19 mm. Body up to 20 mm across including terminals. Rear projection up to 22 mm before a cable bend. Verify 3 mm grip."
 TC-01,F-14B,Radio,Buy,Momentary NO pushbutton,2,"Prewired, no tab or locating pin. Hole 12.4 mm. Bezel up to 16 mm. Body up to 18 mm across including terminals. Rear projection up to 24 mm before a cable bend. Verify 3 mm grip."
@@ -100,14 +111,16 @@ TC-01,F-14B,Radio,Buy,231-608,2,Panel D8 half. Isolate and physically code A and
 TC-01,F-14B,Radio,Buy,231-108/037-000,2,Host D8 half. Isolate and physically code A and B separately.
 TC-01,F-14B,Radio,Buy,231-606,1,Panel A6 passive axes. Use a 5 V compatible host.
 TC-01,F-14B,Radio,Buy,231-106/037-000,1,Host A6 passive axes. Use a 5 V compatible host.
-TC-01,F-14B,Radio,Host,D8-A,1,Reserve four board inputs on the original bay. The first tray takes this one pair.
-TC-01,F-14B,Radio,Host,D8-B,1,Additional independent four-input block on a separate expansion board. Remote harness and cable support required.
+TC-01,F-14B,Radio,Print,SP12-Tray,1,"Hardware folder. One per multi-port side bay, in place of the original tray. Reuse both bars."
+TC-01,F-14B,Radio,Buy,Tray ties,13,"Trial 2.5 mm wide, up to 1 mm thick. Four bar ties plus a band and two lead ties per pair. Check closure and length."
+TC-01,F-14B,Radio,Host,D8-A,1,Reserve four board inputs on the original bay. Mark the A socket.
+TC-01,F-14B,Radio,Host,D8-B,1,Additional independent four-input block on a separate expansion board. Use B on the SP12-Tray.
 TC-01,F-14B,Radio,Host,5 V analog input,1,One compatible input per pot on the specified board. Confirm unused channels.
 TC-01,F-14B,Radio,Supply,"Lead set, identification and strain relief",1,Size conductors and clamps for actual terminals. Use existing rig strain relief or add one before service.
 TC-02,F-14B,TACAN,Print,TC-02,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
 TC-02,F-14B,TACAN,Print,SP12-Wing,2,Turn the second wing 180 degrees in the plane. Tap M3 pilots after coupon testing.
 TC-02,F-14B,TACAN,Buy,M3 face screw,4,Low head. Try 6 mm long. Check engagement and projection against your rail.
-TC-02,F-14B,TACAN,Buy,Stud and matching receptacle,4,Use a compatible set for your actual rails and 3 mm wing. Verify grip and fit on the bench.
+TC-02,F-14B,TACAN,Buy,Stud and matching receptacle,4,"3 mm wing, 6.9 mm trial bore. Verify on gauge. No captive cup installation in plastic."
 TC-02,F-14B,TACAN,Buy,"Quadrature encoder, no push",3,"Prewired, no tab or locating pin. Hole 7.4 mm. Bezel up to 19 mm. Body up to 20 mm across including terminals. Rear projection up to 22 mm before a cable bend. Verify 3 mm grip."
 TC-02,F-14B,TACAN,Buy,Linear 10 kΩ potentiometer,1,"Prewired, no tab or locating pin. Hole 7.4 mm. Bezel up to 19 mm. Body up to 20 mm across including terminals. Rear projection up to 22 mm before a cable bend. Verify 3 mm grip."
 TC-02,F-14B,TACAN,Buy,Momentary NO pushbutton,1,"Prewired, no tab or locating pin. Hole 12.4 mm. Bezel up to 16 mm. Body up to 18 mm across including terminals. Rear projection up to 24 mm before a cable bend. Verify 3 mm grip."
@@ -117,35 +130,40 @@ TC-02,F-14B,TACAN,Buy,231-608,2,Panel D8 half. Isolate and physically code A and
 TC-02,F-14B,TACAN,Buy,231-108/037-000,2,Host D8 half. Isolate and physically code A and B separately.
 TC-02,F-14B,TACAN,Buy,231-606,1,Panel A6 passive axes. Use a 5 V compatible host.
 TC-02,F-14B,TACAN,Buy,231-106/037-000,1,Host A6 passive axes. Use a 5 V compatible host.
-TC-02,F-14B,TACAN,Host,D8-A,1,Reserve four board inputs on the original bay. The first tray takes this one pair.
-TC-02,F-14B,TACAN,Host,D8-B,1,Additional independent four-input block on a separate expansion board. Remote harness and cable support required.
+TC-02,F-14B,TACAN,Print,SP12-Tray,1,"Hardware folder. One per multi-port side bay, in place of the original tray. Reuse both bars."
+TC-02,F-14B,TACAN,Buy,Tray ties,13,"Trial 2.5 mm wide, up to 1 mm thick. Four bar ties plus a band and two lead ties per pair. Check closure and length."
+TC-02,F-14B,TACAN,Host,D8-A,1,Reserve four board inputs on the original bay. Mark the A socket.
+TC-02,F-14B,TACAN,Host,D8-B,1,Additional independent four-input block on a separate expansion board. Use B on the SP12-Tray.
 TC-02,F-14B,TACAN,Host,5 V analog input,1,One compatible input per pot on the specified board. Confirm unused channels.
 TC-02,F-14B,TACAN,Supply,"Lead set, identification and strain relief",1,Size conductors and clamps for actual terminals. Use existing rig strain relief or add one before service.
 TC-03,F-14B,ACLS,Print,TC-03,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
 TC-03,F-14B,ACLS,Print,SP12-Wing,2,Turn the second wing 180 degrees in the plane. Tap M3 pilots after coupon testing.
 TC-03,F-14B,ACLS,Buy,M3 face screw,4,Low head. Try 6 mm long. Check engagement and projection against your rail.
-TC-03,F-14B,ACLS,Buy,Stud and matching receptacle,4,Use a compatible set for your actual rails and 3 mm wing. Verify grip and fit on the bench.
+TC-03,F-14B,ACLS,Buy,Stud and matching receptacle,4,"3 mm wing, 6.9 mm trial bore. Verify on gauge. No captive cup installation in plastic."
 TC-03,F-14B,ACLS,Buy,Momentary NO pushbutton,2,"Prewired, no tab or locating pin. Hole 12.4 mm. Bezel up to 16 mm. Body up to 18 mm across including terminals. Rear projection up to 24 mm before a cable bend. Verify 3 mm grip."
 TC-03,F-14B,ACLS,Buy,ON-OFF-ON center-off toggle,1,"Prewired, no tab or locating pin. Hole 6.6 mm. Bezel up to 12 mm. Body up to 18 mm across including terminals. Rear projection up to 23 mm before a cable bend. Verify 3 mm grip."
 TC-03,F-14B,ACLS,Buy,231-608,1,Panel D8 half. Isolate and physically code A and B separately.
 TC-03,F-14B,ACLS,Buy,231-108/037-000,1,Host D8 half. Isolate and physically code A and B separately.
-TC-03,F-14B,ACLS,Host,D8-A,1,Reserve four board inputs on the original bay. The first tray takes this one pair.
+TC-03,F-14B,ACLS,Host,06_WAGO_tray,1,Keep the original single-pair tray. Reuse rig supports and ties.
+TC-03,F-14B,ACLS,Host,D8-A,1,Reserve four board inputs on the original bay. Mark the A socket.
 TC-03,F-14B,ACLS,Supply,"Lead set, identification and strain relief",1,Size conductors and clamps for actual terminals. Use existing rig strain relief or add one before service.
 TC-04,F-14B,Autopilot,Print,TC-04,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
 TC-04,F-14B,Autopilot,Print,SP12-Wing,2,Turn the second wing 180 degrees in the plane. Tap M3 pilots after coupon testing.
 TC-04,F-14B,Autopilot,Buy,M3 face screw,4,Low head. Try 6 mm long. Check engagement and projection against your rail.
-TC-04,F-14B,Autopilot,Buy,Stud and matching receptacle,4,Use a compatible set for your actual rails and 3 mm wing. Verify grip and fit on the bench.
+TC-04,F-14B,Autopilot,Buy,Stud and matching receptacle,4,"3 mm wing, 6.9 mm trial bore. Verify on gauge. No captive cup installation in plastic."
 TC-04,F-14B,Autopilot,Buy,Maintained two-position toggle,5,"Prewired, no tab or locating pin. Hole 6.6 mm. Bezel up to 12 mm. Body up to 18 mm across including terminals. Rear projection up to 23 mm before a cable bend. Verify 3 mm grip."
 TC-04,F-14B,Autopilot,Buy,ON-OFF-ON center-off toggle,1,"Prewired, no tab or locating pin. Hole 6.6 mm. Bezel up to 12 mm. Body up to 18 mm across including terminals. Rear projection up to 23 mm before a cable bend. Verify 3 mm grip."
 TC-04,F-14B,Autopilot,Buy,231-608,2,Panel D8 half. Isolate and physically code A and B separately.
 TC-04,F-14B,Autopilot,Buy,231-108/037-000,2,Host D8 half. Isolate and physically code A and B separately.
-TC-04,F-14B,Autopilot,Host,D8-A,1,Reserve four board inputs on the original bay. The first tray takes this one pair.
-TC-04,F-14B,Autopilot,Host,D8-B,1,Additional independent four-input block on a separate expansion board. Remote harness and cable support required.
+TC-04,F-14B,Autopilot,Print,SP12-Tray,1,"Hardware folder. One per multi-port side bay, in place of the original tray. Reuse both bars."
+TC-04,F-14B,Autopilot,Buy,Tray ties,10,"Trial 2.5 mm wide, up to 1 mm thick. Four bar ties plus a band and two lead ties per pair. Check closure and length."
+TC-04,F-14B,Autopilot,Host,D8-A,1,Reserve four board inputs on the original bay. Mark the A socket.
+TC-04,F-14B,Autopilot,Host,D8-B,1,Additional independent four-input block on a separate expansion board. Use B on the SP12-Tray.
 TC-04,F-14B,Autopilot,Supply,"Lead set, identification and strain relief",1,Size conductors and clamps for actual terminals. Use existing rig strain relief or add one before service.
 TC-05,F-14B,Lighting,Print,TC-05,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
 TC-05,F-14B,Lighting,Print,SP12-Wing,2,Turn the second wing 180 degrees in the plane. Tap M3 pilots after coupon testing.
 TC-05,F-14B,Lighting,Buy,M3 face screw,4,Low head. Try 6 mm long. Check engagement and projection against your rail.
-TC-05,F-14B,Lighting,Buy,Stud and matching receptacle,4,Use a compatible set for your actual rails and 3 mm wing. Verify grip and fit on the bench.
+TC-05,F-14B,Lighting,Buy,Stud and matching receptacle,4,"3 mm wing, 6.9 mm trial bore. Verify on gauge. No captive cup installation in plastic."
 TC-05,F-14B,Lighting,Buy,Linear 10 kΩ potentiometer,2,"Prewired, no tab or locating pin. Hole 7.4 mm. Bezel up to 19 mm. Body up to 20 mm across including terminals. Rear projection up to 22 mm before a cable bend. Verify 3 mm grip."
 TC-05,F-14B,Lighting,Buy,Maintained two-position toggle,2,"Prewired, no tab or locating pin. Hole 6.6 mm. Bezel up to 12 mm. Body up to 18 mm across including terminals. Rear projection up to 23 mm before a cable bend. Verify 3 mm grip."
 TC-05,F-14B,Lighting,Buy,ON-OFF-ON center-off toggle,2,"Prewired, no tab or locating pin. Hole 6.6 mm. Bezel up to 12 mm. Body up to 18 mm across including terminals. Rear projection up to 23 mm before a cable bend. Verify 3 mm grip."
@@ -154,14 +172,16 @@ TC-05,F-14B,Lighting,Buy,231-608,2,Panel D8 half. Isolate and physically code A 
 TC-05,F-14B,Lighting,Buy,231-108/037-000,2,Host D8 half. Isolate and physically code A and B separately.
 TC-05,F-14B,Lighting,Buy,231-606,1,Panel A6 passive axes. Use a 5 V compatible host.
 TC-05,F-14B,Lighting,Buy,231-106/037-000,1,Host A6 passive axes. Use a 5 V compatible host.
-TC-05,F-14B,Lighting,Host,D8-A,1,Reserve four board inputs on the original bay. The first tray takes this one pair.
-TC-05,F-14B,Lighting,Host,D8-B,1,Additional independent four-input block on a separate expansion board. Remote harness and cable support required.
+TC-05,F-14B,Lighting,Print,SP12-Tray,1,"Hardware folder. One per multi-port side bay, in place of the original tray. Reuse both bars."
+TC-05,F-14B,Lighting,Buy,Tray ties,13,"Trial 2.5 mm wide, up to 1 mm thick. Four bar ties plus a band and two lead ties per pair. Check closure and length."
+TC-05,F-14B,Lighting,Host,D8-A,1,Reserve four board inputs on the original bay. Mark the A socket.
+TC-05,F-14B,Lighting,Host,D8-B,1,Additional independent four-input block on a separate expansion board. Use B on the SP12-Tray.
 TC-05,F-14B,Lighting,Host,5 V analog input,2,One compatible input per pot on the specified board. Confirm unused channels.
 TC-05,F-14B,Lighting,Supply,"Lead set, identification and strain relief",1,Size conductors and clamps for actual terminals. Use existing rig strain relief or add one before service.
 VP-01,F-16C,Radio,Print,VP-01,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
 VP-01,F-16C,Radio,Print,SP12-Wing,2,Turn the second wing 180 degrees in the plane. Tap M3 pilots after coupon testing.
 VP-01,F-16C,Radio,Buy,M3 face screw,4,Low head. Try 6 mm long. Check engagement and projection against your rail.
-VP-01,F-16C,Radio,Buy,Stud and matching receptacle,4,Use a compatible set for your actual rails and 3 mm wing. Verify grip and fit on the bench.
+VP-01,F-16C,Radio,Buy,Stud and matching receptacle,4,"3 mm wing, 6.9 mm trial bore. Verify on gauge. No captive cup installation in plastic."
 VP-01,F-16C,Radio,Buy,"Quadrature encoder, no push",1,"Prewired, no tab or locating pin. Hole 7.4 mm. Bezel up to 19 mm. Body up to 20 mm across including terminals. Rear projection up to 22 mm before a cable bend. Verify 3 mm grip."
 VP-01,F-16C,Radio,Buy,Momentary NO pushbutton,2,"Prewired, no tab or locating pin. Hole 12.4 mm. Bezel up to 16 mm. Body up to 18 mm across including terminals. Rear projection up to 24 mm before a cable bend. Verify 3 mm grip."
 VP-01,F-16C,Radio,Buy,Maintained two-position toggle,2,"Prewired, no tab or locating pin. Hole 6.6 mm. Bezel up to 12 mm. Body up to 18 mm across including terminals. Rear projection up to 23 mm before a cable bend. Verify 3 mm grip."
@@ -169,13 +189,15 @@ VP-01,F-16C,Radio,Buy,ON-OFF-ON center-off toggle,1,"Prewired, no tab or locatin
 VP-01,F-16C,Radio,Print or buy,SP-D6 knob,1,"Optional 6 mm D shaft with 4.5 mm across flat. Match the shaft or use a factory knob, maximum OD 19 mm."
 VP-01,F-16C,Radio,Buy,231-608,2,Panel D8 half. Isolate and physically code A and B separately.
 VP-01,F-16C,Radio,Buy,231-108/037-000,2,Host D8 half. Isolate and physically code A and B separately.
-VP-01,F-16C,Radio,Host,D8-A,1,Reserve four board inputs on the original bay. The first tray takes this one pair.
-VP-01,F-16C,Radio,Host,D8-B,1,Additional independent four-input block on a separate expansion board. Remote harness and cable support required.
+VP-01,F-16C,Radio,Print,SP12-Tray,1,"Hardware folder. One per multi-port side bay, in place of the original tray. Reuse both bars."
+VP-01,F-16C,Radio,Buy,Tray ties,10,"Trial 2.5 mm wide, up to 1 mm thick. Four bar ties plus a band and two lead ties per pair. Check closure and length."
+VP-01,F-16C,Radio,Host,D8-A,1,Reserve four board inputs on the original bay. Mark the A socket.
+VP-01,F-16C,Radio,Host,D8-B,1,Additional independent four-input block on a separate expansion board. Use B on the SP12-Tray.
 VP-01,F-16C,Radio,Supply,"Lead set, identification and strain relief",1,Size conductors and clamps for actual terminals. Use existing rig strain relief or add one before service.
 VP-02,F-16C,TACAN,Print,VP-02,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
 VP-02,F-16C,TACAN,Print,SP12-Wing,2,Turn the second wing 180 degrees in the plane. Tap M3 pilots after coupon testing.
 VP-02,F-16C,TACAN,Buy,M3 face screw,4,Low head. Try 6 mm long. Check engagement and projection against your rail.
-VP-02,F-16C,TACAN,Buy,Stud and matching receptacle,4,Use a compatible set for your actual rails and 3 mm wing. Verify grip and fit on the bench.
+VP-02,F-16C,TACAN,Buy,Stud and matching receptacle,4,"3 mm wing, 6.9 mm trial bore. Verify on gauge. No captive cup installation in plastic."
 VP-02,F-16C,TACAN,Buy,Linear 10 kΩ potentiometer,1,"Prewired, no tab or locating pin. Hole 7.4 mm. Bezel up to 19 mm. Body up to 20 mm across including terminals. Rear projection up to 22 mm before a cable bend. Verify 3 mm grip."
 VP-02,F-16C,TACAN,Buy,Momentary NO pushbutton,5,"Prewired, no tab or locating pin. Hole 12.4 mm. Bezel up to 16 mm. Body up to 18 mm across including terminals. Rear projection up to 24 mm before a cable bend. Verify 3 mm grip."
 VP-02,F-16C,TACAN,Print or buy,SP-D6 knob,1,"Optional 6 mm D shaft with 4.5 mm across flat. Match the shaft or use a factory knob, maximum OD 19 mm."
@@ -183,14 +205,16 @@ VP-02,F-16C,TACAN,Buy,231-608,2,Panel D8 half. Isolate and physically code A and
 VP-02,F-16C,TACAN,Buy,231-108/037-000,2,Host D8 half. Isolate and physically code A and B separately.
 VP-02,F-16C,TACAN,Buy,231-606,1,Panel A6 passive axes. Use a 5 V compatible host.
 VP-02,F-16C,TACAN,Buy,231-106/037-000,1,Host A6 passive axes. Use a 5 V compatible host.
-VP-02,F-16C,TACAN,Host,D8-A,1,Reserve four board inputs on the original bay. The first tray takes this one pair.
-VP-02,F-16C,TACAN,Host,D8-B,1,Additional independent four-input block on a separate expansion board. Remote harness and cable support required.
+VP-02,F-16C,TACAN,Print,SP12-Tray,1,"Hardware folder. One per multi-port side bay, in place of the original tray. Reuse both bars."
+VP-02,F-16C,TACAN,Buy,Tray ties,13,"Trial 2.5 mm wide, up to 1 mm thick. Four bar ties plus a band and two lead ties per pair. Check closure and length."
+VP-02,F-16C,TACAN,Host,D8-A,1,Reserve four board inputs on the original bay. Mark the A socket.
+VP-02,F-16C,TACAN,Host,D8-B,1,Additional independent four-input block on a separate expansion board. Use B on the SP12-Tray.
 VP-02,F-16C,TACAN,Host,5 V analog input,1,One compatible input per pot on the specified board. Confirm unused channels.
 VP-02,F-16C,TACAN,Supply,"Lead set, identification and strain relief",1,Size conductors and clamps for actual terminals. Use existing rig strain relief or add one before service.
 VP-03,F-16C,ILS approach,Print,VP-03,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
 VP-03,F-16C,ILS approach,Print,SP12-Wing,2,Turn the second wing 180 degrees in the plane. Tap M3 pilots after coupon testing.
 VP-03,F-16C,ILS approach,Buy,M3 face screw,4,Low head. Try 6 mm long. Check engagement and projection against your rail.
-VP-03,F-16C,ILS approach,Buy,Stud and matching receptacle,4,Use a compatible set for your actual rails and 3 mm wing. Verify grip and fit on the bench.
+VP-03,F-16C,ILS approach,Buy,Stud and matching receptacle,4,"3 mm wing, 6.9 mm trial bore. Verify on gauge. No captive cup installation in plastic."
 VP-03,F-16C,ILS approach,Buy,"Quadrature encoder, no push",1,"Prewired, no tab or locating pin. Hole 7.4 mm. Bezel up to 19 mm. Body up to 20 mm across including terminals. Rear projection up to 22 mm before a cable bend. Verify 3 mm grip."
 VP-03,F-16C,ILS approach,Buy,Linear 10 kΩ potentiometer,1,"Prewired, no tab or locating pin. Hole 7.4 mm. Bezel up to 19 mm. Body up to 20 mm across including terminals. Rear projection up to 22 mm before a cable bend. Verify 3 mm grip."
 VP-03,F-16C,ILS approach,Buy,Momentary NO pushbutton,3,"Prewired, no tab or locating pin. Hole 12.4 mm. Bezel up to 16 mm. Body up to 18 mm across including terminals. Rear projection up to 24 mm before a cable bend. Verify 3 mm grip."
@@ -199,23 +223,26 @@ VP-03,F-16C,ILS approach,Buy,231-608,2,Panel D8 half. Isolate and physically cod
 VP-03,F-16C,ILS approach,Buy,231-108/037-000,2,Host D8 half. Isolate and physically code A and B separately.
 VP-03,F-16C,ILS approach,Buy,231-606,1,Panel A6 passive axes. Use a 5 V compatible host.
 VP-03,F-16C,ILS approach,Buy,231-106/037-000,1,Host A6 passive axes. Use a 5 V compatible host.
-VP-03,F-16C,ILS approach,Host,D8-A,1,Reserve four board inputs on the original bay. The first tray takes this one pair.
-VP-03,F-16C,ILS approach,Host,D8-B,1,Additional independent four-input block on a separate expansion board. Remote harness and cable support required.
+VP-03,F-16C,ILS approach,Print,SP12-Tray,1,"Hardware folder. One per multi-port side bay, in place of the original tray. Reuse both bars."
+VP-03,F-16C,ILS approach,Buy,Tray ties,13,"Trial 2.5 mm wide, up to 1 mm thick. Four bar ties plus a band and two lead ties per pair. Check closure and length."
+VP-03,F-16C,ILS approach,Host,D8-A,1,Reserve four board inputs on the original bay. Mark the A socket.
+VP-03,F-16C,ILS approach,Host,D8-B,1,Additional independent four-input block on a separate expansion board. Use B on the SP12-Tray.
 VP-03,F-16C,ILS approach,Host,5 V analog input,1,One compatible input per pot on the specified board. Confirm unused channels.
 VP-03,F-16C,ILS approach,Supply,"Lead set, identification and strain relief",1,Size conductors and clamps for actual terminals. Use existing rig strain relief or add one before service.
 VP-04,F-16C,Autopilot,Print,VP-04,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
 VP-04,F-16C,Autopilot,Print,SP12-Wing,2,Turn the second wing 180 degrees in the plane. Tap M3 pilots after coupon testing.
 VP-04,F-16C,Autopilot,Buy,M3 face screw,4,Low head. Try 6 mm long. Check engagement and projection against your rail.
-VP-04,F-16C,Autopilot,Buy,Stud and matching receptacle,4,Use a compatible set for your actual rails and 3 mm wing. Verify grip and fit on the bench.
+VP-04,F-16C,Autopilot,Buy,Stud and matching receptacle,4,"3 mm wing, 6.9 mm trial bore. Verify on gauge. No captive cup installation in plastic."
 VP-04,F-16C,Autopilot,Buy,ON-OFF-ON center-off toggle,2,"Prewired, no tab or locating pin. Hole 6.6 mm. Bezel up to 12 mm. Body up to 18 mm across including terminals. Rear projection up to 23 mm before a cable bend. Verify 3 mm grip."
 VP-04,F-16C,Autopilot,Buy,231-608,1,Panel D8 half. Isolate and physically code A and B separately.
 VP-04,F-16C,Autopilot,Buy,231-108/037-000,1,Host D8 half. Isolate and physically code A and B separately.
-VP-04,F-16C,Autopilot,Host,D8-A,1,Reserve four board inputs on the original bay. The first tray takes this one pair.
+VP-04,F-16C,Autopilot,Host,06_WAGO_tray,1,Keep the original single-pair tray. Reuse rig supports and ties.
+VP-04,F-16C,Autopilot,Host,D8-A,1,Reserve four board inputs on the original bay. Mark the A socket.
 VP-04,F-16C,Autopilot,Supply,"Lead set, identification and strain relief",1,Size conductors and clamps for actual terminals. Use existing rig strain relief or add one before service.
 VP-05,F-16C,Lighting,Print,VP-05,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
 VP-05,F-16C,Lighting,Print,SP12-Wing,2,Turn the second wing 180 degrees in the plane. Tap M3 pilots after coupon testing.
 VP-05,F-16C,Lighting,Buy,M3 face screw,4,Low head. Try 6 mm long. Check engagement and projection against your rail.
-VP-05,F-16C,Lighting,Buy,Stud and matching receptacle,4,Use a compatible set for your actual rails and 3 mm wing. Verify grip and fit on the bench.
+VP-05,F-16C,Lighting,Buy,Stud and matching receptacle,4,"3 mm wing, 6.9 mm trial bore. Verify on gauge. No captive cup installation in plastic."
 VP-05,F-16C,Lighting,Buy,"Quadrature encoder, no push",3,"Prewired, no tab or locating pin. Hole 7.4 mm. Bezel up to 19 mm. Body up to 20 mm across including terminals. Rear projection up to 22 mm before a cable bend. Verify 3 mm grip."
 VP-05,F-16C,Lighting,Buy,Linear 10 kΩ potentiometer,2,"Prewired, no tab or locating pin. Hole 7.4 mm. Bezel up to 19 mm. Body up to 20 mm across including terminals. Rear projection up to 22 mm before a cable bend. Verify 3 mm grip."
 VP-05,F-16C,Lighting,Buy,Maintained two-position toggle,1,"Prewired, no tab or locating pin. Hole 6.6 mm. Bezel up to 12 mm. Body up to 18 mm across including terminals. Rear projection up to 23 mm before a cable bend. Verify 3 mm grip."
@@ -224,7 +251,9 @@ VP-05,F-16C,Lighting,Buy,231-608,2,Panel D8 half. Isolate and physically code A 
 VP-05,F-16C,Lighting,Buy,231-108/037-000,2,Host D8 half. Isolate and physically code A and B separately.
 VP-05,F-16C,Lighting,Buy,231-606,1,Panel A6 passive axes. Use a 5 V compatible host.
 VP-05,F-16C,Lighting,Buy,231-106/037-000,1,Host A6 passive axes. Use a 5 V compatible host.
-VP-05,F-16C,Lighting,Host,D8-A,1,Reserve four board inputs on the original bay. The first tray takes this one pair.
-VP-05,F-16C,Lighting,Host,D8-B,1,Additional independent four-input block on a separate expansion board. Remote harness and cable support required.
+VP-05,F-16C,Lighting,Print,SP12-Tray,1,"Hardware folder. One per multi-port side bay, in place of the original tray. Reuse both bars."
+VP-05,F-16C,Lighting,Buy,Tray ties,13,"Trial 2.5 mm wide, up to 1 mm thick. Four bar ties plus a band and two lead ties per pair. Check closure and length."
+VP-05,F-16C,Lighting,Host,D8-A,1,Reserve four board inputs on the original bay. Mark the A socket.
+VP-05,F-16C,Lighting,Host,D8-B,1,Additional independent four-input block on a separate expansion board. Use B on the SP12-Tray.
 VP-05,F-16C,Lighting,Host,5 V analog input,2,One compatible input per pot on the specified board. Confirm unused channels.
 VP-05,F-16C,Lighting,Supply,"Lead set, identification and strain relief",1,Size conductors and clamps for actual terminals. Use existing rig strain relief or add one before service.

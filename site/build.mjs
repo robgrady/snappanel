@@ -1,3 +1,5 @@
+import {hardwarePage} from './hardware-build.mjs'
+import {execFileSync} from 'node:child_process'
 import {publishPanels,fitCatalog} from './printed-build.mjs'
 import {deskHost} from './desk-build.mjs'
 import {commonInputs} from './wiring.mjs'
@@ -74,6 +76,10 @@ function bundle(view, scene){
 const profileText=read(dir+'Interface/profile.json')
 const profile=JSON.parse(profileText)
 copyFileSync(dir+'Interface/Panel-Interface.pdf','dist/interface.pdf')
+const hardwareFile=dir+'Hardware/SnapPanel-Hardware-B.zip'
+execFileSync(process.env.PYTHON||'python3',['-m','zipfile','-e',hardwareFile,'dist/hardware'])
+copyFileSync(hardwareFile,'dist/hardware/SnapPanel-Hardware-B.zip')
+const hardwareModel=hardwarePage('dist/hardware')
 const {defs,meshes:facePrints,pilots}=publishPanels(dir,read,insert)
 const library=read('library.html').replace('@@PANELS@@',()=>JSON.stringify(defs)).replace('@@STATS@@',()=>read(dir+'Modules/slices.json'))
 out('modules/index.html',library)
@@ -84,7 +90,7 @@ for(const side of ['Left','Right','Pair'])copyFileSync(dir+'Desk/Desk-'+side+'.s
 const activeStations=stations.map(b=>b.start?{...b,detail:b.detail.replace(/^Phoenix IMC \/ MC/,'WAGO 231')}:b)
 let cockpit=insert(main,'@@DATA@@',JSON.stringify(items))
 cockpit=insert(cockpit,JSON.stringify(stations),JSON.stringify(activeStations))
-cockpit=insert(cockpit,'<div id=wagoPanel hidden>',`<div id=wagoPanel hidden><p><a href="./interface.html">Common panel interface · draft 0.2 ↗</a></p>`)
+cockpit=insert(cockpit,'<div id=wagoPanel hidden>',`<div id=wagoPanel hidden><p><a href="./interface.html">Common panel interface · draft 0.2 ↗</a> · <a href="./hardware/">Inspect the three-pair tray ↗</a></p>`)
 cockpit=insert(cockpit,'<div id=arranger hidden>','<div id=arranger hidden><p><a href="./interface.html">Panel sizes and connectors ↗</a></p>')
 cockpit=insert(cockpit,'<head>',`<head><script>
 function routeStudy(){
@@ -114,7 +120,8 @@ connected=insert(connected,'new URLSearchParams({rig,aircraft,grip,panel:layout,
 
 connected=insert(connected,'makePlan(data,catalog)','makePlan(data,catalog,panelFit)')
 connected=connected.replaceAll('The bay keeps its input numbers and plug.','The panel keeps its plug. The bay supplies the input numbers.')
-connected=insert(connected,'Gray WAGO plugs sit in teal trays on the right. Green Phoenix plugs stay on the left. Amber lines mark harness routes.', 'Draft 0.2 uses the same WAGO pair on both sides. The short bays show a crosswise tray. Amber harness paths are schematic.')
+connected=insert(connected,"'One board on each side'","'Side connectors and expansion inputs'")
+connected=insert(connected,'Gray WAGO plugs sit in teal trays on the right. Green Phoenix plugs stay on the left. Amber lines mark harness routes.', 'Both sides use WAGO 231. Multi-port side panels use SP12-Tray. Amber paths show the inboard loom. Route each drop outside the tray and allow slack at the hinge.')
 connected=insert(connected,'RI1 and RI2 use WAGO 231 pairs. The two left stations retain Phoenix plugs.','All four switch bays use the same WAGO pair. Check the crosswise trays on the left.')
 
 connected=insert(connected,'Check plugs and bindings on both sides.','Keep both panel plugs and update the software bindings.')
@@ -152,6 +159,9 @@ connected=insert(connected,"$('#gearSeat').setAttribute", "$('#rightFit').disabl
 connected=insert(connected,"all('[data-layer]').forEach(b=>b.onclick=()=>{layer=b.dataset.layer;equipmentRefresh()})","all('[data-layer]').forEach(b=>b.onclick=()=>{layer=b.dataset.layer;equipmentRefresh();reset()})")
 ;[connected,cockpit]=deskHost(connected,cockpit,deskSpec,read,insert)
 ;[connected,cockpit]=fitCatalog(connected,cockpit,facePrints,read,insert)
+const trayParts=hardwareModel.filter(([g])=>['bed','D8-A','D8-B','A6'].includes(g))
+const fitWings=Object.fromEntries(hardwareModel.filter(([g,n])=>g==='samples'&&/^SP(8|10|12)-Wing$/.test(n)).map(([,n,,v,f])=>[n,[v,f]]))
+connected=insert(connected,'const printMaterials=', 'const fitWings='+JSON.stringify(fitWings)+';\nconst trayParts='+JSON.stringify(trayParts)+';\nconst printMaterials=')
 out('index.html',bundle(cockpit,connected))
 for(const f of ['MTS-Integrated-Entry.mp4','MTS-Integrated.png','MTS-Fit-Overlay.png'])copyFileSync('media/'+f,'dist/'+f)
 

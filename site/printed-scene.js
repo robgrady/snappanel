@@ -1,7 +1,33 @@
 // The fitted face is a direct, indexed copy of the print mesh in millimeters.
-// Controls are size proxies. Keep the bay's original wings, studs and screws.
+// Controls are size proxies. Keep the bay's original studs and screws.
 const printMaterials=new Map()
+// Each refresh first restores the single-pair study. Replace only matched
+// printed bays and retain the original two crossbars at each station.
+function resetTrays(){
+ for(const o of items)if(o.userData.trayHidden){
+  delete o.userData.trayHidden
+  o.userData.retired=false
+ }
+}
+function fitTray(p,x,y,dd){
+ for(const o of items){
+  const d=o.userData
+  if(!d.temporary&&d.tag===dd.tag&&d.role==='wire'&&d.name!=='Supports'){
+   d.retired=d.trayHidden=true
+  }
+ }
+ for(const [port,name,color,verts,faces] of trayParts){
+  if(port!=='bed'&&!p.ports.includes(port))continue
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.BufferAttribute(Float32Array.from(dec(verts,Int16Array),v=>v/100),3))
+  g.setIndex(new T.BufferAttribute(dec(faces,Uint16Array),1))
+  if(!printMaterials.has(color))printMaterials.set(color,new T.MeshStandardMaterial({color:'#'+color,flatShading:true,roughness:.7,metalness:.13}))
+  const o=new T.Mesh(g.translate(x,y,0),printMaterials.get(color))
+  put(o,{...dd,role:'wire',name,port,tray:'SP12-Tray'});fitted.push(o)
+ }
+}
 function fitPrinted(p,x,y,dd){
+ if(p.rows===12&&p.ports.length>1)fitTray(p,x,y,dd)
  const add=(g,name,color,u=0,v=0,z=0)=>{
   const key=JSON.stringify(color)
   if(!printMaterials.has(key)){
@@ -17,6 +43,17 @@ function fitPrinted(p,x,y,dd){
  const tris=dec(faces,Uint16Array)
  g.setIndex(new T.BufferAttribute(tris,1));g.addGroup(0,n,0);g.addGroup(n,tris.length-n,1)
  return g
+ }
+ // The grip and pilot coordinates stay fixed. Show the same 6.9 mm
+ // clearance wings that ship on the grouped print bed.
+ const [verts,faces]=fitWings['SP'+p.rows+'-Wing']
+ for(const o of planOriginals)if(o.userData.name==='Wing'&&o.userData.tag===dd.tag)o.userData.retired=true
+ for(const sign of [-1,1]){
+  const wing=new T.BufferGeometry()
+  wing.setAttribute('position',new T.BufferAttribute(Float32Array.from(dec(verts,Int16Array),v=>v/100),3))
+  wing.setIndex(new T.BufferAttribute(dec(faces,Uint16Array),1))
+  if(sign<0)wing.rotateZ(Math.PI)
+  add(wing,'Wing',0x42555d,sign*63.25,0,-3)
  }
  const palette=[0x252e32,0xf8f7e1]
  if(printMeshes[p.id])add(faceMesh(printMeshes[p.id]),'Printed face',palette)

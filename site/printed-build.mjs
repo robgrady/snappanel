@@ -48,7 +48,7 @@ export function publishPanels(dir,read,insert){
 export function fitCatalog(script,view,meshes,read,insert){
  const edit=(a,b)=>script=insert(script,a,b)
  view=insert(view,'<p id=preview>', '<div hidden id="printPreview" style="margin:12px 0;font-size:14px;line-height:1.5"></div><p id=preview>')
- view=insert(view,'<div id=arranger hidden>','<div id=arranger hidden><a href="./pilot/">Pilot workshop ↗</a> · <a href="./modules/">First collection ↗</a>')
+ view=insert(view,'<div id=arranger hidden>','<div id=arranger hidden><a href="./pilot/">Pilot workshop ↗</a> · <a href="./modules/">First collection ↗</a> · <a href="./hardware/">Hardware ↗</a>')
  edit('const catalog={...options,...aircraftControls}',"Object.assign(starters,printSets);for(const [id,s] of Object.entries(printSets))document.querySelector('#aircraft').add(new Option(s.name,id));const catalog={...options,...aircraftControls,...printCatalog}")
  edit('const plan=makePlan','const printMeshes='+JSON.stringify(meshes)+';\n'+read('printed-scene.js')+'\nconst plan=makePlan')
  edit("g.label=name+' · reserve space'","g.label=name.endsWith('printable')?name:name+' · reserve space'")
@@ -63,7 +63,8 @@ export function fitCatalog(script,view,meshes,read,insert){
  edit("if(!plan.stock[k]&&!same)","if(!plan.stock[k]&&!printCatalog[k]&&!same)")
  edit("d.rows===plan.stock[unit.value]?.rows","d.rows===plan.available[unit.value]?.rows")
  edit("if(b.status==='Matching size')clone(","if(printCatalog[k]&&b.status==='Matching size'){fitPrinted(printCatalog[k],x,y,dd);continue}\n   if(b.status==='Matching size')clone(")
- edit("'Design limits'","'Design limits','Fitted control wiring','Proposed controller patch'")
+ edit("'Design limits'","'Design limits','Fitted control wiring','Proposed controller patch','Side tray'")
+ edit('items=items.filter(o=>!o.userData.temporary);fitted=[]','items=items.filter(o=>!o.userData.temporary);fitted=[];resetTrays()')
  edit('function extraVisible(d){',read('pilot-scene.js')+'\nfunction extraVisible(d){if(!dashVisible(d))return false;')
  edit(" inspect(selection)\n}\nlet shadow=", " addDash(layout);inspect(selection)\n}\nlet shadow=")
 

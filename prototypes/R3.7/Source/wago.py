@@ -14,22 +14,24 @@ def tray():
             a=a.fuse(box(s*31.5,t*24,5,3,10,4,1))
     return a.clean()
 @lru_cache(None)
-def connector():
+def connector(poles=8):
+    assert poles in (6,8)
+    trim=(8-poles)*5
     # Panel nose receives the projecting socket comb. Simplified latch shapes, no tooling features.
-    male=box(0,14.75,7.15,43.2,18.5,14.3,1)
-    male=male.fuse(box(0,1,4.2,43.2,9,8.4)).cut(box(0,.5,4.2,41,10,6.6))
-    female=box(0,-14.8,7.15,41.6,18.6,14.3,1)
-    female=female.fuse(box(0,0,4.2,40.2,11,6))
+    male=box(0,14.75,7.15,43.2-trim,18.5,14.3,1)
+    male=male.fuse(box(0,1,4.2,43.2-trim,9,8.4)).cut(box(0,.5,4.2,41-trim,10,6.6))
+    female=box(0,-14.8,7.15,41.6-trim,18.6,14.3,1)
+    female=female.fuse(box(0,0,4.2,40.2-trim,11,6))
     pins=[];wires=[];contacts=[];ears=[]
     for s in (-1,1):
-        ears.extend([box(s*24.55,-12.7,6,7.5,16.5,12,1),box(s*24.1,.45,6,3,9.9,9,.8)])
-    for j in range(8):
-        x=-17.5+5*j
+        ears.extend([box(s*(24.55-trim/2),-12.7,6,7.5,16.5,12,1),box(s*(24.1-trim/2),.45,6,3,9.9,9,.8)])
+    for j in range(poles):
+        x=-17.5+trim/2+5*j
         male=male.cut(box(x,16,13,3,5,4,.45),cyl(x,20,6,1.76,6,'Y'))
         female=female.cut(box(x,-13,13,3,5,4,.45),cyl(x,-25,6,1.76,5,'Y'),cyl(x,-4.5,4.2,1.23,11,'Y'))
         pins.append(cyl(x,-3,4.2,.67,8.3,'Y'))
         for i,h in [(1,16),(-1,-13)]:contacts.append(box(x,h,11.15,2.8,4.8,.25))
-    return {'Panel_231_608':(male,'silver'),'Panel_pins':(pins,'gold'),'Loom_231_108':(female,'alloy'),'Loom_levers':(ears,'orange'),'Panel_tools':(contacts[::2],'black'),'Loom_tools':(contacts[1::2],'black')}
+    return {(f'Panel_231_{600+poles}'):(male,'silver'),'Panel_pins':(pins,'gold'),(f'Loom_231_{100+poles}'):(female,'alloy'),'Loom_levers':(ears,'orange'),'Panel_tools':(contacts[::2],'black'),'Loom_tools':(contacts[1::2],'black')}
 def fit(part,cx,y,outer,j,rod):
     def local(name,b,color,z=69):
         part(name,[shift(q,cx,y,z) for q in b] if isinstance(b,list) else shift(b,cx,y,z),color,'wire')

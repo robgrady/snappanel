@@ -237,13 +237,13 @@
     "name": "SP12-Wing",
     "through_holes": 4,
     "triangles": 3564,
-    "volume_mm3": 7427,
+    "volume_mm3": 7409,
     "size_mm": [
       22.5,
       113.7,
       3.0
     ],
-    "stl_sha256": "adf21e288bafb34d38462dd75a4b28cd4bd212fe9f813cecce8e3b653d52ebc5",
-    "mf_sha256": "5e2c4d8fd30917bc9087f82769175961104a4d5989f803cbe8b5bf6dfb4daeab"
+    "stl_sha256": "6b9e5eb66a442e2d6ebf9ef5194cf06bfd995bc5be835eef98d6446cdd0b92f2",
+    "mf_sha256": "3f3558cca8c1b8bb657445997011de233d526720ac46d16e40fdc71a25f7c5fb"
   }
 ]

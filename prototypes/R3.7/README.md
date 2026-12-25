@@ -1,5 +1,9 @@
 # SnapPanel R3.7 • Integrated simulator cockpit
 
+[Hardware B workshop](https://robgrady.github.io/snappanel/hardware/) · [Fit guide](https://robgrady.github.io/snappanel/hardware/Fit-guide.pdf) · [A-10C II wiring view](https://robgrady.github.io/snappanel/?rig=mts&aircraft=kitHG#view=wire)
+
+Test the 6.9 mm printed wings with the new stud gauge. The SP12-Tray holds up to two digital pairs and one analog pair under a 12-row side panel. Single-pair bays retain the original tray. Confirm fit and retention on actual hardware before use.
+
 [Pilot workshop 02](Pilot/) adds four complete simulator layouts, cockpit instrument cutouts, printable cards and control assignments. [Open the interactive gallery](https://robgrady.github.io/snappanel/pilot/).
 
 [Aircraft print modules](Modules/) add four five-panel layouts, a mixed-aircraft picker and individual download files to the [live planner](https://robgrady.github.io/snappanel/modules/). The sixteen designs use the 12-row outer bays. See the [workshop book](Modules/Workshop.pdf) for the current mounting and wiring proposal.

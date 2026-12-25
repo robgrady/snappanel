@@ -387,16 +387,16 @@
     "name": "SP12-Wing",
     "format": "stl",
     "layers": 15,
-    "grams": 6.38,
-    "model_time": "12m 44s",
-    "total_time": "19m 1s"
+    "grams": 6.36,
+    "model_time": "12m 43s",
+    "total_time": "19m 0s"
   },
   {
     "name": "SP12-Wing",
     "format": "3mf",
     "layers": 15,
-    "grams": 6.38,
+    "grams": 6.36,
     "model_time": "12m 44s",
-    "total_time": "19m 1s"
+    "total_time": "19m 0s"
   }
 ]

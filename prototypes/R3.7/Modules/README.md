@@ -4,6 +4,12 @@
 
 Use these compact controls in a home simulator. Each face has its own raised legends and bored control pattern. The two mounting wings are common to every face. Hardware shown in the previews represents the intended size of purchased controls.
 
+## Hardware revision B
+
+[View the hardware and choose a bore](https://robgrady.github.io/snappanel/hardware/). Start with **Hardware/Fit-guide.pdf**. The revised grouped plates include two 6.9 mm clearance wings. These are simulator fit parts. Check the separate SP-Stud-Check gauge and one wing before printing a batch. The relief faces the rail. Do not swage a captive cup in the print. The production metal preparation remains separate. To use another bore, print the loose face with two matching wings from the hardware kit.
+
+Print one **Hardware/SP12-Tray** for each 12-row side bay using more than one WAGO pair. The original 06_WAGO_tray stays in single-pair bays. The kit estimates for a face and wings exclude this reusable rig hardware. The tray needs clear access from below or installation before the upper rails. Use the new side route for the trunk and check slack, tie heads and actual lever clearance before lifting the console.
+
 ## Pick a five-panel set
 
 | Starter | Radio | TACAN | Approach | Autopilot | Lighting |
@@ -21,7 +27,7 @@ These are simulator adaptations. The naval F-4 set combines four F-4E faces with
 2. Start with **Print/SP-Fit.3mf**. Use one file format per part. STL units are mm. Keep scale at 100%. Check your controls, 3 mm thread grip and hole shrinkage with this coupon. Buy one sample of each control before ordering a full set. The design assumes threaded bodies without extra tabs. Check the body envelope including terminals, the lever throw and rear cable bends.
 3. Print one face flat, lettering up, plus two **SP12-Wing** parts. VP-04 needs just two ON-OFF-ON toggles and one D8-A, making it a good first test. Use 0.2 mm layers, a 0.4 mm nozzle, three walls and no supports for the reference PLA slice. Change color after the 3 mm base or dry-brush the raised letters. The optional **SP-D6** knob fits a trial 6 mm D shaft with a 4.5 mm flat dimension. Print socket up and verify the fit.
 4. Rotate one wing 180° in its plane. Face both flared seats toward the rails. Tap the four 2.5 mm pilot holes M3 × 0.5. Test four low-head M3 screws, starting with 6 mm length. Confirm engagement and clearance. The rail pattern uses stud centers about 136.3 mm across, at rows 2 and 11. Match the studs, receptacles and grip to your rail. This is a design fit only.
-5. With power disconnected, dry-fit controls and hardware. Use prewired controls, appropriate terminals, coded WAGO 231 pairs and strain relief. Identify D8-A and D8-B at both ends. D8-B uses a second independent controller. A6 carries passive pot connections. The current tray supports one D8 pair. Support extra connections on the rig and allow a service loop. Check continuity and isolation, test all positions, then verify the full console motion before regular use. Lighting pots control simulator settings. Keep lighting power off switch and axis lines.
+5. With power disconnected, dry-fit controls and hardware. Use prewired controls, appropriate terminals, coded WAGO 231 pairs and strain relief. Identify D8-A and D8-B at both ends. D8-B uses a second independent controller. A6 carries passive pot connections. SP12-Tray holds D8-A, D8-B and A6. Leave service loops. Check continuity and isolation, test all positions, then verify the full console motion before regular use. Lighting pots control simulator settings. Keep lighting power off switch and axis lines.
 
 ## Files
 
