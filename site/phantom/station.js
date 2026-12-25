@@ -1,3 +1,4 @@
+import {pilotPanel} from './p05.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {rearStation} from './wso.js'
@@ -207,15 +208,31 @@ function scope(c,w,h){
 }
 if(!wso){
 // Return the skin at each end, and close the pedestal sides.
-for(const [x,t,h,d,z] of [[-512,153,447,69,-42],[542,153,447,69,-42],[-276,-270,195,66,45],[285,-270,178,66,45]]){
+for(const [x,t,h,d,z] of [[-512,153,447,69,-42],[542,153,447,69,-42],[-310,-270,195,66,45],[322,-270,178,66,45]]){
  box(deck,x,t-h/2,z,7,h,d,gun,3)
 }
-for(const x of [-106,104])box(deck,x,-364,46,9,201,48,gun,3)
-for(const x of [-198,195])box(deck,x,-271,60,170,10,16,steel)
-box(deck,0,-260,60,196,10,16,steel)
+// Locate the one-piece carrier on a shallow bridge. The aircraft-specific shell stays full size.
+box(deck,0,-180,0,200,144,8,gun,2)
+for(const x of [-139,139]){
+ box(deck,x,-327,20,10,446,18,gun)
+ box(deck,x,-475,48,10,150,38,gun)
+}
+for(const y of [-242,-342])box(deck,0,y,20,268,14,18,steel)
+for(const y of [-404,-537])box(deck,0,y,60,270,10,14,steel)
+for(const [i,dx] of [[6,-34],[8,37]]){
+ const row=data.deck[i]
+ data.deck[i]=[row[0],row[1]+dx,...row.slice(2,6),row[6].map(([id,x,y])=>[id,x+dx,y])]
+}
+data.deck[4]=['P05 pilot panel',-122,-110,244,275,118,[]]
+data.deck[7]=['Pressure instruments',-99,-392,198,152,88,[['pedestal',-92,-399]]]
 }
 const packs=data.deck.map(([name,l,t,w,h,z,plates],i)=>{
  const p=new T.Group();deck.add(p);p.position.z=z
+ if(!wso&&i===4){
+  pilotPanel(p,{disc,bar})
+  $('cluster').add(new Option('05  P05 pilot panel',i))
+  return p
+ }
  const x=l+w/2,y=t-h/2
  box(p,x,y,-3,w,h,6,0x424b4f,3)
  box(p,x,y,-26,w-26,h-26,40,rubber,5)

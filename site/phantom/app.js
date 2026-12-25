@@ -119,7 +119,7 @@ function pull(){
  function frame(now){
   if(id!==token)return
   const u=Math.min(1,(now-t)/650)
-  if(lower)for(const p of packs.slice(6)){p.position.z=88+u*145;p.visible=u<1}
+  if(lower)for(const p of [packs[4],...packs.slice(6)]){p.position.z=(p===packs[4]?118:88)+u*145;p.visible=u<1}
   if(!wso&&i===1){head.position.y=u*21;head.position.z=u*165;head.visible=u<1}
   const v=Math.max(0,Math.min(1,(now-t-(first?660:0))/880))
   packs[i].position.z=data.deck[i][5]+165*v*v*(3-2*v)

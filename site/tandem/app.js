@@ -62,7 +62,7 @@ for(const [rig,model] of Object.entries(data.docks)){
  }
 }
 let rig=query.get('rig')==='sf'?'sf':'mts',view='both',lift=0,detached=0,goal=0,opening=0,busy=false
-const views=['bench','both','top','side','pilot','wso','join','detail']
+const views=['p05','bench','both','top','side','pilot','wso','join','detail']
 $('variant').value=query.get('variant')==='dmas'?'dmas':'dscg'
 function state(){
  swap($('variant').value==='dmas')
@@ -106,7 +106,7 @@ function cameraView(v){
  const {d,pitch,target,isM,iso}=state()
  const mid=((isM?1324:838)-d-251)/2,length=d+(isM?1575:1089)
  const table={
-  bench:[[0,0-d,438],[0,610-d,404],1160,820],
+  p05:[[45,60,245],[0,512,184],405,348],bench:[[0,0-d,438],[0,610-d,404],1160,820],
   both:[[3400,mid-2520,2060],[0,mid,-98],length+950,3040],
   side:[[4250,mid,330],[0,mid,105],length+380,1750],
   top:[[0,mid-1,4350],[0,mid,0],2240,length+620],
@@ -123,7 +123,7 @@ function cameraView(v){
  $('lift').disabled=['join','detail'].includes(view)
  $('cap').innerHTML='<small>PH–03 &nbsp; / &nbsp; '+(isM?'MTS':'SIMFAB')+' &nbsp; / &nbsp; '+$('variant').value.toUpperCase()+'</small><br>'+(iso?(isM?'Twin end plates':'Split tube saddles'):(detached?'Separated for review':pitch.toLocaleString('en-US')+' mm seat pitch'))
  $('note').textContent=({
-  bench:'Rear W1 inserts · L8 and R7 are optional exchanges. Switch DSCG / DMAS to compare panel 03 and the keyer.',
+  p05:'P05 · One-piece carrier and no-solder controls. Check stick clearance below the relocated pressure panel.',bench:'Rear W1 inserts · L8 and R7 are optional exchanges. Switch DSCG / DMAS to compare panel 03 and the keyer.',
   both:'Pilot forward · WSO aft. Drag to orbit and scroll to zoom. Choose Coupling to reveal the gold links.',
   side:'Model length '+length.toLocaleString('en-US')+' mm · both frames stand independently. Verify your own pedal and display clearances.',
   top:'Both side lanes remain outside the couplers. Check each entry sweep on the physical rigs.',
@@ -132,7 +132,7 @@ function cameraView(v){
   join:isM?'Two 434 mm links with 78 mm square end plates replace the facing trim caps. Upper hardware hidden.':'Two 596 mm links join the proposed 50 mm cross tubes. Check floor access before assembly.',
   detail:(isM?'MTS · 8 mm thick end plates with four 9 mm holes per tab.':'SimFab · Lower shoe and upper jaw around each cross tube.')+' Select Separate for an exploded view.'
  })[view]
- $('solo').href='https://robgrady.github.io/snappanel/front/phantom/?seat='+(view==='pilot'?'pilot':'wso')+'&rig='+rig+'&variant='+$('variant').value
+ $('solo').href='https://robgrady.github.io/snappanel/front/phantom/?seat='+(['pilot','p05'].includes(view)?'pilot':'wso')+'&rig='+rig+'&variant='+$('variant').value
  draw()
 }
 function animate(){
