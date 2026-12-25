@@ -4,6 +4,16 @@
 
 Use this simulator prototype for fit trials. Select register/DSCG/Index.csv for 61 modules or register/DMAS/Index.csv for 62. Both include 60 common modules. FP-10 and FP-11 share a station. Fit FP-12 with FP-11 only. Add the [P05 weapons assembly](https://robgrady.github.io/f4e-pilot-panel/) separately with its own wiring. FP-05 is a different item. Retire the older stores and interval faces for this layout.
 
+## [Review files and offline viewers](https://github.com/robgrady/snappanel/releases/tag/f4e-pilot-03)
+
+- [Review all 63 faces](https://github.com/robgrady/snappanel/releases/download/f4e-pilot-03/Face-Review.pdf) · 7 pages
+- [Try the FP-04 attitude director](https://github.com/robgrady/snappanel/releases/download/f4e-pilot-03/FP-04-First-Fit.zip) · First-fit ZIP
+- [Print full-size templates](https://github.com/robgrady/snappanel/releases/download/f4e-pilot-03/Pilot-03-Templates.pdf) · 63 pages
+- [Read the build guides](https://github.com/robgrady/snappanel/releases/download/f4e-pilot-03/Pilot-03-Guides.pdf) · 547 pages
+- [Download the four 3D models](https://github.com/robgrady/snappanel/releases/download/f4e-pilot-03/Tandem-03.zip) · GLB ZIP
+
+Open Components.html, Pilot.html or Tandem.html in a WebGL browser after downloading. External references and feedback links require an internet connection.
+
 ## First fit
 
 1. Start with FP-04. Print Face/Template.pdf at actual size. Measure its 100 mm line in both your printing workflow and the paper copy before using any outlines. Compare the 146 mm square and 134 mm aperture to your device. Use Placement.csv with the main flight group origin, X right, Y down and Z toward the seat. These coordinates are estimates. Use paper outlines to verify sight line, monitor, hand and knee clearance with P05 installed.
