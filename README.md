@@ -36,6 +36,8 @@ The RW-01 bezel and back clamp through the existing PH-X4 aperture or a dedicate
 
 ## OpenPhantom Cockpit Project
 
+[Explore the original hardware in 3D](https://robgrady.github.io/snappanel/front/openphantom/) · [Credits, revision and review findings](site/phantom/open/) · [Printable review](https://github.com/robgrady/snappanel/releases/tag/openphantom-review-1)
+
 The dedicated team behind the [OpenPhantom Cockpit Project](https://github.com/Biggus22/OpenPhantom) is working to build fully functional F-4 Phantom simulator cockpits for DCS World. Their goal is to make a complete cockpit practical to build at home.
 
 Thanks to [Biggus (Biggus22)](https://github.com/Biggus22) for the pilot panels and X27 stepper board files, and to [Des (Des-mundo)](https://github.com/Des-mundo) for the altimeter and vertical-speed indicator models we used to check the space behind the front panel. [See the team’s designs and our measurements](prototypes/R3.7/Front-Panel/RWR/CREDITS.md)

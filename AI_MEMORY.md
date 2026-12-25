@@ -27,7 +27,7 @@ Rob and Brian are designing an open standard that lets a simulator builder move 
 - Build guides — Start with the 44-step VP-04 autopilot or the 83-step HG-02 TACAN. Both cover unpowered bench assembly and service. Use Print for the paper guide, individual steps and separate STL and 3MF packs. Link test reports to steps.
 - Front panel — RW-01 uses the 67 mm PH-X4 opening or the C03-F3 plate. It takes a paper target. Four new parts passed 16 slicer checks. The OpenPhantom gauges clash at the original PH-X2 centers. Bench and DCS tests remain open.
 - Raised instruments — PH-X2B is an optional replacement for PH-X2. Des’s altimeter and VVI sit above the unchanged beam. The new face adds 12 mm at the top. The clamps and physical fit still need bench validation.
-- Phantom credits — Lead with the dedicated OpenPhantom team working toward fully functional F-4 Phantom simulator cockpits for home builders. Credit Biggus for pilot panels and X27 board files and Des for gauge models and the suggestion to use soldered boards in SnapPanel.
+- Phantom credits — Lead with the dedicated OpenPhantom team working toward fully functional F-4 Phantom simulator cockpits for home builders. Credit Biggus for pilot panels and X27 board files and Des for gauge models and the suggestion to use soldered boards in SnapPanel. Review source revision 1e88154 separately for the two gauges, three pilot panels and four PCB packages. The WSO mappings, missing VVI font and loose gear positions need verification.
 
 ## Start a new session
 
@@ -87,6 +87,8 @@ Keep R3.7 as the comparison. E1 moves both rows, the full beam and the armrest u
 E2 is the default [floor comparison](https://robgrady.github.io/snappanel/entry/?view=frame&p=1). Select E1 for the blocked control. Both versions retain the two-stage motion. E2 repositions the MTS long members, changes the lower HOTAS interface and uses a new SimFab tube base with risers. The projected 360 mm lane and the shoe sweep stop at the seat edge. The center structure is still present. The SimFab floor changes with the proposed cradle. Do not infer step height or personal access from a comparison between rigs. Check [assumptions and results](site/entry/README.md) before any hardware work.
 
 ## Front panel and RWR
+
+[OpenPhantom review](https://robgrady.github.io/snappanel/front/openphantom/) uses attributed derivatives. Retain the [source inventory and MIT license](site/phantom/open/) with releases. Do not substitute the source hardware or firmware for SnapPanel fit kits without an adapter check.
 
 [Review F-4E assemblies](https://robgrady.github.io/snappanel/front/review/) and [93 indications](https://robgrady.github.io/snappanel/front/instruments/). Follow the [review criteria](site/phantom/Review.md). Preserve the original build archives as earlier fit studies. Check feedback by assembly and revision before changing hardware.
 

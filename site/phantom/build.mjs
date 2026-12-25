@@ -21,12 +21,26 @@ export function phantom(){
   book(data)
   const modules=[...data.fp,...JSON.parse(read(base+'Pilot/Replica/data.json')).filter(p=>p.air==='PH'&&p.rows),...data.rearKit.panels]
   if(new Set(modules.map(p=>p.key)).size!==135)throw Error('Review inventory')
+  const op=JSON.parse(read('phantom/open/catalog.json'))
+  for(const p of modules)p.upstream=op.filter(q=>q.related.some(t=>t===p.key||t.startsWith(p.key+'-C'))).map(({key,name})=>({key,name}))
+  const documents=JSON.parse(read('phantom/open/files.json')).filter(x=>/\.pdf$/i.test(x.path))
+  for(const p of modules){
+    const chosen=p.dial==='FLOW'?'6599C':p.dial==='RPM'||p.key==='WS-03B'?'25623B':p.key.startsWith('PH-')?'25212C':p.dial?'33585B':null
+    p.documents=documents.filter(d=>chosen&&d.path.includes(chosen)).map(d=>({label:'OpenPhantom · '+d.path.split('/').pop(),url:d.url}))
+  }
+  if(op.map(q=>q.rows?.length||q.board.length).join(',')!=='24,11,177,212,877,2,2,2,2')throw Error('Incomplete OpenPhantom review')
   const review=buildSync({entryPoints:['phantom/review.js'],bundle:true,minify:true,write:false,target:'es2020'}).outputFiles[0].text
   mkdirSync('dist/front/review',{recursive:true})
   writeFileSync('dist/front/review/index.html',read('phantom/review.html')
     .replace('@@DATA@@',()=>JSON.stringify(modules).replaceAll('<','\\u003c'))
     .replace('@@JS@@',()=>review.replaceAll('</script','<\\/script'))
-    .replace('@@LICENSE@@',()=>read(base+'Source/Three-license.txt')))
+    .replace('@@LICENSE@@',()=>read(base+'Source/Three-license.txt')+'\n'+read(base+'Front-Panel/PH-X2/fflate-LICENSE.txt')))
+  mkdirSync('dist/front/openphantom',{recursive:true})
+  writeFileSync('dist/front/openphantom/index.html',read('phantom/review.html')
+    .replace('@@DATA@@',()=>JSON.stringify(op).replaceAll('<','\\u003c'))
+    .replace('@@JS@@',()=>review.replaceAll('</script','<\\/script'))
+    .replace('@@LICENSE@@',()=>read(base+'Source/Three-license.txt')+'\n'+read('phantom/open/LICENSE')+'\n'+read(base+'Front-Panel/PH-X2/fflate-LICENSE.txt')))
+  copyFileSync('phantom/open/files.json','dist/front/openphantom/files.json')
   data.wso=JSON.parse(read(base+'Front-Panel/PH-WSO/rear.json'))
   for(const [i,[name,x,y,w,h]] of data.wso.entries()){
     for(const [,l,t,a,b] of data.wso.slice(0,i)){

@@ -1,0 +1,342 @@
+[
+  {
+    "path": "Documentation/Gauges/MIL-I-25623B RPM gauge.pdf",
+    "sha256": "ea7cdbc5b13cb1c2653390116dce6fb6867c929c8385158409138ade183fc035",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Documentation/Gauges/MIL-I-25623B%20RPM%20gauge.pdf"
+  },
+  {
+    "path": "Documentation/Gauges/MIL-I-6599C F-4 Fuel Flow gauge.pdf",
+    "sha256": "751c0d4af2264b04c4d60e719823ef2495664d64fd4e206f749708f7816361b6",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Documentation/Gauges/MIL-I-6599C%20F-4%20Fuel%20Flow%20gauge.pdf"
+  },
+  {
+    "path": "Documentation/Gauges/MS33556B.pdf",
+    "sha256": "1469a2d6427a59a4a51fe58fce8aed930fba79c2d33c9875b2db38f0f32d8d6d",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Documentation/Gauges/MS33556B.pdf"
+  },
+  {
+    "path": "Documentation/Gauges/MS33585B gauge pointer needles.PDF",
+    "sha256": "0d760d36e1bf92a5a965fbf45ab0c90c3d3d939b0d5d3635bca99d8371c526ae",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Documentation/Gauges/MS33585B%20gauge%20pointer%20needles.PDF"
+  },
+  {
+    "path": "Documentation/Gauges/MS33638C.PDF",
+    "sha256": "ff5fd7e1a1434ac28d1ce18eb7ddfc2810e24b4c96281417feb6168720e0d459",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Documentation/Gauges/MS33638C.PDF"
+  },
+  {
+    "path": "Documentation/Gauges/MS33639D.PDF",
+    "sha256": "9785f314ae2300e7a9604594ee9a35b439bea84aeeed9256505a0be180317928",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Documentation/Gauges/MS33639D.PDF"
+  },
+  {
+    "path": "Documentation/Gauges/readme.md",
+    "sha256": "d8c0b507108cc5ab55b715a7c406a8144178aa9973737181af7f2c54dbfdfa41",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Documentation/Gauges/readme.md"
+  },
+  {
+    "path": "Documentation/Panels/MS25212C panel dimensions.PDF",
+    "sha256": "62b04afc8173e81a6509bad0fd64437565e254637ce799c746822b5aa872f2b2",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Documentation/Panels/MS25212C%20panel%20dimensions.PDF"
+  },
+  {
+    "path": "Documentation/Panels/readme.md",
+    "sha256": "2fedb19531a7d506665569179069e24d6213db9df9539a1ae591f0519876c087",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Documentation/Panels/readme.md"
+  },
+  {
+    "path": "LICENSE",
+    "sha256": "d1c2f83ed31f884fe48a6861af79571da3871c7d5faa7f1eac09296c7e33d3da",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/LICENSE"
+  },
+  {
+    "path": "Pilot/AFCS/AFCS_corrected_dimensions v4.step",
+    "sha256": "f68f120b2a1154f56603e54b9734815a1f7031f0fc215803efd174e7cc4b1d2c",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Pilot/AFCS/AFCS_corrected_dimensions%20v4.step"
+  },
+  {
+    "path": "Pilot/AFCS/readme.md",
+    "sha256": "e72fae6ae0dd3c45451049030e9351f7e4875d29e187d4893e341b0186202f96",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Pilot/AFCS/readme.md"
+  },
+  {
+    "path": "Pilot/Transponder/Gerber_RP2350-Zero_Transponder_panel_2026-08-10.zip",
+    "sha256": "aa4f5b5a1a424e6026e7c541e93f24bfc10a905725464bb9d7dcaa48c715a0da",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Pilot/Transponder/Gerber_RP2350-Zero_Transponder_panel_2026-08-10.zip"
+  },
+  {
+    "path": "Pilot/Transponder/Gerber_Thumbwheel_board_2026-12-07.zip",
+    "sha256": "74ae2c367808e07c3af9d46f5fd187c8448aec6d7a52c97ae55773dadc27cc40",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Pilot/Transponder/Gerber_Thumbwheel_board_2026-12-07.zip"
+  },
+  {
+    "path": "Pilot/Transponder/IFF Transponder panel.step",
+    "sha256": "88ab6ef4fc957e86d07fe9b50eafab612a9ab8baaaa2a63020b061b1bdef21bf",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Pilot/Transponder/IFF%20Transponder%20panel.step"
+  },
+  {
+    "path": "Pilot/VOR-ILS/Gerber- OpenPhantom-VORILS.zip",
+    "sha256": "6a7dade4e21702f20143620617bdbf5937564e211b1cd9314c1e3a26ac2022ec",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Pilot/VOR-ILS/Gerber-%20OpenPhantom-VORILS.zip"
+  },
+  {
+    "path": "Pilot/VOR-ILS/OpenPhantom VOR-ILS.step",
+    "sha256": "49c178baff6cec57fdf1d165944f7faf24691db24890044429e912c2978946ea",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Pilot/VOR-ILS/OpenPhantom%20VOR-ILS.step"
+  },
+  {
+    "path": "Pilot/VOR-ILS/readme.md",
+    "sha256": "a0a17bef93fd21ee130e1b2486909d1adf49307799b71fca57bacb60b42c5202",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Pilot/VOR-ILS/readme.md"
+  },
+  {
+    "path": "Pilot/readme.md",
+    "sha256": "3610406f324a6f99473e99e7a4cafcbb79198b7a8a4dd3b590c9cd1be1688499",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Pilot/readme.md"
+  },
+  {
+    "path": "README.md",
+    "sha256": "94c27930cbc2c2f40d5c62137fa8dbc75b0d24665d99ec9cb15cfea6c4c6c31e",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/README.md"
+  },
+  {
+    "path": "Shared/Altitude Indicator/AI_BASE.stl",
+    "sha256": "f22288967fde3c7881eb7599e39a2754cdcb6fd4c33f97b98104a3c6d652be88",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/AI_BASE.stl"
+  },
+  {
+    "path": "Shared/Altitude Indicator/AI_Counter_join.stl",
+    "sha256": "1191fff1f38ce12ade344d38b8faaab67dc311651b78413e9b55ba22043f3eb6",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/AI_Counter_join.stl"
+  },
+  {
+    "path": "Shared/Altitude Indicator/AI_ENCODER_DECK.stl",
+    "sha256": "0733d68ce53ab33a8a7fed57e7e5d8bf3d8b3a70b1622c39acf133a28bb775fd",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/AI_ENCODER_DECK.stl"
+  },
+  {
+    "path": "Shared/Altitude Indicator/AI_FACE.stl",
+    "sha256": "8482973b87bec5904bd05b5366db678f6850fc62cf559ebad2db897383ba946f",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/AI_FACE.stl"
+  },
+  {
+    "path": "Shared/Altitude Indicator/AI_FACE_TEXT.stl",
+    "sha256": "48bcd758eb6dc8f4739e30327413402dd46517e99a6191dc6ee98ecd49b5dd8f",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/AI_FACE_TEXT.stl"
+  },
+  {
+    "path": "Shared/Altitude Indicator/AI_Joint.stl",
+    "sha256": "8545533ab14c98a0a9ed244f300ba61ca7099152334d496e51742a85f61f1f59",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/AI_Joint.stl"
+  },
+  {
+    "path": "Shared/Altitude Indicator/AI_LEVER.stl",
+    "sha256": "2f8160ec51fde482b9b8850ed5c25821a9831efa2404114028a30b81b8b390ef",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/AI_LEVER.stl"
+  },
+  {
+    "path": "Shared/Altitude Indicator/AI_LOGIC_DECK.stl",
+    "sha256": "1975fb1f68c0a43e7b3d623763eb0cbf036f76a4d7648a07f00ac0d1e2baad6f",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/AI_LOGIC_DECK.stl"
+  },
+  {
+    "path": "Shared/Altitude Indicator/AI_MMHG_KNOB.stl",
+    "sha256": "13e2088c85922ac68a97ee3b6cdfa989bc28cc92535c9f7079d74c624d0b62ed",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/AI_MMHG_KNOB.stl"
+  },
+  {
+    "path": "Shared/Altitude Indicator/AI_MOTOR_DECK.stl",
+    "sha256": "fc860a1062e74c5a46e40589d865ef11364765f5d4a9667777d43b944c1644c7",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/AI_MOTOR_DECK.stl"
+  },
+  {
+    "path": "Shared/Altitude Indicator/AI_MOTOR_DECK_HOLDER.stl",
+    "sha256": "922fd616b82bdb9468bc740140ce703f1c9e2e4de146b9fad52ddbe40fae904a",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/AI_MOTOR_DECK_HOLDER.stl"
+  },
+  {
+    "path": "Shared/Altitude Indicator/AI_OLED_COVERS.stl",
+    "sha256": "981c6ccc538bb5ecdd30229c02780337a3061b51761ac5af8300ac37d109325d",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/AI_OLED_COVERS.stl"
+  },
+  {
+    "path": "Shared/Altitude Indicator/AI_OPTICS_DECK.stl",
+    "sha256": "fdc0a05683a95b12ee454955a228528a0d9a901c726c701ed6a5ea7e9f2972a9",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/AI_OPTICS_DECK.stl"
+  },
+  {
+    "path": "Shared/Altitude Indicator/AI_POINTER_FWD.stl",
+    "sha256": "fcad1245369e660f8612eacd198f673057e5756559cc3f64dbae0cf59504f315",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/AI_POINTER_FWD.stl"
+  },
+  {
+    "path": "Shared/Altitude Indicator/AI_POINTER_MAIN.stl",
+    "sha256": "8661aab440994367cdec6723e00bf148e413d9e5a10eadc8892a91b1274155ab",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/AI_POINTER_MAIN.stl"
+  },
+  {
+    "path": "Shared/Altitude Indicator/AI_SHELL.stl",
+    "sha256": "e89534c09689907317065592d420890632435a455e36b7b6da0e06235619866f",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/AI_SHELL.stl"
+  },
+  {
+    "path": "Shared/Altitude Indicator/AI_STBY_FLAG_COVER.stl",
+    "sha256": "cb0d8c6a408bbae957e9aac5652042f9e7f8a71c0282fe0fc03d944c59c9dc45",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/AI_STBY_FLAG_COVER.stl"
+  },
+  {
+    "path": "Shared/Altitude Indicator/AI_STBY_FLAG_MAIN.stl",
+    "sha256": "4ebabf0b27422d3e93f1168c84f6c4ddcdde872be3097d428dd5e1f653ae9c81",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/AI_STBY_FLAG_MAIN.stl"
+  },
+  {
+    "path": "Shared/Altitude Indicator/AI_STBY_FLAG_MAIN_TEXT.stl",
+    "sha256": "8af47c3681d6df822b05cb66445ffcdd5ca419ce664ddbb58428df1aeec06df2",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/AI_STBY_FLAG_MAIN_TEXT.stl"
+  },
+  {
+    "path": "Shared/Altitude Indicator/AI_STBY_KNOB.stl",
+    "sha256": "97d5437170000ac81e6d1234ce2b4dec5921da39eafba7a67093f99d41939bd8",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/AI_STBY_KNOB.stl"
+  },
+  {
+    "path": "Shared/Altitude Indicator/AI_Text.stl",
+    "sha256": "f0f66500281112d6b82fdfa1ac5dbcf2b1940eed0d539620d3051d2fd0d940bb",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/AI_Text.stl"
+  },
+  {
+    "path": "Shared/Altitude Indicator/AI_Top_chassis.stl",
+    "sha256": "9c6dbc4616dc389e6f38221b71bbc3f735f3d90469069d33bdc4e9007310bf7f",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/AI_Top_chassis.stl"
+  },
+  {
+    "path": "Shared/Altitude Indicator/ALTI.ino",
+    "sha256": "8335da8f3238c1ed39c6f5a8c80a3dab9666942373154bf38ff454540340aa05",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/ALTI.ino"
+  },
+  {
+    "path": "Shared/Altitude Indicator/BOM.txt",
+    "sha256": "aeab830927a02d89f2c3e3f09025c14f6014b7347fc2e13f524a371a030bee76",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/BOM.txt"
+  },
+  {
+    "path": "Shared/Altitude Indicator/Gear_ratio.png",
+    "sha256": "79ffbb3d6f0cc35c210e5b8745ddf5b743c97c879f388c660ae4c2a6aa0070a2",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/Gear_ratio.png"
+  },
+  {
+    "path": "Shared/Altitude Indicator/MS3355810pt7b.h",
+    "sha256": "17cd27444047b0d610a95982322068d7b1266b43225a81e299d24cc1493d1167",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/MS3355810pt7b.h"
+  },
+  {
+    "path": "Shared/Altitude Indicator/MS3355816pt7b.h",
+    "sha256": "d9a063ad764224d967b0c8154c925a6226bdbd67e01b8f900f00438f74f5d273",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/MS3355816pt7b.h"
+  },
+  {
+    "path": "Shared/Altitude Indicator/Spur Gear (12 teeth).stl",
+    "sha256": "143c6e94af360bc676807275f946dd48f66139eab9cc43032a337e102843d8a5",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/Spur%20Gear%20%2812%20teeth%29.stl"
+  },
+  {
+    "path": "Shared/Altitude Indicator/Spur Gear (24 teeth).stl",
+    "sha256": "5364a8980aae6eb3aced18392392cefa5f28e7d794f2e3b65410a11cf6944d69",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/Spur%20Gear%20%2824%20teeth%29.stl"
+  },
+  {
+    "path": "Shared/Altitude Indicator/schematic.png",
+    "sha256": "e8e693279ecc1ff91ca512008c63c5e45e7cad58c34b127bfcca8eb40d969085",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator/schematic.png"
+  },
+  {
+    "path": "Shared/PCB Gerbers/Microcontroller-agnostic/X27 stepper board/Gerber_X27.168_PCB_1_2026-03-26.zip",
+    "sha256": "f00d3b2959ff2d63c68048b0a92f405ff9dd9a2c588c81672ace82f9ff54d6a6",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/PCB%20Gerbers/Microcontroller-agnostic/X27%20stepper%20board/Gerber_X27.168_PCB_1_2026-03-26.zip"
+  },
+  {
+    "path": "Shared/PCB Gerbers/Microcontroller-agnostic/X27 stepper board/bom.md",
+    "sha256": "7b928b1026af9863b3cfa7ed775882f34cb5e803c4a743b09fd42235ae6b309b",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/PCB%20Gerbers/Microcontroller-agnostic/X27%20stepper%20board/bom.md"
+  },
+  {
+    "path": "Shared/Vertical Velocity Indicator/72_vvi.ino",
+    "sha256": "cd9d171d1a29054a1ffddf2efb523b6981f24807d449c259cde0337c3a06da82",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Vertical%20Velocity%20Indicator/72_vvi.ino"
+  },
+  {
+    "path": "Shared/Vertical Velocity Indicator/Bottom_deck.stl",
+    "sha256": "9b832862320ed3aae25dc6a9036d0a9dfda86c0e7febac9c42dff74f038f934d",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Vertical%20Velocity%20Indicator/Bottom_deck.stl"
+  },
+  {
+    "path": "Shared/Vertical Velocity Indicator/Chassis.stl",
+    "sha256": "f4f61a7d1869c40d22f45e92ff52e50b326deb71f42aad4fabe8bd8399649e37",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Vertical%20Velocity%20Indicator/Chassis.stl"
+  },
+  {
+    "path": "Shared/Vertical Velocity Indicator/Counter_join.stl",
+    "sha256": "5330ceed176b98a777002c6eae43994ddefb1ed2e24400c444deb75f91fb9051",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Vertical%20Velocity%20Indicator/Counter_join.stl"
+  },
+  {
+    "path": "Shared/Vertical Velocity Indicator/End_cap.stl",
+    "sha256": "d1bc85abb37db82d3a39a0c8411a6cea81db2456ebb8984e412cb3320c3cb416",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Vertical%20Velocity%20Indicator/End_cap.stl"
+  },
+  {
+    "path": "Shared/Vertical Velocity Indicator/Face.stl",
+    "sha256": "ddfa89cfe384ae5e356b7abd62c8d7eb4299b98e1d2704a2492f5bba42be57bb",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Vertical%20Velocity%20Indicator/Face.stl"
+  },
+  {
+    "path": "Shared/Vertical Velocity Indicator/Face_text.stl",
+    "sha256": "d7d1d76720200846a53346a888e5a91a18e26023420ec5ef54c342d61023de7a",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Vertical%20Velocity%20Indicator/Face_text.stl"
+  },
+  {
+    "path": "Shared/Vertical Velocity Indicator/Joint.stl",
+    "sha256": "7747d847e32125ee6a4056faa3e06519b219d156efbd289125f2660e70cee714",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Vertical%20Velocity%20Indicator/Joint.stl"
+  },
+  {
+    "path": "Shared/Vertical Velocity Indicator/Mid_deck.stl",
+    "sha256": "e66edb9a56b22e3c77144b7a305ed5960f7a58b6fe428733684490e0ec41b747",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Vertical%20Velocity%20Indicator/Mid_deck.stl"
+  },
+  {
+    "path": "Shared/Vertical Velocity Indicator/VVI_Pointer.stl",
+    "sha256": "6efff11b0148bafdc0b40da12d11fbaae7aef0cde41a5b4bf7af103d33747c21",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Vertical%20Velocity%20Indicator/VVI_Pointer.stl"
+  },
+  {
+    "path": "Shared/Vertical Velocity Indicator/VVI_Pointer_W.stl",
+    "sha256": "a26bb9caae7f2eae23e9897b58759aa00dd215638c15da1652cae119697e585d",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Vertical%20Velocity%20Indicator/VVI_Pointer_W.stl"
+  },
+  {
+    "path": "Shared/Vertical Velocity Indicator/VVI_Top_chassis.stl",
+    "sha256": "fc86b157bfebc5f48643e1652a5f149704ceaa3c192873df4dfb7b7c6a6b33ef",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Vertical%20Velocity%20Indicator/VVI_Top_chassis.stl"
+  },
+  {
+    "path": "Shared/Vertical Velocity Indicator/VVI_schematic.png",
+    "sha256": "45b6e31cc4e4f907ebaab045b99fe37f92514ea9a105a42d0713d7a818ab2d70",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Vertical%20Velocity%20Indicator/VVI_schematic.png"
+  },
+  {
+    "path": "Shared/Vertical Velocity Indicator/vvi.md",
+    "sha256": "9de64dccbca67acbe0955a42deff820f130f6abfc0932cfb1b4cae0ff14fff1b",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Vertical%20Velocity%20Indicator/vvi.md"
+  },
+  {
+    "path": "Shared/readme.md",
+    "sha256": "b9718ef6d98bbcb6f2e0e627fc1c164552dc9a2aaadb6405d8ae9ec6d4424bf2",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/readme.md"
+  },
+  {
+    "path": "WSO/readme.md",
+    "sha256": "1636cb0ccc2be9c007de17f6337caa30e8476c089c711b448d6c613401309462",
+    "url": "https://github.com/Biggus22/OpenPhantom/blob/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/WSO/readme.md"
+  }
+]

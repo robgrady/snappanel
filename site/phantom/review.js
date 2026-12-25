@@ -1,3 +1,4 @@
+import {openPart} from './open/model.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {installedADI} from './adi/model.js'
@@ -6,6 +7,17 @@ import {rearPart} from './wso-parts.js'
 import {panelModel} from '../replica/view.js'
 const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent)
 const home='https://robgrady.github.io/snappanel/',issues='https://github.com/robgrady/snappanel/issues'
+const upstream=data[0].key.startsWith('OP-'),folder=upstream?'front/openphantom/':'front/review/'
+if(upstream){
+ document.title='OpenPhantom • SnapPanel review'
+ document.querySelector('header span').textContent='OPENPHANTOM / F-4E'
+ $('op').href=home+'front/review/';$('op').textContent='SnapPanel assemblies'
+ $('seat').replaceChildren(...['All sources','Shared gauge','Pilot panel','PCB'].map((v,i)=>new Option(v,i?v:'')))
+ $('origin').hidden=false
+}
+function related(el,label,link){
+ const a=document.createElement('a');a.href=link;a.textContent=label;el.append(a)
+}
 const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.1,8000)
 const renderer=new T.WebGLRenderer({canvas:$('scene'),alpha:true,antialias:true,preserveDrawingBuffer:true})
 renderer.setPixelRatio(Math.min(devicePixelRatio,2))
@@ -40,7 +52,7 @@ function form(){
  const id=p.key+(chosen?'-'+chosen.id:'')
  const hash=id+'~'+mode+'~'+$('spread').value+'~'+Number(solo)
  history.replaceState(null,'','#'+hash)
- const link=home+'front/review/#'+hash
+ const link=home+folder+'#'+hash
  if(noteKey!==id){
   noteKey=id;$('note').value='';$('kind').selectedIndex=0;$('status').textContent=''
   try{const draft=JSON.parse(localStorage.getItem('F4-review-'+id));if(draft){$('note').value=draft.note;$('kind').value=draft.kind}}catch{}
@@ -59,6 +71,9 @@ function select(id,alone=false){
  $('solo').disabled=!chosen;$('solo').setAttribute('aria-pressed',solo);$('solo').textContent=solo?'Show context':'Isolate'
  m.spread(+$('spread').value/100)
  for(const o of parts)o.visible=!solo||chosen.list.includes(o)
+ if(upstream&&chosen&&p.variant==='Shared gauge'&&chosen.id.startsWith('P'))$('ref').href=p.source.replace('/tree/','/blob/')+'/'+encodeURIComponent(chosen.name+'.stl')
+ else $('ref').href=p.source
+ if(upstream)$('ref').textContent=chosen&&p.variant==='Shared gauge'&&chosen.id.startsWith('P')?'Original STL ↗':'Upstream folder ↗'
  $('detail').textContent=chosen?chosen.name+' · '+chosen.list.length+' visible model elements. '+(chosen.info||''):'Choose a control, layer or individual piece. Separation shows the model structure and does not establish an assembly sequence.'
  fit();form()
 }
@@ -91,26 +106,49 @@ function show(key,part='',view='front',spread=0,alone=false){
  document.body.removeAttribute('data-ready')
  if(m){
   scene.remove(m.root)
-  m.root.traverse(o=>{o.geometry?.dispose();for(const mat of [o.material].flat())if(mat?.map){mat.map.dispose();mat.dispose()}})
+  m.root.traverse(o=>{o.geometry?.dispose();for(const mat of [o.material].flat())if(mat?.map||upstream){mat?.map?.dispose();mat?.dispose()}})
  }
- p=data.find(v=>v.key===key)||data.find(v=>v.key==='FP-04')
+ p=data.find(v=>v.key===key)||data.find(v=>v.key==='FP-04')||data[0]
  $('pick').value=p.key
  const adi=p.key==='FP-04',side=p.key.startsWith('PH-'),rear=p.key.startsWith('WS-'),ready=[]
- m=adi?installedADI():side?panelModel(p,ready,true):rear?rearPart(p,ready,true):component(p,ready,true)
+ m=upstream?openPart(p,ready):adi?installedADI():side?panelModel(p,ready,true):rear?rearPart(p,ready,true):component(p,ready,true)
  scene.add(m.root)
  $('tag').textContent=(rear?'WSO':side?'Pilot console':'Pilot front')+' / '+p.key+' / '+(p.variant||'Check variant')+' / R1'
  $('name').textContent=p.name
  $('state').textContent=(adi?'Photo and CAD study':'Visual fit study')+' · Bench and DCS pending'
- $('summary').textContent=(adi?'127 mm proposed face on a 146 mm carrier':(+p.w.toFixed(1))+' × '+(+p.h.toFixed(1))+' mm trial face')+'. '+(p.note||'')+' '+(adi?'Open the comparison for both build routes.':'Linked kits are earlier fit studies. Verify the artwork, shaft, clearances and wiring before building.')
+ if(!upstream)$('summary').textContent=(adi?'127 mm proposed face on a 146 mm carrier':(+p.w.toFixed(1))+' × '+(+p.h.toFixed(1))+' mm trial face')+'. '+(p.note||'')+' '+(adi?'Open the comparison for both build routes.':'Linked kits are earlier fit studies. Verify the artwork, shaft, clearances and wiring before building.')
  $('guide').href=home+(adi?'front/adi/':side?'workshop/#'+key:rear?'front/wso/#'+key:'front/components/#'+key)
  $('guide').textContent=adi?'Compare real ADI ↗':'Fit kit and guide ↗'
  $('ref').href=p.source
+ $('related').replaceChildren()
+ if(upstream){
+  $('byline').hidden=false
+  const creator=p.variant==='Shared gauge'?'Des (Des-mundo)':'Biggus (Biggus22)'
+  $('byline').textContent='OpenPhantom · '+creator+' · '+p.key
+  $('tag').textContent='OpenPhantom / '+p.key+' / '+p.variant+' / 1e88154'
+  $('state').textContent='Source review · Integration untested'
+  $('summary').textContent=p.note+(p.board?' Top and bottom are Gerber previews. Separation is illustrative. Use original fabrication data.':' Review colors and exploded spacing are illustrative. Confirm installation before fabrication.')
+  $('guide').href=home+'front/review/#'+p.related[0]
+  $('guide').textContent='Compare '+p.related[0]
+  $('ref').textContent='Upstream folder ↗'
+  for(const k of p.related.slice(1))related($('related'),'Compare '+k,home+'front/review/#'+k)
+  for(const k of p.other)related($('related'),data.find(d=>d.key==='OP-'+k).name,'#OP-'+k)
+  if(['OP-ALT','OP-VVI'].includes(key))related($('related'),'X2B carrier fit ↗',home+'front/gauges/')
+  $('files').replaceChildren()
+  related($('files'),'View credits and review notes','https://github.com/robgrady/snappanel/tree/main/site/phantom/open')
+  related($('files'),'All source files',home+'front/openphantom/files.json')
+  for(const [name,url] of Object.entries(p.links))related($('files'),name,url)
+  $('origin').open=true
+ }else{
+  for(const t of p.documents||[])related($('related'),t.label,t.url)
+  for(const t of p.upstream||[])related($('related'),'OpenPhantom · '+t.name,home+'front/openphantom/#'+t.key)
+ }
  index();mode=['front','back','angle'].includes(view)?view:'front';$('spread').value=+spread||0
  select(part,alone)
  Promise.all(ready).then(()=>{if(token===frame){render();document.body.dataset.ready=p.key}})
 }
 function menu(change){
- const entries=data.filter(q=>q.key.startsWith($('seat').value)&&(q.key+' '+q.name+' '+q.controls.map(c=>c.n).join(' ')).toLowerCase().includes($('query').value.toLowerCase().trim()))
+ const entries=data.filter(q=>(upstream?q.variant.startsWith($('seat').value):q.key.startsWith($('seat').value))&&(q.key+' '+q.name+' '+q.controls.map(c=>c.n).join(' ')).toLowerCase().includes($('query').value.toLowerCase().trim()))
  $('pick').replaceChildren(...entries.map(q=>new Option(q.key+' · '+q.name,q.key)))
  if(!entries.length){$('pick').add(new Option('No matches',''));return}
  if(change)show(entries[0].key)
@@ -128,7 +166,7 @@ $('explode').onclick=()=>{mode='angle';$('spread').value=100;select('')}
 $('reset').onclick=()=>{mode='front';$('spread').value=0;select('')}
 for(const v of ['front','angle','back'])$(v).onclick=()=>{mode=v;fit();form()}
 $('expand').onclick=()=>{$('expand').textContent=document.body.classList.toggle('wide')?'Restore':'Expand ↗'}
-$('copy').onclick=async()=>{const link=home+'front/review/'+location.hash;try{await navigator.clipboard.writeText(link);$('link').textContent='View link copied'}catch{$('link').textContent=link}}
+$('copy').onclick=async()=>{const link=home+folder+location.hash;try{await navigator.clipboard.writeText(link);$('link').textContent='View link copied'}catch{$('link').textContent=link}}
 $('kind').onchange=$('note').oninput=()=>{
  form()
  try{localStorage.setItem('F4-review-'+noteKey,JSON.stringify({kind:$('kind').value,note:$('note').value}));$('status').textContent='Draft saved locally'}catch{$('status').textContent='Use Save note to keep a copy'}
