@@ -152,6 +152,9 @@ function buildGeometry(){
 }
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 buildGeometry()
+import {selector,course} from './dmas.js'
+const standardNav=new T.Group(),modifiedNav=new T.Group(),coursePlate=new T.Group()
+let dmas=new URLSearchParams(location.search).get('variant')==='dmas'
 const deck=new T.Group()
 deck.rotation.x=Math.PI/2
 deck.position.set(0,630,432)
@@ -240,7 +243,11 @@ const packs=data.deck.map(([name,l,t,w,h,z,plates],i)=>{
  box(p,x,y,-26,w-26,h-26,40,rubber,5)
  box(p,x,y,-47,55,18,9,0x637573,2)
  for(let j=-3;j<=3;j++)box(p,x+j*7,y,-52,5,10,3,0xd57829)
- for(const args of plates)plate(p,...args)
+ for(const args of plates){
+  if(args[0]==='nav'){p.add(standardNav,modifiedNav);plate(standardNav,...args)}
+  else plate(p,...args)
+ }
+ if(i===3)p.add(coursePlate)
  if(i===0||i===2||i===3||i===5){
   for(let j=1;j<=5;j++)bolt(p,l+5,t-h*j/6,1)
   for(let j=1;j<=5;j++)bolt(p,l+w-5,t-h*j/6,1)
@@ -251,6 +258,33 @@ const packs=data.deck.map(([name,l,t,w,h,z,plates],i)=>{
  $('cluster').add(new Option(String(i+1).padStart(2,'0')+'  '+name,i))
  return p
 })
+// Use the same navigation envelope on both fits. Retain pilot display hardware.
+box(modifiedNav,-198,-307.5,3,148,69,6,gun,2)
+flat(modifiedNav,-198,-307.5,6.2,148,69,texture(1184,552,selector))
+for(const x of [-267,-129])for(const y of [-278,-337])bolt(modifiedNav,x,y,8)
+function dial(p,x,y,a){
+ disc(p,x,y,9,13,5,black);disc(p,x,y,15,10,10,gun)
+ const k=new T.Group();p.add(k);k.position.set(x,y,21);k.rotation.z=a
+ box(k,0,0,0,6,25,6,rubber,2);box(k,0,8,3,1.6,8,.5,0xf1eddc)
+}
+dial(modifiedNav,-239,-309,-.26);dial(modifiedNav,-160,-309,.63)
+box(coursePlate,-144,-235,3,70,98,6,gun,2)
+flat(coursePlate,-144,-235,6.2,70,98,texture(560,784,course))
+for(const x of [-162,-126]){
+ disc(coursePlate,x,-230,9,6,5,metal)
+ bar(coursePlate,[x,-230,10],[x,-230,28],2,steel)
+ disc(coursePlate,x,-230,28,3,5,metal)
+}
+dial(coursePlate,-144,-265,.34)
+for(const x of [-174,-114])for(const y of [-190,-280])bolt(coursePlate,x,y,8)
+function variant(){
+ $('variant').value=dmas?'dmas':'dscg'
+ standardNav.visible=!dmas;modifiedNav.visible=coursePlate.visible=dmas
+ $('cluster').options[3].text=dmas?'04  Landing, trim and course':'04  Landing and trim'
+ $('cluster').options[6].text=dmas?'07  DMAS navigation and source':'07  Navigation and source'
+}
+variant()
+$('variant').onchange=()=>{dmas=$('variant').value==='dmas';variant();update();draw()}
 // Split collars close around the 56 mm deep forebeam. Four returns carry the perimeter.
 for(const x of [-511,-105,105,493]){
  for(const z of [-137,-203])box(deck,x,-105,z,28,88,10,steel,2)
@@ -332,6 +366,7 @@ $('eye').oninput=()=>{
  pose(view==='sight'?'sight':'pilot')
 }
 const cams={
+ nav:[[-188,202,264],[-188,590,174],415,324],
  pilot:[[0,-90,709],[0,630,470],1280,1100],
  sight:[[0,-90,709],[0,630,673],660,395],
  wide:[[1290,-1230,1160],[0,435,165],2180,1860],
@@ -357,8 +392,8 @@ function update(){
  const gap=Math.round(673+(raised?115:0)-screenZ)
  $('reading').textContent=rig==='mts'&&['sight','pilot'].includes(view)?'Reticle centre '+Math.abs(gap)+' mm '+(gap>=0?'below':'above')+' screen top':''
  $('adjust').hidden=!['sight','pilot'].includes(view)
- $('caption').innerHTML='<small>F-4E &nbsp; / &nbsp; '+(rig==='sf'?'SIMFAB':'MTS • MAR 2025')+' &nbsp; / &nbsp; '+$(view).textContent.toUpperCase()+'</small><br>DSCG &nbsp; · &nbsp; Fit study 01'
- $('note').textContent=({pilot:'Drag to orbit · Scroll to zoom. '+(rig==='sf'?'SimFab posts carry the shared beam. No screen assumed.':(raised?'Proposed 115 mm monitor rise · Select Screen +115 mm to see the original position.':'Original crossbar height · The sight is above the display at this eye point.')),sight:(rig==='mts'?(raised?'Proposed riser · Check VESA support and real eye height.':'Original position · Reticle is above the screen. Try Screen +115 mm.'):'SimFab · No display assumed. Static reticle at the proposed eye point.'),wide:'E2 entry frame study · Check knee clearance and HOTAS travel before building.',rear:rig==='mts'?'Outboard uprights carry the beam independently of the desk and monitor tower.':'Two inboard posts support the same continuous beam from the SimFab rails.',service:'Choose a cluster and pull toward the seat. The lower pod or sight head moves clear first. Refit all to reset.'})[view]
+ $('caption').innerHTML='<small>F-4E &nbsp; / &nbsp; '+(rig==='sf'?'SIMFAB':'MTS • MAR 2025')+' &nbsp; / &nbsp; '+$(view).textContent.toUpperCase()+'</small><br>'+(dmas?'DMAS':'DSCG')+' &nbsp; · &nbsp; Fit study 01'
+ $('note').textContent=({nav:dmas?'DMAS · Course panel above, CMPTR NAV and APR below. Placement is provisional. Switch to DSCG to compare.':'DSCG · Original navigation selector. Choose DMAS to compare the modified selector and course panel.',pilot:'Drag to orbit · Scroll to zoom. '+(rig==='sf'?'SimFab posts carry the shared beam. No screen assumed.':(raised?'Proposed 115 mm monitor rise · Select Screen +115 mm to see the original position.':'Original crossbar height · The sight is above the display at this eye point.')),sight:(rig==='mts'?(raised?'Proposed riser · Check VESA support and real eye height.':'Original position · Reticle is above the screen. Try Screen +115 mm.'):'SimFab · No display assumed. Static reticle at the proposed eye point.'),wide:'E2 entry frame study · Check knee clearance and HOTAS travel before building.',rear:rig==='mts'?'Outboard uprights carry the beam independently of the desk and monitor tower.':'Two inboard posts support the same continuous beam from the SimFab rails.',service:'Choose a cluster and pull toward the seat. The lower pod or sight head moves clear first. Refit all to reset.'})[view]
 }
 function pose(v){
  view=cams[v]?v:'pilot'

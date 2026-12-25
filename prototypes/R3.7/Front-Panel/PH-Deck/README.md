@@ -40,3 +40,13 @@ The build checks that each rectangular face fits its assigned cassette without o
 The [Heatblur flight director guide](https://f4.manuals.heatblur.se/cockpit/pilot/flight_director_group.html), [DSCG controls](https://f4.manuals.heatblur.se/cockpit/pilot/dscg_controls.html) and [right main panel](https://f4.manuals.heatblur.se/cockpit/pilot/right_main_panel.html) inform the instrument groupings. SnapPanel positions and dimensions are design proposals.
 
 The dedicated [OpenPhantom Cockpit Project team](https://github.com/Biggus22/OpenPhantom) is working toward fully functional F-4 Phantom simulator cockpits. Thanks to Biggus for the pilot panel and controller work and Des for the altimeter and VVI. The [deep instrument study](../PH-X2/) remains separate. This shallow layout does not establish clearance for those cases.
+
+## DMAS pilot comparison
+
+[DMAS on MTS](https://robgrady.github.io/snappanel/front/phantom/?variant=dmas&rig=mts) · [DMAS on SimFab](https://robgrady.github.io/snappanel/front/phantom/?variant=dmas&rig=sf) · [Compare navigation controls](https://robgrady.github.io/snappanel/front/phantom/?variant=dmas&view=nav)
+
+The selector switches between the earlier DSCG-equipped station and a late DMAS pilot study. DSCG denotes display equipment. DMAS denotes an avionics configuration. The scope remains in place for the comparison.
+
+- Cassette 07 keeps its 148 × 69 mm navigation envelope. The mode switch gains separate CMPTR NAV and APR positions, with the bearing selector beside it. See [T.O. 1F-4E-1, figure 1-16](https://www.usaf-sig.org/index.php/references/downloads/4-technical-orders/38-type-specific/51-f-4-phantom-ii-mcdonnell-douglas?download=504%3At-o-1f-4e-1-flight-manual-f-4e-01-04-1990#page=16).
+- Cassette 04 gains a provisional 70 × 98 mm course selector below the reset control. The proposed face runs from X −179 mm to −109 mm and Y −186 mm to −284 mm in deck coordinates. It includes course and navigation point switches, a rotary and two indicator windows. See [T.O. 1F-4E-1, page 1-43](https://www.usaf-sig.org/index.php/references/downloads/4-technical-orders/38-type-specific/51-f-4-phantom-ii-mcdonnell-douglas?download=504%3At-o-1f-4e-1-flight-manual-f-4e-01-04-1990#page=23).
+- Use Navigation to compare the controls without changing the camera. The overlay travels with the selected cassette. Check actual course panel location, switch throw, hand access over the projecting pod, legends, display changes and airframe-specific equipment against a documented aircraft before releasing a replica. The two variations are visual overlays only. Existing workshop wiring, hole patterns and PCB maps do not validate DMAS. The WSO station is outside this pilot review.
