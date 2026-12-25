@@ -9,7 +9,15 @@ Whether you're building a single desktop module or a full-blown cockpit, SnapPan
 - 💡 **Electronics-Ready** – Compatible with controllers like Leo Bodnar boards, Raspberry Pi Pico, and DCS-BIOS.
 - ✈️ **Aircraft-Specific or Generic** – Build panels that replicate real aircraft layouts or create your own functional controls.
 
-## R3.8 · Lift retrofit for occupied rigs
+## R3.9 · Direct mounts for MTS and SimFab
+
+[Your MTS with both HOTAS, desk and monitor](https://robgrady.github.io/snappanel/?rig=mts&gear=11u11#view=direct&lift=0,90) · [SimFab #13](https://robgrady.github.io/snappanel/?rig=simfab#view=direct&lift=90,0) · [Mounting details](prototypes/R3.9/) · [Fit guide and full-size plate check](https://robgrady.github.io/snappanel/direct.pdf) · [BOM](https://robgrady.github.io/snappanel/direct.csv) · [STEP files](https://robgrady.github.io/snappanel/direct-step.zip)
+
+**Direct mount** is the default view on both full rigs. Each side row lifts independently. The fixed front bridge and both rows connect to six posts using the same flanges. The MTS uses the lower frame slots. SimFab uses split clamps on the #13 side assemblies. Inspect **Rig joint** and **Front mounts** for the attachment details. Real mounting dimensions, entry clearance, stability and load capacity require validation.
+
+Workshop descriptions include units and use nominal whole millimeters or one decimal where useful. Preserve the unrounded CAD and exact master rail pitch for templates.
+
+## R3.8 · Freestanding alternative
 
 [Try MTS with both HOTAS, desk and monitor](https://robgrady.github.io/snappanel/?rig=mts&gear=11u11#view=retrofit&lift=0,90) · [Try SimFab](https://robgrady.github.io/snappanel/?rig=simfab#view=retrofit&lift=90,0) · [Mounting study](prototypes/R3.8/) · [Fit guide](https://robgrady.github.io/snappanel/lift.pdf) · [Parts list](https://robgrady.github.io/snappanel/lift.csv) · [STEP files](https://robgrady.github.io/snappanel/lift-step.zip)
 

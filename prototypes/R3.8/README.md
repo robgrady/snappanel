@@ -8,9 +8,9 @@
 
 The R3.7 custom rear mast, damper foot and front returns compete with occupied factory mounting space. R3.8 removes them. The host sits on the same 1,680 × 1,800 mm platform as four side posts and two bridge posts. The proposed deck must restrain the host and support the six posts through engineered backing. The host still carries its own HOTAS, desk and monitor. There is no proposed drilling into either factory rig.
 
-The same assemblies move between hosts. Choose one pair of side centerlines. The independent front bridge remains at X ±665. The initial unknown-desk view reserves the Big Desk envelope. **My MTS** retains the older standard-desk preview for the **R3.7** hardware comparison. Choose **Try R3.8 with my equipment** to return.
+The same assemblies move between hosts. Choose one pair of side centerlines. The independent front bridge remains at X ±665 mm. The initial unknown-desk view reserves the Big Desk envelope. **My MTS** retains the older standard-desk preview for the **R3.7** hardware comparison. Choose **Try R3.8 with my equipment** to return.
 
-| Reference | Pivot centers | Lateral separation in model |
+| Reference | Pivot centers (mm) | Lateral separation in model (mm) |
 | --- | ---: | ---: |
 | MTS with Big Desk or unknown surface | 1,330 | 19 |
 | MTS with standard desk | 1,160 | 40 |
@@ -27,7 +27,7 @@ Dimensions in mm. Separation measures the difference between the maximum host ha
 
 ## Panel transfer and removal
 
-The 888 mm carrier has one 92-position rail pair. The center spacing is 136.27 mm and the pitch is 9.525 mm. Verify the exact fastener, receptacle and rail stack on a coupon. The existing bay IDs and input numbers stay with the bays. Rows count from the front. Physical locations in the R3.7 station map are superseded in this view.
+The 888 mm carrier has one 92-position rail pair. The center spacing is about 136.3 mm. Use the 3/8 in master pitch from CAD. Do not chain rounded positions. Verify the exact fastener, receptacle and rail stack on a coupon. The existing bay IDs and input numbers stay with the bays. Rows count from the front. Physical locations in the R3.7 station map are superseded in this view.
 
 | Bay | R3.8 positions |
 | --- | --- |

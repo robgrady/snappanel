@@ -1,0 +1,7 @@
+454 direct groups across 3 variants
+Big_right_adapters 56 solids, valid STEP reimport
+Standard_right_adapters 56 solids, valid STEP reimport
+SimFab_right_adapters 84 solids, valid STEP reimport
+MTS_Big_installed 1357 solids, valid STEP reimport
+MTS_Standard_left_up 1358 solids, valid STEP reimport
+SimFab_right_up 1348 solids, valid STEP reimport

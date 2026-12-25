@@ -14,3 +14,10 @@
 #try38{width:100%;margin:0 0 12px}
 
 #clearLine{display:flex;align-items:center;margin-bottom:10px;gap:5px}#clearLine.muted38{color:#586f6b}
+
+.nav button[data-v=direct]:not([aria-pressed=true]){background:#c6efe1;color:#095c50}
+#directLooks{margin:10px 0;padding:0 8px 8px;border-radius:6px;background:#e9f3ee;border:1px solid #cde0d9}
+#pullLine{display:flex;gap:7px}
+.compare39{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #dbe5e2;margin:11px 0 0;padding-top:9px;color:#465f61;font-size:13px}
+.compare39 button{min-width:108px}
+#retrofit #resources39,#retrofit #resources38{margin:13px 0 7px}

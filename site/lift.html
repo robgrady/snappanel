@@ -3,10 +3,16 @@
 <label class="row">Left<input type="range" min="0" max="90" id="riseL"><output id="angleL"></output></label>
 <label class="row">Right<input type="range" min="0" max="90" id="riseR"><output id="angleR"></output></label>
 <div class="line"><button data-look="rig">Full rig</button><button data-look="eye">Pilot</button><button data-look="entry">Entry</button><button data-look="front">Bridge</button><button data-look="pivot">Pivot</button></div>
-<div class="pair"><label><input id="bare" type="checkbox">Mounts only</label><label><input id="devices" checked type="checkbox">Sample controls</label></div>
+<div id="directLooks">
+ <div class="line"><button data-look="paths">Frame</button><button data-look="attach">Rig joint</button><button data-look="tower">Front mounts</button></div>
+ <label id="pullLine"><input id="pull39" type="checkbox"> Separate the right post flanges</label>
+</div>
+<div class="pair"><label><input id="bare"  type="checkbox">Mounts only</label><label><input id="devices" checked type="checkbox">Sample controls</label></div>
 <label id="clearLine"><input type="checkbox" id="setAside"> Show raised-side control assembly removed</label>
 <div id="chooseDesk"><select id="surface" aria-label="MTS desk"><option value="u">Unsure · allow for Big Desk</option><option value="s">Standard · 470 × 250</option><option value="b">Big Desk · 1,090 × 360</option><option value="n">No desk or monitor</option></select>
 <button id="ownKit">Edit My MTS</button></div>
 <p id="summary38"></p><p id="entry38" aria-live="polite"></p>
-<div class="line"><a href="./lift.pdf" target="_blank" rel="noopener">Fit guide ↗</a><a href="./lift.csv" download>Parts list ↓</a><a href="./lift-step.zip" download>STEP ↓</a><a href="https://github.com/robgrady/snappanel/tree/main/prototypes/R3.8" target="_blank" rel="noopener">Source ↗</a></div>
+<div class="line" id="resources39"><a href="./direct.pdf" target="_blank" rel="noopener">Fit guide ↗</a><a href="./direct.csv" download>Parts ↓</a><a href="./direct-step.zip" download>STEP ↓</a><a href="https://github.com/robgrady/snappanel/tree/main/prototypes/R3.9" target="_blank" rel="noopener">Source ↗</a></div>
+<div id="resources38" class="line"><a href="./lift.pdf"  target="_blank" rel="noopener">Fit guide ↗</a><a href="./lift.csv" download>Parts list ↓</a><a href="./lift-step.zip" download>STEP ↓</a><a href="https://github.com/robgrady/snappanel/tree/main/prototypes/R3.8" target="_blank" rel="noopener">Source ↗</a></div>
+<div class="compare39"><span id="compareText">Compare with R3.8</span><button data-v=retrofit>Lift retrofit</button><button id="toDirect">Direct mount</button></div>
 </div>

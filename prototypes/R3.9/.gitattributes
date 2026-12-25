@@ -1,0 +1,2 @@
+*.pdf binary
+Source/direct.json -diff

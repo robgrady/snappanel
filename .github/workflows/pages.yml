@@ -6,6 +6,7 @@ on:
       - 'site/**'
       - 'prototypes/R3.7/**'
       - 'prototypes/R3.8/**'
+      - 'prototypes/R3.9/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 

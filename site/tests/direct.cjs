@@ -1,0 +1,83 @@
+const {chromium}=require(process.env.PLAY||'playwright'),A=require('node:assert/strict')
+const base=process.argv[2]||'http://127.0.0.1:18769/'
+;(async()=>{
+ const b=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-swiftshader']})
+ try{
+ const c=await b.newContext({permissions:['clipboard-read','clipboard-write'],viewport:{width:1550,height:1040},deviceScaleFactor:1.25})
+ const err=[]
+ async function tab(url){
+   const p=await c.newPage()
+   p.setDefaultTimeout(13000);p.on('pageerror',e=>{err.push(e.message);console.log(e.message)})
+   p.on('response',r=>{if(r.status()>=400)err.push(r.url())})
+   const r=await p.goto(url,{timeout:45000});A(r.ok());await p.waitForFunction(()=>!!window.reviewState)
+   return p
+ }
+ const home=await tab(base)
+ A(await home.isVisible('#retrofit'))
+ await home.close()
+ const p=await tab(base+'?rig=mts&gear=11u11#view=direct')
+ const read=p=>p.evaluate(()=>window.reviewState())
+ const check=async()=>{
+   await p.click('#share');const u=await p.evaluate(()=>navigator.clipboard.readText());let v=await tab(u)
+   A.deepEqual(await read(v),await read(p));await v.close()
+ }
+ const pose=(n)=>p.click('[data-pose="'+n+'"]')
+ const look=(n)=>p.click('[data-look='+n+']')
+ async function shot(name){
+  if(!process.env.MEDIA)return
+  const uri=await p.locator('#view').evaluate(e=>e.toDataURL())
+  require('node:fs').writeFileSync(process.env.MEDIA+'/'+name+'.png',Buffer.from(uri.split(',')[1],'base64'))
+ }
+ A((await p.innerText('#summary38')).includes('1,330'))
+ await shot('mts')
+ A((await p.innerText('#desc')).includes('HOTAS'))
+ A(await p.isVisible('#resources39'))
+ A(await p.isHidden('#resources38'))
+ A((await read(p)).hash.includes('view=direct'))
+ if(process.env.MEDIA)await p.screenshot({path:process.env.MEDIA+'/ui.png',fullPage:true})
+ await pose('0,90');await shot('entry');await check()
+ await p.check('#setAside');await shot('released');await check()
+ await p.click('#give')
+ A((await p.innerText('#attached')).includes('Direct mount'))
+ A(decodeURIComponent(await p.getAttribute('#issue','href')).includes('aside=1'))
+ await p.click('#close')
+ await p.uncheck('#setAside')
+ await look('eye');await shot('eye');await check()
+ await look('front');await shot('bridge')
+ await look('pivot');await shot('pivot');await check()
+ await look('entry');await shot('access')
+ for(const k of ['paths','tower','attach']){await look(k);await shot('mt'+k)}
+ await p.check('#pull39');await shot('mtsplit');await check()
+ await p.uncheck('#pull39')
+ await look('rig');await p.check('#bare');await shot('bare');await check()
+ await p.uncheck('#bare');await p.selectOption('#surface','s')
+ A((await p.innerText('#summary38')).includes('1,160'))
+ await pose('90,0');await shot('compact')
+ await p.locator('#riseR').fill('52');await check()
+ await p.click('#ownKit');await p.selectOption('#deskType','b')
+ await p.locator('#travelDesk').fill('160');await p.locator('#mmL').fill('310')
+ await p.click('#try38')
+ A.equal((await read(p)).gear,'11b11.310.230.160')
+ await pose('90,90');await check()
+ await p.click('[data-rig=simfab]')
+ A(await p.isHidden('#surface'))
+ await pose('0,90');await shot('sim');await check()
+ await p.check('#setAside');await shot('tray');await check()
+ for(const k of ['paths','tower','attach']){await look(k);await shot('sf'+k)}
+ await p.check('#pull39');await shot('sfsplit');await check()
+ await p.uncheck('#pull39')
+ await p.click('[data-v=retrofit]');A(await p.isHidden('#directLooks'));await p.click('#toDirect')
+ A(await p.isVisible('#directLooks'))
+ await p.uncheck('#setAside')
+ await p.click('[data-v=wire]');await p.click('[data-v=direct]')
+ await pose('0,0');await shot('sfdown')
+ await p.click('[data-rig=mts]');await check()
+ await p.setViewportSize({width:390,height:844})
+ A(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+ if(process.env.MEDIA)await p.screenshot({path:process.env.MEDIA+'/mobile.png',fullPage:true})
+ await p.click('[data-rig=desk]')
+ A(await p.isHidden('#retrofit'))
+ A.deepEqual(err,[])
+ console.log('PASS direct mounts, both rigs, desk and mount selection, cameras, sliders, share round trips and mobile')
+ }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exit(1)})

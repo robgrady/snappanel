@@ -1,8 +1,9 @@
 // Bundled in the same scope as the cockpit. Only the review pose goes in a link.
 function sceneState(){
   const q = new URLSearchParams({view:mode})
-  if(mode==='retrofit'){
+  if(liftView(mode)){
     q.set('look',look38)
+    if(mode==='direct'&&$('#pull39').checked)q.set('split','1')
     q.set('aside',$('#setAside').checked?'1':'0')
     q.set('faces',$('#bare').checked?'0':'1')
     q.set('devices',$('#devices').checked?'1':'0')
@@ -25,7 +26,7 @@ function sceneState(){
   const station = target || q.get('station')
   const panel = station ? ' · '+station+' '+info(station).title : ''
   const angles = 'L '+$('#L').value+'° / R '+$('#R').value+'°'
-  const detail=mode==='retrofit'?angles+' · '+(rig==='mts'?gearText():'SimFab #13')+' · '+look38:mode==='equipment'?gearText()+' · '+layer:mode==='front'?layouts[layout]:mode==='wago'?'RI1 · '+$('#gap').value+' mm separation':rig==='desk'?$('#thick').value+' mm top':angles+' · '+lit+' lighting'
+  const detail=liftView(mode)?angles+' · '+(rig==='mts'?gearText():'SimFab #13')+' · '+look38:mode==='equipment'?gearText()+' · '+layer:mode==='front'?layouts[layout]:mode==='wago'?'RI1 · '+$('#gap').value+' mm separation':rig==='desk'?$('#thick').value+' mm top':angles+' · '+lit+' lighting'
   return {rig,gear:gearCode,aircraft,grip,layout,aux:$('#aux').checked,plan:plan.code()||(aircraft!=='standard'?plan.ids.join('.') : ''),hash:q.toString(),label:(aircraft==='standard'?'':starters[aircraft].name+' · ')+hosts[rig]+' · '+name+panel,details:detail}
 }
 function restoreScene(){
@@ -48,7 +49,8 @@ function restoreScene(){
     if(Object.hasOwn(plan.available,q.get('pick')))unit.value=q.get('pick')
     let b=q.get('bay');if(plan.ids.includes(b)){sidePick.value=b[0];bayList(b)}
  }
- if(mode==='retrofit'){
+ if(liftView(mode)){
+   $('#pull39').checked=mode==='direct'&&q.get('split')==='1'
    $('#setAside').checked=q.get('aside')==='1'
    $('#bare').checked=q.get('faces')==='0'
    $('#devices').checked=q.get('devices')!=='0'

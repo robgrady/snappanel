@@ -1,0 +1,20 @@
+R3.9 | Nominal web meshes in mm | original 16-panel load and nine glass-layout front bays
+MTS March 2025 + HOTAS left and right at 160–350 mm, desk slide 0–160 mm, monitor and sample screen. SimFab #13 trial geometry. Includes seat and sample controls.
+Intervals enclose all translated positions. Pivot rotation about X leaves lateral bounds unchanged.
+SimFab | X = ±580 | host half-width 465.0 | innermost upper lift hardware 479.0 | upper lateral separation ≥ 14.0 | fixed bridge vs host boxes clear
+Standard | X = ±580 | host half-width 439.0 | innermost upper lift hardware 479.0 | upper lateral separation ≥ 40.0 | fixed bridge vs host boxes clear
+Big | X = ±665 | host half-width 545.0 | innermost upper lift hardware 564.0 | upper lateral separation ≥ 19.0 | fixed bridge vs host boxes clear
+SimFab | 6 post-to-host contact paths, no adapter interference found. {'T_extension jaw halves': 8, 'Side_rail jaw halves': 8, 'flange bolts': 24}
+   Contact screen uses 0.05 mm dilation. Contact indicates adjacency only. Threads, groove internals, welds, clamp preload and capacity untested.
+Standard | 6 post-to-host contact paths, no adapter interference found. {'flange bolts': 24, 'slot heads': 24}
+   Contact screen uses 0.05 mm dilation. Contact indicates adjacency only. Threads, groove internals, welds, clamp preload and capacity untested.
+Big | 6 post-to-host contact paths, no adapter interference found. {'flange bolts': 24, 'slot heads': 24}
+   Contact screen uses 0.05 mm dilation. Contact indicates adjacency only. Threads, groove internals, welds, clamp preload and capacity untested.
+L | Rigid carrier minimum Z about -250.7 mm vs side posts ending at -256 mm. Damper body is outboard of post by over 60 mm.
+L | 102 moving groups | 181 poses at 0.5°. World bounds Y -307.2 mm to 684.0 mm, Z max 674.4 mm. At wing height Y about 631.2 mm vs Y ≥ 677 mm. No sampled interference with supports, working cylinder, front bridge or indexed ends.
+L | Release-pin extraction sampled every 2 mm through 120 mm outboard, one pin at a time with the carrier supported.
+R | Rigid carrier minimum Z about -250.7 mm vs side posts ending at -256 mm. Damper body is outboard of post by over 60 mm.
+R | 192 moving groups | 181 poses at 0.5°. World bounds Y -307.2 mm to 684.0 mm, Z max 674.4 mm. At wing height Y about 631.2 mm vs Y ≥ 677 mm. No sampled interference with supports, working cylinder, front bridge or indexed ends.
+R | Release-pin extraction sampled every 2 mm through 120 mm outboard, one pin at a time with the carrier supported.
+Eye-center range about 303.6 mm to 371.2 mm. No force, speed or dynamic model. Body radius 11.4 mm and exposed rod radius 5 mm, joint eyes excluded.
+Thresholds 0.04 mm for box overlap, 0.05 mm³ for mesh intersection. Excludes host-to-host contacts, internal pairs of the inherited assembly, accessory motion or removal, cables, guards, structural sizing, deformation, hands, reach and human entry. This is a geometry study only.
