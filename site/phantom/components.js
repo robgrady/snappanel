@@ -157,3 +157,5 @@ export function component(d,ready,detail=false){
  return {root,layers,spread:v=>{for(const {g,travel} of layers)g.position.z=travel*v*Math.max(13,d.w*.18)}}
 }
 const black=0x090b0d,metal=0xb4bab7
+
+export {group,box,cyl,hoop,mark,panel,rotary,bore,slab,put,transparent,steel,graphite,rubber,ink}

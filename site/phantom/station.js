@@ -1,4 +1,4 @@
-import {component} from './components.js'
+import {component,slab,bore} from './components.js'
 import {pilot} from './pilot.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
@@ -211,26 +211,24 @@ const packs=data.deck.map(([name,l,t,w,h,z,plates],i)=>{
  const p=new T.Group();deck.add(p);p.position.z=z
  if(!wso)return p
  const x=l+w/2,y=t-h/2
- box(p,x,y,-3,w,h,6,0x424b4f,3)
- box(p,x,y,-26,w-26,h-26,40,rubber,5)
- box(p,x,y,-47,55,18,9,0x637573,2)
- for(let j=-3;j<=3;j++)box(p,x+j*7,y,-52,5,10,3,0xd57829)
- for(const args of plates){
-  plate(p,...args)
+ const frame=new T.Shape()
+ frame.moveTo(l,t);frame.lineTo(l+w,t);frame.lineTo(l+w,t-h);frame.lineTo(l,t-h);frame.closePath()
+ for(const [j,id,u,v] of data.rearKit.layout){
+  if(i!==j||id==='WS-03D')continue
+  const a=data.rearKit.panels.find(o=>o.key===id)
+  bore(frame,l+u+a.w/2,t-v-a.h/2,[a.w-4,a.h-4])
  }
-
- if(i===0||i===2||i===3||i===5){
-  for(let j=1;j<=5;j++)bolt(p,l+5,t-h*j/6,1)
-  for(let j=1;j<=5;j++)bolt(p,l+w-5,t-h*j/6,1)
- }
- for(const a of [l+5,l+w-5])for(const b of [t-5,t-h+5])bolt(p,a,b,1)
+ slab(p,frame,-6,6,0x424b4f,'6 mm cassette')
+ box(p,x,y,-56,w-26,h-26,6,rubber,2)
+ box(p,x,y,-63,55,18,9,0x637573,2)
+ for(let j=-3;j<=3;j++)box(p,x+j*7,y,-68,5,10,3,0xd57829)
  for(const b of [t-5,t-h+5])box(deck,x,b,z-13,w,10,14,gun)
  for(const a of [l+5,l+w-5])box(deck,a,y,z-13,10,h-20,14,gun)
  $('cluster').add(new Option(String(i+1).padStart(2,'0')+'  '+name,i))
  return p
 })
 let rear
-if(wso)rear=rearStation({T,deck,packs,box,bar,disc,ring,flat,texture,bolt,dial,scope,black,gun,steel,rubber,metal,$})
+if(wso)rear=rearStation({T,data,promises,deck,packs,box,bar,disc,ring,flat,texture,bolt,dial,scope,black,gun,steel,rubber,metal,$})
 const late=wso?null:pilot({T,deck,packs,box,bar,disc,ring,flat,texture,bolt,dial,black,gun,steel,rubber,metal,$,data,promises})
 function dial(p,x,y,a){
  disc(p,x,y,9,13,5,black);disc(p,x,y,15,10,10,gun)

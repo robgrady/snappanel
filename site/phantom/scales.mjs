@@ -24,7 +24,25 @@ export function scale(p,fixed=false){
  }
  circ(0,0,100,dark)
  const right=p.name.startsWith('Right')
- if(k==='ADI'||k==='STBY'){
+ if(k==='ILS'){
+  txt(0,-73,'COURSE',10);drum('270',-48)
+  for(let i=-4;i<=4;i++){circ(17*i,0,2,ink);circ(0,17*i,2,ink)}
+  line(-9,-34,-9,72,3,gold);line(-75,14,75,14,3,gold)
+  txt(-47,54,'NAV',9,red);txt(46,54,'GS',9,red)
+ }else if(k==='TURN'){
+  txt(-57,-30,'L',20);txt(57,-30,'R',20)
+  for(const i of [-1,0,1])line(0,-86,0,-67,5,ink,i*30)
+  line(0,0,9,-58,6);circ(0,0,6,ink)
+  a+='<path d="M-62 27Q0 54 62 27" fill="none" stroke="#ccc" stroke-width="16"/>'
+  circ(7,40,8,dark);txt(0,68,'2 MIN',10)
+ }else if(k==='BDHI'){
+  ticks('N 3 6 E 12 15 S 21 24 W 30 33',0,360,96,12)
+  drum('042',-29);txt(0,32,'MILES',8);line(0,-53,0,53,3,gold,46)
+  line(-9,-39,0,-53,3,gold,46);line(9,-39,0,-53,3,gold,46)
+  line(0,-48,0,48,2,ink,-38);circ(0,0,5,ink)
+ }else if(k==='PSI'){
+  ticks('0 100 200 300 400 500',-137,274,96,11);txt(0,-22,'OXYGEN',10);txt(0,29,'PSI');hand(87)
+ }else if(k==='ADI'||k==='STBY'){
   circ(0,0,81,'#83929c');a+='<path d="M-81 0A81 81 0 0 0 81 0Z" fill="#34322e"/>'
   for(let i=-6;i<=6;i++){
    line(0,-97,0,i%3?-89:-82,2,ink,i*10)

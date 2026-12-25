@@ -1,6 +1,6 @@
 # PH-02 · F-4E rear cockpit
 
-This page records the standalone PH-02 study. See [W1 for rear fabrication prototypes](Workshop/) and [PH-03 for tandem connections](../Tandem/).
+This page records the standalone PH-02 study. See [W2 for current rear component kits](W2/), [W1 for the original faces](Workshop/) and [PH-03 for tandem connections](../Tandem/).
 
 [DSCG on MTS](https://robgrady.github.io/snappanel/front/phantom/?seat=wso&rig=mts) · [DSCG on SimFab](https://robgrady.github.io/snappanel/front/phantom/?seat=wso&rig=sf) · [DMAS on MTS](https://robgrady.github.io/snappanel/front/phantom/?seat=wso&rig=mts&variant=dmas) · [DMAS on SimFab](https://robgrady.github.io/snappanel/front/phantom/?seat=wso&rig=sf&variant=dmas)
 
@@ -22,7 +22,7 @@ The same uncut R3.7 beam carries the stepped instrument frame on both hosts. MTS
 | 08 | 402 × 186 mm | ECM, communications and timing |
 | 09 | 155 × 95 mm | Clock and accelerometer |
 
-[rear.json](rear.json) uses the pilot deck convention. Each entry gives name, left, top, width, height, pilotward offset and a reserved face list. Dimensions are in mm. The zero plane is Y 630 mm and Z 432 mm relative to the rig. Positive local Y points upward. The hooded cassette projects 84 mm from that plane. The [viewer](../../../../site/phantom/wso.js) places the individual instruments. Empty reserved lists indicate custom WSO faces.
+[rear.json](rear.json) uses the pilot deck convention. Each entry gives name, left, top, width, height, pilotward offset and a reserved face list. Dimensions are in mm. The zero plane is Y 630 mm and Z 432 mm relative to the rig. Positive local Y points upward. The hooded cassette projects 84 mm from that plane. The [viewer](../../../../site/phantom/wso.js) places the individual instruments from the W2 catalog. Empty reserved lists indicate custom WSO faces.
 
 ## Review before fabrication
 
@@ -32,7 +32,7 @@ The same uncut R3.7 beam carries the stepped instrument frame on both hosts. MTS
 4. Check the exact airframe and cockpit photographs. DMAS swaps two right-console studies for a proposed keyer and changes the right instrument group. Its key layout, legends, displaced equipment and display mounting need evidence.
 5. [Report the result](https://github.com/robgrady/snappanel/issues/new) with PH-02, seat, rig, variant, cassette, eye height, interference, photo and proposed retest.
 
-The build checks rectangular cassette overlap. This visual proposal has no WSO fabrication release, final hole patterns, switch assignments, PCB maps or wiring verification. Keep the established soldered module board and keyed WAGO connection as design targets. The pilot workshop files do not validate these rear faces.
+The [rear workshop](W2/) includes printable fit models, proposed switch assignments and PCB maps. Retention, electrical operation and physical clearance remain unverified. Use the soldered SP24-A and keyed WAGO connector with separate rear controller identities.
 
 ## Evidence
 

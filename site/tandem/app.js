@@ -48,9 +48,7 @@ const frames=['pilot','wso'].map((seat,i)=>{
  }
  return {...unit,root,seat}
 })
-import {inserts} from './inserts.js'
 document.title="PH-03 · Phantom tandem | SnapPanel"
-const swap=inserts(data,frames[1])
 const dock={}
 for(const [rig,model] of Object.entries(data.docks)){
  const g=new T.Group();dock[rig]=g;scene.add(g)
@@ -65,7 +63,6 @@ let rig=query.get('rig')==='sf'?'sf':'mts',view='both',lift=0,detached=0,goal=0,
 const views=['p05','bench','both','top','side','pilot','wso','join','detail']
 $('variant').value=query.get('variant')==='dmas'?'dmas':'dscg'
 function state(){
- swap($('variant').value==='dmas')
  const pitch=data.docks[rig].pitch,d=pitch+detached*420
  const isM=rig==='mts',cut=view==='join',iso=view==='detail',floor=data.floor[rig].E2
  ground.position.z=floor;grid.position.z=floor+1
@@ -123,7 +120,7 @@ function cameraView(v){
  $('lift').disabled=['join','detail'].includes(view)
  $('cap').innerHTML='<small>PH–03 &nbsp; / &nbsp; '+(isM?'MTS':'SIMFAB')+' &nbsp; / &nbsp; '+$('variant').value.toUpperCase()+'</small><br>'+(iso?(isM?'Twin end plates':'Split tube saddles'):(detached?'Separated for review':pitch.toLocaleString('en-US')+' mm seat pitch'))
  $('note').textContent=({
-  p05:'P05 · One-piece carrier and no-solder controls. Check stick clearance below the relocated pressure panel.',bench:'Rear W1 inserts · L8 and R7 are optional exchanges. Switch DSCG / DMAS to compare panel 03 and the keyer.',
+  p05:'P05 · One-piece carrier and no-solder controls. Check stick clearance below the relocated pressure panel.',bench:'Rear W2 inserts · L8 and R7 are optional exchanges. Switch DSCG / DMAS to compare panel 03 and the keyer.',
   both:'Pilot forward · WSO aft. Drag to orbit and scroll to zoom. Choose Coupling to reveal the gold links.',
   side:'Model length '+length.toLocaleString('en-US')+' mm · both frames stand independently. Verify your own pedal and display clearances.',
   top:'Both side lanes remain outside the couplers. Check each entry sweep on the physical rigs.',

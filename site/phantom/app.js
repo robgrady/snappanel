@@ -3,7 +3,7 @@ import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 const $=id=>document.getElementById(id)
 const data=JSON.parse($('model').textContent)
 const wso=new URLSearchParams(location.search).get('seat')==='wso'
-$('bench').hidden=wso
+if(wso)$('bench').onclick=()=>location.href='https://robgrady.github.io/snappanel/front/wso/'
 $('seat').value=wso?'wso':'pilot'
 $('seat').onchange=()=>{
  const url=new URL(location.href)

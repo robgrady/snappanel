@@ -1,6 +1,5 @@
 import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
-import {rearArt} from '../tandem/rear-art.mjs'
 import {svg} from '../replica/draw.mjs'
 import {buildSync} from 'esbuild'
 
@@ -12,6 +11,7 @@ export function phantom(){
   const data=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-B','entry/floor.py'],{encoding:'utf8'}))
   data.fp=JSON.parse(read(base+'Front-Panel/PH-03/catalog.json'))
   data.deck=JSON.parse(read(base+'Front-Panel/PH-Deck/deck.json'))
+  data.rearKit=JSON.parse(read(base+'Front-Panel/PH-WSO/W2/catalog.json'))
   data.wso=JSON.parse(read(base+'Front-Panel/PH-WSO/rear.json'))
   for(const [i,[name,x,y,w,h]] of data.wso.entries()){
     for(const [,l,t,a,b] of data.wso.slice(0,i)){
@@ -42,6 +42,11 @@ export function phantom(){
   writeFileSync('dist/front/components/index.html',read('phantom/bench.html')
     .replace('@@LICENSE@@',()=>read(base+'Source/Three-license.txt'))
     .replace('@@APP@@',()=>bench.replaceAll('</script','<\\/script')))
+  const rearBench=buildSync({entryPoints:['phantom/rearBench.js'],bundle:true,minify:true,write:false,target:'es2020'}).outputFiles[0].text
+  mkdirSync('dist/front/wso',{recursive:true})
+  writeFileSync('dist/front/wso/index.html',read('phantom/rearBench.html')
+    .replace('@@LICENSE@@',()=>read(base+'Source/Three-license.txt'))
+    .replace('@@APP@@',()=>rearBench.replaceAll('</script','<\\/script')))
   const js=buildSync({entryPoints:['phantom/app.js'],bundle:true,minify:true,write:false,target:'es2020'}).outputFiles[0].text
   const page=read('phantom/view.html').replace('@@LICENSE@@',()=>read(base+'Source/Three-license.txt')+'\n')
     .replace('@@DATA@@',()=>JSON.stringify(data).replaceAll('<','\\u003c'))
@@ -49,12 +54,6 @@ export function phantom(){
   mkdirSync('dist/front/phantom',{recursive:true})
   writeFileSync('dist/front/phantom/index.html',page)
   data.docks=JSON.parse(read(base+'Front-Panel/Tandem/dock.json'))
-  const workshop=JSON.parse(read(base+'Front-Panel/PH-WSO/Workshop/catalog.json'))
-  data.layout=workshop.layout
-  for(const p of workshop.panels){
-    const image=rearArt(p).replace(/(width|height)="([\d.]+)mm"/g,(_,k,n)=>k+'="'+Math.round(n*4)+'"')
-    data.faces[p.key]={w:p.w,h:p.h,rows:p.rows,controls:p.controls,img:Buffer.from(image).toString('base64')}
-  }
   const combined=buildSync({entryPoints:['tandem/app.js'],bundle:true,minify:true,write:false,target:'es2020'}).outputFiles[0].text
   mkdirSync('dist/tandem',{recursive:true})
   writeFileSync('dist/tandem/index.html',read('tandem/view.html')

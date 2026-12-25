@@ -2,7 +2,9 @@
 
 **[F-4E pilot component bench](https://robgrady.github.io/snappanel/front/components/)** · [Visual catalog](https://github.com/robgrady/snappanel/releases/download/f4e-pilot-03/Face-Review.pdf) · [All pilot downloads](https://github.com/robgrady/snappanel/releases/tag/f4e-pilot-03) · [63 fit kits and build guides](prototypes/R3.7/Front-Panel/PH-03/) · [P05 workshop](https://robgrady.github.io/f4e-pilot-panel/)
 
-**[F-4E tandem on MTS](https://robgrady.github.io/snappanel/tandem/)** · [SimFab](https://robgrady.github.io/snappanel/tandem/?rig=sf) · [Coupling CAD](prototypes/R3.7/Front-Panel/Tandem/) · [49 WSO workshop kits](prototypes/R3.7/Front-Panel/PH-WSO/Workshop/)
+**[F-4E WSO component bench](https://robgrady.github.io/snappanel/front/wso/)** · [Visual catalog](https://github.com/robgrady/snappanel/releases/download/f4e-wso-02/WSO-Review.pdf) · [Rear kits, guides and 3D files](https://github.com/robgrady/snappanel/releases/tag/f4e-wso-02)
+
+**[F-4E tandem on MTS](https://robgrady.github.io/snappanel/tandem/)** · [SimFab](https://robgrady.github.io/snappanel/tandem/?rig=sf) · [Coupling CAD](prototypes/R3.7/Front-Panel/Tandem/) · [49 WSO workshop kits](prototypes/R3.7/Front-Panel/PH-WSO/W2/)
 
 **[F-4E WSO rear station](https://robgrady.github.io/snappanel/front/phantom/?seat=wso)** · [SimFab DMAS](https://robgrady.github.io/snappanel/front/phantom/?seat=wso&rig=sf&variant=dmas) · [Rear cockpit design notes](prototypes/R3.7/Front-Panel/PH-WSO/)
 
