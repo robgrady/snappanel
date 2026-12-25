@@ -10,6 +10,7 @@ export function phantom(){
   const base='../prototypes/R3.7/'
   const inventory=JSON.parse(read(base+'SnapPanel-R37-Cockpit.html').match(/id=inventory>(.*?)<\/script>/s)[1])
   const data=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-B','entry/floor.py'],{encoding:'utf8'}))
+  data.fp=JSON.parse(read(base+'Front-Panel/PH-03/catalog.json'))
   data.deck=JSON.parse(read(base+'Front-Panel/PH-Deck/deck.json'))
   data.wso=JSON.parse(read(base+'Front-Panel/PH-WSO/rear.json'))
   for(const [i,[name,x,y,w,h]] of data.wso.entries()){
@@ -36,6 +37,11 @@ export function phantom(){
     const [d,v,t]=inventory[b]
     data.mesh[b]=[d.scale||32,v,t]
   }
+  const bench=buildSync({entryPoints:['phantom/bench.js'],bundle:true,minify:true,write:false,target:'es2020'}).outputFiles[0].text
+  mkdirSync('dist/front/components',{recursive:true})
+  writeFileSync('dist/front/components/index.html',read('phantom/bench.html')
+    .replace('@@LICENSE@@',()=>read(base+'Source/Three-license.txt'))
+    .replace('@@APP@@',()=>bench.replaceAll('</script','<\\/script')))
   const js=buildSync({entryPoints:['phantom/app.js'],bundle:true,minify:true,write:false,target:'es2020'}).outputFiles[0].text
   const page=read('phantom/view.html').replace('@@LICENSE@@',()=>read(base+'Source/Three-license.txt')+'\n')
     .replace('@@DATA@@',()=>JSON.stringify(data).replaceAll('<','\\u003c'))

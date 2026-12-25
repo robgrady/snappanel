@@ -127,7 +127,7 @@ function cameraView(v){
   both:'Pilot forward · WSO aft. Drag to orbit and scroll to zoom. Choose Coupling to reveal the gold links.',
   side:'Model length '+length.toLocaleString('en-US')+' mm · both frames stand independently. Verify your own pedal and display clearances.',
   top:'Both side lanes remain outside the couplers. Check each entry sweep on the physical rigs.',
-  pilot:'Pilot layout 02 · P05 left of the flight instruments. Visual study only. Earlier cut files differ.',
+  pilot:'Pilot layout 03 · P05 left of the flight instruments. Component study. Unverified on hardware.',
   wso:'Rear seat · Check the monitor or pilot seat ahead of the WSO tower. Scope visibility depends on seated height.',
   join:isM?'Two 434 mm links with 78 mm square end plates replace the facing trim caps. Upper hardware hidden.':'Two 596 mm links join the proposed 50 mm cross tubes. Check floor access before assembly.',
   detail:(isM?'MTS · 8 mm thick end plates with four 9 mm holes per tab.':'SimFab · Lower shoe and upper jaw around each cross tube.')+' Select Separate for an exploded view.'

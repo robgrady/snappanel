@@ -1,3 +1,4 @@
+import {component} from './components.js'
 import {pilot} from './pilot.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
@@ -230,7 +231,7 @@ const packs=data.deck.map(([name,l,t,w,h,z,plates],i)=>{
 })
 let rear
 if(wso)rear=rearStation({T,deck,packs,box,bar,disc,ring,flat,texture,bolt,dial,scope,black,gun,steel,rubber,metal,$})
-const late=wso?null:pilot({T,deck,packs,box,bar,disc,ring,flat,texture,bolt,dial,black,gun,steel,rubber,metal,$,data})
+const late=wso?null:pilot({T,deck,packs,box,bar,disc,ring,flat,texture,bolt,dial,black,gun,steel,rubber,metal,$,data,promises})
 function dial(p,x,y,a){
  disc(p,x,y,9,13,5,black);disc(p,x,y,15,10,10,gun)
  const k=new T.Group();p.add(k);k.position.set(x,y,21);k.rotation.z=a
@@ -261,7 +262,8 @@ box(head,0,224,-26,136,6,91,black,3)
 const lens=disc(head,0,228,-26,37,3,0x285554);lens.rotation.x=Math.PI/2
 const optic=new T.Group();head.add(optic);optic.position.set(0,227,17);optic.rotation.x=-.35
 const glass=new T.MeshPhongMaterial({color:0x6fc3be,transparent:true,opacity:.23,side:T.DoubleSide,depthWrite:false})
-box(optic,0,54,0,141,110,5,glass,2)
+const combiner=component(data.fp.find(p=>p.key==='FP-62'),promises).root
+optic.add(combiner);combiner.position.y=54
 for(const s of [-1,1]){
  box(optic,71*s,53,0,6,109,11,gun,2)
  bar(head,[s*74,217,-76],[s*74,293,-9],6,black)

@@ -3,6 +3,7 @@ import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 const $=id=>document.getElementById(id)
 const data=JSON.parse($('model').textContent)
 const wso=new URLSearchParams(location.search).get('seat')==='wso'
+$('bench').hidden=wso
 $('seat').value=wso?'wso':'pilot'
 $('seat').onchange=()=>{
  const url=new URL(location.href)
@@ -91,7 +92,7 @@ function update(){
  const gap=Math.round(673+(raised?115:0)-screenZ)
  $('reading').textContent=rig==='mts'&&['sight','pilot'].includes(view)?'Reticle centre '+Math.abs(gap)+' mm '+(gap>=0?'below':'above')+' screen top':''
  $('adjust').hidden=!['sight','pilot'].includes(view)
- $('caption').innerHTML='<small>F-4E &nbsp; / &nbsp; '+(rig==='sf'?'SIMFAB':'MTS • MAR 2025')+' &nbsp; / &nbsp; '+$(view).textContent.toUpperCase()+'</small><br>'+(dmas?'DMAS':'DSCG')+' &nbsp; · &nbsp; Pilot layout 02'
+ $('caption').innerHTML='<small>F-4E &nbsp; / &nbsp; '+(rig==='sf'?'SIMFAB':'MTS • MAR 2025')+' &nbsp; / &nbsp; '+$(view).textContent.toUpperCase()+'</small><br>'+(dmas?'DMAS':'DSCG')+' &nbsp; · &nbsp; Pilot layout 03'
  $('note').textContent=({nav:dmas?'DMAS · Course window and CMPTR NAV / APR selector. Placement is provisional. Switch to DSCG to compare.':'DSCG · Original navigation selector. Choose DMAS to compare the modified selector and course panel.',pilot:'Drag to orbit · Scroll to zoom. '+(rig==='sf'?'SimFab posts carry the shared beam. No screen assumed.':(raised?'Proposed 115 mm monitor rise · Select Screen +115 mm to see the original position.':'Original crossbar height · The sight is above the display at this eye point.')),sight:(rig==='mts'?(raised?'Proposed riser · Check VESA support and real eye height.':'Original position · Reticle is above the screen. Try Screen +115 mm.'):'SimFab · No display assumed. Static reticle at the proposed eye point.'),wide:'E2 entry frame study · Check knee clearance and HOTAS travel before building.',rear:rig==='mts'?'Outboard uprights carry the beam independently of the desk and monitor tower.':'Two inboard posts support the same continuous beam from the SimFab rails.',service:'Choose a cluster and pull toward the seat. Remove the projecting pedestal first where needed. Refit all to reset.'})[view]
 }
 function pose(v){

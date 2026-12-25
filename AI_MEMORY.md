@@ -14,7 +14,7 @@ Rob and Brian are designing an open standard that lets a simulator builder move 
 - Aircraft fidelity — Preserve each variant and crew position on every side and front panel. Keep real groupings, allow multiple bays and adapt the support. Check reach, sight lines, HOTAS travel and entry. Compact kits remain distinct from replica studies.
 - Console planner — Plan either side and save a PDF with the rail map, inventory and seated fit checks. The 81 face patterns and shared pad are provisional. The 328 slices do not establish installed fit.
 - Replica workshop — Require printable parts, soldered PCB maps, wiring, BOMs, illustrated build steps and recorded tests for every module. W2 covers 81 replica drafts with separate screen and physical schedules for 44 readout designs. Fit, electronics and simulator tests remain open.
-- Phantom deck — PH-01 pilot and PH-02 WSO support DSCG and DMAS. Keep late panel locations provisional and verify the 115 mm MTS screen rise, hood and stick clearance. PH-03 joins two independent E2 frames at 1850 mm MTS or 1400 mm SimFab pitch. Pilot layout 02 is visual only. Earlier cut files differ. Use the F-4E Pilot Panel P05 assembly and separate no-solder harness for pilot cluster 05. W1 covers 49 rear studies and nine frames. Check mounting, floor clearance, egress and donor controls before building.
+- Phantom deck — PH-01 pilot and PH-02 WSO support DSCG and DMAS. Keep late panel locations provisional and verify the 115 mm MTS screen rise, hood and stick clearance. PH-03 joins two independent E2 frames at 1850 mm MTS or 1400 mm SimFab pitch. Pilot layout 03 adds 63 fit kits across both versions. MTS reticle centre margin is 5 mm. Hardware and DCS untested. Use the F-4E Pilot Panel P05 assembly and separate no-solder harness for pilot cluster 05. W1 covers 49 rear studies and nine frames. Check mounting, floor clearance, egress and donor controls before building.
 - Phantom workshop — The DSCG pilot edition includes 48 draft kits, 23 side and 25 forward or vertical. The sample layout uses 17. Keep Des’s raised gauge carrier separate from the shallow altimeter mask. Verify physical fit, electrical loads and DCS support.
 - Pilot kits — F-4E has 39 designs, F-14B(U) has 36, F-100D has 32 and A-10C II has 47. Each starter fits 26 positions. F-16C has a five-panel set. Instrument cards are static.
 - A-10C II — The 21 alternatives include the UFC at X3 and CDU at X5. Keeping the displaced instruments requires extra supports.
@@ -88,7 +88,7 @@ E2 is the default [floor comparison](https://robgrady.github.io/snappanel/entry/
 
 ## Front panel and RWR
 
-[Use P05 for pilot cluster 05](site/phantom/P05.md). Retire the original stores and interval faces in this layout. Pilot layout 02 in both viewers puts the full-size P05 left of the ADI and HSI. Check the 54 mm higher sight shelf and 95 mm main group offset before revising any kit. Earlier fabrication files remain unchanged.
+[Use P05 for pilot cluster 05](site/phantom/P05.md). Retire the original stores and interval faces in this layout. [Pilot layout 03](prototypes/R3.7/Front-Panel/PH-03/) in both viewers puts the full-size P05 left of the ADI and HSI. Check the 54 mm higher sight shelf and 95 mm main group offset before revising any kit. Earlier fabrication files remain unchanged.
 
 [PH-03 dock and fit review](prototypes/R3.7/Front-Panel/Tandem/) · [WSO W1 workshop](prototypes/R3.7/Front-Panel/PH-WSO/Workshop/)
 
