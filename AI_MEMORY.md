@@ -14,6 +14,7 @@ Rob and Brian are designing an open standard that lets a simulator builder move 
 - A-10C II — The 21 alternatives include the UFC at X3 and CDU at X5. Keeping the displaced instruments requires extra supports.
 - Hardware — Printed wing trials use a 6.9 mm bore. Keep the original tray for D8-A alone. One SP12-Tray can hold D8-A, D8-B and A6 in a 12-row side bay.
 - Verification — The release recorded 450 pilot slice checks and 44 Hardware B slice checks. Bench fit, latch motion, retention, electrical operation, rig loads and DCS behavior remain open.
+- Next test — Measure one stud and printed wing pair, then compare VP-04 with HG-02 TACAN at RO5. Check all three connector pairs, latch access and wiring clearance before power.
 
 ## Start a new session
 
