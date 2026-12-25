@@ -280,6 +280,7 @@ import {lab} from './front-lab/build.mjs'
 lab()
 import {planner} from './replica/build.mjs'
 planner()
+execFileSync(process.env.PYTHON||'python3',['-B','../prototypes/R3.7/Pilot/Replica/Workshop/publish.py','dist/workshop'],{stdio:'inherit'})
 import {gauges} from './gauges/build.mjs'
 gauges()
 import {entry} from './entry/build.mjs'

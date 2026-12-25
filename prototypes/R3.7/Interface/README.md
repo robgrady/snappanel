@@ -4,6 +4,10 @@ A builder should be able to move a panel to any matching bay with its face, moun
 
 [Compare MTS, SimFab and desk mounts](https://robgrady.github.io/snappanel/interface.html) · [Workshop sheet](Panel-Interface.pdf) · [Dimensions and pinout](profile.json) · [Try moving the lighting panel](https://robgrady.github.io/snappanel/?rig=mts#view=arrange&lights=right)
 
+## Module build standard
+
+Apply [the module checklist](../Pilot/Replica/Workshop/#the-module-standard) to every aircraft, seat, standalone instrument and compact or replica module. Include fabrication files, a counted BOM, soldered board maps, wiring and plug views, a printable assembly sequence, calibration, simulator assignments and test evidence. Document the physical and screen alternatives separately. Keep unverified work at draft status. The [34 W1 examples](https://robgrady.github.io/snappanel/workshop/) use this interface without changing pin assignments.
+
 ## Aircraft-specific geometry
 
 Use the [fidelity and seated fit criteria](../Pilot/Replica/) on side panels, verticals, instruments, sights and displays. Preserve the variant and seat. Where a face crosses a bay boundary, reserve the full footprint, keep its quick disconnects accessible and verify that the supports leave the controls and wiring clear. A free set of rows in the [console planner](https://robgrady.github.io/snappanel/planner/) establishes space on paper only. A compact remote keeps its original label and print files.

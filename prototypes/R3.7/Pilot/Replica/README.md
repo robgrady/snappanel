@@ -4,6 +4,10 @@
 
 A simulator builder should recognize the aircraft before seeing the title. A reference study preserves the aircraft’s control grouping and explores a way to mount it. The existing **compact** files deliberately move or combine controls. Both are useful. Only claim replica dimensions for features backed by measurements.
 
+## Module build files
+
+Follow the [build standard](Workshop/#the-module-standard) with the fidelity checks below. The [workshop](https://robgrady.github.io/snappanel/workshop/) starts with the F-14B(U) and includes individual guided builds, board maps, WAGO pinouts, BOMs and test sheets for all 34 patterns. There are separate physical and screen schedules for 22 readout designs. The original pattern ZIP remains a geometry reference.
+
 ## Acceptance rules for every aircraft and seat
 
 | Review | Evidence to record with each revision |
@@ -32,7 +36,7 @@ A simulator builder should recognize the aircraft before seeing the title. A ref
 
 Try the DFCS face on paper first. Print one matching 3MF or STL face and four copies of rail-pad. Use the 3 mm thick pad as a dry-fit adapter. Each pad is 22.5 mm by 13 mm. A single pad works on both sides by turning it 180° in the plane of the face. Use one pad behind each scallop, with the relief toward the rail. Confirm the 6.9 mm stud trial bore against the [Hardware B gauge](../../Hardware/) before trying a fastener. Four proposed M3 clearance holes take trial low-head screws into tapped 2.5 mm pilot holes. Check tap depth, screw length, rear protrusion, stud engagement, retention and rotation first on a spare. The installed width with pads is 149 mm. These pads are positioning samples. Support the face independently during tests. Do not rely on a printed trial pad to retain equipment on a moving console.
 
-The proposed face width is 146 mm. Its length uses the required row count less 0.6 mm of joint allowance. For instance, the master light occupies 21 rows with a 199.4 mm face. A single rear tray and wiring map from a compact kit cannot be assumed to fit these controls. Keep the SP24-A soldered board inside a wired panel and keyed WAGO 231 plugs at the interface. Check board count, contact count, shaft depth, termination, bend room and service access again after choosing actual controls. This kit includes no wiring release, live instrument electronics, moving mechanisms or DCS bindings.
+The proposed face width is 146 mm. Its length uses the required row count less 0.6 mm of joint allowance. For instance, the master light occupies 21 rows with a 199.4 mm face. A single rear tray and wiring map from a compact kit cannot be assumed to fit these controls. Keep the SP24-A soldered board inside a wired panel and keyed WAGO 231 plugs at the interface. Check board count, contact count, shaft depth, termination, bend room and service access again after choosing actual controls. Use the separate W1 schedules for the electrical draft. Live electronics, mechanisms, mounted fit and simulator profiles need validation.
 
 For front groups, trace and support the mockups separately. There are no drilled rig attachment holes in these front studies. Trial instrument bores and the HUD opening are placeholders until actual hardware is selected. Do not cut the beam. Retain the established [OpenPhantom integration](../../Front-Panel/PH-X2/) for the specific Des gauge cases. Credit to Biggus, Des and the dedicated OpenPhantom team building fully functional Phantom simulator cockpits.
 

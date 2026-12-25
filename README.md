@@ -1,5 +1,9 @@
 # SnapPanel
 
+**[Replica workshop · 34 module guides](https://robgrady.github.io/snappanel/workshop/)** · [318-page PDF](https://robgrady.github.io/snappanel/workshop/SnapPanel-Workshop.pdf) · [All print and wiring kits](https://robgrady.github.io/snappanel/workshop/SnapPanel-Workshop.zip) · [Module standard](prototypes/R3.7/Pilot/Replica/Workshop/#the-module-standard)
+
+Start with [F-14B(U) UHF 1](https://robgrady.github.io/snappanel/workshop/#uhf) or [DFCS](https://robgrady.github.io/snappanel/workshop/#dfcs). W1 includes numbered drawings, point-to-point wiring, board maps, mirrored plug views, BOMs and bench procedures. Choose screen or physical readouts where applicable. The designs await measured hardware, installed fit and simulator testing.
+
 **[Plan both consoles and save a PDF](https://robgrady.github.io/snappanel/planner/)** · [Tomcat master light](https://robgrady.github.io/snappanel/planner/#lights) · [Front instruments](https://robgrady.github.io/snappanel/planner/#left) · [Aircraft design rules and fit patterns](prototypes/R3.7/Pilot/Replica/)
 
 Start with the aircraft panel and use multiple bays or a separate mount where needed. The planner includes 34 provisional reference studies and the existing compact library. It checks row allocation and compares the layout with your own seated measurements. Print the paper patterns first.
