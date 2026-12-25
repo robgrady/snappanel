@@ -1,0 +1,8 @@
+March 2025 reference | 1,400 x 80 x 80 rails, 475 clear and 635 across. Raised seat supports 400 long, 150 rise, 305 clear. Posts 550.
+Proposed Side_plate: 4 plates. Four reference bores apiece. Axes [80, 620] mm forward of rear bare rail end.
+Proposed Eye_plate: 2 plates. Four reference bores apiece. Axes [230] mm forward of rear bare rail end.
+Proposed Return_plate: 2 plates. Four reference bores apiece. Axes [1360] mm forward of rear bare rail end.
+Nominal top interfaces at Z -70, -300 and +289. Plate offsets, slot profiles and plate thicknesses are assumptions.
+MTS_March_2025_reference: reimported 69 solids.
+MTS_custom_interfaces: reimported 58 solids.
+No physical fit, slot engagement, structural margin, fatigue or human clearance established.

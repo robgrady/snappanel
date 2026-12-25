@@ -1,4 +1,8 @@
 Local browser checks in Chrome with Playwright
-Three host choices, underside, thickness limits, housing separation, all three instrument layouts, module filters and detailed RWR and MFD pages.
+Three host choices, underside, thickness limits, housing separation, three generic instrument layouts, module filters and detailed RWR and MFD pages.
 Right lighting preset, manual bay selection, undo, profile save and restore, CSV wiring, map and camera restoration. Feedback draft content checked without posting.
 WebGL2 artwork demonstrates layouts. CAD, wiring, product references and estimated print weights remain unverified on physical hardware.
+
+Three aircraft starters, front combinations, named save, reload, update, reset and legacy profile checked.
+My MTS and accessory comparison, equipment memory, monitor and desk dependencies, camera links, both sides and mobile layout checked.
+Tests exercise the application. They do not establish accuracy of the model on installed hardware.

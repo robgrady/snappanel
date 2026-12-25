@@ -8,10 +8,15 @@ buf=[]
 def add(f,m):
     v=tm.load_mesh(f)
     assert len(v.vertices)<65536
-    a=np.rint(v.vertices*32)
+    if np.abs(v.vertices).max()>=1023: m=dict(m,scale=16)
+    a=np.rint(v.vertices*m.get("scale",32))
     assert np.abs(a).max()<32767
     buf.append([m,enc(a.astype('<i2')),enc(v.faces.astype('<u2'))])
 cat=json.loads((d/'catalog.json').read_text())
+if not (d/'equipment.json').exists():
+    import mts_gear
+    mts_gear.build()
+cat.update(json.loads((d/'equipment.json').read_text()))
 for key,m in cat.items():add(d/(key+'.stl'),m)
 for f in sorted((src/'Context').glob('*.stl')):
     name=f.stem.split('_')[-1]

@@ -4,6 +4,32 @@ Open **SnapPanel-R37-Cockpit.html** in a WebGL 2 browser. All data is local. Tog
 
 **SnapPanel-R37-Guide.pdf** covers the frame, control layout, fit checks, provisional quantities and the solderless bench build. **SnapPanel-R37-Station-Map.html** gives the row and input assignments, including a calculation of added static roll moment under Structure. Its plan is schematic. Use the STEP models for dimensions. The display art and light tints demonstrate placement and color options only.
 
+## My MTS and aircraft starters
+
+[Open My MTS](https://robgrady.github.io/snappanel/?rig=mts&gear=11u10#view=equipment) · [Compare supports with the seat hidden](https://robgrady.github.io/snappanel/?rig=mts&gear=11u10#view=equipment&layer=compare&seat=0) · [Interactive fit sheet](https://robgrady.github.io/snappanel/MTS-Fit.html) · [Printable patterns](https://robgrady.github.io/snappanel/MTS-Fit.pdf)
+
+Choose **MONSTERTECH MTS → My MTS**. The example starts with left and right HOTAS, a desk of unknown size, and the desk-mounted monitor carrier. Measure the desk surface to choose standard (470 × 250 mm) or Big Desk (up to 1,090 × 360 mm). Set each crossarm center independently, measured forward from the bare rear end. The initial 230 mm positions and desk slide setting are examples. **Save my MTS** keeps the equipment in this browser. **Copy view link** shares a snapshot. Local equipment and named profiles use separate browser storage.
+
+**My rig** shows the installed equipment. **+ Supports** overlays the proposed mounts. **+ Cockpit** compares the full build. Orange highlights factory parts with a sampled overlap against custom adapters. For the bare frame use **Mounts → Bare frame**. Select **Clear** under My MTS to remove the installed options. Inspect all positions on the real rig before sizing anything.
+
+**The occupied rig needs different brackets.** Retain the stock desk/monitor stack and HOTAS mounts. The factory desk and SnapPanel front plates compete for the same upright faces. At the example positions, the HOTAS posts and crossarm ends also intersect the rear masts and damper supports. Keep the bare-frame return arms off the equipped rig. Study an independent front bridge and separate outboard control trays. Do not order the illustrated metalwork for this combination.
+
+### Frame and options
+
+- [Base Frame](https://docs.monster.tech/s/manuals/doc/mts-base-frame-DMTADbUgbd), Older versions, 03_2025, dated 24 March 2025. Pages 2 and 5–14 establish the rail sections, 475 mm opening, raised seat frame, 550 mm uprights and braces. Pages 15–21 cover the pedal carrier. Outer width across bare metal is 635 mm. Seat rails are 345 mm on center for the depicted 305 mm ties. Follow page 12 for the forward tie and center joystick.
+- [HOTAS](https://docs.monster.tech/s/manuals/doc/mts-hotas-IltYmHrqI9), 09_2023, pp. 2, 7, 14–16. The 230 mm transverse profile joins the two frame levels. The post is 350 mm. [Desk](https://docs.monster.tech/s/manuals/doc/mts-deskbig-desk-qQ5MMrRlJn), 10_2023, pp. 2, 10, 13–19. Two 530 mm arms use the outboard upright faces. The surface slides independently. See [Desk dimensions](https://eu.mtsim.com/product/mts-desk/) and [Big Desk dimensions](https://eu.mtsim.com/product/mts-big-desk/).
+- [MTS Monitor](https://docs.monster.tech/s/manuals/doc/mts-monitor-Q8Oydqc4bX), 01_2025, pp. 2, 8–10. Two 650 mm towers carry 555 mm rails and the VESA plate. The desk module provides the supporting structure. The separate TV/Monitor Internal system is outside this configuration. [MIP](https://docs.monster.tech/s/manuals/doc/mts-winctrl-mip-bJEoXe1Sff), 01_2024 p. 18 and 04_2026 p. 19, illustrates the factory upright attachment used as a reference for the bare frame.
+- **STEP/MTS_March_2025_reference.step** isolates the stock frame. **STEP/MTS_equipped_reference.step** adds both HOTAS mounts, a standard desk proxy and MTS Monitor carrier. **STEP/MTS_custom_interfaces.step** isolates the proposed metalwork. **STEP/MTS_assembly.step** uses the bare host plus SnapPanel. The viewer is configurable and the STEP files show fixed reference cases.
+- **Checks/MTS-equipment.txt** and **Source/gear_hits.json** cover nominal accessory-to-adapter intersections, sampled in 10 mm increments at crossarm settings 160–350 and desk offsets 0–160. These ranges serve the viewer. No real adjustment limits, body clearances or joint ratings are inferred. The separate 181-position lift checks in Motion.txt apply to the generic assembly without factory accessory overlays. Slot mouths, feet, seat, joints, device plates, monitor, swivel hardware, motion and manufacturing details remain approximate.
+
+### Aircraft sources and adaptations
+
+Choose the aircraft starter, use **Arrange** to move modules and set the grip, then change instruments in **Front panel**. Back in Arrange, use **Save as** with a name. **Update** replaces only the selected saved copy after confirmation. **Reset starter** restores built-in settings and leaves personal copies intact. The three aircraft are adapted layouts for the same 16 side bays and fixed five-bay bridge. The displayed grip, screens, module faces and reservations do not produce aircraft-specific CAD or wiring hardware.
+
+- [F-14B pilot](https://robgrady.github.io/snappanel/?rig=mts&aircraft=f14#view=arrange) uses a center stick and right-side lighting. See Heatblur’s [left console](https://f14.manuals.heatblur.se/f14ab/cockpit/pilot/left_console.html), [right console](https://f14.manuals.heatblur.se/f14ab/cockpit/pilot/right_console.html) and [center panel](https://f14.manuals.heatblur.se/f14ab/cockpit/pilot/center_panel.html). The VDI and HSD share one bay. Wing sweep is represented by a separate module.
+- [F-16C Block 50](https://robgrady.github.io/snappanel/?rig=mts&aircraft=f16#view=arrange) uses a right stick, exterior lighting on the left and interior lighting on the right. The DED moves to the outside bay. See the [Eagle Dynamics F-16C guide](https://www.digitalcombatsimulator.com/upload/iblock/3dc/5p9ejw7gi488n9zd15csrxxs8os2dflk/DCS_F-16C_Early_Access_Guide_EN.pdf#page=42), pp. 42, 62 and 75.
+- [F/A-18C pilot](https://robgrady.github.io/snappanel/?rig=mts&aircraft=fa18#view=arrange) uses a center stick, left engine controls and right electrical and interior lighting panels. The AMPCD moves outboard so the four common lower controls can remain in place. See the [Eagle Dynamics F/A-18C guide](https://www.digitalcombatsimulator.com/upload/iblock/8d7/2s3e89jqknz7xmti8hrhe1bjt2uw1s3e/DCS%20FA-18C%20Early%20Access%20Guide%20EN.pdf#page=39), cockpit overview and console sections.
+
 ## Configure a build
 
 Use **Arrange** to swap any of the 16 small control functions between left and right. Try the lighting shortcut. RO4 and RO5 take interior and exterior lights. TACAN and IFF move to LO4 and LO5 from the default arrangement. Select a new side and bay for other designs. Treat a different row count as a new face design and a change of side as a connector and input reassignment. Review switch, display, axis and power requirements separately. Export a CSV and mark both ends before rewiring. Disconnect USB first.
@@ -39,6 +65,9 @@ Use Python 3.12 with a virtual environment. These commands overwrite generated S
     python Front-Panel/bridge.py
     python Source/deck.py
     python Source/wago.py
+    python Source/mtcheck.py
+    python Source/mts_gear.py
+    python Source/gear_check.py
     python Source/hosts_check.py
     python Source/screen.py
     python Source/accessory.py
@@ -46,7 +75,7 @@ Use Python 3.12 with a virtual environment. These commands overwrite generated S
     python Source/fit.py
     python Source/packview.py
 
-Source/geometry.py, Source/docks.py, Source/wago.py, Front-Panel/bridge.py and Source/deck.py define the assembly. Source/stations.json drives the station assignments. The 3D viewer uses Source/scene.js and the included compiled bundle. To edit the JavaScript use Three.js 0.176.0 and esbuild 0.25.5 in the kit folder, then rebuild the bundle and run packview.py after deck.py.
+Source/geometry.py, Source/docks.py, Source/wago.py, Front-Panel/bridge.py and Source/deck.py define the assembly. Source/stations.json drives the station assignments. Source/mts.py and Source/mts_gear.py generate the frame and equipment studies. Source/aircraft.js defines the starters. Keep the embedded aircraft tables in the standalone station map synchronized when editing them. The 3D viewer uses Source/scene.js and the included compiled bundle. To edit the JavaScript use Three.js 0.176.0 and esbuild 0.25.5 in the kit folder, then rebuild the bundle and run packview.py after deck.py.
 
     npm install --no-save three@0.176.0 esbuild@0.25.5
     npx esbuild Source/scene.js --minify --bundle --outfile=Source/bundle.js

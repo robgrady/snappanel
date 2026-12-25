@@ -25,3 +25,12 @@ Use `?rig=simfab`, `?rig=mts` or `?rig=desk`. Add `#view=mount` for the support 
 The Front Panel source lives under `prototypes/R3.7/Front-Panel/`. Add functions in `modules/<slug>/module.json`, reuse entries from `references.json`, then run `python3 catalog.py` there. The builder emits the module briefs, lookup tables, catalog and the option list for Arrange. The station map also embeds those options. The standard upper instrument layout is glass. Each saved side profile stores the destination assignments, host, thickness and instrument layout in the local browser. Shared links omit the saved profile name.
 
 Review the right-side lighting example with `?rig=mts#view=arrange&lights=right`. Confirm RO4 and RO5 are on WAGO, and LO4 and LO5 are on Phoenix. For a catalog module, confirm the placement note is visible. The front reference stays unchanged when reserving a side position.
+
+## Equipment and starter checks
+
+Run the built site on port 18767, or pass its root URL including a trailing slash to each test script. The scripts require Playwright and Chrome locally. They use an isolated browser profile. They do not submit feedback.
+
+    node tests/aircraft.cjs http://127.0.0.1:18767/
+    node tests/equipment.cjs http://127.0.0.1:18767/
+
+The My MTS URL carries left and right mount flags, the desk choice, monitor and optional screen, followed by the two crossarm stations and desk offset in millimeters. The example query is `?rig=mts&gear=11u10#view=equipment`. Use `n`, `u`, `s`, or `b` for none, unsure, standard, or Big Desk. Use `aircraft=f14`, `aircraft=f16` or `aircraft=fa18` to select a starter. Named setups stay on the local browser.

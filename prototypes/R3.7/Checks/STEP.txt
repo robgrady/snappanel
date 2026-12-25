@@ -1,7 +1,5 @@
-478 groups checked. Meshes ready.
+Base R3.7 export, 478 groups. The MTS assembly was subsequently replaced.
 STEP/SimFab_assembly.step
-PASS cockpit STEP readback
-STEP/MTS_assembly.step
 PASS cockpit STEP readback
 STEP/Desk_assembly.step
 PASS cockpit STEP readback
@@ -9,3 +7,8 @@ PASS L_Frame STEP readback
 PASS L_Upright STEP readback
 PASS R_Frame STEP readback
 PASS R_Upright STEP readback
+
+March 2025 update | 499 main assembly groups checked
+STEP/MTS_assembly.step re-exported and reimported with CadQuery. Valid geometry.
+See MTS.txt for the isolated base and interface readbacks and MTS-equipment.txt for conflicts.
+MTS_equipped_reference.step separately reimported. Valid geometry.

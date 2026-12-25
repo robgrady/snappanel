@@ -9,7 +9,17 @@ Whether you're building a single desktop module or a full-blown cockpit, SnapPan
 - 💡 **Electronics-Ready** – Compatible with controllers like Leo Bodnar boards, Raspberry Pi Pico, and DCS-BIOS.
 - ✈️ **Aircraft-Specific or Generic** – Build panels that replicate real aircraft layouts or create your own functional controls.
 
+## Configure your MTS rig
+
+[My MTS](https://robgrady.github.io/snappanel/?rig=mts&gear=11u10#view=equipment) · [Check the occupied slots](https://robgrady.github.io/snappanel/?rig=mts&gear=11u10#view=equipment&layer=compare&seat=0) · [March 2025 frame](https://robgrady.github.io/snappanel/?rig=mts#view=mount&fit=base) · [Fit sheet](https://robgrady.github.io/snappanel/MTS-Fit.html)
+
+Add left and right HOTAS mounts independently, select the desk size and add the desk-mounted MTS Monitor. The sample uses an unconfirmed desk size. Set crossarm positions and desk travel, then use **+ Supports** to inspect conflicts. The example hardware occupies the proposed mounting locations. Keep the stock hardware in place. See [compatibility notes and source drawings](prototypes/R3.7/#my-mts-and-aircraft-starters).
+
 ## Build your own layout
+
+[F-14B](https://robgrady.github.io/snappanel/?rig=mts&aircraft=f14#view=arrange) · [F-16C](https://robgrady.github.io/snappanel/?rig=mts&aircraft=f16#view=arrange) · [F/A-18C](https://robgrady.github.io/snappanel/?rig=mts&aircraft=fa18#view=arrange)
+
+Each aircraft adapts the same bays to a different pilot layout. Use **Save as** in Arrange to keep personal copies. The 3D center stick is a placement preview. The STEP files remain the generic assembly.
 
 [Arrange your side panels](https://robgrady.github.io/snappanel/#view=arrange) · [Try right-side lighting](https://robgrady.github.io/snappanel/?rig=mts#view=arrange&lights=right) · [Front panel subproject](prototypes/R3.7/Front-Panel/) · [Browse all modules](https://robgrady.github.io/snappanel/front/)
 

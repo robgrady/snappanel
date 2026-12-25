@@ -1,8 +1,11 @@
 // Bundled in the same scope as the cockpit. Only the review pose goes in a link.
 function sceneState(){
   const q = new URLSearchParams({view:mode})
+  if(mode==='equipment'){q.set('layer',layer);q.set('seat',seatOn?'1':'0')}
   if(mode==='arrange'){q.set('pick',unit.value);q.set('bay',destBay.value)}
-  if(rig!=='desk'&&(layout!=='glass'||mode==='front'))q.set('panel',layout)
+  if(layout!=='glass'||mode==='front'||aircraft!=='standard')q.set('panel',layout)
+  if(rig==='mts'&&mode==='mount')q.set('fit',mountView)
+  if(grip!=='right'||aircraft!=='standard')q.set('grip',grip)
   if(mode==='wago')q.set('gap',$('#gap').value)
   if(rig==='desk')q.set('mm',$('#thick').value)
   q.set('lift', [$('#L').value, $('#R').value].join(','))
@@ -16,16 +19,22 @@ function sceneState(){
   const station = target || q.get('station')
   const panel = station ? ' · '+station+' '+info(station).title : ''
   const angles = 'L '+$('#L').value+'° / R '+$('#R').value+'°'
-  const detail=mode==='front'?layouts[layout]:mode==='wago'?'RI1 · '+$('#gap').value+' mm separation':rig==='desk'?$('#thick').value+' mm top':angles+' · '+lit+' lighting'
-  return {rig,plan:plan.code(),hash:q.toString(),label:hosts[rig]+' · '+name+panel,details:detail}
+  const detail=mode==='equipment'?gearText()+' · '+layer:mode==='front'?layouts[layout]:mode==='wago'?'RI1 · '+$('#gap').value+' mm separation':rig==='desk'?$('#thick').value+' mm top':angles+' · '+lit+' lighting'
+  return {rig,gear:gearCode,aircraft,grip,layout,aux:$('#aux').checked,plan:plan.code()||(aircraft!=='standard'?plan.ids.join('.') : ''),hash:q.toString(),label:(aircraft==='standard'?'':starters[aircraft].name+' · ')+hosts[rig]+' · '+name+panel,details:detail}
 }
 function restoreScene(){
  const q=new URLSearchParams(location.hash.slice(1))
  const key=q.get('view')
  if(!Object.hasOwn(views,key))return
+ if(key==='equipment'){
+    layer=['compare','cockpit'].includes(q.get('layer'))?q.get('layer'):'stock'
+    seatOn=q.get('seat')!=='0'
+ }
  if(q.has('gap')&&/^\d+$/.test(q.get('gap'))&&+q.get('gap')<=36)$('#gap').value=q.get('gap')
  if(+q.get('mm')>=18&&+q.get('mm')<=45)$('#thick').value=q.get('mm')
- setLayout(q.get('panel'))
+ if(q.has('panel'))setLayout(q.get('panel'))
+ if(q.has('grip'))changeGrip(q.get('grip'))
+ if(q.has('fit'))fitMode(q.get('fit'))
  which=q.get('side')==='L'?'L':'R'
  if(q.has('plan')){plan.decode(q.get('plan'));refreshPlan()}
  selectView(key)
@@ -39,7 +48,7 @@ function restoreScene(){
  if(rig!=='desk'&&!['mount','wago'].includes(mode)&&lift.length===2&&lift.every(a=>Number.isInteger(a)&&a>=0&&a<=90)){
     $('#L').value=lift[0];$('#R').value=lift[1]
  }
- if(+$('#L').value||+$('#R').value)$('#desk').checked=false
+ if(grip==='center'||+$('#L').value||+$('#R').value)$('#desk').checked=false
  pull=mode==='rear'&&['seat','aisle'].includes(q.get('pin'))&&[0,90].includes(+$('#'+which).value)?q.get('pin'):'closed'
  lit=Object.hasOwn(flood,q.get('light'))?q.get('light'):'white'
  const cam=(q.get('cam')||'').split(',').map(Number)

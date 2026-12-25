@@ -447,7 +447,34 @@ function makePlan(stations,options){
  return {ids,bays,stock,available,code,at,occupant,swap,decode}
 }
 
-const mapPlan=makePlan(D,{
+// Order matches the physical side bay IDs in stations.json. Keep pre-existing URL IDs stable.
+const starters={
+ standard:{name:'General purpose',layout:'glass',grip:'right',code:'',note:'Pick a module, choose its destination and swap. Bay numbers and wiring stay with the frame.'},
+ f14:{name:'F-14B Tomcat',layout:'f14',grip:'center',
+   code:'LI1.A01.RO1.RO4.A02.A03.LO2.LO1.A04.A05.A06.A07.A08.LO4.LO5.A09',
+   note:'Pilot • Center stick, wing sweep and TACAN on the left. Both lighting panels are on the right. VDI and HSD share the center bay.'},
+ f16:{name:'F-16C Viper',layout:'f16',grip:'right',
+   code:'LO2.LO3.RO5.RO1.LO5.RO6.LI2.LO1.A10.A11.A07.A12.A09.LO4.A13.A14',
+   note:'Block 50 • Right sidestick and armrest. Exterior lights, UHF and fuel on the left. Interior lights and avionics on the right. Two MFDs flank the ICP.'},
+ fa18:{name:'F/A-18C Hornet',layout:'fa18',grip:'center',
+   code:'LI1.A15.A16.LO1.LO2.LO5.LI2.A02.A06.A07.A10.A09.LO4.A17.A18.A12',
+   note:'Pilot • Center stick. Flaps, engine start and exterior lights on the left. Electrical, environmental and interior lights on the right. Paired DDIs flank the UFC.'}
+}
+const aircraftControls=Object.fromEntries([
+ ['Wing sweep','SWEEP','LO5'],['Intercom / volume','ICS','LO4'],['Flight stabilization','AFCS','LO5'],
+ ['Compass selector','COMPASS','LO4'],['Display controls','DISPLAY','LO4'],['Electrical power','ELEC','LO5'],
+ ['Environmental controls','ECS','LO4'],['Generator controls','GEN','LO5'],['Anti-ice','ANTI ICE','LO5'],
+ ['Sensor power','SENSORS','LO5'],['Avionics power','AVIONICS','LO5'],['Oxygen controls','OXYGEN','LO4'],
+ ['Voice message test','VOICE TEST','LO5'],['Lighting test','LAMP TEST','LO5'],['Flight control reset','FCS RESET','LO5'],
+ ['Auxiliary power','APU','LO5'],['Radar controls','RADAR','LO4'],['Data link','DATALINK','LO5']
+].map(([name,legend,model],i)=>['A'+String(i+1).padStart(2,'0'),{name,legend,model,icon:model==='LO4'?'knob':'switch',group:'Aircraft functions',interface:'Illustrative control. Design and bind a dedicated module.'}]))
+const instruments={
+ f14:{round:[1,2,4,5],titles:['','','VDI / HSD','',''],note:'The two center displays share X3. Four pairs of analog gauges use the standard inserts. The lower strip stays common.'},
+ f16:{round:[1],titles:['','Left MFD','Integrated control panel','Right MFD','Data entry display'],note:'X2 and X4 flank the ICP keypad. The DED moves to X5 to fit the five-bay bridge. The lower strip stays common.'},
+ fa18:{round:[1],titles:['','Left DDI','Up-front controller','Right DDI','AMPCD'],note:'The DDIs flank the UFC. The lower map display moves to X5 so the common lower controls remain available.'}
+}
+
+const mapPlan=makePlan(D,{...aircraftControls,
   "C01": {
     "name": "Landing gear handle and indicators",
     "group": "Controls and alerts",
@@ -649,7 +676,22 @@ const mapPlan=makePlan(D,{
     "interface": "USB controls or isolated audio"
   }
 }
-);mapPlan.decode(new URLSearchParams(location.search).get('plan'))
+);
+const mapQuery=new URLSearchParams(location.search),mapAir=Object.hasOwn(starters,mapQuery.get('aircraft'))?mapQuery.get('aircraft'):'standard'
+mapPlan.decode(mapQuery.get('plan')??starters[mapAir].code)
+for(const b of mapPlan.bays)if(aircraftControls[b.unit])b.name=aircraftControls[b.unit].legend
+const center=(mapQuery.get('grip')||starters[mapAir].grip)==='center'
+const mapLayout=mapQuery.get('panel')||starters[mapAir].layout
+if(center)Object.assign(find('RI3'),{title:'Center stick preview',name:'CENTER',detail:'Separate fixed mount required. Right tray blanked. Keep the keyboard stowed and verify the seat and stick sweep.'})
+if(mapAir!=='standard')document.querySelector('main nav h1').textContent=starters[mapAir].name
+if(mapAir!=='standard'&&mapQuery.get('aux')!=='1')Object.assign(find('LI4'),{name:'BLANK',title:'Auxiliary grip blank',icon:'blank',detail:'Space reserved for a future auxiliary grip.'})
+const fpairs=['RPM / MAN','IAS / TURN','ATT / HDG','ALT / VSI','CDI / ADF']
+for(let i=0;i<5;i++){
+ let d=find('X'+(i+1)),spec=Object.hasOwn(instruments,mapLayout)?instruments[mapLayout]:null
+ let round=spec?spec.round.includes(i+1):mapLayout==='steam'||mapLayout==='hybrid'&&i>0&&i<4
+ if(round)Object.assign(d,{title:fpairs[i],name:fpairs[i],icon:'knob',detail:'Paired instrument insert. Verify device envelope, data and power.'})
+ else if(spec)Object.assign(d,{title:spec.titles[i],name:spec.titles[i]==='Integrated control panel'?'ICP':spec.titles[i]==='Data entry display'?'DED':spec.titles[i]==='Up-front controller'?'UFC':spec.titles[i],icon:i===2&&mapLayout!=='f14'?'ufc':'display',detail:spec.note})
+}
 let mode='deck',id='RI1',mass=1; const names={LI:'Left inner',LO:'Left outer',RI:'Right inner',RO:'Right outer',F:'Fixed front',X:'Fixed frame'}
 const zone=d=>names[d.id.slice(0,-1)],shown=d=>$('#outer').checked||!['LO','RO'].includes(d.id.slice(0,2))
 const rect=(x,y,w,h,f,r=5,s='none',lw=1,cl='')=>'<rect class="'+cl+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+lw+'"/>'
@@ -689,7 +731,7 @@ function tile(d,x,y,w,h){
  if(io){
   t+=tx(0,h>150?5:17,sub,19,a?jade:copper)
   if(h>100&&a)t+=rep(8,i=>rect(-51+i*13,h/2-24,10,10,i%2?metal:jade,1))
-  if(d.id=='RI2')t+=tx(0,34,'+ X / Y',14,copper)
+  if(d.unit=='RI2')t+=tx(0,34,'+ X / Y',14,copper)
   if(h>150)t+=tx(0,44,d.rows?d.rows+' ROWS':'FIXED',15,steel)
  }else t+=group(0,13,icon(d,h),d.icon=='switch'&&h<80?.8:1)
  return group(x,y,'<g class="pick '+(id==d.id?'chosen':'')+'" data-id="'+d.id+'" tabindex="0" role="button" aria-label="'+d.title+'" aria-pressed="'+(d.id==id)+'"><title>'+d.title+'</title>'+t+'</g>')
@@ -732,7 +774,12 @@ function draw(){
  s+=tx(x,359,(sign==1?'R':'L')+'   /   '+(o?'OUTER':'INNER'),20,ink)
  if(f)continue
  s+=rect(x-83,375,166,696,dark,4)
- for(let d of D.filter(d=>d.id.startsWith(k)))s+=tile(d,x,380.1+9.525*(d.first-1+d.rows/2),163,9.525*d.rows-2)
+ for(let d of D.filter(d=>d.id.startsWith(k))){
+   if(center&&d.id==='RI3'){
+      s+=rect(x-81,571,162,302,'#284347',4)+tx(x,724,'BLANK',17,soft)
+      s+=tile(d,730,899,150,160)
+   }else s+=tile(d,x,380.1+9.525*(d.first-1+d.rows/2),163,9.525*d.rows-2)
+ }
  }
  if(f)s+=frame(sign,two)
  else if(two){
@@ -773,8 +820,8 @@ function detail(){
  }
  let a=d.start
  let s='<div class="kicker">'+zone(d)+' &nbsp;/&nbsp; '+id+'</div><h2>'+d.title+'</h2><p>'+d.detail+'</p>'
- let loc=d.rows?'Rows '+d.first+'–'+(d.first+d.rows-1)+' &nbsp;·&nbsp; '+(d.rows*9.525).toFixed(1)+' mm allocated':'Fixed installation'
- s+='<div class="data"><b>'+loc+'</b>'+(a?'<br>Board '+d.board+' &nbsp;·&nbsp; Inputs '+a+'–'+(a+3)+(id=='RI2'?' plus X and Y':''):'<br>Outside the passive input budget')+'</div>'
+ let loc=center&&id==='RI3'?'Center reach preview':d.rows?'Rows '+d.first+'–'+(d.first+d.rows-1)+' &nbsp;·&nbsp; '+(d.rows*9.525).toFixed(1)+' mm allocated':'Fixed installation'
+ s+='<div class="data"><b>'+loc+'</b>'+(a?'<br>Board '+d.board+' &nbsp;·&nbsp; Inputs '+a+'–'+(a+3)+(d.unit=='RI2'?' plus X and Y':''):'<br>Outside the passive input budget')+'</div>'
  if(a&&mode!='frame'){
  s+='<h3>' + (d.board==='R'?'231-608 + 231-108/037-000':'1857948 + 1803633') + '</h3><svg viewBox="0 0 336 90" aria-label="Odd pins are inputs and even pins are returns.">'+rect(1,1,334,87,'#eff2ec')+rep(8,i=>rect(7+i*41,8,35,40,i%2?soft:teal,3)+tx(24+i*41,34,i+1,18,'white')+tx(24+i*41,72,i%2?'GND':'D'+(a+i/2),15))+'</svg><p class="mini">Logical pin order. Label pin 1 on both halves and verify continuity. No external voltage.</p>'
  }

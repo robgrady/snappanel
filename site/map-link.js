@@ -14,6 +14,6 @@
  window.reviewState=()=>{
     const q=new URLSearchParams({map:mode,station:id,rows:$('#outer').checked?'2':'1'})
     if(mode==='frame')q.set('kg',mass)
-    return {plan:mapPlan.code(),hash:q.toString(),label:'Station map · '+($('#chooser').selectedOptions[0]?.textContent||id),details:$('[data-m="'+mode+'"]').textContent+' · '+($('#outer').checked?'Double':'Single')+' row'}
+    return {gear:mapQuery.get('gear')||'',aircraft:mapAir,aux:mapQuery.get('aux')==='1',layout:mapQuery.get("panel")||starters[mapAir].layout,grip:mapQuery.get("grip")||starters[mapAir].grip,plan:mapPlan.code()||(mapAir!=="standard"?mapPlan.ids.join("."):""),hash:q.toString(),label:'Station map · '+($('#chooser').selectedOptions[0]?.textContent||id),details:$('[data-m="'+mode+'"]').textContent+' · '+($('#outer').checked?'Double':'Single')+' row'}
  }
 })()

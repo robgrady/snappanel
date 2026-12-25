@@ -1,0 +1,13 @@
+03/2025 reference. Closed pose and nominal accessory positions. Screening threshold 0.02 cubic mm.
+Factory options / small desk. No tested base or intergroup overlap. Intragroup geometry and hardware excluded.
+Factory options / large desk. No tested base or intergroup overlap. Intragroup geometry and hardware excluded.
+Interference with the proposed SnapPanel metalwork. A conflict is expected with the deck installed.
+EQ_hotR_End vs Eye_pedestal
+EQ_hotR_Mast vs Side_mast
+EQ_hotL_End vs Eye_pedestal
+EQ_hotL_Mast vs Side_mast
+EQ_deskFrame_Upright_plate vs Return_plate
+EQ_deskFrame_Bolts vs Return_plate
+EQ_deskFrame_Bolts vs Return_arm
+Visual configuration only. No inferred fit from a clear sample. Installed lengths, clamps, motion, seat, devices, wiring, tolerances, strength and human clearances require separate checks.
+See Source/gear_hits.json for accessory vs custom adapter contacts at the selectable offsets. Seat hardware, equipment, console and user loads are outside this screen.

@@ -39,10 +39,15 @@ output{text-align:right;font-size:14px;color:var(--jade)}.line{gap:6px;margin-to
 #arranger label{margin:8px 0 4px;font-size:13px;font-weight:650}#arranger p{font-size:13px;margin:8px 0}.dest{display:grid;grid-template-columns:82px 1fr;gap:6px}.dest>div{min-width:0}#arranger select{padding:8px 5px}#arranger button{padding:7px;font-size:13px}#assign{background:#006552;color:white;flex:2}#warning{color:#904300}#planLog{color:#006552;font-weight:600}#planName{padding:8px;border:1px solid #b9cbc6;border-radius:5px;min-width:0;width:71%;font:14px inherit}#profiles{width:47%}#wireCSV{margin-top:10px}#arranger input,#arranger select{font-size:14px}
 @media(max-width:1340px){.nav h1{display:none}}
 @media(max-width:800px){#arranger input,#arranger select{font-size:16px}}
+#airPick{margin-left:auto;gap:9px;font-weight:650}#aircraft{width:auto;background:#e6f3ec;color:#155247;border-color:#98bbae;padding:7px 12px}#grip{width:auto}#rigHint{display:none}#mtPanel p{font-size:13px;margin:10px 0}#mtPanel a{color:var(--jade);font-weight:650}#mtPanel .line{display:grid;grid-template-columns:1fr 1fr}
+#airNote{padding:9px 11px;color:#16483d;border-left:3px solid #16775c;background:#eef6f0}#arranger .pair label{margin:0}#planName{flex:3}#profiles{flex:2;min-width:90px}.rigbar{padding-bottom:5px}
+@media(max-width:860px){#airPick{width:100%;margin-top:3px}#aircraft{flex:1}#airPick select{font-size:16px}}
+#equipment p,#combined{font-size:13px;line-height:1.4;margin:9px 0}#equipment a{color:#006552;font-weight:650}#equipment .row{grid-template-columns:38px 1fr 62px;margin:5px 0}#equipment .row output{font-size:13px}#gearDefault{flex:3}#equipment select{padding:8px;margin-top:5px}#equipment .line{gap:4px}#equipment .line button{font-size:13px;padding:8px 5px}#gearStatus,#combined{padding:10px;border-radius:5px;background:#edf2ef}#gearStatus.risk,#combined{color:#833708;background:#fff0dc}#gearLog{color:var(--jade);font-weight:600}[data-v=equipment]{border-color:#478a7a;color:#075345;background:#e5f3ed}#gearStore{background:var(--jade);color:white}
+@media(max-width:1480px){.nav h1{display:none}}
 </style></head><body>
 <header><strong>SnapPanel</strong><small>R3.7 &nbsp; / &nbsp; INTEGRATED COCKPIT</small><span>Home simulator &nbsp; · &nbsp; Mechanical fit study</span></header>
-<main><div class=rigbar role=group aria-label="Mounting system"><small>Host</small><button data-rig=simfab>SimFab</button><button data-rig=mts>MONSTERTECH MTS</button><button data-rig=desk>Desk clamps</button><span id=rigHint></span></div><nav class=nav><h1>Modular flight deck</h1>
-<button data-v=all>Overview</button><button data-v=arrange>Arrange</button><button data-v=front>Front panel</button><button data-v=mount>Mounts</button><button data-v=wago>WAGO 231</button><button data-v=pilot>Pilot</button><button data-v=top>Plan</button><button data-v=frame>Frame</button><button data-v=rear>Locks</button><button data-v=wire>Wiring</button><button data-v=door>Entry</button></nav>
+<main><div class=rigbar role=group aria-label="Mounting system"><small>Host</small><button data-rig=simfab>SimFab</button><button data-rig=mts>MONSTERTECH MTS</button><button data-rig=desk>Desk clamps</button><label id=airPick>Aircraft starter<select id=aircraft><option value=standard>General purpose</option><option value=f14>F-14B Tomcat</option><option value=f16>F-16C Viper</option><option value=fa18>F/A-18C Hornet</option></select></label><span id=rigHint></span></div><nav class=nav><h1>Modular flight deck</h1>
+<button data-v=all>Overview</button><button data-v=equipment hidden>My MTS</button><button data-v=arrange>Arrange</button><button data-v=front>Front panel</button><button data-v=mount>Mounts</button><button data-v=wago>WAGO 231</button><button data-v=pilot>Pilot</button><button data-v=top>Plan</button><button data-v=frame>Frame</button><button data-v=rear>Locks</button><button data-v=wire>Wiring</button><button data-v=door>Entry</button></nav>
 <div class=grid>
 <div id=stage>
 <canvas id=view aria-label="Interactive twin-row cockpit with independent console rotation"></canvas>
@@ -52,16 +57,42 @@ output{text-align:right;font-size:14px;color:var(--jade)}.line{gap:6px;margin-to
 </div>
 <aside>
 <small id=tag>Layout</small><h2 id=topic>Two lifting consoles</h2><p id=desc></p>
+<div id="equipment" hidden>
+<div class="line"><button id="gearDefault">HOTAS + desk + monitor</button><button id="gearClear">Clear</button></div>
+<div class="pair"><label><input id="hotL" type="checkbox">Left HOTAS</label><label><input id="hotR" type="checkbox">Right HOTAS</label></div>
+<div id="distances"><p>Crossarm centers from rear rail end</p>
+<label class="row">Left<input id="mmL" type="range" min="160" max="350" step="10" value="230"><output id="hotPosL"></output></label>
+<label class="row">Right<input id="mmR" type="range" min="160" max="350" step="10" value="230"><output id="hotPosR"></output></label></div>
+<label for="deskType"><strong>Factory desk</strong></label>
+<select id="deskType"><option value="n">No desk</option><option value="u">Unsure · preview standard</option><option value="s">Desk · 470 × 250 mm</option><option value="b">Big Desk · up to 1,090 × 360 mm</option></select>
+<label class="row" id="slideRow">Slide<input id="travelDesk" type="range" min="0" max="160" step="10" value="0"><output id="slideVal"></output></label>
+<div class="pair"><label><input id="monitorKit" type="checkbox">MTS Monitor</label><label><input id="screenKit" type="checkbox">Screen</label></div>
+<p id="gearInfo"></p>
+<hr><small>SnapPanel fit comparison</small>
+<div class="line"><button data-layer="stock">My rig</button><button data-layer="compare">+ Supports</button><button data-layer="cockpit">+ Cockpit</button></div>
+<p id="gearStatus" role="status"></p>
+<div class="line"><button id="gearSeat" aria-pressed="true">Show seat</button><button id="gearStore">Save my MTS</button></div>
+<p id="gearLog" role="status"></p>
+<p><a href="MTS-Fit.html#factory" target="_blank" rel="noopener">Dimensions and fit notes ↗</a></p>
+</div>
+<p hidden id=combined></p><div hidden id=mtPanel>
+<div class=line><button data-fit=base>Bare frame</button><button data-fit=mounts>All supports</button><button data-fit=side>Right rail</button><button data-fit=nose>Front arms</button></div>
+<hr><small>Fit check • millimetres</small>
+<p><b>635</b> across the two base profiles<br><b>345</b> between seat rail centers<br><b>540</b> between SnapPanel supports</p>
+<p id=tie></p><p>Dark profiles show the reference frame. Teal plates and gold bolt heads show custom proposals. Measure the real grooves and seat travel before making parts. Capacity remains unverified.</p>
+<p><a href="MTS-Fit.html" target="_blank" rel="noopener">Open the mounting study ↗</a></p>
+<p><a href="https://docs.monster.tech/s/manuals/doc/mts-base-frame-DMTADbUgbd" target="_blank" rel="noopener">Base manual · choose 03_2025 ↗</a></p></div>
 <div hidden id=lockpanel><div class=line><button data-side=L>Left hinge</button><button data-side=R>Right hinge</button></div><div class=line><button data-pin=seat>Seat release</button><button data-pin=aisle>Aisle release</button><button data-pin=closed>Reset</button></div><p id=bolt style="font-size:13px"></p></div>
-<div id=arranger hidden><div class=line><button id=lightsRight>Put both lighting panels on the right</button></div>
+<div id=arranger hidden><p id=airNote></p>
+<div class=pair id=gripRow><label for=grip>Stick position</label><select id=grip><option value=right>Right side</option><option value=center>Center preview</option></select></div><div class=line><button id=lightsRight>Put both lighting panels on the right</button></div>
 <label for=unit>Module</label><select id=unit></select>
 <div class=dest><div><label for=sidePick>Side</label><select id=sidePick><option value=L>Left</option><option value=R>Right</option></select></div><div><label for=destBay>Destination</label><select id=destBay></select></div></div>
 <p id=preview></p><p id=warning></p><div class=line><button id=assign>Swap positions</button><button id=backOne>Undo</button></div>
 <p id=planLog role=status></p><hr><div class=pair><small id=planSummary></small><button id=standard>Reset layout</button></div>
-<div class=line><input id=planName maxlength=45 placeholder="Setup name" aria-label="Setup name"><button id=savePlan>Save</button></div>
-<div class=line><select id=profiles aria-label="Saved setups"></select><button id=usePlan>Load</button><button id=forgetPlan>Remove</button></div>
+<div class=line><input id=planName maxlength=45 placeholder="Setup name" aria-label="Setup name"><button id=savePlan>Save as</button></div>
+<div class=line><select id=profiles aria-label="Saved setups"></select><button id=usePlan>Load</button><button id=updatePlan>Update</button><button id=forgetPlan>Remove</button></div>
 <button id=wireCSV>Export wiring CSV ↓</button>
-<p>Saved setups stay in this browser. Shared links contain the arrangement. The STEP files and parts lists show the standard build.</p>
+<p>Save as creates a personal copy in this browser. Update replaces the selected copy. Shared views omit your setup name. Aircraft layouts adapt the common frame for reach studies. The STEP files and parts lists show the standard build.</p>
 </div><div id=frontPanel hidden><label for=layout>Instrument layout</label><select id=layout><option value=glass>Four MFDs + UFC</option><option value=hybrid>Six gauges + two MFDs</option><option value=steam>Ten steam gauges</option></select><p id=bayNote></p><a id=frontCatalog href="Front-Panel/index.html">Browse front modules ↗</a><hr></div>
 <div id=clampPanel hidden><label for=thick>Desk thickness <output id=mm>25 mm</output></label>
 <input id=thick type=range value=25 min=18 max=45 style="width:100%"><p>Preview jaw position only. The STEP file uses 25 mm. Check actual clamp reach and desk construction before fitting.</p></div>

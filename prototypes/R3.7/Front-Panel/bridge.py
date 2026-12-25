@@ -15,7 +15,7 @@ def tubeX(start,end,y,z,w,h,t=2):
 def bridge(add,layout='glass'):
     add('Forebeam',tubeX(-607,607,800,327,56,76,3))
     for s in (-1,1):
-        add('Front_post',box(464*s,800,-5.5,52,52,589,4))
+        add('Front_post',box(464*s,800,-5.5,52,52,589,4),'marine','simfab')
         add('Host_rail',box(464*s,711.5,-316,43,229,32,2,'Y'),'marine','simfab')
         add('Front_tab',box(452*s,589,-292,56,52,16,2),'marine','simfab')
     for j,x in enumerate([-406,-203,0,203,406]):

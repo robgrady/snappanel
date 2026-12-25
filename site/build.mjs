@@ -43,13 +43,15 @@ main = insert(main,'@@DATA@@',inventory)
 main = insert(main,'@@STATIONS@@',JSON.stringify(stations).replaceAll('<','\\u003c'))
 main = insert(main,'@@LICENSE@@',src('Three-license.txt'))
 const code = buildSync({
-  stdin:{contents:src('scene.js').replaceAll('../Front-Panel/',dir+'Front-Panel/').replace('./placements.js',dir+'Source/placements.js')+'\n;\n'+read('scene-link.js'),resolveDir:process.cwd()},
+  stdin:{contents:src('scene.js').replaceAll('../Front-Panel/',dir+'Front-Panel/').replace('./gear_hits.json',dir+'Source/gear_hits.json').replace('./aircraft.js',dir+'Source/aircraft.js').replace('./placements.js',dir+'Source/placements.js')+'\n;\n'+read('scene-link.js'),resolveDir:process.cwd()},
   bundle:true,minify:true,write:false,target:'es2020'
 }).outputFiles[0].text
 main = insert(main,'@@CODE@@',code)
 main = insert(main,"document.getElementById('error').hidden=false;", "document.body.classList.add('fallback');document.getElementById('error').hidden=false;")
 assert(!main.includes('@@') && main.includes('id="feedback"'))
 out('index.html',main)
+copyFileSync(dir+'MTS-Fit.pdf','dist/MTS-Fit.pdf')
+out('MTS-Fit.html',read(dir+'MTS-Fit.html').replaceAll('SnapPanel-R37-Cockpit.html','./').replaceAll('SnapPanel-R37-Parts.html','./parts.html'))
 let map = read(dir+'SnapPanel-R37-Station-Map.html')
 map = insert(map,'</style>', '</style>'+head)
 map = map.replace(/<header>.*?<\/header>/s, () => header.replace('href="./stations.html">Station map', 'href="./">3D cockpit'))

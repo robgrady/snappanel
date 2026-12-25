@@ -13,33 +13,8 @@ def hosts(store):
         for y in (0,540):
             for b in [box(291,y,-188,37,37,224,2),box(344,y,-73,140,36,6),box(357.5,y,-316,133,32,32)]:
                 both('Side_support',b,'steel','sfref')
-        # 1400 long profiles, 475 clear, two nominal slots on each visible face.
-        a=box(277.5,310,-414,80,1400,80,2,'Y')
-        for off in [-20,20]:
-            for sign in [-1,1]:
-                a=a.cut(box(277.5+off,310,-414+sign*39,8,1402,5),box(277.5+sign*39,310,-414+off,5,1402,8))
-        both('MTS_base',a,'dark')
-        for y in (-392,1012):both('End_cap',box(277.5,y,-414,80,4,80,2,'Y'),'black')
-        for y in (0,540):
-            # Bespoke welded concept. Verify pitch and access on the physical extrusion.
-            both('Mast',box(352,y,-221,52,66,290,3),'marine')
-            # Clearance plate and four top access holes. Hardware is schematic.
-            cap=box(344,y,-73,166,136,6,4)
-            for i,j in product([-50,50],repeat=2):cap=cap.cut(cyl(344+i,y+j,-77,2.6,8))
-            both('Mast_top',cap,'alloy')
-        for y,ox,ow in [(0,312,146),(540,312,146),(150,353,228),(800,368,258)]:
-            foot=box(ox,y,-370,ow,112,8,3)
-            for dx,dy in product([-20,20],[-37,37]):
-                x=277.5+dx
-                foot=foot.cut(cyl(x,y+dy,-375,4.5,10))
-                both('M8_heads',cyl(x,y+dy,-366,7,5),'brass')
-            both('Slot_foot',foot,'sea')
-        both('Lower_eye_pedestal',box(443,150,-333,40,62,66),'marine')
-        both('Front_riser',box(464,800,-333,52,52,66),'marine')
-        both('Slider_guide',box(172.5,255,-354.25,40,550,39.5,2,'Y'),'steel')
-    for y in [-285,60,444,887]:
-        add('Cross_profile',box(0,y,-414,475,80,80,2,'X'),'steel')
-    add('Pedal_plate',box(0,826,-369,463,326,10,6),'alloy')
+    import mts
+    mts.make(add)
     # Desk pods take the two inner switch stations, each with its own board.
     def desk(n,b,c='steel'):add(n,b,c,'desktop')
     top=float(os.environ.get('SNAP_DESK_MM',25))

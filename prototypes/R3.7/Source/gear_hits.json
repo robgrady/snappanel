@@ -1,0 +1,665 @@
+{
+ "hotL": {
+  "160": [
+   [
+    "Swivel",
+    "Side_mast"
+   ],
+   [
+    "Bearing",
+    "Side_mast"
+   ],
+   [
+    "Mast",
+    "Side_mast"
+   ],
+   [
+    "Socket",
+    "Side_mast"
+   ],
+   [
+    "Clamp",
+    "Side_mast"
+   ],
+   [
+    "Lever",
+    "Side_mast"
+   ],
+   [
+    "Plate_arm",
+    "Side_mast"
+   ],
+   [
+    "Device_plate",
+    "Side_mast"
+   ],
+   [
+    "Cap_screw",
+    "Side_mast"
+   ]
+  ],
+  "170": [
+   [
+    "End",
+    "Eye_pedestal"
+   ],
+   [
+    "Swivel",
+    "Side_mast"
+   ],
+   [
+    "Bearing",
+    "Side_mast"
+   ],
+   [
+    "Mast",
+    "Side_mast"
+   ],
+   [
+    "Socket",
+    "Side_mast"
+   ],
+   [
+    "Clamp",
+    "Side_mast"
+   ],
+   [
+    "Lever",
+    "Side_mast"
+   ],
+   [
+    "Plate_arm",
+    "Side_mast"
+   ],
+   [
+    "Device_plate",
+    "Side_mast"
+   ]
+  ],
+  "180": [
+   [
+    "End",
+    "Eye_pedestal"
+   ],
+   [
+    "Swivel",
+    "Side_mast"
+   ],
+   [
+    "Bearing",
+    "Side_mast"
+   ],
+   [
+    "Mast",
+    "Side_mast"
+   ],
+   [
+    "Socket",
+    "Side_mast"
+   ],
+   [
+    "Clamp",
+    "Side_mast"
+   ],
+   [
+    "Lever",
+    "Side_mast"
+   ],
+   [
+    "Plate_arm",
+    "Side_mast"
+   ],
+   [
+    "Device_plate",
+    "Side_mast"
+   ]
+  ],
+  "190": [
+   [
+    "End",
+    "Eye_pedestal"
+   ],
+   [
+    "Swivel",
+    "Side_mast"
+   ],
+   [
+    "Mast",
+    "Side_mast"
+   ],
+   [
+    "Socket",
+    "Side_mast"
+   ],
+   [
+    "Clamp",
+    "Side_mast"
+   ],
+   [
+    "Lever",
+    "Side_mast"
+   ],
+   [
+    "Plate_arm",
+    "Side_mast"
+   ],
+   [
+    "Device_plate",
+    "Side_mast"
+   ]
+  ],
+  "200": [
+   [
+    "End",
+    "Eye_pedestal"
+   ],
+   [
+    "Mast",
+    "Side_mast"
+   ],
+   [
+    "Clamp",
+    "Side_mast"
+   ],
+   [
+    "Lever",
+    "Side_mast"
+   ]
+  ],
+  "210": [
+   [
+    "End",
+    "Eye_pedestal"
+   ],
+   [
+    "Mast",
+    "Side_mast"
+   ],
+   [
+    "Clamp",
+    "Side_mast"
+   ],
+   [
+    "Lever",
+    "Side_mast"
+   ]
+  ],
+  "220": [
+   [
+    "End",
+    "Eye_pedestal"
+   ],
+   [
+    "Mast",
+    "Side_mast"
+   ],
+   [
+    "Clamp",
+    "Side_mast"
+   ],
+   [
+    "Lever",
+    "Side_mast"
+   ]
+  ],
+  "230": [
+   [
+    "End",
+    "Eye_pedestal"
+   ],
+   [
+    "Mast",
+    "Side_mast"
+   ]
+  ],
+  "240": [
+   [
+    "End",
+    "Eye_pedestal"
+   ]
+  ],
+  "250": [
+   [
+    "End",
+    "Eye_pedestal"
+   ]
+  ],
+  "260": [
+   [
+    "End",
+    "Eye_pedestal"
+   ]
+  ],
+  "270": [
+   [
+    "End",
+    "Eye_pedestal"
+   ]
+  ],
+  "280": [
+   [
+    "End",
+    "Eye_pedestal"
+   ]
+  ],
+  "290": [
+   [
+    "End",
+    "Eye_pedestal"
+   ]
+  ],
+  "300": [],
+  "310": [],
+  "320": [],
+  "330": [],
+  "340": [],
+  "350": []
+ },
+ "hotR": {
+  "160": [
+   [
+    "Swivel",
+    "Side_mast"
+   ],
+   [
+    "Bearing",
+    "Side_mast"
+   ],
+   [
+    "Mast",
+    "Side_mast"
+   ],
+   [
+    "Socket",
+    "Side_mast"
+   ],
+   [
+    "Clamp",
+    "Side_mast"
+   ],
+   [
+    "Lever",
+    "Side_mast"
+   ],
+   [
+    "Plate_arm",
+    "Side_mast"
+   ],
+   [
+    "Device_plate",
+    "Side_mast"
+   ],
+   [
+    "Cap_screw",
+    "Side_mast"
+   ]
+  ],
+  "170": [
+   [
+    "End",
+    "Eye_pedestal"
+   ],
+   [
+    "Swivel",
+    "Side_mast"
+   ],
+   [
+    "Bearing",
+    "Side_mast"
+   ],
+   [
+    "Mast",
+    "Side_mast"
+   ],
+   [
+    "Socket",
+    "Side_mast"
+   ],
+   [
+    "Clamp",
+    "Side_mast"
+   ],
+   [
+    "Lever",
+    "Side_mast"
+   ],
+   [
+    "Plate_arm",
+    "Side_mast"
+   ],
+   [
+    "Device_plate",
+    "Side_mast"
+   ]
+  ],
+  "180": [
+   [
+    "End",
+    "Eye_pedestal"
+   ],
+   [
+    "Swivel",
+    "Side_mast"
+   ],
+   [
+    "Bearing",
+    "Side_mast"
+   ],
+   [
+    "Mast",
+    "Side_mast"
+   ],
+   [
+    "Socket",
+    "Side_mast"
+   ],
+   [
+    "Clamp",
+    "Side_mast"
+   ],
+   [
+    "Lever",
+    "Side_mast"
+   ],
+   [
+    "Plate_arm",
+    "Side_mast"
+   ],
+   [
+    "Device_plate",
+    "Side_mast"
+   ]
+  ],
+  "190": [
+   [
+    "End",
+    "Eye_pedestal"
+   ],
+   [
+    "Swivel",
+    "Side_mast"
+   ],
+   [
+    "Mast",
+    "Side_mast"
+   ],
+   [
+    "Socket",
+    "Side_mast"
+   ],
+   [
+    "Clamp",
+    "Side_mast"
+   ],
+   [
+    "Lever",
+    "Side_mast"
+   ],
+   [
+    "Plate_arm",
+    "Side_mast"
+   ],
+   [
+    "Device_plate",
+    "Side_mast"
+   ]
+  ],
+  "200": [
+   [
+    "End",
+    "Eye_pedestal"
+   ],
+   [
+    "Mast",
+    "Side_mast"
+   ],
+   [
+    "Clamp",
+    "Side_mast"
+   ],
+   [
+    "Lever",
+    "Side_mast"
+   ]
+  ],
+  "210": [
+   [
+    "End",
+    "Eye_pedestal"
+   ],
+   [
+    "Mast",
+    "Side_mast"
+   ],
+   [
+    "Clamp",
+    "Side_mast"
+   ],
+   [
+    "Lever",
+    "Side_mast"
+   ]
+  ],
+  "220": [
+   [
+    "End",
+    "Eye_pedestal"
+   ],
+   [
+    "Mast",
+    "Side_mast"
+   ],
+   [
+    "Clamp",
+    "Side_mast"
+   ],
+   [
+    "Lever",
+    "Side_mast"
+   ]
+  ],
+  "230": [
+   [
+    "End",
+    "Eye_pedestal"
+   ],
+   [
+    "Mast",
+    "Side_mast"
+   ]
+  ],
+  "240": [
+   [
+    "End",
+    "Eye_pedestal"
+   ]
+  ],
+  "250": [
+   [
+    "End",
+    "Eye_pedestal"
+   ]
+  ],
+  "260": [
+   [
+    "End",
+    "Eye_pedestal"
+   ]
+  ],
+  "270": [
+   [
+    "End",
+    "Eye_pedestal"
+   ]
+  ],
+  "280": [
+   [
+    "End",
+    "Eye_pedestal"
+   ]
+  ],
+  "290": [
+   [
+    "End",
+    "Eye_pedestal"
+   ]
+  ],
+  "300": [],
+  "310": [],
+  "320": [],
+  "330": [],
+  "340": [],
+  "350": []
+ },
+ "deskFrame": {
+  "0": [
+   [
+    "Upright_plate",
+    "Return_plate"
+   ],
+   [
+    "Bolts",
+    "Return_plate"
+   ],
+   [
+    "Bolts",
+    "Return_arm"
+   ]
+  ]
+ },
+ "small": {
+  "0": [],
+  "10": [],
+  "20": [],
+  "30": [],
+  "40": [],
+  "50": [],
+  "60": [],
+  "70": [],
+  "80": [],
+  "90": [],
+  "100": [],
+  "110": [],
+  "120": [],
+  "130": [],
+  "140": [],
+  "150": [],
+  "160": []
+ },
+ "large": {
+  "0": [],
+  "10": [],
+  "20": [
+   [
+    "Worktop",
+    "Return_riser"
+   ]
+  ],
+  "30": [
+   [
+    "Worktop",
+    "Return_riser"
+   ]
+  ],
+  "40": [
+   [
+    "Worktop",
+    "Return_riser"
+   ]
+  ],
+  "50": [
+   [
+    "Worktop",
+    "Return_riser"
+   ]
+  ],
+  "60": [
+   [
+    "Worktop",
+    "Return_riser"
+   ]
+  ],
+  "70": [
+   [
+    "Worktop",
+    "Return_riser"
+   ]
+  ],
+  "80": [
+   [
+    "Worktop",
+    "Return_riser"
+   ]
+  ],
+  "90": [
+   [
+    "Worktop",
+    "Return_riser"
+   ]
+  ],
+  "100": [
+   [
+    "Worktop",
+    "Return_riser"
+   ]
+  ],
+  "110": [
+   [
+    "Worktop",
+    "Return_riser"
+   ]
+  ],
+  "120": [
+   [
+    "Worktop",
+    "Return_riser"
+   ]
+  ],
+  "130": [
+   [
+    "Worktop",
+    "Return_riser"
+   ]
+  ],
+  "140": [
+   [
+    "Worktop",
+    "Return_riser"
+   ]
+  ],
+  "150": [
+   [
+    "Worktop",
+    "Return_riser"
+   ]
+  ],
+  "160": [
+   [
+    "Worktop",
+    "Return_riser"
+   ]
+  ]
+ },
+ "slider": {
+  "0": [],
+  "10": [],
+  "20": [],
+  "30": [],
+  "40": [],
+  "50": [],
+  "60": [],
+  "70": [],
+  "80": [],
+  "90": [],
+  "100": [],
+  "110": [],
+  "120": [],
+  "130": [],
+  "140": [],
+  "150": [],
+  "160": []
+ },
+ "monitor": {
+  "0": []
+ }
+}

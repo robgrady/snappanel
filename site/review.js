@@ -2,11 +2,22 @@
   const byId=id=>document.getElementById(id)
   const dialog=byId('feedback'), note=byId('note'), hint=byId('hint')
   let state, timeout
+  function context(params,state){
+    if(state.gear)params.set('gear',state.gear)
+    if(state.aircraft&&state.aircraft!=='standard')params.set('aircraft',state.aircraft)
+    if(state.aircraft!=='standard'||state.grip==='center'||state.layout!=='glass'){
+      if(state.gear)params.set('gear',state.gear)
+    if(state.aircraft&&state.aircraft!=='standard')params.set('aux',state.aux?'1':'0')
+      if(state.grip)params.set('grip',state.grip)
+      if(state.layout)params.set('panel',state.layout)
+    }
+  }
   function snapshot(){
     const current=window.reviewState?.() || {label:'Cockpit preview',details:'3D was unavailable'}
     const url=new URL(location.pathname,location.origin)
     const rig=current.rig||new URLSearchParams(location.search).get('rig')
     if(['simfab','mts','desk'].includes(rig))url.searchParams.set('rig',rig)
+    context(url.searchParams,current)
     if(current.plan)url.searchParams.set('plan',current.plan)
     if(current.hash)url.hash=current.hash
     return {...current,link:url.href}
@@ -59,6 +70,7 @@
     const update=()=>{const rig=window.reviewState?.().rig||new URLSearchParams(location.search).get('rig')
       const params=new URLSearchParams()
       if(['mts','desk'].includes(rig))params.set('rig',rig)
+      if(!raw.includes('parts.html'))context(params,window.reviewState?.()||{})
       const custom=window.reviewState?.().plan
       if(custom&&!raw.includes('parts.html'))params.set('plan',custom)
       a.setAttribute('href',raw+(params.size?'?'+params:''))}

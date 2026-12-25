@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>March 2025 MTS · SnapPanel mounting study</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f5f6f1;color:#142e32;font:16px/1.52 system-ui,sans-serif}a{color:#006756;text-underline-offset:3px;font-weight:650}nav{padding:16px 4vw;background:#122e32;color:white;display:flex;flex-wrap:wrap;align-items:center;gap:16px}nav a{color:#bbefdc}nav strong{margin-right:auto;font-size:21px;letter-spacing:-1px}main{max-width:1030px;margin:30px auto;padding:0 22px}small{font:700 12px/1.4 ui-monospace,monospace;color:#106658;letter-spacing:.08em}h1,h2,h3{letter-spacing:-.04em;line-height:1.15;margin:8px 0}h1{font-size:clamp(30px,4vw,46px)}h2{font-size:26px;margin:24px 0 12px}h3{font-size:19px}p{margin:8px 0 14px}.cards,form{display:grid;grid-template-columns:1fr 1fr;gap:16px}article,figure{background:white;border:1px solid #cbd9d4;border-radius:10px;padding:18px;margin:14px 0}.cards article{margin:0}.links{display:flex;gap:12px;flex-wrap:wrap;align-items:center}button,input{padding:9px 12px;font:inherit;border-radius:6px;border:1px solid #b6ccc6;color:inherit}button{background:#006756;color:white;font-weight:600;cursor:pointer}input{width:100%;margin-top:5px}.warn{border-left:4px solid #aa541f;padding:11px 15px;color:#71370d;background:#fff1de}label{font-size:14px;font-weight:650}svg{width:100%;display:block}figcaption,footer{font-size:14px;color:#3c5455}table{width:100%;font-size:15px;border-collapse:collapse;margin:14px 0}th,td{text-align:left;padding:10px;border-bottom:1px solid #c7d8d0}thead{background:#18383c;color:white}output{display:block;padding:12px;background:#e4f3e9;border-radius:5px;margin:12px 0;font-weight:600}output.bad{background:#fff1de;color:#852d0a}form{grid-template-columns:repeat(3,1fr)}li+li{margin-top:7px}footer{padding:16px 0 36px}figure{overflow:auto}svg{min-width:620px}
+@media(max-width:680px){main{padding:0 14px}.cards,form{grid-template-columns:1fr}th,td{padding:6px;font-size:13px}article{padding:12px}figure{padding:8px}nav{font-size:14px}}
+@page{size:letter;margin:12mm}
+@media print{body{font-size:10pt;background:white}main{margin:0;padding:0}nav,button,.links{display:none}figure,article{padding:10px}h1{font-size:24pt}h2{font-size:15pt}h3{font-size:12pt}table,th,td,figcaption,label,footer{font-size:9pt}svg{min-width:0}section{break-before:page}.cards,form{grid-template-columns:1fr 1fr}form{grid-template-columns:repeat(3,1fr)}article{break-inside:avoid}footer{padding:0}}
+#templates{max-width:790px;margin:auto}#templates svg{min-width:0}#templates .pattern{display:flex;justify-content:center;gap:5mm;align-items:start;margin-top:18px}#templates .pattern div{max-width:48%}
+@media print{section{font-size:9.5pt;line-height:1.36}section p{margin:5px 0 8px}section h2{margin:14px 0 9px}section h3{margin:4px 0 6px}section article{padding:10px;margin:10px 0}input{padding:5px}li+li{margin-top:4px}#templates{max-width:100%}#templates .pattern{gap:6mm}#templates .pattern div{max-width:none}#templates svg{width:auto;max-width:none}#templates .pattern div:first-child{width:122mm}#templates .pattern div:last-child{width:82mm}#templates .pattern svg{width:100%}#templates .pattern{justify-content:flex-start;gap:5mm}#templates .pattern div:first-child{width:120mm}#templates .pattern div:last-child{width:80mm}}
+@page templates{size:letter landscape;margin:12mm}
+#templates{page:templates} @media print{#factory{font-size:9pt}#factory td,#factory th{padding:6px}#factory p{margin:5px 0 7px}#factory table{margin:8px 0}}
+</style>
+<nav><strong>SnapPanel</strong><a href="SnapPanel-R37-Cockpit.html?rig=mts&amp;gear=11u10#view=equipment">My MTS</a><a href="MTS-Fit.pdf">Fit PDF</a><a href="SnapPanel-R37-Cockpit.html?rig=mts#view=mount">Open 3D mounts</a><a href="SnapPanel-R37-Parts.html?rig=mts">Parts</a><button onclick="window.print()">Print fit sheet</button></nav>
+<main>
+<small>R3.7 &nbsp; / &nbsp; MONSTERTECH MTS &nbsp; / &nbsp; MARCH 2025</small>
+<h1>Where the console meets the frame</h1>
+<p>The bare-frame proposal uses the lower rail faces for the consoles and front uprights for the bridge. If you have HOTAS mounts or an MTS Desk, check the occupied locations on page 3 first.</p>
+<p class="warn"><b>Mock-up only.</b> The factory desk conflicts with the proposed front arms. Do not stack the plates. HOTAS brackets can also obstruct the lower supports. Joint capacity remains open.</p>
+<figure>
+<svg viewBox="0 0 980 386" role="img" aria-label="Right side elevation. The hinge, damper and catch mount to the lower rail. A separate arm returns from the front upright to the fixed bridge.">
+<defs><pattern id="lines" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22V0H22" fill="none" stroke="#edf2ee" stroke-width="2"/></pattern></defs>
+<rect width="980" height="386" fill="url(#lines)"/>
+<g transform="translate(52 313) scale(.62 .52)">
+<g fill="#33474c"><rect width="1400" height="80" rx="5"/><rect x="1320" y="-550" width="80" height="550"/><rect x="0" y="-150" width="400" height="80"/><path d="M0 0V-70H40V0M360 0V-70H400V0"/></g>
+<path d="M0 20H1400M0 60H1400M1340 0V-550M1380 0V-550M0-130H400M0-90H400" stroke="#809495" stroke-width="6"/>
+<path fill="#90a1a1" d="M1200 80V0L1320-140V-205H1400V-136L1280 7V80Z"/>
+<path stroke="#405f70" stroke-width="52" d="M80 80V-409M620 80V-409M230 70V-185"/>
+<path d="M80-409V-484.5H620V-409" stroke="#758989" stroke-width="12" fill="none" stroke-dasharray="17 9"/>
+<path d="M230-184.5V-214.5L140-504.5V-484.5" stroke="#148776" stroke-width="15"/>
+<g fill="#168c7f"><rect x="20" width="120" height="80"/><rect x="170" width="120" height="80"/><rect x="560" width="120" height="80"/><rect x="1320" y="-524" width="80" height="168"/></g>
+<path d="M880 -440H1400" stroke="#2c786d" stroke-width="55"/>
+<g fill="#edb154" stroke="#88531b" stroke-width="1.5" id="holes"></g>
+</g>
+<g font-family="system-ui" font-size="16" font-weight="650" fill="#173c41">
+<text x="365" y="20">Right side  /  rear at left</text><text x="602" y="56">Fixed bridge arm</text>
+<text x="102" y="50" text-anchor="middle">Hinge</text><text x="436" y="50" text-anchor="middle">Catch</text>
+<text x="269" y="92" text-anchor="middle">540 mm</text><text x="218" y="161">Damper</text>
+<path d="M102 102H436M102 97v10m334 0V97M209 155h-45" stroke="#2c786d" fill="none" stroke-width="2"/>
+<text x="240" y="221">Seat rail</text><text x="857" y="202" text-anchor="end">550 mm upright</text>
+<text x="102" y="377" text-anchor="middle">80</text><text x="195" y="377" text-anchor="middle">230</text><text x="436" y="377" text-anchor="middle">620</text><text x="920" y="377" text-anchor="end">1,400 mm</text></g>
+</svg>
+<figcaption>Gold dots mark proposed slot fasteners. Dimensions run forward from the rear end of the bare extrusion. The schematic compresses height and omits the upper panel stack. Do not scale for drilling.</figcaption></figure>
+<table><thead><tr><th>Support</th><th>Center, mm</th><th>Span on rail, mm</th><th>Proposed face</th></tr></thead>
+<tbody><tr><td>Hinge</td><td>80</td><td>20–140</td><td>Lower rail, outside</td></tr><tr><td>Lower damper eye</td><td>230</td><td>170–290</td><td>Lower rail, outside</td></tr><tr><td>Forward catch</td><td>620</td><td>560–680</td><td>Lower rail, outside</td></tr><tr><td>Instrument return</td><td>1,360</td><td>1,320–1,400</td><td>Upright, outside</td></tr></tbody></table>
+<p>Both sides mirror the same layout. The CAD origin is 80 mm forward of the rear end, on the centerline at pivot height. Subtract 80 from these distances to get CAD Y. The 1,266 mm full console span extends 315.5 mm beyond the 635 mm metal frame on each side.</p>
+<div class="links"><a href="SnapPanel-R37-Cockpit.html?rig=mts#view=mount&amp;fit=base">Bare frame</a><a href="SnapPanel-R37-Cockpit.html?rig=mts#view=mount&amp;fit=side">Right rail</a><a href="SnapPanel-R37-Cockpit.html?rig=mts#view=mount&amp;fit=nose">Front arms</a><a href="SnapPanel-R37-Cockpit.html?rig=mts#view=door">Entry</a></div>
+<section><small>ON THE RIG &nbsp; / &nbsp; ALL DIMENSIONS IN MM</small><h2>Check one side before ordering hardware</h2>
+<article><h3>Does an existing bracket occupy the same length?</h3>
+<p>Measure its rear and front edges from the same bare rail end. Check each bracket separately, including the space needed to turn a tool. This comparison only considers the length of the three lower plates.</p>
+<form onsubmit="return false"><label>Rear edge<input id="start" type="number" min="0" max="1400" step="any" placeholder="mm"></label><label>Front edge<input id="end" type="number" min="0" max="1400" step="any" placeholder="mm"></label><label>Extra space per end<input id="margin" type="number" min="0" max="1400" step="any" value="0"></label></form>
+<output id="result" aria-live="polite">Enter both edges to check the occupied length.</output>
+<p>MONSTERTECH’s HOTAS assembly connects the raised seat profile and the top of the lower rail. Even if the grooves differ, the cantilever can cross a new mast. Check the entire volume. Keep the factory brace, pedals, foot hardware and all original fasteners in place.</p></article>
+<div class="cards">
+<article><small>01 &nbsp; / &nbsp; BASE MANUAL</small><h3>Reference geometry</h3><p>Two 80 × 80 × 1,400 profiles, 475 clear. Derived width is 635, with 555 between rail centers. Four 70 mm legs support two 40 × 80 × 400 seat profiles at 345 centers. The seat tops sit 150 above the lower rails.</p>
+<p>Check the optional 305 ties and seat width on page 12. The center-stick view omits the forward tie. Verify the actual joystick mount before changing any seat structure.</p><p>Front posts are 80 × 80 × 550. Two 550 pedal members and two 384 ties carry an adjustable deck. Its holes, the feet, groove details and joint shapes are illustrative.</p></article>
+<article><small>02 &nbsp; / &nbsp; SNAPPANEL TRIAL</small><h3>Measure the interface</h3><p>Each lower plate is 120 long × 80 high × 8, with four trial Ø9 holes on an 88 × 40 pattern. The front plate is 80 × 168 × 8, on a 40 × 126 pattern, centered 440 above the base top. The forward beam lies at Y 800.</p>
+<p>Allow 12 slot sets per lower rail and four per upright. Verify groove pitch, opening, undercut, nut entry, thread engagement, bolt length and tool clearance. M8 is a candidate. The stock bolt lengths apply to factory joints only.</p>
+<p>Trial pivot height is 484.5 above the base top. The face is 121 higher. Adjust with a seated mock-up and recalculate the damper travel if the geometry changes.</p></article>
+</div>
+<h2>Bench review</h2>
+<ol><li>Mark footprints with tape. Mock up both rows with lightweight blanks and check full seat travel, shoulder width, thigh clearance, pedals, stick and throttle sweep. Check the front arms against installed displays.</li>
+<li>Measure the equipped mass and center of gravity. Have the slot joints, posts, welds, frame stability and deflection reviewed under lifting, operating and accidental loads. Keep loads off printed parts.</li>
+<li>Use an unoccupied, independently supported fixture. Verify positive locks, secondary restraints, anti-drop protection, pinch guards, cable paths and emergency exit before occupied testing. A damper alone cannot hold the panel safely.</li></ol>
+<footer><b>Manufacturer references</b> &nbsp; <a href="https://docs.monster.tech/s/manuals/doc/mts-base-frame-DMTADbUgbd">Base Frame · Older versions → 03_2025</a> pp. 2, 5–21 · <a href="https://docs.monster.tech/s/manuals/doc/mts-hotas-IltYmHrqI9">HOTAS</a> 09/2023 pp. 14–16 · <a href="https://docs.monster.tech/s/manuals/doc/mts-winctrl-mip-bJEoXe1Sff">WINCTRL MIP</a> 01/2024 p. 18 and 04/2026 p. 19. Accessory manuals illustrate attachment faces only. They do not establish compatibility or a load rating for SnapPanel.</footer>
+</section>
+<section id="factory"><small>INSTALLED OPTIONS &nbsp; / &nbsp; MY MTS</small>
+<h2>Keep track of the hardware you already have</h2>
+<div class="links"><a href="SnapPanel-R37-Cockpit.html?rig=mts&amp;gear=11u10#view=equipment">Installed hardware</a><a href="SnapPanel-R37-Cockpit.html?rig=mts&amp;gear=11u10#view=equipment&amp;layer=compare&amp;seat=0">Compare with supports</a></div>
+<p>Start with both HOTAS mounts, one desk of unknown size and the MTS Monitor. Select each side separately. Enter the crossarm positions using the sliders. Use <b>Save my MTS</b> to keep the equipment in this browser. A named cockpit copy in Arrange also captures these settings.</p>
+<table><thead><tr><th>Factory module</th><th>Reference</th><th>What to identify</th></tr></thead><tbody>
+<tr><td>HOTAS, left or right</td><td>230 mm crossarm and 350 mm post</td><td>Measure to each crossarm center from the rear extrusion end. The reference starts at 230 mm. The location and arm length are separate dimensions.</td></tr>
+<tr><td>MTS Desk</td><td>470 × 250 mm top</td><td>Used for the unknown-size preview. Check the work surface itself, excluding frame and rails.</td></tr>
+<tr><td>MTS Big Desk</td><td>Up to 1,090 × 360 mm</td><td>Wider surface with chamfered corners. Check the swept area over both console rows.</td></tr>
+<tr><td>MTS Monitor</td><td>Two 650 mm uprights and two 555 mm ties</td><td>The VESA carrier sits between the towers on the desk frame. The optional 724 × 424 display is visual context.</td></tr>
+</tbody></table>
+<div class="cards">
+<article><small>01 &nbsp; / &nbsp; SIDES</small><h3>Keep the existing control mounts</h3>
+<p>With the illustrated 230 mm centers, each HOTAS post overlaps a proposed rear mast and each arm end intersects a damper pedestal. Treat these as exclusion zones. Do not move the existing controls solely to clear this model.</p>
+<p>Measure the complete swivel path, controller plates and loaded reach first. For a retrofit, keep flight controls fixed on their original mounts. Prototype a separate, lighter outboard panel carrier with its own reviewed attachment.</p></article>
+<article><small>02 &nbsp; / &nbsp; FRONT</small><h3>Reserve the desk attachment</h3>
+<p>The desk plates already occupy the front upright locations. Keep the original plate stack and monitor connections. Do not place the proposed return plates on top or use the desk as a load-bearing support.</p>
+<p>For this configuration, test a separately supported instrument bridge at full desk travel. Check monitor sightlines, keyboard depth, knee clearance and the entire entry path before selecting hardware.</p></article></div>
+<p class="warn">Orange identifies modeled factory parts that intersect a custom adapter. Precomputed checks sample HOTAS centers from 160 to 350 mm and desk offsets from 0 to 160 mm in 10 mm steps. These are study ranges. A clear sample does not establish actual fit, a real adjustment limit or safe movement.</p>
+<footer><b>References</b> &nbsp; <a href="https://docs.monster.tech/s/manuals/doc/mts-hotas-IltYmHrqI9">HOTAS · 09_2023</a> pp. 2, 7 and 14–16 · <a href="https://docs.monster.tech/s/manuals/doc/mts-deskbig-desk-qQ5MMrRlJn">Desk · 10_2023</a> pp. 2 and 10–19 · <a href="https://docs.monster.tech/s/manuals/doc/mts-monitor-Q8Oydqc4bX">Monitor · 01_2025</a> pp. 2 and 8–10 · <a href="https://eu.mtsim.com/product/mts-desk/">Standard surface</a> · <a href="https://eu.mtsim.com/product/mts-big-desk/">Big Desk surface</a>. Heights, plate outlines and swivel details are approximations.</footer></section>
+<section id="templates"><small>FIELD CHECK &nbsp; / &nbsp; PAPER ONLY</small><h2>Check both slot patterns at actual size</h2>
+<div class="pattern"><div><svg viewBox="0 0 120 80" width="120mm" height="80mm" xmlns="http://www.w3.org/2000/svg" aria-label="120 by 80 trial outline" fill="none" stroke="#132e32" stroke-width=".25"><rect x=".15" y=".15" width="119.7" height="79.7" rx="3.85"/><path stroke="#458579" stroke-dasharray="2 1" d="M16.0 0V80M0 20.0H120"/><circle cx="16.0" cy="20.0" r="4.5"/><path d="M14.0 20.0h4M16.0 18.0v4"/><circle cx="16.0" cy="60.0" r="4.5"/><path d="M14.0 60.0h4M16.0 58.0v4"/><path stroke="#458579" stroke-dasharray="2 1" d="M104.0 0V80M0 60.0H120"/><circle cx="104.0" cy="20.0" r="4.5"/><path d="M102.0 20.0h4M104.0 18.0v4"/><circle cx="104.0" cy="60.0" r="4.5"/><path d="M102.0 60.0h4M104.0 58.0v4"/><g fill="#153934" stroke="none" font-size="3.6" font-family="Arial" text-anchor="middle"><text x="60.0" y="36.0">LOWER RAIL  /  120 × 80</text><text x="60.0" y="42.0">Trial grid  88 × 40 mm</text><text x="60.0" y="48.0">PAPER FIT ONLY</text></g></svg>
+<p><b>Lower rail.</b> Place the long edge horizontally. Check both rows against the actual grooves at all three positions.</p>
+<svg viewBox="0 0 120 14" width="120mm" height="14mm"><path d="M10 2V10M110 2V10M10 6H110" stroke="#18383c" fill="none" stroke-width=".35"/><text x="60" y="13" text-anchor="middle" font-family="Arial" font-size="4">100 mm between end marks</text></svg>
+<p><b>Front post.</b> Place the long edge vertically above the factory brace. Confirm that both columns align and all four heads clear adjacent hardware.</p>
+<p>Print at 100% on US Letter landscape for this page. Verify the scale bar and both outline dimensions before use. Copy to paper or card only. Do not use as a drilling jig.</p></div><div><svg viewBox="0 0 80 168" width="80mm" height="168mm" xmlns="http://www.w3.org/2000/svg" aria-label="80 by 168 trial outline" fill="none" stroke="#132e32" stroke-width=".25"><rect x=".15" y=".15" width="79.7" height="167.7" rx="3.85"/><path stroke="#458579" stroke-dasharray="2 1" d="M20.0 0V168M0 21.0H80"/><circle cx="20.0" cy="21.0" r="4.5"/><path d="M18.0 21.0h4M20.0 19.0v4"/><circle cx="20.0" cy="147.0" r="4.5"/><path d="M18.0 147.0h4M20.0 145.0v4"/><path stroke="#458579" stroke-dasharray="2 1" d="M60.0 0V168M0 147.0H80"/><circle cx="60.0" cy="21.0" r="4.5"/><path d="M58.0 21.0h4M60.0 19.0v4"/><circle cx="60.0" cy="147.0" r="4.5"/><path d="M58.0 147.0h4M60.0 145.0v4"/><g fill="#153934" stroke="none" font-size="3.6" font-family="Arial" text-anchor="middle"><text x="40.0" y="80.0">FRONT POST  /  80 × 168</text><text x="40.0" y="86.0">Trial grid  40 × 126 mm</text><text x="40.0" y="92.0">PAPER FIT ONLY</text></g></svg></div></div>
+</section></main>
+<script>
+for(const [x,y,dx,dy] of [[80,40,44,20],[230,40,44,20],[620,40,44,20],[1360,-440,20,63]])for(const i of [-1,1])for(const j of [-1,1]){
+ let dot=document.createElementNS('http://www.w3.org/2000/svg','circle')
+ dot.setAttribute('cx',x+dx*i);dot.setAttribute('cy',y+dy*j);dot.setAttribute('r',7)
+ document.querySelector('#holes').append(dot)
+}
+const form=document.querySelector('form'),result=document.querySelector('output')
+form.oninput=()=>{
+ let [a,b,m]=Array.from(form.elements,e=>e.valueAsNumber)
+ result.className='bad'
+ if(!form.checkValidity()||![a,b,m].every(Number.isFinite)||b<=a){result.textContent='Enter two distances from 0 to 1,400 mm, front greater than rear, and a nonnegative allowance.';return}
+ let hits=[[20,140,'hinge'],[170,290,'lower eye'],[560,680,'forward catch']].filter(([l,h])=>a-m<=h&&b+m>=l)
+ if(hits.length)result.textContent='Possible conflict with '+hits.map(a=>a[2]).join(' and ')+'. Check the full bracket envelope.'
+ else{result.className='';result.textContent='No lower plate overlaps this interval. Check heights, widths, the front upright and moving parts separately.'}
+}
+</script></html>

@@ -1,5 +1,5 @@
 Nominal closed pose | host-specific groups against the installed parts and one another.
-SimFab | 3 candidate pairs checked.
+SimFab | 19 candidate pairs checked.
 SimFab RI1 | 6 candidate pairs checked.
 SimFab RI2 | 6 candidate pairs checked.
 SimFab RO1 | 5 candidate pairs checked.
@@ -8,7 +8,7 @@ SimFab RO3 | 5 candidate pairs checked.
 SimFab RO4 | 5 candidate pairs checked.
 SimFab RO5 | 5 candidate pairs checked.
 SimFab RO6 | 5 candidate pairs checked.
-MTS | 17 candidate pairs checked.
+MTS | 185 candidate pairs checked.
 MTS RI1 | 6 candidate pairs checked.
 MTS RI2 | 6 candidate pairs checked.
 MTS RO1 | 5 candidate pairs checked.
