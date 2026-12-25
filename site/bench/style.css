@@ -62,3 +62,13 @@ dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}dialog::backdrop
  footer{padding:8px 15px max(11px,env(safe-area-inset-bottom))}.links{margin-bottom:8px;font-size:13px}.nav button{padding:10px}
  #more{bottom:92px}.stock{grid-template-columns:82px 1fr;gap:8px}#content{padding:14px}.bar{padding:10px 14px}
 }
+#printStep{display:none}#printMenu{color:#9ce8d0}
+@media print{
+ body{display:block;color:#111}
+ body>*:not(#printStep){display:none!important}
+ #printStep{display:block;break-inside:avoid;margin:8mm;font:12pt/1.4 Arial,sans-serif}
+ #printStep h1{font-size:21pt}#printStep .tag{color:black}
+ #printStep img{display:block;max-height:75mm;max-width:95%;margin:5mm auto;filter:grayscale(1)}
+ #printStep p{margin:3mm 0}#printStep .check{border:1px solid #222;padding:3mm}
+ #printStep hr{border:0;border-top:1px solid #aaa}
+}

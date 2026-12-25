@@ -16,7 +16,7 @@ Rob and Brian are designing an open standard that lets a simulator builder move 
 - Verification — The release recorded 450 pilot slice checks and 44 Hardware B slice checks. Bench fit, latch motion, retention, electrical operation, rig loads and DCS behavior remain open.
 - Next test — Measure one stud and printed wing pair, then compare VP-04 with HG-02 TACAN at RO5. Check all three connector pairs, latch access and wiring clearance before power.
 - Roadmap — Prove panel fit, WAGO service access, input transfer and equipped MTS clearances first. Collect hands-on results separately by host, revision and stage. Link fixes to retests before changing compatibility claims.
-- Build guides — Start with the 44-step VP-04 autopilot or the 83-step HG-02 TACAN. Both cover unpowered bench assembly and service. Link a report to the step where a check passed or failed.
+- Build guides — Start with the 44-step VP-04 autopilot or the 83-step HG-02 TACAN. Both cover unpowered bench assembly and service. Use Print for the paper guide, individual steps and separate STL and 3MF packs. Link test reports to steps.
 
 ## Start a new session
 
@@ -70,6 +70,8 @@ Use PH-06 VOR/ILS for the F-4E. PH-03 represents an F-4N naval alternative. The 
 ## Build along
 
 [VP-04 single pair](https://robgrady.github.io/snappanel/build/) · [HG-02 three pairs](https://robgrady.github.io/snappanel/build/HG-02.html) · [Source and regeneration](site/bench/)
+
+[VP-04 paper guide](https://robgrady.github.io/snappanel/build/VP-04-Paper.pdf) · [VP-04 print pack](https://robgrady.github.io/snappanel/build/VP-04-Print.zip) · [HG-02 paper guide](https://robgrady.github.io/snappanel/build/HG-02-Paper.pdf) · [HG-02 print pack](https://robgrady.github.io/snappanel/build/HG-02-Print.zip)
 
 Each step links to an illustrated page and a test draft. The guide assumes supported hardware, matching host rails and disconnected USB and DC. Pin charts use the male mating face. The wire entry view is reversed. Moving parts and a completed walkthrough are illustrations. Check real hardware separately.
 

@@ -2,7 +2,7 @@
 <body>
 <header><a class="brand" href="https://robgrady.github.io/snappanel/"><svg width="30" height="32" viewBox="0 0 30 32" fill="none" aria-hidden="true"><path stroke="#87e0c2" stroke-width="2" d="M2 2v28m26-28v28M6 6h18v20H6z"/><g fill="#87e0c2"><circle cx="11" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M9 18h12v3H9z"/></g></svg><span>SnapPanel</span></a>
 <label><select id="kits" aria-label="Select build"><option value="VP-04">VP-04 · F-16C autopilot</option><option value="HG-02">HG-02 · A-10C II TACAN</option></select></label>
-<div class="tools"><button id="parts">Parts <span>&amp; files</span></button><button id="list"><span>☷ &nbsp;</span>Steps</button><button id="help" aria-label="Help">?</button></div></header>
+<div class="tools"><button id="printMenu">Print</button><button id="parts">Parts <span>&amp; files</span></button><button id="list"><span>☷ &nbsp;</span>Steps</button><button id="help" aria-label="Help">?</button></div></header>
 <div class="track"><div id="progress"></div></div>
 <main>
 <section class="stage" aria-label="Assembly view">
@@ -26,6 +26,7 @@
  <footer><div class="links"><a id="report" target="_blank" rel="noopener">Report this test ↗</a><button id="save">Copy step link</button></div>
  <div class="nav"><button id="prev">← &nbsp; Back</button><button id="next">Next &nbsp; →</button></div></footer>
 </aside></main>
+<article id="printStep"></article>
 <dialog id="dialog"><div class="bar"><h2 id="modalName"></h2><button id="close" aria-label="Close dialog">✕</button></div><div id="content"></div></dialog>
 <noscript>Enable JavaScript for the interactive guide or open the PDF in the build folder.</noscript>
 <script type="application/json" id="raw">@@DATA@@</script><script>@@SCRIPT@@</script></body></html>

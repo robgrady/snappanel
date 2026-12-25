@@ -2,13 +2,17 @@ import {workshop} from './scene.js'
 import {guide,ports,base} from './guide.mjs'
 import {shopping,limits,pinChart,sources,pad,pageFor,route,live,row,wiringNotes} from './references.mjs'
 const $=id=>document.getElementById(id)
-const {data,thumbs,files,offline,pdf}=JSON.parse($('raw').textContent)
+const {data,thumbs,files,offline,pdf,paper,pack}=JSON.parse($('raw').textContent)
 $('raw').remove()
 const kit=data.kit,code=kit.code,steps=guide(kit),last=steps.length
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const img=s=>'data:image/jpeg;base64,'+thumbs[s.id-1]
 const file=(body,mime)=>URL.createObjectURL(new Blob([Uint8Array.from(atob(body),c=>c.charCodeAt(0))],{type:mime}))
 const manual=offline?file(pdf,'application/pdf'):code+'-Build.pdf'
+const paperURL=offline?file(paper,'application/pdf'):code+'-Paper.pdf'
+const zipURL=offline?file(pack,'application/zip'):code+'-Print.zip'
+const pages=5+Math.ceil(last/4)
+const printFiles='<div class="resources"><a href="'+paperURL+'" download="'+code+'-Paper.pdf">Paper guide · PDF ↓</a><a href="'+zipURL+'" download="'+code+'-Print.zip">STL + 3MF · ZIP ↓</a></div>'
 const links=Object.fromEntries(Object.entries(files).map(([id,[name,body]])=>[id,file(body,name.endsWith('.csv')?'text/csv':'application/octet-stream')]))
 let active,scene,frame,playing=false,through=false,lastStep
 const key='snap.build.'+code+'.B'
@@ -120,12 +124,18 @@ function open(type){
  stop()
  const s=active
  let html='',label=''
- if(type==='list'){
+ if(type==='print'){
+  label=code+' · Print options'
+  html='<div class="tag">Paper guide · US Letter · '+pages+' pages</div><h3>Print the whole build</h3><p>Print single-sided at actual size (100%). The panel and tray layouts on pages '+(pages-2)+' and '+(pages-1)+' each have a 100 mm scale check. The last page is a reusable test record.</p>'+
+   '<div class="resources"><a href="'+paperURL+'" target="_blank" rel="noopener">Open paper guide ↗</a><a href="'+paperURL+'#page='+(pages-2)+'" target="_blank" rel="noopener">Full-size layouts ↗</a></div>'+
+   '<button id="oneSheet" class="solid">Print step '+s.id+' only</button><h3>Download files</h3>'+printFiles+
+   '<p>Print the stud gauge first. The 6.9 mm grouped 3MF includes the face and two wings. Print the '+(code==='HG-02'?'SP12-Tray':'06_WAGO_tray')+' separately. Use the STL files as an alternative.</p><p>'+limits+'</p>'
+ }else if(type==='list'){
   label=code+' · All '+last+' steps'
   html=steps.map((a,i)=>(steps[i-1]?.chapter!==a.chapter?'<div class="tag">'+a.chapter+'</div>':'')+'<button class="jump '+(s===a?'focus':'')+'" data-go="'+a.id+'"><span>'+pad(a.id)+'</span>'+a.title+'</button>').join('')
  }else if(type==='parts'){
   label='Parts & files  /  '+code
-  html='<div class="tag">Hardware B · '+kit.station+' · 12 rows</div><h3>Print in this order</h3>Gauge first, then the standard 6.9 mm kit and one tray.'+resource(['gauge','plate','tray'])+
+  html=printFiles+'<div class="tag">Hardware B · '+kit.station+' · 12 rows</div><h3>Print in this order</h3>Gauge first, then the standard 6.9 mm kit and one tray.'+resource(['gauge','plate','tray'])+
   '<details><summary>Use loose pieces for a different bore</summary><p>Print one loose face and two of the same wing. Skip the grouped plate.</p>'+resource(['face','6.7','6.9','7.1'])+'</details>'+
   '<h3>Test the controls</h3>Check the bushings with the SP-Fit coupon.'+(files.knob?' Test one SP-D6 on a matching 6 mm D shaft before printing four total. The grouped plate excludes knobs.':'')+resource(files.knob?['coupon','knob']:['coupon'])+
   '<h3>Workshop files</h3>'+resource(['Parts','Wiring'])+'<div class="resources"><a href="'+manual+'" target="_blank">Printable guide ↗</a>'+(offline?'':'<a download href="'+code+'-Build.html">Offline 3D guide ↓</a>')+'<a href="'+base+'roadmap/test-card.pdf" target="_blank">Test card ↗</a></div>'+
@@ -147,10 +157,17 @@ function open(type){
  const chosen=$('content').querySelector('.focus,.marked')
  if(chosen)chosen.scrollIntoView({block:type==='sheet'?'start':'center'})
 }
+$('printMenu').onclick=()=>open('print')
+addEventListener('beforeprint',()=>{
+ stop()
+ if(dialog.open)dialog.close()
+ const s=active
+ $('printStep').innerHTML='<p class="tag">SnapPanel · R3.7 / Hardware B · '+code+' · Step '+s.id+' of '+last+'</p><h1>'+s.title+'</h1><img alt="Step illustration" src="'+img(s)+'">'+row(s)+'<hr><p>Measured result and notes</p><br><hr><br><hr><p>'+limits+'</p><small>'+live(code,s.id)+'</small>'
+})
 $('list').onclick=()=>open('list');$('parts').onclick=()=>open('parts')
 $('help').onclick=()=>open('help');$('pins').onclick=()=>open('pins')
 $('close').onclick=()=>dialog.close()
-$('content').onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(Number(b.dataset.go))}
+$('content').onclick=e=>{if(e.target.id==='oneSheet'){dialog.close();window.print();return}const b=e.target.closest('[data-go]');if(b)go(Number(b.dataset.go))}
 $('prev').onclick=()=>go(active.id-1)
 $('next').onclick=()=>active.id===last?open('list'):go(active.id+1)
 $('save').onclick=async()=>{
