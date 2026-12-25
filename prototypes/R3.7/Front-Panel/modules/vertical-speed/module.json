@@ -1,0 +1,13 @@
+{
+  "id": "G06",
+  "group": "Steam gauges",
+  "name": "Vertical speed indicator",
+  "bay": "X4 lower",
+  "interface": "Gauge driver or display",
+  "layout": "Hybrid / Steam",
+  "slug": "vertical-speed",
+  "review": "Record the rate scale and pointer zero. Verify positive and negative indications and return to level.",
+  "references": [
+    "simkits-six"
+  ]
+}

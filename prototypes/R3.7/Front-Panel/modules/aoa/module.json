@@ -1,0 +1,14 @@
+{
+  "id": "G13",
+  "group": "Steam gauges",
+  "name": "Angle of attack indexer",
+  "bay": "Side of X2",
+  "interface": "Lamp driver + dimming",
+  "layout": "Candidate",
+  "slug": "aoa",
+  "review": "Set the indexer height against the seated sightline. Check each lamp separately for bleed.",
+  "references": [
+    "hispa",
+    "oh"
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "winctrl-mfd1": {
+    "kind": "Commercial hardware",
+    "name": "WINCTRL CarrierAce MFD 1.0 · MFD1",
+    "url": "https://au.winctrl.com/view/goods-details.html?id=402",
+    "note": "Check the exact regional bundle, screen, mounting tabs and cable exits. Record bezel and active display dimensions separately."
+  },
+  "winctrl-config": {
+    "kind": "Implementation guide",
+    "name": "WINCTRL MFD1 configuration guide",
+    "url": "https://eu.winctrl.com/static/assets/files/en/MFD1-User%20Configuration%20Guide%20EN%20V1.0.pdf",
+    "note": "Display configuration and identification. Verify the software revision for the target simulator."
+  },
+  "cougar": {
+    "kind": "Commercial hardware",
+    "name": "Thrustmaster MFD Cougar Pack",
+    "url": "https://eshop.thrustmaster.com/en_us/products-joysticks/mfd-cougar-pack.html",
+    "note": "USB button frames. Plan a separate screen for live imagery. Measure the visible opening and mounting feet."
+  },
+  "oh": {
+    "kind": "Community project",
+    "name": "OpenHornet · cockpit integration",
+    "url": "https://openhornet.com/features",
+    "note": "Community simulator project. Start with the applicable assembly drawing and check its revision and license."
+  },
+  "rwr-simgears": {
+    "kind": "Commercial hardware",
+    "name": "Simgears · F16 RWR",
+    "url": "https://www.simgears.com/products/f16-rwr-radar-warning-receiver/",
+    "note": "The listing describes an 83 × 83 mm unit with 10 mm forward and 32 mm behind the panel. Check the rear plug, border and controls before designing a carrier."
+  },
+  "rwr-holder": {
+    "kind": "Community project",
+    "name": "Round-display RWR holder on Cults",
+    "url": "https://cults3d.com/en/3d-model/game/f16-rwr-display-holder-for-2-8-round-hdmi-display-480x480-matching-greenislan",
+    "note": "A maker’s holder for a 2.8-inch round HDMI display. Check the source license and obtain the matching display separately."
+  },
+  "winctrl-ufc": {
+    "kind": "Commercial hardware",
+    "name": "WINCTRL · TOP GUN MIP",
+    "url": "https://winctrl.com/view/goods-details.html?id=378",
+    "note": "Reference for a combined UFC, display and HUD installation. Check whether individual modules need a shared hub."
+  },
+  "g1000": {
+    "kind": "Commercial hardware",
+    "name": "RealSimGear · G1000 PFD/MFD",
+    "url": "https://realsimgear.com/products/realsimgear-g1000-pfd-mfd",
+    "note": "A large integrated display option. Measure the whole bezel first as a wider carrier may be needed."
+  },
+  "g5": {
+    "kind": "Commercial hardware",
+    "name": "RealSimGear · G5",
+    "url": "https://realsimgear.com/pages/realsimgear-g5",
+    "note": "Consider the selected PFD or HSI mode, encoder access and software support."
+  },
+  "rsg-gauges": {
+    "kind": "Software",
+    "name": "RealSimGear · analog gauge software",
+    "url": "https://realsimgear.com/products/realsimgear-analog-gauge-software",
+    "note": "Software instruments for X-Plane. Plan separate display hardware and confirm instrument coverage."
+  },
+  "simkits-six": {
+    "kind": "Commercial hardware",
+    "name": "SIMKITS · TRC Basic Six",
+    "url": "https://www.simkits.com/product/trc-basic-six-starter-pack/",
+    "note": "Physical instrument reference. Measure each case and shaft separately and check the controller and simulator version."
+  },
+  "simkits-engine": {
+    "kind": "Commercial hardware",
+    "name": "SIMKITS · engine instruments",
+    "url": "https://www.simkits.com/product-category/fsx_prepar3d_compatible_gauges/engine-instruments/",
+    "note": "Compare the catalog instrument with the selected scale and number of needles. Check controller requirements."
+  },
+  "simkits-nav": {
+    "kind": "Commercial hardware",
+    "name": "SIMKITS · navigation instruments",
+    "url": "https://www.simkits.com/product-category/fsx_prepar3d_compatible_gauges/navigation-instruments/",
+    "note": "Compare the course needle, flags and selector arrangements of the VOR gauges."
+  },
+  "simkits-adf": {
+    "kind": "Commercial hardware",
+    "name": "SIMKITS · ADF indicator",
+    "url": "https://www.simkits.com/product/usb-adf-indicator/",
+    "note": "Verify the display convention, controller and supported simulator release."
+  },
+  "clock": {
+    "kind": "Implementation guide",
+    "name": "Sim Innovations · Flight Illusion gauges",
+    "url": "https://wiki.siminnovations.com/index.php/Flight_Illusion_Gauges",
+    "note": "Interface examples include clock functions and lighting. Check the exact gauge model."
+  },
+  "hispa": {
+    "kind": "Commercial hardware",
+    "name": "Hispapanels · AOA and annunciators",
+    "url": "https://hispapanels.com/tienda/en/804-f-16-aoa-and-annunciators.html",
+    "note": "Compare window spacing, mask depth and illumination. Confirm which electronics are supplied."
+  },
+  "radio": {
+    "kind": "Commercial hardware",
+    "name": "Logitech G · Flight Radio Panel",
+    "url": "https://www.logitechg.com/en-us/shop/p/flight-simulator-cockpit-radio-panel.945-000029",
+    "note": "Shared control for multiple radio functions. Count a combined unit once across COM, NAV, DME and transponder functions."
+  },
+  "gps": {
+    "kind": "Commercial hardware",
+    "name": "RealSimGear · GNS530",
+    "url": "https://realsimgear.com/collections/all/products/realsimgear-garmin-gns530-replica-bezel-for-x-plane",
+    "note": "Check the navigator opening, knobs and aircraft software integration."
+  },
+  "afcs": {
+    "kind": "Commercial hardware",
+    "name": "RealSimGear · GFC500",
+    "url": "https://realsimgear.com/products/realsimgear-gfc500-autopilot-for-x-plane-p3d-fsx",
+    "note": "Compare control width, mode indications and aircraft support."
+  },
+  "audio": {
+    "kind": "Commercial hardware",
+    "name": "RealSimGear · GMA350",
+    "url": "https://realsimgear.com/products/realsimgear-gma350-audio-panel-for-x-plane-p3d-fsx",
+    "note": "Compare simulated audio controls and the separate headset routing requirements."
+  },
+  "mtlp": {
+    "kind": "Commercial hardware",
+    "name": "MOZA · MTLP",
+    "url": "https://mozaracing.com/products/mtlp-panel",
+    "note": "Combined landing controls. Account for the full lever throw and avoid counting one unit twice."
+  },
+  "pto": {
+    "kind": "Implementation guide",
+    "name": "WINCTRL · PTO 2.0 manual",
+    "url": "https://winctrl.com/static/assets/files/en/PTO2-User%20Manual%20EN%20V1.0.pdf",
+    "note": "Compare the landing gear and hook control areas before allocating individual carriers."
+  },
+  "lights": {
+    "kind": "Implementation guide",
+    "name": "MobiFlight · LED outputs",
+    "url": "https://docs.mobiflight.com/devices/led/",
+    "note": "A simulator output reference. Design electrical protection and current capacity separately."
+  },
+  "multi": {
+    "kind": "Commercial hardware",
+    "name": "Logitech G · Flight Multi Panel",
+    "url": "https://www.logitechg.com/en-us/shop/p/flight-simulator-autopilot-multipanel",
+    "note": "Multi-function module. Check support for each control and account for the shared panel width."
+  }
+}

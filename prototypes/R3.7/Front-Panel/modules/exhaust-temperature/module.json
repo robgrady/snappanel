@@ -1,0 +1,13 @@
+{
+  "id": "E03",
+  "group": "Engine and systems",
+  "name": "Exhaust temperature / turbine speed",
+  "bay": "Half upper",
+  "interface": "Telemetry + gauge driver",
+  "layout": "Candidate",
+  "slug": "exhaust-temperature",
+  "review": "Confirm engine index and temperature scale. Test one channel at a time and verify inactive needles.",
+  "references": [
+    "simkits-engine"
+  ]
+}

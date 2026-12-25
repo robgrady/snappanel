@@ -1,0 +1,13 @@
+{
+  "id": "N04",
+  "group": "Navigation and radios",
+  "name": "DME / TACAN",
+  "bay": "Lower",
+  "interface": "Display + encoders",
+  "layout": "Candidate",
+  "slug": "dme",
+  "review": "Specify distance display or channel selector. Check the selected source and loss of signal. A DME example alone does not provide TACAN control.",
+  "references": [
+    "radio"
+  ]
+}

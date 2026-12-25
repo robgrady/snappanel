@@ -1,0 +1,5 @@
+*.step -diff -text
+*.stl -diff -text
+*.3mf -diff -text
+Source/bundle.js -diff
+SnapPanel-R37-Cockpit.html -diff

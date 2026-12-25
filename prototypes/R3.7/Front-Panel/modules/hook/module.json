@@ -1,0 +1,14 @@
+{
+  "id": "C04",
+  "group": "Controls and alerts",
+  "name": "Tail hook lever",
+  "bay": "F4",
+  "interface": "F D13–16 simulator contacts",
+  "layout": "All",
+  "slug": "hook",
+  "review": "Mark full lever travel, knuckle room and removable panel access. Test both end states.",
+  "references": [
+    "mtlp",
+    "pto"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "E01",
+  "group": "Engine and systems",
+  "name": "Fuel quantity and flow",
+  "bay": "Half upper",
+  "interface": "Dual gauge or display",
+  "layout": "Candidate",
+  "slug": "fuel",
+  "review": "Identify tank selection and flow units. Compare independent tank values and the empty indication.",
+  "references": [
+    "simkits-engine"
+  ]
+}

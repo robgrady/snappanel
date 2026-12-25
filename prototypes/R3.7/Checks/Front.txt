@@ -1,0 +1,1 @@
+Glass 101 groups, hybrid 82, steam 76. STEP readback and nominal intergroup intersection checks passed at 0.001 mm³ threshold. Excludes intended handle cap to stem engagement, within-group detail and host hardware.

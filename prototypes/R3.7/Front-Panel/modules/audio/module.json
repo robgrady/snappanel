@@ -1,0 +1,13 @@
+{
+  "id": "N06",
+  "group": "Navigation and radios",
+  "name": "Audio selector / intercom",
+  "bay": "Lower",
+  "interface": "USB controls or isolated audio",
+  "layout": "Candidate",
+  "slug": "audio",
+  "review": "Separate simulator key inputs from actual sound routing. Test source selection and mute feedback.",
+  "references": [
+    "audio"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "N03",
+  "group": "Navigation and radios",
+  "name": "Transponder / IFF",
+  "bay": "Lower",
+  "interface": "Display + codes and mode controls",
+  "layout": "Candidate",
+  "slug": "transponder",
+  "review": "Confirm code entry and mode control. Test leading zeros on the chosen simulator.",
+  "references": [
+    "radio"
+  ]
+}

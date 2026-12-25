@@ -1,0 +1,13 @@
+{
+  "id": "C05",
+  "group": "Controls and alerts",
+  "name": "Master caution and warning",
+  "bay": "Lower",
+  "interface": "Lamp outputs + acknowledge switch",
+  "layout": "Candidate",
+  "slug": "master-caution",
+  "review": "Separate acknowledgement contacts from the indicator. Verify the simulator can reassert the lamp after acknowledgement.",
+  "references": [
+    "lights"
+  ]
+}

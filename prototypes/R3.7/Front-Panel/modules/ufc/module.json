@@ -1,0 +1,13 @@
+{
+  "id": "D02",
+  "group": "Displays",
+  "name": "Up-front controller (UFC / ICP)",
+  "bay": "X3",
+  "interface": "USB keys + display driver",
+  "layout": "Glass",
+  "slug": "ufc",
+  "review": "Confirm keypad pitch, display height and side knob access. Verify an entry, correction and clear sequence.",
+  "references": [
+    "winctrl-ufc"
+  ]
+}

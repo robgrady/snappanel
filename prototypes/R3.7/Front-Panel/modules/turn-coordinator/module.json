@@ -1,0 +1,13 @@
+{
+  "id": "G04",
+  "group": "Steam gauges",
+  "name": "Turn coordinator and slip indicator",
+  "bay": "X2 lower",
+  "interface": "Gauge driver or display",
+  "layout": "Hybrid / Steam",
+  "slug": "turn-coordinator",
+  "review": "Leave the ball window unobstructed. Check left and right turns and the centered slip indication.",
+  "references": [
+    "simkits-six"
+  ]
+}

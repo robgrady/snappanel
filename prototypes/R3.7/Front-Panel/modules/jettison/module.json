@@ -1,0 +1,11 @@
+{
+  "id": "C02",
+  "group": "Controls and alerts",
+  "name": "Guarded jettison switch",
+  "bay": "F2",
+  "interface": "F D5–8 simulator contacts",
+  "layout": "All",
+  "slug": "jettison",
+  "review": "Use an inert simulator switch. Check that the closed guard prevents a press and that opening it sends no command.",
+  "references": []
+}

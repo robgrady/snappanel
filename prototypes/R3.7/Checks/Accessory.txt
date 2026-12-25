@@ -1,0 +1,6 @@
+R3.7 | Targeted checks on nominal triangle meshes at level. No tolerance allowance.
+R | 215 close group pairs screened across categories. No overlap above 0.02 cubic mm detected.
+L | 146 close group pairs screened across categories. No overlap above 0.02 cubic mm detected.
+C | 54 close group pairs screened across categories. No overlap above 0.02 cubic mm detected.
+Keyboard, shelf, mouse and pad envelopes against fixed front assembly at 5 mm increments of travel, 0 to 340 mm. Pass.
+Excludes parts within each group, parts in the same role and station, different sides, intentionally joined wire routes, the auxiliary one-row handle, cylinders, the park pin, host hardware and human fit. See Motion.txt for the separate lift sample.

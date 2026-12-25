@@ -1,0 +1,14 @@
+{
+  "id": "C06",
+  "group": "Controls and alerts",
+  "name": "Annunciator bank / lamp test",
+  "bay": "Lower",
+  "interface": "Lamp driver + test input",
+  "layout": "Candidate",
+  "slug": "annunciators",
+  "review": "Record window pitch and light barriers. Verify each output independently and check the lamp-test state.",
+  "references": [
+    "hispa",
+    "lights"
+  ]
+}

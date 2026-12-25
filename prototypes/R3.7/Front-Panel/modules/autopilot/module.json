@@ -1,0 +1,14 @@
+{
+  "id": "N05",
+  "group": "Navigation and radios",
+  "name": "Autopilot / flight director mode panel",
+  "bay": "Lower pair",
+  "interface": "Readouts + encoders + mode keys",
+  "layout": "Candidate",
+  "slug": "autopilot",
+  "review": "Mark the width across the lower bays. Verify each mode light follows simulator state after commands from another device.",
+  "references": [
+    "afcs",
+    "multi"
+  ]
+}

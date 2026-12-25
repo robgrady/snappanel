@@ -1,0 +1,16 @@
+{
+  "id": "D01",
+  "group": "Displays",
+  "name": "Multifunction display (MFD)",
+  "bay": "X1 X2 X4 X5",
+  "interface": "Video + USB bezel + power",
+  "layout": "Glass ×4 / Hybrid ×2",
+  "slug": "mfd",
+  "review": "Measure the active image, bezel, connector keep-out and button reach. With multiple screens, confirm USB IDs and display order after a cold start.",
+  "references": [
+    "winctrl-mfd1",
+    "cougar",
+    "oh",
+    "winctrl-config"
+  ]
+}

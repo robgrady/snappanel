@@ -1,0 +1,13 @@
+{
+  "id": "E02",
+  "group": "Engine and systems",
+  "name": "Oil pressure and temperature",
+  "bay": "Half upper",
+  "interface": "Dual gauge or display",
+  "layout": "Candidate",
+  "slug": "oil",
+  "review": "Check both scales on a dual gauge. Change pressure and temperature independently to detect channel swaps.",
+  "references": [
+    "simkits-engine"
+  ]
+}

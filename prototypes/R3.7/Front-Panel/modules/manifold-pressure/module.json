@@ -1,0 +1,13 @@
+{
+  "id": "G08",
+  "group": "Steam gauges",
+  "name": "Manifold pressure",
+  "bay": "X1 lower",
+  "interface": "Gauge driver or display",
+  "layout": "Steam",
+  "slug": "manifold-pressure",
+  "review": "Record pressure units and zero offset. Check the simulated indication across the chosen range.",
+  "references": [
+    "simkits-engine"
+  ]
+}

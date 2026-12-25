@@ -1,0 +1,14 @@
+{
+  "id": "C01",
+  "group": "Controls and alerts",
+  "name": "Landing gear handle and indicators",
+  "bay": "F1",
+  "interface": "F D1–4 + independent lamps",
+  "layout": "All · handle",
+  "slug": "gear",
+  "review": "Model the full handle sweep and hand clearance. Verify switch contacts and each lamp on independent paths.",
+  "references": [
+    "mtlp",
+    "pto"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "D04",
+  "group": "Displays",
+  "name": "Navigation display / moving map",
+  "bay": "X4",
+  "interface": "Video + bezel encoders",
+  "layout": "Candidate",
+  "slug": "navigation-display",
+  "review": "Check map aspect ratio and clearance for the range selector. Verify zoom and orientation changes.",
+  "references": [
+    "g1000"
+  ]
+}

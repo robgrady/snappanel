@@ -1,0 +1,13 @@
+{
+  "id": "E04",
+  "group": "Engine and systems",
+  "name": "Electrical / hydraulic indications",
+  "bay": "Half upper",
+  "interface": "Telemetry + gauge driver",
+  "layout": "Candidate",
+  "slug": "electrical-hydraulic",
+  "review": "Specify volts, amps or pressure before choosing a face. Verify the selected channel and distinguish missing data from zero.",
+  "references": [
+    "simkits-engine"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "C10",
+  "group": "Controls and alerts",
+  "name": "Blank / custom insert",
+  "bay": "Upper or lower",
+  "interface": "Reserve wiring and unused openings",
+  "layout": "Candidate",
+  "slug": "blank",
+  "review": "Measure the remaining opening and document the fixing pattern. Confirm access to neighbor screws before adding cutouts.",
+  "references": []
+}

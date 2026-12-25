@@ -1,0 +1,41 @@
+ID,Group,Module,Proposed bay,Interface to check,Status
+C01,Controls and alerts,Landing gear handle and indicators,F1,F D1–4 + independent lamps,All · handle
+C02,Controls and alerts,Guarded jettison switch,F2,F D5–8 simulator contacts,All
+C03,Controls and alerts,Radar warning receiver (RWR),F3,F D9–12 + display driver,All · envelope
+C04,Controls and alerts,Tail hook lever,F4,F D13–16 simulator contacts,All
+C05,Controls and alerts,Master caution and warning,Lower,Lamp outputs + acknowledge switch,Candidate
+C06,Controls and alerts,Annunciator bank / lamp test,Lower,Lamp driver + test input,Candidate
+C07,Controls and alerts,Flap lever and trim switches,Lower,Independent passive switch pairs,Candidate
+C08,Controls and alerts,Instrument and flood dimmers,Lower,Isolated dimmer or analog input,Candidate
+C09,Controls and alerts,HUD repeater / glareshield controls,Above X3,Optics or video + controls,Candidate
+C10,Controls and alerts,Blank / custom insert,Upper or lower,Reserve wiring and unused openings,Candidate
+D01,Displays,Multifunction display (MFD),X1 X2 X4 X5,Video + USB bezel + power,Glass ×4 / Hybrid ×2
+D02,Displays,Up-front controller (UFC / ICP),X3,USB keys + display driver,Glass
+D03,Displays,Primary flight display (PFD),X2 or X3,Video + power + controls,Candidate
+D04,Displays,Navigation display / moving map,X4,Video + bezel encoders,Candidate
+D05,Displays,Engine and systems display,X1 or X5,Video or telemetry driver,Candidate
+D06,Displays,Standby electronic flight instrument,Half upper,Telemetry + display + dimming,Candidate
+E01,Engine and systems,Fuel quantity and flow,Half upper,Dual gauge or display,Candidate
+E02,Engine and systems,Oil pressure and temperature,Half upper,Dual gauge or display,Candidate
+E03,Engine and systems,Exhaust temperature / turbine speed,Half upper,Telemetry + gauge driver,Candidate
+E04,Engine and systems,Electrical / hydraulic indications,Half upper,Telemetry + gauge driver,Candidate
+E05,Engine and systems,Flap and trim position,Lower,Indicator driver,Candidate
+G01,Steam gauges,Airspeed indicator,X2 upper,Gauge driver or display,Hybrid / Steam
+G02,Steam gauges,Attitude indicator,X3 upper,Two-axis driver or display,Hybrid / Steam
+G03,Steam gauges,Altimeter,X4 upper,Driver + barometric encoder,Hybrid / Steam
+G04,Steam gauges,Turn coordinator and slip indicator,X2 lower,Gauge driver or display,Hybrid / Steam
+G05,Steam gauges,Heading indicator / directional gyro,X3 lower,Driver + heading encoder,Hybrid / Steam
+G06,Steam gauges,Vertical speed indicator,X4 lower,Gauge driver or display,Hybrid / Steam
+G07,Steam gauges,Tachometer / RPM,X1 upper,Gauge driver or display,Steam
+G08,Steam gauges,Manifold pressure,X1 lower,Gauge driver or display,Steam
+G09,Steam gauges,Course deviation indicator (CDI),X5 upper,Navigation driver + course input,Steam
+G10,Steam gauges,ADF bearing indicator,X5 lower,Navigation driver or display,Steam
+G11,Steam gauges,Horizontal situation indicator (HSI),X3 lower,Display + heading and course knobs,Candidate
+G12,Steam gauges,Clock / stopwatch,Half upper,Display + pushbuttons,Candidate
+G13,Steam gauges,Angle of attack indexer,Side of X2,Lamp driver + dimming,Candidate
+N01,Navigation and radios,COM / NAV radio stack,X1 or X5,Display + dual encoders + transfer,Candidate
+N02,Navigation and radios,GPS / flight navigator,X3 or X4,Video + keys and rotary inputs,Candidate
+N03,Navigation and radios,Transponder / IFF,Lower,Display + codes and mode controls,Candidate
+N04,Navigation and radios,DME / TACAN,Lower,Display + encoders,Candidate
+N05,Navigation and radios,Autopilot / flight director mode panel,Lower pair,Readouts + encoders + mode keys,Candidate
+N06,Navigation and radios,Audio selector / intercom,Lower,USB controls or isolated audio,Candidate

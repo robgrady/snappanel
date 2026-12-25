@@ -1,0 +1,13 @@
+{
+  "id": "C07",
+  "group": "Controls and alerts",
+  "name": "Flap lever and trim switches",
+  "bay": "Lower",
+  "interface": "Independent passive switch pairs",
+  "layout": "Candidate",
+  "slug": "flap-trim-control",
+  "review": "Check detents, spring return and hand clearance. Confirm each physical command reports one intended input.",
+  "references": [
+    "multi"
+  ]
+}

@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths:
       - 'site/**'
-      - 'prototypes/R3.6/**'
+      - 'prototypes/R3.7/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 

@@ -1,0 +1,13 @@
+{
+  "id": "G10",
+  "group": "Steam gauges",
+  "name": "ADF bearing indicator",
+  "bay": "X5 lower",
+  "interface": "Navigation driver or display",
+  "layout": "Steam",
+  "slug": "adf",
+  "review": "Identify fixed or rotating card. Verify bearing pointer direction and the correct heading reference.",
+  "references": [
+    "simkits-adf"
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "C01": {
+    "name": "Landing gear handle and indicators",
+    "group": "Controls and alerts",
+    "interface": "F D1–4 + independent lamps"
+  },
+  "C02": {
+    "name": "Guarded jettison switch",
+    "group": "Controls and alerts",
+    "interface": "F D5–8 simulator contacts"
+  },
+  "C03": {
+    "name": "Radar warning receiver (RWR)",
+    "group": "Controls and alerts",
+    "interface": "F D9–12 + display driver"
+  },
+  "C04": {
+    "name": "Tail hook lever",
+    "group": "Controls and alerts",
+    "interface": "F D13–16 simulator contacts"
+  },
+  "C05": {
+    "name": "Master caution and warning",
+    "group": "Controls and alerts",
+    "interface": "Lamp outputs + acknowledge switch"
+  },
+  "C06": {
+    "name": "Annunciator bank / lamp test",
+    "group": "Controls and alerts",
+    "interface": "Lamp driver + test input"
+  },
+  "C07": {
+    "name": "Flap lever and trim switches",
+    "group": "Controls and alerts",
+    "interface": "Independent passive switch pairs"
+  },
+  "C08": {
+    "name": "Instrument and flood dimmers",
+    "group": "Controls and alerts",
+    "interface": "Isolated dimmer or analog input"
+  },
+  "C09": {
+    "name": "HUD repeater / glareshield controls",
+    "group": "Controls and alerts",
+    "interface": "Optics or video + controls"
+  },
+  "C10": {
+    "name": "Blank / custom insert",
+    "group": "Controls and alerts",
+    "interface": "Reserve wiring and unused openings"
+  },
+  "D01": {
+    "name": "Multifunction display (MFD)",
+    "group": "Displays",
+    "interface": "Video + USB bezel + power"
+  },
+  "D02": {
+    "name": "Up-front controller (UFC / ICP)",
+    "group": "Displays",
+    "interface": "USB keys + display driver"
+  },
+  "D03": {
+    "name": "Primary flight display (PFD)",
+    "group": "Displays",
+    "interface": "Video + power + controls"
+  },
+  "D04": {
+    "name": "Navigation display / moving map",
+    "group": "Displays",
+    "interface": "Video + bezel encoders"
+  },
+  "D05": {
+    "name": "Engine and systems display",
+    "group": "Displays",
+    "interface": "Video or telemetry driver"
+  },
+  "D06": {
+    "name": "Standby electronic flight instrument",
+    "group": "Displays",
+    "interface": "Telemetry + display + dimming"
+  },
+  "E01": {
+    "name": "Fuel quantity and flow",
+    "group": "Engine and systems",
+    "interface": "Dual gauge or display"
+  },
+  "E02": {
+    "name": "Oil pressure and temperature",
+    "group": "Engine and systems",
+    "interface": "Dual gauge or display"
+  },
+  "E03": {
+    "name": "Exhaust temperature / turbine speed",
+    "group": "Engine and systems",
+    "interface": "Telemetry + gauge driver"
+  },
+  "E04": {
+    "name": "Electrical / hydraulic indications",
+    "group": "Engine and systems",
+    "interface": "Telemetry + gauge driver"
+  },
+  "E05": {
+    "name": "Flap and trim position",
+    "group": "Engine and systems",
+    "interface": "Indicator driver"
+  },
+  "G01": {
+    "name": "Airspeed indicator",
+    "group": "Steam gauges",
+    "interface": "Gauge driver or display"
+  },
+  "G02": {
+    "name": "Attitude indicator",
+    "group": "Steam gauges",
+    "interface": "Two-axis driver or display"
+  },
+  "G03": {
+    "name": "Altimeter",
+    "group": "Steam gauges",
+    "interface": "Driver + barometric encoder"
+  },
+  "G04": {
+    "name": "Turn coordinator and slip indicator",
+    "group": "Steam gauges",
+    "interface": "Gauge driver or display"
+  },
+  "G05": {
+    "name": "Heading indicator / directional gyro",
+    "group": "Steam gauges",
+    "interface": "Driver + heading encoder"
+  },
+  "G06": {
+    "name": "Vertical speed indicator",
+    "group": "Steam gauges",
+    "interface": "Gauge driver or display"
+  },
+  "G07": {
+    "name": "Tachometer / RPM",
+    "group": "Steam gauges",
+    "interface": "Gauge driver or display"
+  },
+  "G08": {
+    "name": "Manifold pressure",
+    "group": "Steam gauges",
+    "interface": "Gauge driver or display"
+  },
+  "G09": {
+    "name": "Course deviation indicator (CDI)",
+    "group": "Steam gauges",
+    "interface": "Navigation driver + course input"
+  },
+  "G10": {
+    "name": "ADF bearing indicator",
+    "group": "Steam gauges",
+    "interface": "Navigation driver or display"
+  },
+  "G11": {
+    "name": "Horizontal situation indicator (HSI)",
+    "group": "Steam gauges",
+    "interface": "Display + heading and course knobs"
+  },
+  "G12": {
+    "name": "Clock / stopwatch",
+    "group": "Steam gauges",
+    "interface": "Display + pushbuttons"
+  },
+  "G13": {
+    "name": "Angle of attack indexer",
+    "group": "Steam gauges",
+    "interface": "Lamp driver + dimming"
+  },
+  "N01": {
+    "name": "COM / NAV radio stack",
+    "group": "Navigation and radios",
+    "interface": "Display + dual encoders + transfer"
+  },
+  "N02": {
+    "name": "GPS / flight navigator",
+    "group": "Navigation and radios",
+    "interface": "Video + keys and rotary inputs"
+  },
+  "N03": {
+    "name": "Transponder / IFF",
+    "group": "Navigation and radios",
+    "interface": "Display + codes and mode controls"
+  },
+  "N04": {
+    "name": "DME / TACAN",
+    "group": "Navigation and radios",
+    "interface": "Display + encoders"
+  },
+  "N05": {
+    "name": "Autopilot / flight director mode panel",
+    "group": "Navigation and radios",
+    "interface": "Readouts + encoders + mode keys"
+  },
+  "N06": {
+    "name": "Audio selector / intercom",
+    "group": "Navigation and radios",
+    "interface": "USB controls or isolated audio"
+  }
+}

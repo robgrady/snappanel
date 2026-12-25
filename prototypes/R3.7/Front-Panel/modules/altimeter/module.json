@@ -1,0 +1,13 @@
+{
+  "id": "G03",
+  "group": "Steam gauges",
+  "name": "Altimeter",
+  "bay": "X4 upper",
+  "interface": "Driver + barometric encoder",
+  "layout": "Hybrid / Steam",
+  "slug": "altimeter",
+  "review": "Allow finger clearance for the setting knob. Check units, scale wraparound and the barometric setting display.",
+  "references": [
+    "simkits-six"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "E05",
+  "group": "Engine and systems",
+  "name": "Flap and trim position",
+  "bay": "Lower",
+  "interface": "Indicator driver",
+  "layout": "Candidate",
+  "slug": "flap-trim-indicator",
+  "review": "Identify the position feedback source. Compare every detent and the neutral trim indication.",
+  "references": []
+}

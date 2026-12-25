@@ -14,6 +14,6 @@
  window.reviewState=()=>{
     const q=new URLSearchParams({map:mode,station:id,rows:$('#outer').checked?'2':'1'})
     if(mode==='frame')q.set('kg',mass)
-    return {hash:q.toString(),label:'Station map · '+($('#chooser').selectedOptions[0]?.textContent||id),details:$('[data-m="'+mode+'"]').textContent+' · '+($('#outer').checked?'Double':'Single')+' row'}
+    return {plan:mapPlan.code(),hash:q.toString(),label:'Station map · '+($('#chooser').selectedOptions[0]?.textContent||id),details:$('[data-m="'+mode+'"]').textContent+' · '+($('#outer').checked?'Double':'Single')+' row'}
  }
 })()

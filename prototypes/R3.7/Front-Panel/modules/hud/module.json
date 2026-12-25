@@ -1,0 +1,14 @@
+{
+  "id": "C09",
+  "group": "Controls and alerts",
+  "name": "HUD repeater / glareshield controls",
+  "bay": "Above X3",
+  "interface": "Optics or video + controls",
+  "layout": "Candidate",
+  "slug": "hud",
+  "review": "Check combiner or display height against sightline and upper controls. Verify readable imagery at the intended head position.",
+  "references": [
+    "oh",
+    "winctrl-ufc"
+  ]
+}

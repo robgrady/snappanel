@@ -1,0 +1,10 @@
+R3.7 | Rigid mesh overlap checks in mm | clearances, tolerances and performance still require a physical review.
+R | loaded 213 moving groups. Seat envelope lateral gap 26.50 mm.
+R | 181 positions at 0.5 degrees. Conservative moving limits from pivot, rear -306.3, top 664.8, forward 654.0.
+R | Nose safety, rear pivot and upright parking pin sampled at 2 mm increments over 120 mm outward.
+L | loaded 130 moving groups. Seat envelope lateral gap 26.50 mm.
+L | 181 positions at 0.5 degrees. Conservative moving limits from pivot, rear -306.3, top 664.8, forward 654.0.
+L | Nose safety, rear pivot and upright parking pin sampled at 2 mm increments over 120 mm outward.
+Cylinder center distances calculated from (150,-270) and rotating (60,20). 303.64 to 371.21 mm.
+0.02 cubic mm threshold. Includes rigid console and SimFab context and MTS supporting geometry in the same obstacle set. Damper approximated by body and exposed rod, excluding eyes and clevis joints. Pin checks exclude hands, tools, cables and flexible parts. Accessory envelopes and ergonomic reach need a physical test. No calculated strength, fatigue, automatic locking, speed or human clearance.
+Issues in sampled pairs = {}

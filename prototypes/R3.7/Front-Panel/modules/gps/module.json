@@ -1,0 +1,13 @@
+{
+  "id": "N02",
+  "group": "Navigation and radios",
+  "name": "GPS / flight navigator",
+  "bay": "X3 or X4",
+  "interface": "Video + keys and rotary inputs",
+  "layout": "Candidate",
+  "slug": "gps",
+  "review": "Measure protrusion of dual encoders. Check page selection, input focus and screen alignment.",
+  "references": [
+    "gps"
+  ]
+}

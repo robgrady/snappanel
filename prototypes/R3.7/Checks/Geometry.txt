@@ -1,0 +1,29 @@
+Geometry checks in mm | x, y from center on bottom face. Unmarked coupon, measure diameters.
+01_Fit | 124 x 42 x 3 mm | 3 bores | STEP volume 9251.785 mm^3 | closed STL 9253.070 mm^3 | 2904 triangles
+  -40.0000   0.0000  diameter  29.800
+    0.0000   0.0000  diameter  30.000
+   40.0000   0.0000  diameter  30.200
+02_Four_inputs | 122 x 94.65 x 3 mm | 8 bores | STEP volume 26033.845 mm^3 | closed STL 26035.584 mm^3 | 6524 triangles
+  -21.0000  21.0000  diameter  30.000
+   21.0000  21.0000  diameter  30.000
+  -21.0000 -21.0000  diameter  30.000
+   21.0000 -21.0000  diameter  30.000
+  -57.0000  33.3375  diameter   3.500
+   57.0000  33.3375  diameter   3.500
+  -57.0000 -33.3375  diameter   3.500
+   57.0000 -33.3375  diameter   3.500
+03_Blank_8 | 122 x 75.6 x 3 mm | 4 bores | STEP volume 27543.846 mm^3 | closed STL 27543.861 mm^3 | 3628 triangles
+  -57.0000 -23.8125  diameter   3.500
+  -57.0000  23.8125  diameter   3.500
+   57.0000 -23.8125  diameter   3.500
+   57.0000  23.8125  diameter   3.500
+04_Blank_10 | 122 x 94.65 x 3 mm | 4 bores | STEP volume 34516.146 mm^3 | closed STL 34516.162 mm^3 | 3628 triangles
+  -57.0000 -33.3375  diameter   3.500
+  -57.0000  33.3375  diameter   3.500
+   57.0000 -33.3375  diameter   3.500
+   57.0000  33.3375  diameter   3.500
+05_Blank_12 | 122 x 113.7 x 3 mm | 4 bores | STEP volume 41488.446 mm^3 | closed STL 41488.460 mm^3 | 3628 triangles
+  -57.0000 -42.8625  diameter   3.500
+  -57.0000  42.8625  diameter   3.500
+   57.0000 -42.8625  diameter   3.500
+   57.0000  42.8625  diameter   3.500

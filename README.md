@@ -9,21 +9,33 @@ Whether you're building a single desktop module or a full-blown cockpit, SnapPan
 - 💡 **Electronics-Ready** – Compatible with controllers like Leo Bodnar boards, Raspberry Pi Pico, and DCS-BIOS.
 - ✈️ **Aircraft-Specific or Generic** – Build panels that replicate real aircraft layouts or create your own functional controls.
 
-## R3.6 integrated cockpit prototype
+## Build your own layout
+
+[Arrange your side panels](https://robgrady.github.io/snappanel/#view=arrange) · [Try right-side lighting](https://robgrady.github.io/snappanel/?rig=mts#view=arrange&lights=right) · [Front panel subproject](prototypes/R3.7/Front-Panel/) · [Browse all modules](https://robgrady.github.io/snappanel/front/)
+
+Choose a module, a side and a bay. Two side functions trade places. A catalog item reserves space for a proposed adapter. Save setups in your browser, copy a review link or export the wiring list. The plug family and input block remain with the physical bay.
+
+Each instrument type has its own folder. For example, [MFD](https://robgrady.github.io/snappanel/front/mfd/) and [RWR](https://robgrady.github.io/snappanel/front/rwr/) separate product references, community builds and adapter evidence. Open the [hybrid layout](https://robgrady.github.io/snappanel/#view=front&panel=hybrid) to compare primary round instruments and displays.
+
+## R3.7 · Three mounting options and a removable right-side harness
 
 **[Open the interactive 3D cockpit](https://robgrady.github.io/snappanel/)** · [Station map](https://robgrady.github.io/snappanel/stations.html) · [Build guide](https://robgrady.github.io/snappanel/guide.pdf)
 
+[SimFab](https://robgrady.github.io/snappanel/?rig=simfab) · [MONSTERTECH MTS supports](https://robgrady.github.io/snappanel/?rig=mts#view=mount) · [Desk clamps](https://robgrady.github.io/snappanel/?rig=desk) · [Explore the WAGO 231 pair](https://robgrady.github.io/snappanel/#view=wago) · [Compare parts](https://robgrady.github.io/snappanel/parts.html)
+
+The full rigs share the console geometry. The compact desk version reuses four stations across two fixed plates. Inspect **Mounts** to see what changes. Each assembly has its own STEP file. The previous [R3.6 study](prototypes/R3.6/) remains available.
+
 Rob and Brian designed this aircraft-neutral cockpit with two independently lifting consoles, optional outboard panel rows and a fixed front bridge for four displays and a UFC.
 
-[![SnapPanel R3.6 cockpit with both rows installed](prototypes/R3.6/SnapPanel-R36-Overview.png)](https://robgrady.github.io/snappanel/)
+[![SnapPanel R3.7 cockpit with both rows installed](prototypes/R3.7/SnapPanel-R37-Overview.png)](https://robgrady.github.io/snappanel/)
 
 1. Open the cockpit in your browser. Try **Entry** to raise either console or **Locks** for a close look at the mechanism. No account or installation is needed to explore.
 2. Use **Copy view link** to share your setup, or choose **Give feedback** to include it with a public GitHub issue or an email to Rob. Only posting an issue requires a GitHub account.
-3. For a bench trial, start with the [fit coupon and four-button panel](prototypes/R3.6/Print/) and pages 7–10 of the guide.
+3. For a bench trial, start with the [fit coupon and four-button panel](prototypes/R3.7/Print/) and pages 7–10 and 13 of the guide. Try one 231-608 and one 231-108/037-000 at RI1 before buying a full set.
 
-[Browse the full prototype](prototypes/R3.6/) · [Download the project ZIP](https://github.com/robgrady/snappanel/archive/refs/heads/main.zip) · [STEP models](prototypes/R3.6/STEP/) · [Editable source](prototypes/R3.6/Source/) · [Check results](prototypes/R3.6/Checks/)
+[Browse the full prototype](prototypes/R3.7/) · [Download the project ZIP](https://github.com/robgrady/snappanel/archive/refs/heads/main.zip) · [STEP models](prototypes/R3.7/STEP/) · [Editable source](prototypes/R3.7/Source/) · [Check results](prototypes/R3.7/Checks/)
 
-**Prototype status** — The printed faces and fit coupon are for bench testing. The lifting frame, locks and fall protection still require physical verification before occupied use.
+**Prototype status** — The faces, tray and fit coupon are for bench testing. The lifting frame, locks and fall protection still require physical verification before occupied use.
 
 ---
 

@@ -1,0 +1,13 @@
+{
+  "id": "G09",
+  "group": "Steam gauges",
+  "name": "Course deviation indicator (CDI)",
+  "bay": "X5 upper",
+  "interface": "Navigation driver + course input",
+  "layout": "Steam",
+  "slug": "cdi",
+  "review": "Check course knob reach, centered needle, flag visibility and left or right deflection.",
+  "references": [
+    "simkits-nav"
+  ]
+}

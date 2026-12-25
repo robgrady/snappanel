@@ -59,3 +59,9 @@ body:has(#feedback[open]){overflow:hidden}
 @media(max-width:480px){.routes{display:grid;grid-template-columns:1fr}.site-head .brand span{display:none}}
 @media(max-width:375px){.site-head .give svg{display:none}.tool button{padding:6px;font-size:11px}}
 @media print{.site-head,.tool{display:none}}
+
+@media(max-width:800px){.site-head nav{justify-content:space-between;gap:6px}.site-head nav a{white-space:nowrap}.tool{flex-wrap:wrap}}
+@media(max-width:385px){.site-head nav{font-size:12px}.tool button{padding:6px 5px;font-size:11px}}
+.fallback .rigbar{display:none}
+
+@media(max-width:940px){.site-head nav{gap:10px;flex-wrap:wrap}.site-head nav .repo{display:none}}

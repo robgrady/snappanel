@@ -1,0 +1,14 @@
+{
+  "id": "D03",
+  "group": "Displays",
+  "name": "Primary flight display (PFD)",
+  "bay": "X2 or X3",
+  "interface": "Video + power + controls",
+  "layout": "Candidate",
+  "slug": "pfd",
+  "review": "Mock up the bezel at eye level. Verify legibility, viewing angle and adjacent encoder access.",
+  "references": [
+    "g1000",
+    "g5"
+  ]
+}

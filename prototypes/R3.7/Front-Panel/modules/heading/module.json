@@ -1,0 +1,13 @@
+{
+  "id": "G05",
+  "group": "Steam gauges",
+  "name": "Heading indicator / directional gyro",
+  "bay": "X3 lower",
+  "interface": "Driver + heading encoder",
+  "layout": "Hybrid / Steam",
+  "slug": "heading",
+  "review": "Check heading knob clearance and the transition between 359 and 000 degrees.",
+  "references": [
+    "simkits-six"
+  ]
+}

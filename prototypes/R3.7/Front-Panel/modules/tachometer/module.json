@@ -1,0 +1,13 @@
+{
+  "id": "G07",
+  "group": "Steam gauges",
+  "name": "Tachometer / RPM",
+  "bay": "X1 upper",
+  "interface": "Gauge driver or display",
+  "layout": "Steam",
+  "slug": "tachometer",
+  "review": "Choose engine or rotor RPM and scale. Check needle indexing at idle and two increasing simulated values.",
+  "references": [
+    "simkits-engine"
+  ]
+}

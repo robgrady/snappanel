@@ -1,0 +1,13 @@
+{
+  "id": "G01",
+  "group": "Steam gauges",
+  "name": "Airspeed indicator",
+  "bay": "X2 upper",
+  "interface": "Gauge driver or display",
+  "layout": "Hybrid / Steam",
+  "slug": "airspeed",
+  "review": "Record indicated speed units, maximum scale and driver travel. Compare three simulated readings across the range.",
+  "references": [
+    "simkits-six"
+  ]
+}

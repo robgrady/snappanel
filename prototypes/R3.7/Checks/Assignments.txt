@@ -1,0 +1,5 @@
+Reference example with lighting on the right, starting from standard assignments
+RO4 interior lights, R D21–24. RO5 exterior lights, R D25–28. WAGO 231.
+LO4 TACAN, L D21–24. LO5 IFF, L D25–28. Phoenix IMC and MC.
+One placement per slot and one slot per assigned side function. Host bays retain row length and board assignment. Heavy control trays, the seat and the front study stay independent.
+Checks cover the link, local profile, map, CSV and static previews. They do not verify physical fit, connector reach or actual controller bindings.

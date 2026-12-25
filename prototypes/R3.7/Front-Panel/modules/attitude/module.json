@@ -1,0 +1,13 @@
+{
+  "id": "G02",
+  "group": "Steam gauges",
+  "name": "Attitude indicator",
+  "bay": "X3 upper",
+  "interface": "Two-axis driver or display",
+  "layout": "Hybrid / Steam",
+  "slug": "attitude",
+  "review": "Measure rear depth at full pitch and roll. Compare level, banked and pitched indications to the simulator.",
+  "references": [
+    "simkits-six"
+  ]
+}

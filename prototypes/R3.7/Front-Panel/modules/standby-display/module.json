@@ -1,0 +1,13 @@
+{
+  "id": "D06",
+  "group": "Displays",
+  "name": "Standby electronic flight instrument",
+  "bay": "Half upper",
+  "interface": "Telemetry + display + dimming",
+  "layout": "Candidate",
+  "slug": "standby-display",
+  "review": "Measure rear housing and backup bezel clearance. Verify startup and loss-of-data behavior.",
+  "references": [
+    "g5"
+  ]
+}

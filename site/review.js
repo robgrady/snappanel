@@ -5,11 +5,14 @@
   function snapshot(){
     const current=window.reviewState?.() || {label:'Cockpit preview',details:'3D was unavailable'}
     const url=new URL(location.pathname,location.origin)
+    const rig=current.rig||new URLSearchParams(location.search).get('rig')
+    if(['simfab','mts','desk'].includes(rig))url.searchParams.set('rig',rig)
+    if(current.plan)url.searchParams.set('plan',current.plan)
     if(current.hash)url.hash=current.hash
     return {...current,link:url.href}
   }
   function draft(){
-    const title='SnapPanel R3.6 · '+state.label
+    const title='SnapPanel R3.7 · '+state.label
     const text=note.value.trim()
     const body=(text||'What would you change?')+'\n\n'+title+'\n'+state.details+'\n\n'+state.link
     return {title,body}
@@ -50,6 +53,19 @@
   note.oninput=update
   byId('close').onclick=()=>dialog.close()
   byId('copyNote').onclick=()=>copy(draft().body,'Feedback and view link copied.')
+  for(const a of document.querySelectorAll('.site-head a[href^="./"],#frontCatalog')){
+    const raw=a.getAttribute('href')
+    if(raw.endsWith('.pdf'))continue
+    const update=()=>{const rig=window.reviewState?.().rig||new URLSearchParams(location.search).get('rig')
+      const params=new URLSearchParams()
+      if(['mts','desk'].includes(rig))params.set('rig',rig)
+      const custom=window.reviewState?.().plan
+      if(custom&&!raw.includes('parts.html'))params.set('plan',custom)
+      a.setAttribute('href',raw+(params.size?'?'+params:''))}
+    update()
+    window.addEventListener('snaplayout',update)
+    document.querySelectorAll('[data-rig]').forEach(b=>b.addEventListener('click',update))
+  }
   const share=byId('share')
   if(share)share.onclick=()=>copy(snapshot().link,'View link copied')
 })()

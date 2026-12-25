@@ -1,0 +1,9 @@
+Bambu Studio CLI | geometry test only | no physical prints
+X1 Carbon, 0.4 mm nozzle, Bambu PLA Basic, 0.20 mm Standard, Arachne, four walls, five top and bottom layers, 25% gyroid, no support or brim.
+
+01_Fit.3mf | 2904 triangles | success, no slicer warnings | 10.15 g | 23 min estimated.
+02_Four_inputs.3mf | 6524 triangles | success, no slicer warnings | 26.61 g | 45 min estimated.
+03_Blank_8.3mf | 3628 triangles | success, no slicer warnings | 27.29 g | 42 min estimated.
+04_Blank_10.3mf | 3628 triangles | success, no slicer warnings | 34.04 g | 50 min estimated.
+05_Blank_12.3mf | 3628 triangles | success, no slicer warnings | 40.77 g | 58 min estimated.
+06_WAGO_tray.3mf | 12556 triangles | success, no slicer warnings | 15.89 g | 33 min estimated.

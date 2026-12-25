@@ -1,0 +1,13 @@
+{
+  "id": "C08",
+  "group": "Controls and alerts",
+  "name": "Instrument and flood dimmers",
+  "bay": "Lower",
+  "interface": "Isolated dimmer or analog input",
+  "layout": "Candidate",
+  "slug": "dimmers",
+  "review": "Identify the control signal and separate load driver. Verify usable travel and independent channels.",
+  "references": [
+    "lights"
+  ]
+}

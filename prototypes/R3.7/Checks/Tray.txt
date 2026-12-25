@@ -1,0 +1,2 @@
+06_WAGO_tray | STEP round trip, STL and 3MF closed single shell | 12556 triangles | 66 x 78 x 7 mm | 12 through slots
+Static proxy shapes clear tray. Model seat 60 mm across, plug width 56.6 mm. Unverified lever access, wire paths and engagement. Test by hand with power removed.

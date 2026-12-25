@@ -1,0 +1,13 @@
+{
+  "id": "G12",
+  "group": "Steam gauges",
+  "name": "Clock / stopwatch",
+  "bay": "Half upper",
+  "interface": "Display + pushbuttons",
+  "layout": "Candidate",
+  "slug": "clock",
+  "review": "Choose elapsed or clock time. Check start, stop, reset and display brightness after reconnecting.",
+  "references": [
+    "clock"
+  ]
+}

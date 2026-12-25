@@ -1,0 +1,13 @@
+{
+  "id": "G11",
+  "group": "Steam gauges",
+  "name": "Horizontal situation indicator (HSI)",
+  "bay": "X3 lower",
+  "interface": "Display + heading and course knobs",
+  "layout": "Candidate",
+  "slug": "hsi",
+  "review": "Check course and heading knobs for interference. Verify selected course, deviation and heading independently.",
+  "references": [
+    "g5"
+  ]
+}

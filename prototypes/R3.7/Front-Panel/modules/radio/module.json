@@ -1,0 +1,13 @@
+{
+  "id": "N01",
+  "group": "Navigation and radios",
+  "name": "COM / NAV radio stack",
+  "bay": "X1 or X5",
+  "interface": "Display + dual encoders + transfer",
+  "layout": "Candidate",
+  "slug": "radio",
+  "review": "Measure depth behind nested tuning knobs. Check active and standby frequencies plus transfer for both banks.",
+  "references": [
+    "radio"
+  ]
+}

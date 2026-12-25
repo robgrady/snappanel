@@ -1,0 +1,15 @@
+{
+  "id": "C03",
+  "group": "Controls and alerts",
+  "name": "Radar warning receiver (RWR)",
+  "bay": "F3",
+  "interface": "F D9–12 + display driver",
+  "layout": "All · envelope",
+  "slug": "rwr",
+  "review": "Measure the display mask, visible circle and rear connector. Verify centered imagery on a simulator test pattern, then check dimming and clearance to neighboring studs.",
+  "references": [
+    "rwr-simgears",
+    "rwr-holder",
+    "oh"
+  ]
+}
