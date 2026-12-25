@@ -13,7 +13,7 @@
 <div><img src="SP24-A.png" width="2100" style="height:auto" alt="KiCad render of SP24-A. J1 control leads above J2 plug leads. The square pad starts each bank."></div></div></header>
 <main>
 <div class="pick"><label>Collection<select id="family"></select></label><label>Panel and default bay<select id="module"></select></label><button type="button" id="print">Print this map</button></div>
-<div class="links"><a href="#procedure">Assembly &amp; files ↓</a><a href="#modules-VP-04">VP-04 starter</a><a href="#pilot-HG-02">HG-02 TACAN</a><a href="#pilot-HG-A4">HG-A4 CDU</a><a id="report">Log this test ↗</a></div>
+<div class="links"><a id="mount" href="./carrier/">Mount the board in 3D ↗</a><a href="#procedure">Assembly &amp; files ↓</a><a href="#modules-VP-04">VP-04 starter</a><a href="#pilot-HG-02">HG-02 TACAN</a><a href="#pilot-HG-A4">HG-A4 CDU</a><a id="report">Log this test ↗</a></div>
 <div aria-live="polite" class="card"><h2 id="name"></h2><p id="stats"></p><p id="space"></p></div>
 <p id="intro" class="flag"><strong>Fit trial only.</strong> Disconnect power and controllers. Dry-fit the <a href="SP24-A-fit.stl" download>plastic gauge</a> with leads and ties before making hardware. The mounts, full wire bends and long-term reliability still need bench tests.</p>
 <p id="tip" class="meta">Check each box after measuring the route or verifying an empty position. Marks reset when you change panels or reload. Print to keep a record.</p>
@@ -21,7 +21,7 @@
 <footer id="procedure">
 <h2>Assembly &amp; files</h2>
 <ol>
-<li><strong>Start with a mock-up.</strong> Print the <a href="SP24-A.pdf">four-page guide</a> at actual size. An 88 mm × 22 mm board needs two insulated supports on 80 mm centers. Include tie heads, solder joints and the service loop. Provide an independent carrier and keep the panel and plugs supported.</li>
+<li><strong>Start with a mock-up.</strong> Print the <a href="SP24-A.pdf">four-page guide</a> at actual size. An 88 mm × 22 mm board needs two insulated supports on 80 mm centers. Include tie heads, solder joints and the service loop. Use the <a href="./carrier/">C1 trial</a> for VP-04 and HG-02. Its printed posts replace loose stand-offs. Keep the panel and plugs supported.</li>
 <li><strong>Follow the printed labels.</strong> Square pads mark pin 1. Solder each control lead to J1 and a separate plug tail to the same position on J2. Keep unused pads empty. Keep each return separate. The host column groups a signal with its own return. A6 uses only Z1–Z6 and one compatible axis block per three leads.</li>
 <li><strong>Secure both bundles.</strong> Use one trial tie for each populated bank on each row. Keep tension off the solder. Use the specified WAGO tool and strip length. Clamp one untinned wire per terminal. Male face, tool slots up, pin 1 left. Mirror at the female face. Code both halves.</li>
 <li><strong>Check every circuit.</strong> Meter the bare board first. Then check the assembled loom with the controller disconnected. Repeat after moving the cables and remating. Stop on any intermittent connection, short or interference. Keep P2, B4, USB, HDMI and 12 V separate.</li>
@@ -42,6 +42,9 @@ function choose(){
  panel.value=d.key
  $('report').href='../roadmap/#'+new URLSearchParams({test:'SP-03',stage:'Inputs',part:d.code+' '+d.source+' SP24-A'})
  const count=d.maps.length
+ $('mount').hidden=d.front
+ $('mount').href='./carrier/#kit='+(d.key==='pilot-HG-02'?'HG-02':'VP-04')+'&step=1'
+ $('mount').textContent=['modules-VP-04','pilot-HG-02'].includes(d.key)?'Mount this board in 3D ↗':'See the VP-04 mounting trial ↗'
  $('name').textContent=d.code+'  /  '+d.function+'  ·  '+d.aircraft+'  /  '+d.bay
  $('stats').textContent=count?count+' × SP24-A   ·   '+d.wired+' paths   ·   '+2*d.wired+' solder joints at the board   ·   '+2*d.ports.length+' trial ties':'Static insert · no electrical paths or PCB'
  $('space').textContent=!count?'The current insert has no wired controls. A powered instrument needs its own interface review.':d.front?'Front module. Plan a dedicated carrier. Check space and service access for every copy and plug.':'Trial position, centered behind the face with a 3 mm forward margin. The nearest control envelope is '+d.planGap+' mm away in plan. Check actual depth and cable bends.'

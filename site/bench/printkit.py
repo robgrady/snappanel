@@ -57,6 +57,8 @@ def build(code, source, tray):
         csv.writer(s).writerows([rows[0]]+[r for r in rows[1:] if r and r[0]==code])
         put('Reference/'+code+'-'+file+'.csv',s.getvalue().encode('utf-8-sig'))
     put('01 Fit checks/SP24-A-fit.stl',root/'pcb/SP24-A-fit.stl')
+    for filename in ('SP24-C1.pdf','SP24-C1.3mf','SP24-C1.stl','BOM.csv'):
+        put('C1 Carrier/'+filename,root/'pcb/carrier'/filename)
     put('Reference/SP24-A.pdf',root/'pcb/SP24-A.pdf')
     for table in ['Pad-map','BOM']:
         rows = list(csv.reader((root/'pcb'/(table+'.csv')).read_text(encoding='utf-8-sig').splitlines()))
@@ -85,6 +87,8 @@ The files contain geometry. Select and verify your own printer profile.
 
 STL alternative
 Use this folder instead of the 3MF prints. Print the two checks once each, one face, two copies of a single wing size and one tray. The unsuffixed SP12-Wing is 6.9 mm. The same knob choice applies.
+
+For the C1 option, print one carrier in either format and one dummy board. Read C1 Carrier/SP24-C1.pdf before changing any screws. Use the longer forward screws only with C1 in place. Count the insulating posts as part of C1.
 
 See Reference/SP24-A.pdf and the PCB pad list and BOM for the soldered internal board trial. This is a design review. Verify mounting before building. The PCB stays with the panel. The WAGO plug releases at the tray.
 

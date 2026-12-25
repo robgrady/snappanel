@@ -4,6 +4,8 @@
 
 [VP-04 paper guide](https://robgrady.github.io/snappanel/build/VP-04-Paper.pdf) · [VP-04 print pack](https://robgrady.github.io/snappanel/build/VP-04-Print.zip) · [HG-02 paper guide](https://robgrady.github.io/snappanel/build/HG-02-Paper.pdf) · [HG-02 print pack](https://robgrady.github.io/snappanel/build/HG-02-Print.zip)
 
+[Mount the board in 3D](https://robgrady.github.io/snappanel/pcb/carrier/) · [C1 trial kit](https://robgrady.github.io/snappanel/pcb/carrier/SP24-C1.zip)
+
 [SP24-A solder board](prototypes/R3.7/PCB/) · [Choose a module and print the pad map](https://robgrady.github.io/snappanel/pcb/) · [Full-size trial and build sheet](https://robgrady.github.io/snappanel/pcb/SP24-A.pdf)
 
 [Project memory for contributors and AI assistants](AI_MEMORY.md) · Design decisions, current kits, source files and open checks

@@ -35,7 +35,7 @@ export function guide(kit){
  const corners=[[-1,1,'front left'],[1,-1,'rear right'],[1,1,'front right'],[-1,-1,'rear left']]
  corners.forEach(([sx,sy,pos],i)=>{
   const x=sx*57,y=sy*42.8625
-  add('Start the '+pos+' screw','M3 × 6 mm trial  ·  '+(i+1)+' of 4','Pass one low-head screw through the face into the wing. '+(i===3?'Seat all four gradually in diagonal order.':'Start by hand. Leave loose until all four are engaged.'),i===3?'Check for projection and rail interference. The face stays flat.':'The screw engages the wing without lifting an edge.',S.slice(0,i+4),'s'+i,[x,y,125],39,above,[0,0,13],{at:[x,y,121]})
+  add('Start the '+pos+' screw','M3 × 6 mm trial  ·  '+(i+1)+' of 4','Pass one low-head screw through the face into the wing. '+(i===3?'Seat all four gradually in diagonal order.':'Start by hand. Leave loose until all four are engaged.'),i===3?'Check flatness. For C1, follow the carrier sheet now. Swap only the front pair to 14 mm with C1.':'The screw engages the wing without lifting an edge.',S.slice(0,i+4),'s'+i,[x,y,125],39,above,[0,0,13],{at:[x,y,121]})
  })
  chapter='Fit the controls'
  const built=[...S]

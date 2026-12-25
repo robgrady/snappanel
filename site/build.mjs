@@ -278,5 +278,7 @@ console.log('Packed',models.length,'geometry groups and',stations.length,'statio
 import {roadmap} from './roadmap-build.mjs'
 import {bench} from './bench/build.mjs'
 execFileSync(process.env.PYTHON||'python3',['-B','../prototypes/R3.7/PCB/release.py','dist'],{stdio:'inherit'})
+import {carrier} from './carrier/build.mjs'
+carrier()
 roadmap()
 bench()

@@ -22,6 +22,10 @@ The [module list](https://robgrady.github.io/snappanel/pcb/Modules.csv), [BOM](h
 - A-10C II front modules HG-X1 and HG-X5 take two copies each, HG-A3 takes three and HG-A4 takes five. Group front ports A–C, D–F, G–I, J–L and M–O. Each copy has independent leads. Label copies before wiring. A five-board CDU needs separate mounting and loom review.
 - Start with the [VP-04 autopilot](https://robgrady.github.io/snappanel/pcb/#modules-VP-04) and then the [HG-02 TACAN](https://robgrady.github.io/snappanel/pcb/#pilot-HG-02). On VP-04, ROLL up goes to J1.X1. Solder a separate tail to J2.X1 and clamp its untinned free end in D8-A pin 1. ROLL common uses X2, down uses X3 and X4 stays empty.
 
+## Carrier option for the two bench panels
+
+Use the [C1 carrier](https://robgrady.github.io/snappanel/pcb/carrier/) for VP-04 and HG-02 trials. The two integral posts replace the two loose stand-offs. Follow the [carrier guide](https://robgrady.github.io/snappanel/pcb/carrier/SP24-C1.pdf) before changing any screws. The physical fit remains open.
+
 ## Assumptions to test
 
 1. Print [the dummy](SP24-A-fit.stl) flat at actual size or check the 100 mm scale on the sheet. The [STEP](SP24-A.step) and STL model an 88 mm × 22 mm × 1.6 mm finished envelope. Two Ø3.2 mm holes on 80 mm centers take trial insulated M3 supports. Use an independent carrier. Current panel prints have no dedicated PCB posts. Do not drill the face or load the solder joints.

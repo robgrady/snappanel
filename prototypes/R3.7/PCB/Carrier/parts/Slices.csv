@@ -1,0 +1,5 @@
+Part,Format,Slicer,PLA g,Slicer time estimate,Layers,Holes,Minimum estimated bore after first layer mm
+SP24-C1,stl,orca,5.31,22m 42s,50,4,3.5
+SP24-C1,stl,bambu,5.31,14m 42s,50,4,3.5
+SP24-C1,3mf,orca,5.31,22m 42s,50,4,3.5
+SP24-C1,3mf,bambu,5.31,14m 41s,50,4,3.5

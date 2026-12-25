@@ -12,7 +12,7 @@ export const features=[
    'hardware/Fit-guide.pdf','SP-Stud-Check','Print'],
   ['SP-02',0,'Single and triple WAGO trays','Electrical','Modeled',['SP-01'],
    'Make a panel serviceable without trapping wires or blocking a latch.',
-   'Compare VP-04 on the original D8-A tray with HG-02 at RO5 on SP12-Tray. With USB and DC disconnected, check D8-A, D8-B and reversed A6. Record actual overhead, side gap and cable bends in mm.',
+   'Trial C1 with the dummy board. Check the inner screw heads under the face. Compare VP-04 on the original D8-A tray with HG-02 at RO5 on SP12-Tray. With USB and DC disconnected, check D8-A, D8-B and reversed A6. Record actual overhead, side gap and cable bends in mm.',
    'All required pairs fit. The secured loom clears controls and tie heads. A builder can remove the center pair first and release the plugs off the tray without pulling on wires.',
    'hardware/','HG-02 · RO5','Bench'],
   ['SP-03',0,'Inputs and panel swaps','Electrical','PCB draft',['SP-02'],

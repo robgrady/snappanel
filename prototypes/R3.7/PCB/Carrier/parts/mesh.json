@@ -1,0 +1,13 @@
+{
+  "name": "SP24-C1",
+  "through_holes": 4,
+  "triangles": 4572,
+  "volume_mm3": 6294,
+  "size_mm": [
+    124.0,
+    12.0,
+    10.0
+  ],
+  "stl_sha256": "c25127368d86dfa16d26eff1c62d6f1b736f6b244c94d66907e57509cf4e4a81",
+  "mf_sha256": "a8cab4fd0d0b4e42bcb430c93a770ee07aa093d46284b0d158ff2dba12f3d9a7"
+}
