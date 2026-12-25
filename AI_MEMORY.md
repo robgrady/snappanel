@@ -1,0 +1,69 @@
+# SnapPanel project memory
+
+**25 December 2026** · [Design baseline c3afb54](https://github.com/robgrady/snappanel/commit/c3afb54b80afb4d36fa8a85df98ccce2bc7f9cef) · Integrated R3.7 · Interface draft 0.2 · Hardware B
+
+[Open the cockpit](https://robgrady.github.io/snappanel/) · [Compare panels](https://robgrady.github.io/snappanel/pilot/) · [Inspect the wings and tray](https://robgrady.github.io/snappanel/hardware/) · [Read the interface](https://robgrady.github.io/snappanel/interface.html)
+
+Rob and Brian are designing an open standard that lets a simulator builder move a panel, its controls and its plugs between matching bays on different rigs without rebuilding it.
+
+## Start a new session
+
+> Read this handoff and the relevant source files on the current branch. Compare the work since the design baseline with the latest request. Preserve the agreed interfaces, name any conflicts and distinguish what was modeled, sliced, physically tested and flown in DCS. Continue from the first unresolved check relevant to the request.
+
+In a checkout, start with `git status -sb`, `git log -5 --oneline` and `git diff --stat c3afb54..HEAD` when that history is available. Check local edits before regenerating files. If you only have a browser, use [this document on main](https://github.com/robgrady/snappanel/blob/main/AI_MEMORY.md) and the linked project files. A newer explicit project decision can supersede this snapshot. A reference document or archived prototype alone cannot.
+
+## Decisions to preserve
+
+- **Keep the cockpit visually continuous.** Each full-length console should be removable and lift as one assembly for entry. The fixed front bridge stays aligned. The separate lift sections looked disconnected and bulky. [R3.7](prototypes/R3.7/) remains active by design. R3.8, R3.9 and the R3.9 right-bracket gauge are [archived studies](https://github.com/robgrady/snappanel/commit/99bd2f06d0c4bdb26c73b56d724cfe9dc2c6fd3c). A higher revision number does not make one the current build.
+- **Keep the panel portable.** The face, wings, controls, pigtail and coded plug go together. Each host supplies its brackets, retention, harness support, controller allocation and bindings. Users choose either side, swap matching sizes and save a personal layout. Treat a size mismatch or a catalog reservation as a design request. Export the revised wiring after a move.
+- **Design around the seated pilot.** Keep hinges discreet, the Thrustmaster Warthog throttle flush on the left and the right side available for an F-16-style stick. Allow a center stick and optional left auxiliary grip. Preserve the option for a second outboard row. The [desk carriers](prototypes/R3.7/Desk/) face the pilot and work independently on the left and right.
+- **Keep the front separate.** [Front Panel FP 0.1](prototypes/R3.7/Front-Panel/) owns the bridge and instrument bays. The glass layout places the UFC between two pairs of displays. Group references by function such as MFD, RWR or round instrument, then by product or community implementation. A product reference still needs measured backing and fit evidence.
+- **Work collaboratively.** Incorporate Brian's contributions in the common design. Use a pilot's-eye or assembled view to judge alignment. Share a reproducible Pages view with **Copy view link** and use **Give feedback** for review. Show units on every workshop dimension, including thickness. Use whole millimeters or one decimal where practical. Preserve exact CAD values and connector part numbers.
+
+## Find the correct design
+
+| Question | Start here |
+| --- | --- |
+| What fits and what plugs into it? | [Interface profile](prototypes/R3.7/Interface/profile.json), [pin conventions](prototypes/R3.7/Interface/) and [reference geometry](prototypes/R3.7/Source/geometry.py) |
+| Which wing or tray should I print? | [Hardware B source](prototypes/R3.7/Hardware/), [fit guide](https://robgrady.github.io/snappanel/hardware/Fit-guide.pdf) and [clearance records](https://robgrady.github.io/snappanel/hardware/Clearance.csv) |
+| Which files belong to one pilot station? | [Pilot packs and generators](prototypes/R3.7/Pilot/). Inside each ZIP, use `Manifest.csv` for fitted versus alternate parts, `Shopping.csv` for the starter, `Wiring.csv`, `Front-Wiring.csv` and `Channels.csv` for connections. |
+| Where are the original five-panel sets? | [Modules](prototypes/R3.7/Modules/) contains 16 designs across the Phantom, Tomcat and Viper. Some identifiers recur in Pilot. Identify a part by collection, aircraft, ID and revision. |
+| What generates the shared 3D view? | [Site build](site/build.mjs), [site guide](site/README.md), [tests](site/tests/) and [Pages workflow](.github/workflows/pages.yml). The standalone R3.7 viewer, guide and BOM retain older mixed Phoenix/WAGO wiring. Use the current interface and kit files for new panels. |
+
+### Aircraft coverage at this baseline
+
+Each pilot starter occupies 26 positions, with 16 side panels, five upper instruments, four lower controls and one separately supported G1 sight. The totals below include alternatives that share a bay.
+
+| Pilot kit | Planner ID | Designs | In starter | Swaps |
+| --- | --- | ---: | ---: | ---: |
+| [F-4E](https://robgrady.github.io/snappanel/pilot/#PH) | `kitPH` | 39 | 26 | 13 |
+| [F-14B(U)](https://robgrady.github.io/snappanel/pilot/#BU) | `kitBU` | 36 | 26 | 10 |
+| [F-100D](https://robgrady.github.io/snappanel/pilot/#HU) | `kitHU` | 32 | 26 | 6 |
+| [A-10C II](https://robgrady.github.io/snappanel/pilot/#HG) | `kitHG` | 47 | 26 | 21 |
+
+**A-10C II example.** [HG-A3 UFC](https://robgrady.github.io/snappanel/pilot/#HG-A3) takes X3 from the flight reference. [HG-A4 CDU](https://robgrady.github.io/snappanel/pilot/#HG-A4) takes X5 from the right MFCD. Keeping all four faces visible requires extra supports. The [starter manifest](https://robgrady.github.io/snappanel/pilot/HG/Manifest.csv) is the inventory to check before quoting a count.
+
+These are compact simulator adaptations. Instruments use static inserts. Some functions are combined or remain in DCS. Live instruments, firmware, exports and bindings need separate work. F-16C has a [five-panel set](https://robgrady.github.io/snappanel/modules/) and a layout. F/A-18C has a layout. Neither has a full Pilot pack at this baseline.
+
+Use PH-06 VOR/ILS for the F-4E. PH-03 represents an F-4N naval alternative. The first Tomcat ACLS remote combines controls. The Viper uses ILS. Keep these distinctions when extending the library.
+
+## Hardware and evidence
+
+- The side-panel grid uses 8, 10 or 12 rows on a 3/8 in pitch. Faces are 122 mm wide and 3 mm thick, with a 149 mm span across the wings. Outer positions take 12 rows. Match the shorter inner and desk bays individually. A grouped side 3MF already includes both wings.
+- Hardware B increased the printed DZUS-style bore to 6.9 mm to allow for print variation. Start with `SP-Stud-Check`. Loose wings also come in 6.7 mm and 7.1 mm variants. The trial bore only checks clearance. Keep the metal fastener preparation separate. Never swage a cup into a print or rely on printed parts for structural retention.
+- Prefer solderless, keyed connections. One WAGO 231 D8 pair carries four dry contacts. D8-B needs separate inputs. A6 carries analog axes. Power P2, lighting B4, USB and HDMI remain separate. The early magnetic docking and shared data bus ideas are outside the current hand-mated draft.
+- Keep `06_WAGO_tray` for D8-A alone. A multi-port 12-row side bay gets one `SP12-Tray` with D8-A, optional D8-B and optional reversed A6. The A-10C II starter uses 12 multi-port and four single trays. The 132 new ties cover multi-port trays only. Front connector support is separate.
+- The release recorded 450 Pilot slice checks and 44 Hardware B slice checks. The closed model showed 5.8 mm between housings, 2.2 mm to the side loom and at least 9.6 mm above a keeper. These exclude latch motion, tie heads and real cable bends. Browser checks covered panel moves, wiring exports and tray changes on MTS and SimFab. Physical, electrical and DCS validation remain open.
+
+## Next evidence to collect
+
+1. **Bench fit.** Record the actual stud, receptacle, printed holes, material and printer profile. Try one wing pair and a supported panel. Compare a simple VP-04 single-pair bay with [HG-02 TACAN](https://robgrady.github.io/snappanel/pilot/#HG-02) at RO5 for all three pairs. Check latch access, strain relief, clearance and service removal with USB and DC disconnected. Verify pin identity, continuity and isolation before powered testing.
+2. **Equipped MTS.** The [March 2025 frame study](prototypes/R3.7/README.md#my-mts-and-aircraft-starters) retains both factory HOTAS mounts, desk and crossbar monitor. Desk size, slide and crossarm positions need measurement. The sample overlay shows conflicts at the uprights, rear masts and damper supports. Resolve those interfaces on the integrated cockpit before specifying metalwork. Verify SimFab independently.
+3. **Entry and loading.** Verify torsional stiffness under outboard load, cross-bracing, damping, independent fall protection, open and closed locks, access from seat and aisle, viewing angle, cable travel and emergency exit before occupied use. Treat the animation as a motion study. Keep white, green and red flood lighting, pilot and equipment fan clearance and keyboard, mouse and cupholder access in the review.
+4. **Controls.** Reconcile controller capacity and actual inputs with the chosen layout. Record the aircraft variant, module IDs, bindings, expected indications and observed results for a simulator test.
+
+## Keeping this useful
+
+For a design change, follow the relevant generator instructions above. Regenerate affected print files, BOMs, guides, wiring and archives together, then rebuild the site. From `site/`, run `npm ci --ignore-scripts`, `npm run build` and `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist`. Run the relevant tests with Playwright and Chrome, for example `node tests/trays.cjs http://127.0.0.1:8000/`. Use a scratch directory for screenshot output. Compare published downloads with the validated archives before claiming a live release.
+
+When a decision or result changes, update the affected section, date, evidence link and next open check. Keep the reason for superseded decisions. Keep private workspace details out of the public repository. The maintainer keeps a separate SnapPanel Work memory in Notion. Carry durable decisions across when authorized. Updates are manual. This document stands on its own.

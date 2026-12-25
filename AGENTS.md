@@ -1,0 +1,8 @@
+# Working on SnapPanel
+
+Read [AI_MEMORY.md](AI_MEMORY.md) for the design decisions, source map, aircraft coverage and outstanding checks. Compare its dated baseline with the current branch and the latest request before acting.
+
+- Use the integrated R3.7 cockpit for current work. R3.8 and R3.9 are archived lift studies.
+- Preserve the shared panel and connector interface across rig-specific mounts. Check the relevant generator and manifest before changing a published kit.
+- Separate CAD, slicer, browser, bench and simulator evidence in handoffs. Record units with workshop dimensions.
+- When a durable decision changes, keep the project memory current and link the evidence. Do not put private notes, credentials or local paths in the public repository.
