@@ -274,3 +274,6 @@ for (const id of ['simfab','mts','desktop']) assert(models.some(([m])=>m.role===
 assert.equal(models.filter(([m])=>m.name==='Panel_231_608').length,8)
 assert.equal(models.filter(([m])=>m.name==='Loom_231_108').length,8)
 console.log('Packed',models.length,'geometry groups and',stations.length,'stations')
+
+import {roadmap} from './roadmap-build.mjs'
+roadmap()

@@ -8,6 +8,12 @@ Test the 6.9 mm printed wings with the new stud gauge. The SP12-Tray holds up to
 
 **SnapPanel** is an open-source, modular panel system for flight simulators — built to empower creators, DIYers, and virtual pilots with customizable, snap-together components that replicate real-world avionics and control panels.
 
+## Design roadmap and build reports
+
+[Explore the roadmap](https://robgrady.github.io/snappanel/roadmap/) · [Report an actual test](https://robgrady.github.io/snappanel/roadmap/#test) · [Compare build reports](https://robgrady.github.io/snappanel/roadmap/#reports)
+
+Start with one supported bay. Check wing clearance, WAGO access and controller mapping, then record the result against the exact part, rig and revision. Keep successes and failures visible. Use a linked retest for a changed part. The [roadmap](ROADMAP.md) gives each feature a trial and a pass condition. The [review guide](FEEDBACK.md) explains how reports lead to fixes.
+
 ## Pilot workshop 02
 
 [Explore all four pilot cockpits](https://robgrady.github.io/snappanel/pilot/) · [Build guide and sources](prototypes/R3.7/Pilot/)

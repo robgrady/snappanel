@@ -59,6 +59,7 @@ function show(reframe=true){
  wing:[$('rows').value+' rows · '+$('bore').value+' mm bore','Use the selectors below to compare sizes. The larger holes accept the rail hardware. The two smaller pilots take the face screws. Rotate the second wing 180° in plane.']
  }[mode]
  $('cap').textContent=sample?'3 mm thick · Trial hardware':'12 rows · 146 × 110 mm'
+ $('reportTrial').href='../roadmap/#'+new URLSearchParams({test:sample?'SP-01':'SP-02',part:mode==='gauge'?'SP-Stud-Check':mode==='wing'?wingName():'SP12-Tray'})
  $('title').textContent=info[0];$('desc').textContent=info[1]
  $('warning').textContent=sample?'The trial bore is oversized for a removable, non-captive fit. Never flare a metal cup into the printed wing.':'Disconnect DC and USB first. Release the bands and lift the center pair out first. Operate the latches off the tray.'
  $('hint').textContent='Drag to rotate · Scroll or pinch to zoom'+(stack?' · Separation is illustrative':'')

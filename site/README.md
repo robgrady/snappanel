@@ -70,3 +70,9 @@ Run the built site on port 18767, or pass its root URL including a trailing slas
     node tests/equipment.cjs http://127.0.0.1:18767/
 
 The My MTS URL carries left and right mount flags, the desk choice, monitor and optional screen, followed by the two crossarm stations and desk offset in millimeters. The example query is `?rig=mts&gear=11u10#view=equipment`. Use `n`, `u`, `s`, or `b` for none, unsure, standard, or Big Desk. Use `aircraft=f14`, `aircraft=f16` or `aircraft=fa18` to select a starter. Named setups stay on the local browser.
+
+## Roadmap and build reports
+
+The [public roadmap](https://robgrady.github.io/snappanel/roadmap/) and [GitHub document](../ROADMAP.md) use the same entries in roadmap-data.mjs. Run `node roadmap-build.mjs --write` after editing features. The site build checks that the document matches, every reference exists and dependencies precede the features that need them. Keep feature IDs stable.
+
+The report form creates a reviewable issue or private email draft. See [the review protocol](../FEEDBACK.md). From site, run `node tests/reports.mjs` for the parser and `node tests/roadmap.cjs http://127.0.0.1:8000/` for local browser checks with Playwright and Chrome. The checks keep synthetic reports local.

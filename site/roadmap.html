@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design roadmap &amp; build reports · SnapPanel</title><link rel="icon" href="../icon.svg"><link rel="stylesheet" href="roadmap.css">
+<script defer src="roadmap.js"></script></head><body>
+<header><nav><a class="logo" href="../"><img src="../icon.svg" width="30" height="30" alt="">SnapPanel</a>
+<a href="../">3D cockpit</a><a href="../hardware/">Hardware</a><a href="../pilot/">Pilot kits</a>
+<button class="accent" data-test="">Report a test <span>↗</span></button></nav></header>
+<main><nav class="tabs" aria-label="Project"><a id="home" href="#plan">Design roadmap</a><a id="board" href="#reports">Build reports <span id="count"></span></a><a class="sub" href="https://github.com/robgrady/snappanel/blob/main/FEEDBACK.md">Review guide ↗</a></nav>
+<noscript>JavaScript enables the live report board. <a href="https://github.com/robgrady/snappanel/blob/main/ROADMAP.md">Read the roadmap on GitHub.</a></noscript>
+<section id="plan">
+<div class="hero"><div>
+<div class="tag">First milestone &nbsp; / &nbsp; R3.7 &nbsp; · &nbsp; Hardware B</div>
+<h1>Prove one working bay</h1>
+<p>Fit a panel, connect it, then move it to the other side. Start with the stud gauge and one wing pair. Compare a simple VP-04 with the three plugs on HG-02.</p>
+<div class="actions"><a class="btn" href="../hardware/Fit-guide.pdf">Open the fit guide ↗</a><a href="#SP-01">See the first trial ↓</a></div>
+</div><figure><img src="bay.png" alt="Exploded model of a side panel, two mounting wings and three pairs of WAGO plugs on a shared tray."><figcaption>PH-01 &nbsp; / &nbsp; Assembly study</figcaption></figure></div>
+<div class="bar"><div><h2>What we’ll build</h2><p>Proposed order, with a test for each feature. Expand a row for the pass condition.</p></div>
+<button class="quiet" id="expand">Expand all</button></div>
+<div id="lanes"></div>
+<section class="loop"><div class="tag">How feedback changes the design</div><div class="steps"><p><strong>01 &nbsp; Report the attempt</strong>Include successes and failures. Identify the part, revision, rig and observed result.</p><p><strong>02 &nbsp; Reproduce and fix</strong>Reviewers check the setup, flag hazards, link each fix to its report and request a retest.</p><p><strong>03 &nbsp; Retest the revision</strong>Submit a new result linked to the original. Keep both attempts visible so regressions can be found.</p></div></section>
+</section>
+<section id="results" hidden>
+<div class="bar"><div><div class="tag">Public evidence &nbsp; / &nbsp; GitHub Issues</div>
+<h1>Build reports</h1><p>Each report describes one attempt. Filter by test stage and revision before comparing outcomes.</p></div><button id="refresh" class="quiet">Refresh</button></div>
+<div id="sync" role="status">Checking public reports…</div>
+<div id="filters">
+<label>Feature<select id="byFeature"><option value="">All features</option></select></label>
+<label>Stage<select id="byStage"><option value="">All stages</option></select></label>
+<label>Rig<select id="byRig"><option value="">All rigs</option></select></label>
+<label>Part or revision<input id="query" type="search" placeholder="e.g. HG-02"></label>
+<button id="clear" class="quiet">Clear</button></div>
+<div id="totals"></div><div id="listing" aria-live="polite"></div>
+<div class="loop"><h3>Reading the results</h3><p>These are builder observations. A print check cannot verify electrical operation, and a DCS session cannot verify a mount. “Reviewed” means a maintainer checked the report. Closing an issue does not prove a fix. Compare the linked retest with the original revision.</p>
+<p>Private email, design suggestions, incomplete entries and issues marked duplicate or invalid are excluded. <a href="https://github.com/robgrady/snappanel/issues?q=is%3Aissue">Browse all issues ↗</a></p></div>
+</section>
+<footer><a href="test-card.pdf">Printable test card ↗</a><a href="https://github.com/robgrady/snappanel/issues/new?title=Design+idea+%C2%B7+">Suggest a feature ↗</a><a href="https://github.com/robgrady/snappanel/blob/main/ROADMAP.md">Roadmap on GitHub ↗</a></footer>
+</main>
+<dialog id="formBox" aria-labelledby="reportName">
+<div class="dialogBar"><div><div class="tag">Build reports &nbsp; / &nbsp; <span id="step">Step 1 of 2</span></div><h2 id="reportName">Report a test</h2></div><button class="quiet" id="cancel" aria-label="Close report">×</button></div>
+<form id="report">
+<div id="fields">
+<p class="small">Use this form for an actual print, bench test, rig or DCS session. For a model-only observation, <a href="https://github.com/robgrady/snappanel/issues/new?title=Design+feedback">send design feedback ↗</a>.</p>
+<label>Feature<select id="feature" required><option value="">Choose the closest feature</option></select></label>
+<p id="goal" class="tip" hidden></p>
+<div class="pair"><label>Rig<select id="rig" required><option value="">Select rig</option></select></label><label>Test stage<select id="stage" required><option value="">Select stage</option></select></label>
+<label>Part or module ID<input id="part" required maxlength="75" placeholder="HG-02 · RO5"></label><label>Revision tested<input id="revision" required maxlength="55" placeholder="Hardware B · kit filename"></label></div>
+<fieldset><legend>How did it go?</legend><div id="choices"></div></fieldset>
+<label class="tick"><input type="checkbox" id="stop">Safety concern or unexpected movement</label>
+<p class="alert" id="warning" hidden>Stop using the affected assembly. Secure it and isolate power if safe. Do not recreate a hazard for a photo. The issue tracker is not an emergency service.</p>
+<label>Setup and steps<input id="setup" required maxlength="240" placeholder="Printer, material, settings and what you tried"></label>
+<label>What did you expect?<input id="expected" required maxlength="190" placeholder="The stud should turn freely"></label>
+<label>What happened?<textarea id="observed" rows="2" required maxlength="380" placeholder="Record what worked, what interfered or why you stopped."></textarea></label>
+<div class="pair"><label>Measurements or evidence <small>Optional</small><input id="evidence" maxlength="220" placeholder="Include units or a public link"></label>
+<label>Retest of issue <small>Optional</small><input type="number" min="1" max="999999999" id="previous" placeholder="Issue number"></label></div>
+<label class="tick" id="viewRow" hidden><input id="include" type="checkbox">Include my cockpit view and configuration</label>
+<div class="actions"><button type="submit" class="btn">Review draft →</button><span class="small">Nothing is sent yet.</span></div>
+</div>
+<div id="review" hidden>
+<p class="small">GitHub issues are public and require sign-in. Remove personal details and strip identifying information from photos. Attach photos in GitHub before posting.</p>
+<h3 id="subject"></h3><pre id="preview"></pre>
+<p class="alert" id="lengthNote" hidden>Long draft. Copy it first, then paste the whole report into the issue or email body.</p>
+<div class="actions"><a class="btn" id="github" target="_blank" rel="noopener noreferrer">Continue on GitHub ↗</a><button class="quiet" id="copy" type="button">Copy report</button></div>
+<p class="small">No GitHub account? <a id="mail">Email Rob privately</a>. Email stays off the public board. To count publicly, finish posting the issue on GitHub.</p><p id="message" role="status"></p>
+<button class="text" type="button" id="back">← Edit draft</button>
+</div></form>
+</dialog></body></html>

@@ -58,6 +58,20 @@
   }
   byId('give').onclick=()=>{
     state=snapshot()
+    const trial=new URLSearchParams()
+    const view=new URLSearchParams(state.hash||'').get('view')
+    const chosen=({wago:'SP-02',wire:'SP-03',equipment:'SP-04',door:'SP-08',rear:'SP-08',front:'SP-09'})[view]
+    trial.set('test',state.rig==='desk'?'SP-06':view==='mount'?(state.rig==='mts'?'SP-04':'SP-05'):(chosen||''))
+    if(state.rig)trial.set('rig',state.rig)
+    if(state.link){
+      const source=new URL(state.link)
+      if(source.origin==='https://robgrady.github.io')trial.set('view',state.link)
+      else if(['127.0.0.1','localhost'].includes(source.hostname)){
+        const file=source.pathname.split('/').at(-1)
+        if(['','stations.html','studies.html'].includes(file))trial.set('view','https://robgrady.github.io/snappanel/'+file+source.search+source.hash)
+      }
+    }
+    byId('testBuild').href='./roadmap/#'+trial
     byId('attached').textContent=state.label+' · '+state.details
     update()
     dialog.showModal()
@@ -67,7 +81,7 @@
   byId('copyNote').onclick=()=>copy(draft().body,'Feedback and view link copied.')
   for(const a of document.querySelectorAll('.site-head a[href^="./"],#frontCatalog')){
     const raw=a.getAttribute('href')
-    if(raw.endsWith('.pdf')||raw==='./modules/'||raw==='./pilot/')continue
+    if(raw.startsWith('./roadmap/')||raw.endsWith('.pdf')||raw==='./modules/'||raw==='./pilot/')continue
     const update=()=>{const rig=window.reviewState?.().rig||new URLSearchParams(location.search).get('rig')
       const params=new URLSearchParams()
       if(['mts','desk'].includes(rig))params.set('rig',rig)
