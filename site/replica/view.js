@@ -1,0 +1,113 @@
+import * as T from 'three'
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
+import {svg} from './draw.mjs'
+export function mountModel(p,root,back){
+ const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true}),scene=new T.Scene()
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));root.append(renderer.domElement)
+ const c=new T.OrthographicCamera(-100,100,100,-100,1,2000)
+ const ctrl=new OrbitControls(c,renderer.domElement);ctrl.minZoom=.6;ctrl.maxZoom=7
+ c.position.set(back?230:-174,back?155:219,back?-600:630);ctrl.update()
+ const draw=()=>renderer.render(scene,c)
+ ctrl.addEventListener('change',draw)
+ function resize(){
+  const w=root.clientWidth,h=root.clientHeight,r=w/h,s=Math.max((p.h+17)*1.22,(p.w+21)*1.22/r)/2
+  Object.assign(c,{left:-r*s,right:r*s,top:s,bottom:-s});c.updateProjectionMatrix();renderer.setSize(w,h);draw()
+ }
+ let obs=new ResizeObserver(resize);obs.observe(root)
+ const obj=new T.Group();obj.position.set(-p.w/2,p.h/2,0);scene.add(obj)
+ function add(g,m,x,y,z,par=obj){
+  const o=new T.Mesh(g,m);o.position.set(x,-y,z);par.add(o);return o
+ }
+ const mat=(color,metalness=.08,roughness=.58)=>new T.MeshStandardMaterial({color,metalness,roughness})
+ const black=mat(0x202529),chrome=mat(0xabb4ba,.52,.32),dark=mat(0x303639),cream=mat(0xe2dfcb),red=mat(0x9b3829),silver=mat(0x646f72,.4),white=mat(0xe8e6d6)
+ const box=(x,y,z,w,h,d,m,par)=>add(new T.BoxGeometry(w,h,d),m,x,y,z,par)
+ function cyl(x,y,z,r,h,m,n=44,par){
+  return add(new T.CylinderGeometry(r,r,h,n).rotateX(Math.PI/2),m,x,y,z,par)
+ }
+ const shape=new T.Shape(p.perimeter.map(([x,y])=>new T.Vector2(x,-y)))
+ function hole(x,y,b){
+  let a=new T.Path()
+  if(b.length===1)a.absarc(x,-y,b[0]/2,0,Math.PI*2,false)
+  else{let [w,h]=b;a.moveTo(x-w/2,-y-h/2);a.lineTo(x+w/2,-y-h/2);a.lineTo(x+w/2,-y+h/2);a.lineTo(x-w/2,-y+h/2);a.closePath()}
+  shape.holes.push(a)
+ }
+ for(let [x,y,u] of p.mounts){
+  hole(x,y,[3.5]);const left=u<73
+  let pad=new T.Shape()
+  const px=left?-1.5:125
+  pad.moveTo(px,-y-6.5);pad.lineTo(px+22.5,-y-6.5);pad.lineTo(px+22.5,-y+6.5);pad.lineTo(px,-y+6.5);pad.closePath()
+  for(const [cx,r] of [[u,3.45],[x,1.25]]){let q=new T.Path;q.absarc(cx,-y,r,0,2*Math.PI);pad.holes.push(q)}
+  add(new T.ExtrudeGeometry(pad,{depth:3,bevelEnabled:false}),mat(0x407a72),0,0,-3)
+  for(const [cx,r,z] of [[x,2.85,3],[u,4.8,0]]){
+   cyl(cx,y,z+1.2,r,2.4,silver)
+   box(cx,y,z+2.45,r*1.6,.9,.17,black).rotation.z=.55
+  }
+ }
+ const materials=new T.MeshBasicMaterial({color:0xffffff})
+ const sliders=['bat','bare','paddle','taxi']
+ const knobs=['knob','selector','silver','star','dual']
+ for(const a of p.controls){
+  const {t,x,y,w,h,b}=a;hole(x,y,a.hole)
+  const r=w*.5
+  if(sliders.includes(t)){
+   cyl(x,y,4.25,r+1,2.5,chrome,6);cyl(x,y,6,r*.85,2,black)
+   let g=new T.Group;obj.add(g);g.position.set(x,-y,6);g.rotation.x=-.32*a.a
+   cyl(0,0,6,1.85,13,chrome,24,g)
+   if(['bare','bat'].includes(t)){
+    let s=t==='bat'?3:2.1,m=t==='bat'?cream:chrome
+    cyl(0,0,13,s,5,m,24,g);add(new T.SphereGeometry(s,24,16),m,0,0,15,g)
+   }else box(t==='taxi'?5:0,0,13,t==='taxi'?16:6,5,7,cream,g)
+  }else if(knobs.includes(t)){
+   let g=new T.Group;obj.add(g);g.position.set(x,-y,3);g.rotation.z=-a.a*Math.PI/180
+   const m=t==='silver'?chrome:t==='star'?cream:black
+   cyl(0,0,1,r+.5,2,black,48,g);cyl(0,0,7,r-.7,12,m,48,g)
+   for(let i=0;i<20;i++){
+    let theta=i*Math.PI/10;cyl((r-.83)*Math.cos(theta),(r-.83)*Math.sin(theta),7,t==='star'?1.15:.59,11,m,8,g)
+   }
+   if(t==='dual'){cyl(0,0,16,r*.62,8,dark,36,g);box(0,-r*.84,20,2,r*1.73,2,chrome,g)}
+   else if(t==='selector'){box(0,0,15,5,w-2,5,silver,g);box(0,2-r,17.6,2,3,.3,white,g)}
+   else if(t!=='star')box(0,-r*.47,13.2,1.5,r*.82,.45,t==='silver'?black:cream,g)
+  }else if(t==='guard'){
+   box(x,y,5,w,h,4,black);box(x,y,11,w-2,h-4,12,red).rotation.x=.15
+   cyl(x,y-h*.4,12,2.5,w,chrome).rotation.y=1.57
+  }else if(['key','push','dark','redcap','digit','light'].includes(t)){
+   if(t==='key')box(x,y,5,w,h,4,cream)
+   cyl(x,y,5,r,4,silver);cyl(x,y,8,r-.95,4,t==='push'?cream:t==='light'||t==='redcap'?red:t==='key'?chrome:black)
+  }else{
+   const z=['handle','gear'].includes(t)?8:t==='dial'?9:6
+   const top=t==='dial'?new T.CircleGeometry(r,64):new T.PlaneGeometry(w,h)
+   const aUV=top.attributes.uv,pos=top.attributes.position
+   for(let i=0;i<aUV.count;i++)aUV.setXY(i,(x+pos.getX(i))/p.w,1-(y-pos.getY(i))/p.h)
+   add(top,materials,x,y,z+.05)
+   if(t==='dial')cyl(x,y,z/2,r,z,black)
+   else box(x,y,z/2,w,h,z,black)
+   if(t==='gear'||t==='handle'){
+    box(x,y,21,8,8,30,chrome);cyl(x,y,39,7,22,cream).rotation.y=1.57
+   }
+  }
+ }
+ const geom=new T.ExtrudeGeometry(shape,{depth:3,bevelEnabled:false})
+ for(let i=0;i<geom.attributes.uv.count;i++){let a=geom.attributes.position;geom.attributes.uv.setXY(i,a.getX(i)/p.w,1+a.getY(i)/p.h)}
+ const backmat=mat(0x394448)
+ geom.clearGroups()
+ const n=geom.attributes.position.count
+ for(let i=0;i<n;i+=3){
+  const normal=geom.attributes.normal
+  const k=normal.getZ(i)>.99?0:1,last=geom.groups.at(-1)
+  if(last?.materialIndex===k)last.count+=3
+  else geom.addGroup(i,3,k)
+ }
+ add(geom,[materials,backmat],0,0,0)
+ scene.add(new T.HemisphereLight(0xffffff,0xccddff,1.3))
+ for(const [x,y,z,b] of [[-110,175,210,2.15],[160,80,-220,2],[160,-130,40,1.1]]){
+  let l=new T.DirectionalLight(0xfffbef,b);l.position.set(x,y,z);scene.add(l)
+ }
+ const texUrl=URL.createObjectURL(new Blob([svg(p,'skin').replace(/width="[\d.]+mm" height="[\d.]+mm"/,'width="'+Math.round(p.w*10)+'" height="'+Math.round(p.h*10)+'"')],{type:'image/svg+xml'}))
+ let done=false
+ const tex=new T.TextureLoader().load(texUrl,t=>{
+  if(done)return
+  t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;materials.map=t;materials.needsUpdate=true;draw()
+ })
+ resize()
+ return ()=>{done=true;URL.revokeObjectURL(texUrl);obs.disconnect();tex.dispose();ctrl.dispose();obj.traverse(o=>{o.geometry?.dispose();if(o.material)for(let m of [o.material].flat())m.dispose()});renderer.dispose();renderer.forceContextLoss()}
+}

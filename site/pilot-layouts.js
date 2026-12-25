@@ -5,7 +5,7 @@ for(const [k,group] of Object.entries(pilotKits)){
  const side=group.data.filter(p=>p.rows)
  const fronts=group.data.filter(p=>!p.rows)
  const code=labels.map(b=>side.find(p=>p.active&&p.station===b).id).join('.')
- const name=group.name+' · full pilot'
+ const name=group.name+' · compact pilot'
  printSets[layout]={name,prefix:k,grip:'center',layout,code,note:'16 fitted side controls and a fixed instrument bridge. G1 requires a separate support. Select Front panel for alternate layouts.'}
  for(const p of side)printCatalog[p.id]={...p,printable:true,title:p.family+' '+p.kind,name:p.code,legend:p.code,group:p.family+' · printable',icon:'switch',interface:p.note}
  for(const swap of [null,...fronts.filter(p=>!p.active)]){

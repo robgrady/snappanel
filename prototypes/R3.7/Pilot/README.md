@@ -1,5 +1,7 @@
 # SnapPanel · Pilot workshop 02
 
+[Console planner and PDF export](https://robgrady.github.io/snappanel/planner/) · [Replica studies and review rules](Replica/). The older print kits below use compact adaptations. Use the new studies to compare panel boundaries before ordering hardware.
+
 [Open the four pilot layouts](https://robgrady.github.io/snappanel/pilot/) · [Editable project](https://github.com/robgrady/snappanel/tree/main/prototypes/R3.7/Pilot)
 
 The four packs are compact, aircraft-specific home simulator adaptations of the front-seat controls in the reference manuals. Each fills the 16 movable control stations and the nine fixed front bays on the R3.7 model. G1 is a new, separately supported sight fascia above the instrument row. Alternative panels reuse a bay. This includes the A-10C II UFC and CDU. Mount them on additional backers to keep both MFCDs and all central instruments visible.

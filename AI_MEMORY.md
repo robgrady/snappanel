@@ -11,6 +11,8 @@ Rob and Brian are designing an open standard that lets a simulator builder move 
 - Active design — Use integrated R3.7 with interface draft 0.2 and Hardware B. R3.8 and R3.9 are separate lift studies. Keep each side continuous and the front bridge fixed.
 - Entry study — E2 moves the base rails under the seat and keeps the E1 deck lift and HOTAS swing. The floor test clears the modeled approach on both sides. Both rigs require replacement supports. Check stability, interlocks, seat height and personal fit.
 - Interchange — The panel, wings and keyed plug travel together. MTS, SimFab and desk rigs supply their own mounts and harnesses. The user chooses the side and can save a personal layout.
+- Aircraft fidelity — Preserve each variant and crew position on every side and front panel. Keep real groupings, allow multiple bays and adapt the support. Check reach, sight lines, HOTAS travel and entry. Compact kits remain distinct from replica studies.
+- Console planner — Plan either side and save a PDF with the rail map, inventory and seated fit checks. The 34 face patterns and shared pad are provisional. The 140 slices do not establish installed fit.
 - Pilot kits — F-4E has 39 designs, F-14B(U) has 36, F-100D has 32 and A-10C II has 47. Each starter fits 26 positions. F-16C has a five-panel set. Instrument cards are static.
 - A-10C II — The 21 alternatives include the UFC at X3 and CDU at X5. Keeping the displaced instruments requires extra supports.
 - Hardware — Printed wing trials use a 6.9 mm bore. Keep the original tray for D8-A alone. One SP12-Tray can hold D8-A, D8-B and A6 in a 12-row side bay.
@@ -60,6 +62,10 @@ Each pilot starter occupies 26 positions, with 16 side panels, five upper instru
 | [A-10C II](https://robgrady.github.io/snappanel/pilot/#HG) | `kitHG` | 47 | 26 | 21 |
 
 **A-10C II example.** [HG-A3 UFC](https://robgrady.github.io/snappanel/pilot/#HG-A3) takes X3 from the flight reference. [HG-A4 CDU](https://robgrady.github.io/snappanel/pilot/#HG-A4) takes X5 from the right MFCD. Keeping all four faces visible requires extra supports. The [starter manifest](https://robgrady.github.io/snappanel/pilot/HG/Manifest.csv) is the inventory to check before quoting a count.
+
+[Plan the rails](https://robgrady.github.io/snappanel/planner/) · [Review aircraft evidence](prototypes/R3.7/Pilot/Replica/) · [Front study](https://robgrady.github.io/snappanel/planner/#pdcp)
+
+The Tomcat studies use the B(U) pilot station. Keep combined landing controls and wing-sweep remotes in the compact catalog. Study keys and compact IDs are separate. A study changes neither an old kit’s wiring nor the integrated rig planner’s saved positions. The new planner records free row layouts and seated checks. A row allocation still needs a physical support, rear clearance and harness review.
 
 These are compact simulator adaptations. Instruments use static inserts. Some functions are combined or remain in DCS. Live instruments, firmware, exports and bindings need separate work. F-16C has a [five-panel set](https://robgrady.github.io/snappanel/modules/) and a layout. F/A-18C has a layout. Neither has a full Pilot pack at this baseline.
 

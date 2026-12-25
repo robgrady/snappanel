@@ -4,6 +4,10 @@ A builder should be able to move a panel to any matching bay with its face, moun
 
 [Compare MTS, SimFab and desk mounts](https://robgrady.github.io/snappanel/interface.html) · [Workshop sheet](Panel-Interface.pdf) · [Dimensions and pinout](profile.json) · [Try moving the lighting panel](https://robgrady.github.io/snappanel/?rig=mts#view=arrange&lights=right)
 
+## Aircraft-specific geometry
+
+Use the [fidelity and seated fit criteria](../Pilot/Replica/) on side panels, verticals, instruments, sights and displays. Preserve the variant and seat. Where a face crosses a bay boundary, reserve the full footprint, keep its quick disconnects accessible and verify that the supports leave the controls and wiring clear. A free set of rows in the [console planner](https://robgrady.github.io/snappanel/planner/) establishes space on paper only. A compact remote keeps its original label and print files.
+
 ## Port selection
 
 [Build a connector list](https://robgrady.github.io/snappanel/interface.html#ports) · [SP24-A internal board](../PCB/) · [Panel wiring](https://robgrady.github.io/snappanel/interface.html#bench) · [Desk carriers](../Desk/)

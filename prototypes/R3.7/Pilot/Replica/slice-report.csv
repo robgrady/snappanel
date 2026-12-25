@@ -1,0 +1,141 @@
+Part,Format,Program,Machine,Layer (mm),PLA (g),Estimated time,Check
+HG-tacan,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,23.99,47m 5s,Slice only
+HG-tacan,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,23.99,47m 5s,Slice only
+HU-tacan,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,24.94,46m 10s,Slice only
+HU-tacan,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,24.94,46m 10s,Slice only
+PH-tacan,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,20.81,42m 54s,Slice only
+PH-tacan,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,20.81,42m 55s,Slice only
+VP-misc,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,37.58,1h 1m 29s,Slice only
+VP-misc,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,37.58,1h 1m 24s,Slice only
+acm,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,35.08,1h 3m 26s,Slice only
+acm,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,35.08,1h 3m 26s,Slice only
+ara,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,15.61,34m 4s,Slice only
+ara,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,15.61,34m 10s,Slice only
+caution,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,29.90,1h 0m 2s,Slice only
+caution,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,29.91,1h 0m 0s,Slice only
+clock,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,20.64,40m 1s,Slice only
+clock,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,20.64,40m 1s,Slice only
+compass,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,21.72,42m 48s,Slice only
+compass,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,21.72,42m 48s,Slice only
+dfcs,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,34.00,1h 0m 47s,Slice only
+dfcs,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,34.00,1h 0m 46s,Slice only
+ecs,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,37.37,1h 4m 34s,Slice only
+ecs,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,37.37,1h 4m 36s,Slice only
+eig,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,27.95,57m 22s,Slice only
+eig,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,27.95,57m 22s,Slice only
+engine,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,15.64,33m 44s,Slice only
+engine,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,15.65,33m 41s,Slice only
+env,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,18.87,37m 19s,Slice only
+env,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,18.87,37m 25s,Slice only
+fuel,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,53.74,1h 24m 52s,Slice only
+fuel,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,53.75,1h 24m 53s,Slice only
+gear,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,45.66,1h 15m 37s,Slice only
+gear,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,45.66,1h 15m 37s,Slice only
+gen,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,18.84,37m 43s,Slice only
+gen,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,18.85,37m 46s,Slice only
+hook,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,34.98,57m 21s,Slice only
+hook,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,34.98,57m 21s,Slice only
+hsd,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,30.22,57m 16s,Slice only
+hsd,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,30.22,57m 17s,Slice only
+hud,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,31.40,56m 4s,Slice only
+hud,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,31.40,56m 2s,Slice only
+ics,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,18.81,37m 50s,Slice only
+ics,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,18.81,37m 44s,Slice only
+left,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,49.21,1h 24m 35s,Slice only
+left,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,49.21,1h 24m 34s,Slice only
+lights,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,64.02,1h 42m 25s,Slice only
+lights,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,64.02,1h 42m 24s,Slice only
+pdcp,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,71.43,1h 49m 25s,Slice only
+pdcp,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,71.43,1h 49m 27s,Slice only
+pressure,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,14.73,31m 54s,Slice only
+pressure,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,14.73,31m 54s,Slice only
+quantity,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,39.80,1h 7m 46s,Slice only
+quantity,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,39.80,1h 7m 49s,Slice only
+rail-pad,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,0.83,9m 49s,Slice only
+rail-pad,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,0.84,9m 48s,Slice only
+ramp,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,63.59,1h 36m 9s,Slice only
+ramp,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,63.59,1h 36m 9s,Slice only
+right,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,62.70,1h 44m 34s,Slice only
+right,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,62.70,1h 44m 37s,Slice only
+tacan,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,28.19,52m 33s,Slice only
+tacan,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,28.19,52m 33s,Slice only
+test,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,24.88,46m 7s,Slice only
+test,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,24.88,46m 6s,Slice only
+uhf,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,42.58,1h 14m 17s,Slice only
+uhf,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,42.58,1h 14m 17s,Slice only
+utility,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,33.95,58m 25s,Slice only
+utility,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,33.95,58m 25s,Slice only
+vdi,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,32.39,1h 4m 27s,Slice only
+vdi,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,32.39,1h 4m 27s,Slice only
+volume,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,18.58,38m 19s,Slice only
+volume,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,18.58,38m 10s,Slice only
+HG-tacan,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,24.15,41m 24s,Slice only
+HG-tacan,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,24.15,41m 23s,Slice only
+HU-tacan,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,25.12,41m 0s,Slice only
+HU-tacan,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,25.12,41m 10s,Slice only
+PH-tacan,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,20.96,36m 34s,Slice only
+PH-tacan,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,20.96,36m 40s,Slice only
+VP-misc,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,37.81,57m 54s,Slice only
+VP-misc,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,37.81,57m 57s,Slice only
+acm,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,35.25,59m 40s,Slice only
+acm,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,35.25,59m 39s,Slice only
+ara,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,15.70,27m 40s,Slice only
+ara,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,15.70,27m 35s,Slice only
+caution,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,30.04,56m 25s,Slice only
+caution,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,30.05,56m 22s,Slice only
+clock,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,20.73,35m 21s,Slice only
+clock,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,20.73,35m 22s,Slice only
+compass,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,21.90,36m 55s,Slice only
+compass,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,21.90,36m 55s,Slice only
+dfcs,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,34.21,56m 2s,Slice only
+dfcs,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,34.21,56m 1s,Slice only
+ecs,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,37.71,1h 0m 15s,Slice only
+ecs,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,37.71,1h 0m 8s,Slice only
+eig,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,27.92,51m 52s,Slice only
+eig,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,27.92,51m 52s,Slice only
+engine,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,15.73,27m 20s,Slice only
+engine,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,15.73,27m 15s,Slice only
+env,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,18.94,31m 33s,Slice only
+env,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,18.94,31m 31s,Slice only
+fuel,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,54.08,1h 23m 44s,Slice only
+fuel,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,54.08,1h 23m 45s,Slice only
+gear,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,45.89,1h 13m 8s,Slice only
+gear,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,45.90,1h 13m 8s,Slice only
+gen,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,18.93,31m 47s,Slice only
+gen,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,18.93,31m 46s,Slice only
+hook,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,35.20,54m 35s,Slice only
+hook,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,35.20,54m 35s,Slice only
+hsd,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,30.29,52m 26s,Slice only
+hsd,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,30.29,52m 27s,Slice only
+hud,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,31.60,52m 18s,Slice only
+hud,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,31.60,52m 19s,Slice only
+ics,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,18.89,31m 52s,Slice only
+ics,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,18.89,31m 51s,Slice only
+left,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,49.56,1h 21m 53s,Slice only
+left,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,49.56,1h 22m 0s,Slice only
+lights,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,64.47,1h 41m 11s,Slice only
+lights,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,64.47,1h 41m 12s,Slice only
+pdcp,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,71.93,1h 49m 27s,Slice only
+pdcp,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,71.93,1h 49m 28s,Slice only
+pressure,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,14.81,26m 35s,Slice only
+pressure,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,14.81,26m 35s,Slice only
+quantity,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,39.98,1h 4m 37s,Slice only
+quantity,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,39.98,1h 4m 37s,Slice only
+rail-pad,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,0.84,3m 20s,Slice only
+rail-pad,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,0.84,3m 20s,Slice only
+ramp,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,64.13,1h 35m 10s,Slice only
+ramp,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,64.13,1h 35m 19s,Slice only
+right,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,63.07,1h 44m 33s,Slice only
+right,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,63.07,1h 44m 29s,Slice only
+tacan,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,28.36,46m 51s,Slice only
+tacan,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,28.36,46m 58s,Slice only
+test,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,25.05,41m 8s,Slice only
+test,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,25.05,41m 8s,Slice only
+uhf,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,42.81,1h 10m 8s,Slice only
+uhf,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,42.81,1h 10m 7s,Slice only
+utility,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,34.09,55m 15s,Slice only
+utility,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,34.09,55m 15s,Slice only
+vdi,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,32.40,59m 47s,Slice only
+vdi,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,32.40,59m 47s,Slice only
+volume,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,18.64,32m 7s,Slice only
+volume,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,18.64,32m 6s,Slice only

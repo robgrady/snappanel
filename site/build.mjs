@@ -278,6 +278,8 @@ console.log('Packed',models.length,'geometry groups and',stations.length,'statio
 
 import {lab} from './front-lab/build.mjs'
 lab()
+import {planner} from './replica/build.mjs'
+planner()
 import {gauges} from './gauges/build.mjs'
 gauges()
 import {entry} from './entry/build.mjs'

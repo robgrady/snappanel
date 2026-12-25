@@ -1,5 +1,9 @@
 # Front Panel · FP 0.1
 
+[Inspect the Tomcat pilot groups](https://robgrady.github.io/snappanel/planner/#left) · [F-16C MISC](https://robgrady.github.io/snappanel/planner/#VP-misc) · [Aircraft review rules](../Pilot/Replica/)
+
+The generic modules below are a reference catalog. Preserve the variant, crew station, instrument grouping, scan order and shape on any aircraft-specific face. Span bays or design a separate carrier if needed. Verify the entire case and sight line against the intact beam, knees, monitor and both entry paths.
+
 [Browse the 40-module catalog](https://robgrady.github.io/snappanel/front/) · [Source list](modules.csv) · [3D review](https://robgrady.github.io/snappanel/#view=front) · [Build guide, page 17](https://robgrady.github.io/snappanel/guide.pdf#page=17)
 
 This subproject owns the fixed bridge, five upper instrument bays and four lower control stations. The cockpit project owns the host uprights, lifting consoles, seat, keyboard, fans and electrical distribution. Its default integrated assemblies use the glass layout. FP 0.1 is an aircraft-neutral simulator fit study. The illustrated dials have no live data or calibrated indications.

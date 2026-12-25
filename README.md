@@ -1,5 +1,9 @@
 # SnapPanel
 
+**[Plan both consoles and save a PDF](https://robgrady.github.io/snappanel/planner/)** · [Tomcat master light](https://robgrady.github.io/snappanel/planner/#lights) · [Front instruments](https://robgrady.github.io/snappanel/planner/#left) · [Aircraft design rules and fit patterns](prototypes/R3.7/Pilot/Replica/)
+
+Start with the aircraft panel and use multiple bays or a separate mount where needed. The planner includes 34 provisional reference studies and the existing compact library. It checks row allocation and compares the layout with your own seated measurements. Print the paper patterns first.
+
 **[PH-X2B in 3D](https://robgrady.github.io/snappanel/front/gauges/)** · [Full front](https://robgrady.github.io/snappanel/front/gauges/?view=full) · [Case clearance](https://robgrady.github.io/snappanel/front/gauges/?view=section) · [Remove the panel](https://robgrady.github.io/snappanel/front/gauges/?view=service) · [Bench fit kit](https://robgrady.github.io/snappanel/front/gauges/PH-X2B-Fit.zip)
 
 The new X2 face places Des’s OpenPhantom altimeter and VVI above the intact beam. The cases clear it by 11.7 mm and 24.5 mm in CAD. Physical fit and clamp loads remain unverified. [Review the design](prototypes/R3.7/Front-Panel/PH-X2/)
