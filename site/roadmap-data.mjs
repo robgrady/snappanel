@@ -44,7 +44,7 @@ export const features=[
    'Raise each complete console and keep the front fixed without exposing a pilot to a falling panel.',
    'Use qualified review and a restrained, unoccupied fixture only. Document independent fall protection, damping, open and closed locks, seat and aisle releases, viewing adjustment, cable travel and exit clearance.',
    'A competent reviewer records the load and fault tests and accepts the safeguards for the specific host before occupied use. Stop for any drop, latch fault, pinch or strain. A community vote cannot clear this item.',
-   '#view=rear','Left or right console','Rig'],
+   'entry/','E1 · whole side and HOTAS','Rig'],
   ['SP-09',1,'Fixed bridge and sight','Front panel','Modeled',['SP-01'],
    'Fit four displays and a UFC or a mixed steam-gauge layout without forcing a swap.',
    'Check X1–X5, F1–F4 and the separately supported G1. Measure sight lines and monitor clearance. Try extra A-10C II backers for HG-A3 and HG-A4 while retaining X3 and X5.',

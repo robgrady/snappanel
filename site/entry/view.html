@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SnapPanel · Side entry in 3D</title>
+<!-- @@LICENSE@@ -->
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ecf1f2;color:#152d38;font:15px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,a,input{font:inherit;cursor:pointer}a{color:#146866;font-weight:600;text-underline-offset:3px}button{border:0;background:none;color:inherit;font-size:14px;line-height:1.2;font-weight:600;border-radius:8px;padding:10px 12px;transition:box-shadow .15s}button:hover{background:#d9e8e8}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d58720;outline-offset:2px}
+header,.line,.tools,.readout,.player,.viewnav,.key,.brand{display:flex;align-items:center;gap:10px}header{height:62px;padding:0 26px;background:#fff;border-bottom:1px solid #ccdadc;justify-content:space-between}
+.brand{font-size:19px;letter-spacing:-.65px;text-decoration:none;font-weight:760;color:inherit}.brand em{font:600 11px ui-monospace,monospace;letter-spacing:1px;color:#43626b;background:#edf3f4;padding:5px 8px;border-radius:5px}
+header a{font-size:14px;text-decoration:none}header a:hover{text-decoration:underline}.tools{gap:22px}
+main{display:grid;grid-template-columns:310px 1fr;min-height:630px;height:calc(100dvh - 62px)}
+aside{background:#fff;border-right:1px solid #ccdadc;overflow:auto;padding:26px 23px 18px;scrollbar-width:thin}
+h1{font-size:31px;line-height:1.1;letter-spacing:-1.15px;margin:6px 0 10px}p{margin:0 0 12px;color:#48616a;font-size:14px}
+small,h2,.eyebrow{font:650 11px/1.35 ui-monospace,"SF Mono",monospace;letter-spacing:1.1px;text-transform:uppercase;color:#4b666f}
+.eyebrow{color:#087471}h2{margin:21px 0 8px}.segments{display:flex;background:#eef3f4;border:1px solid #d6e0e2;border-radius:10px;padding:3px;gap:3px}.segments button{flex:1;padding:9px 4px;white-space:nowrap}
+button[aria-pressed=true]{background:#153d48;color:#fff}#deskRow{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px}input{accent-color:#087b78;margin:0}input[type=checkbox]{width:16px;height:16px}
+[hidden]{display:none!important}.sub{border-top:1px solid #dce4e5;padding:16px 0 0;margin-top:18px}.sub h2{margin:0 0 10px}
+.readout{justify-content:space-between;gap:7px;font-size:14px;margin:6px 0;font-weight:550}.readout b{font:600 15px ui-monospace,monospace}.dot{display:inline-block;background:var(--d,#466271);height:10px;width:10px;border-radius:3px;flex:none}.readout span{margin-right:auto}
+#mount{font-size:13px;margin:9px 0}.measure{background:#ecf5f4;border-radius:11px;padding:13px;margin-top:18px}.measure small{color:#206461;letter-spacing:.7px}.measure strong{font-size:23px;letter-spacing:-.7px;display:block;color:#105453;margin:2px 0}.measure p{font-size:13px;color:#345358;margin-bottom:0}.warn{margin:16px 0 4px;font-size:12px;line-height:1.45;color:#735020}
+section{display:flex;flex-direction:column;min-width:0;min-height:0}#stage{position:relative;flex:1;overflow:hidden;background:radial-gradient(ellipse at 46% 42%,#fbfcfa 0%,#e3ebed 75%,#d7e2e4)}
+#scene{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab}#scene:active{cursor:grabbing}
+.viewnav{position:absolute;top:16px;left:19px;right:19px;justify-content:space-between;flex-wrap:wrap;gap:8px;pointer-events:none}
+.viewnav>*{pointer-events:auto}.viewnav .segments,.viewnav label,.badge{background:#ffffffef;border:1px solid #cadade;box-shadow:0 3px 14px #1e354708}.viewnav button{font-size:13px;padding:8px 13px}.viewnav label{display:flex;gap:7px;align-items:center;border-radius:9px;padding:10px 12px;font-size:13px;font-weight:550}
+#state{position:absolute;left:21px;bottom:13px;font-size:13px;pointer-events:none}#state b{font-size:17px;letter-spacing:-.3px;display:block}#state span{color:#476269}.hint{position:absolute;right:18px;bottom:15px;font-size:12px;color:#456069;pointer-events:none}
+.player{background:white;border-top:1px solid #c7d7d9;gap:26px;padding:16px 26px}.primary{background:#087571;color:white;font-size:15px;min-width:161px;padding:15px 13px}.primary:hover{background:#075953}
+.timeline{flex:1;min-width:0}.timeline input{width:100%;height:21px;display:block}.stops{position:relative;height:24px}.stops button{font-size:12px;padding:5px 0;color:#45606b;position:absolute;white-space:nowrap}.stops button:nth-child(2){left:59%;transform:translateX(-50%)}.stops button:last-child{right:0}.stops button:hover{color:#087571;background:none;text-decoration:underline}
+.badge{position:absolute;pointer-events:none;color:#1c3640;font-size:12px;font-weight:650;line-height:1.15;padding:7px 10px;border-radius:6px;border-left:4px solid var(--c);transform:translate(-50%,-50%);white-space:nowrap}#overlay{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;overflow:hidden}
+#fault{position:absolute;inset:28% 10% auto;background:#fff;padding:20px;border-radius:14px}dialog{color:inherit;width:min(600px,94vw);border:none;padding:28px;border-radius:16px}dialog::backdrop{background:#051b28aa}dialog h2{margin-top:15px}dialog h1{font-size:24px}dialog p{font-size:15px}dialog button{background:#153d48;color:white;float:right}
+@media(min-width:1550px){main{grid-template-columns:350px auto}aside{padding:32px}}
+@media(max-height:800px) and (min-width:851px){aside{padding:14px 19px}h1{font-size:27px}h2{margin-top:13px}.sub{margin-top:13px;padding-top:11px}.measure{margin-top:13px;padding:11px}.warn{margin-top:10px}.hint{display:none}}
+@media(max-width:850px){header{padding:0 14px;height:54px}.brand{font-size:16px;gap:6px}.brand em,.hint,.wide{display:none}.tools{gap:10px}.tools a,.tools button{font-size:12px;padding:5px 0}main{display:flex;flex-direction:column;height:auto;min-height:0}aside{display:contents}section{order:2}.intro{display:none}.picks{order:1;display:flex;gap:10px;background:white;padding:0 12px 10px;align-items:center}.picks h2{display:none}.picks .segments{flex:1}.segments button{font-size:12px;padding:9px 6px}#stage{height:clamp(370px,59dvh,670px);flex:none}.viewnav{top:9px;left:10px;right:10px;gap:4px}.viewnav button{font-size:12px;padding:7px}.viewnav label{font-size:12px;padding:8px}.player{padding:10px;gap:12px}.primary{font-size:13px;min-width:116px;padding:15px 6px}.stops button{font-size:11px}.stops button:nth-child(2){left:53%}#state{left:13px;bottom:9px}#state b{font-size:15px}.lower{order:3;padding:0 16px 14px;background:white}.sub{border:0;padding:0}.badge{font-size:11px;padding:6px}.measure{margin-top:12px}#deskRow{margin-top:16px}}
+@media(max-width:410px){.tools a:not(.movie){display:none}.viewnav button{padding:7px 5px}.viewnav label{font-size:11px;padding:7px 4px}.segments{gap:1px}.picks{gap:6px;padding:0 7px 8px}.stops button{font-size:10px}.primary{min-width:104px;font-size:12px}.badge{font-size:10px}.viewnav{left:5px;right:5px}}
+</style></head>
+<body><header>
+<a class="brand" href="https://robgrady.github.io/snappanel/"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#153d48"/><path stroke="#63d2c9" stroke-width="3" d="M8 7v18M24 7v18"/><path stroke="white" stroke-width="3" d="M12 11h8m-8 5h8m-8 5h8"/></svg>SnapPanel <em>ENTRY / E1</em></a>
+<div class="tools"><a class="wide" href="https://robgrady.github.io/snappanel/">R3.7 cockpit ↗</a><a class="movie" href="https://robgrady.github.io/snappanel/entry/motion.mp4">Video</a><button id="info">Design notes</button><a id="feedback" href="https://robgrady.github.io/snappanel/roadmap/#test=SP-08&amp;part=Side%20entry%20E1&amp;stage=Rig">Give feedback ↗</a></div></header>
+<main>
+<aside>
+<div class="intro"><div class="eyebrow">Motion study &nbsp;/&nbsp; E1</div><h1>Side entry</h1><p>Lift both rows and their support beam together. Then swing the HOTAS outboard.</p></div>
+<div class="picks">
+<h2>Rig</h2><div class="segments" role="group" aria-label="Rig"><button data-rig="mts" aria-label="MONSTERTECH MTS">MTS</button><button data-rig="sf">SimFab</button></div>
+<h2>Entry side</h2><div class="segments" role="group" aria-label="Entry side"><button data-side="L">Left</button><button data-side="R">Right</button><button data-side="both">Both</button></div>
+</div>
+<div class="lower">
+<label id="deskRow"><input id="big" type="checkbox">Show the larger MTS desk</label>
+<p id="mount"></p>
+<div class="sub"><h2>Moving parts</h2>
+<div class="readout"><i class="dot" style="--d:#048a88"></i><span>Console + beam</span><b id="alpha"></b></div>
+<div class="readout"><i class="dot" style="--d:#d98a22"></i><span id="device">HOTAS tray</span><b id="beta"></b></div>
+<div class="readout"><i class="dot"></i><span>Front bridge + posts</span><small>Fixed</small></div></div>
+<div class="measure"><small>Parked · front to back</small><strong>≈ 380 mm</strong><p id="low"></p></div>
+<p class="warn"><b>Concept only.</b> Locks, damping, loads, cables and occupied clearance still need verification.</p>
+</div></aside>
+<section>
+<div id="stage">
+<canvas id="scene" aria-label="Interactive 3D cockpit. Use the view presets or drag to orbit."></canvas>
+<div id="overlay" aria-hidden="true"></div>
+<div class="viewnav"><div class="segments" role="group" aria-label="Camera">
+<button data-view="rig">Full rig</button><button data-view="side">Side</button><button data-view="top">Top</button><button data-view="joint">Pivot</button><button data-view="pilot">Seat</button>
+</div><label><input id="labels" type="checkbox" checked>Labels</label></div>
+<div id="state"><b id="phase">Loading geometry…</b><span id="subline"></span></div><div class="hint">Drag to orbit &nbsp;·&nbsp; Scroll to zoom &nbsp;·&nbsp; Right-drag to pan</div>
+<div id="fault" hidden><a href="https://robgrady.github.io/snappanel/entry/motion.mp4">Watch the 24-second video</a>. This interactive model requires WebGL 2. Enable hardware acceleration or open it in a WebGL 2 browser.</div>
+</div>
+<div class="player">
+<button class="primary" id="play">▶ &nbsp;Open for entry</button>
+<div class="timeline"><input aria-label="Entry sequence" type="range" min="0" max="1000" step="1" value="0" id="scrub"><div class="stops">
+<button data-stop="0">Flight</button><button data-stop="590">Console up</button><button data-stop="1000">Parked</button>
+</div></div></div>
+</section>
+</main>
+<dialog id="notes"><form method="dialog"><button>Close</button></form><h1>What changes for entry</h1>
+<h2>01 &nbsp; Raise the whole side</h2><p>Both panel rows, the armrest and the full-length beam rotate about one rear axle. The front saddle stays on its post. The front instruments stay put. A compact damper would sit at the pivot to keep the opening free of a diagonal strut.</p>
+<h2>02 &nbsp; Park the control</h2><p>Only after the deck reaches its upright stop does the stick or throttle swing out horizontally. Closing reverses the order. The fixed mast stays behind the marked opening. The sequence is simulated. Physical interlocks, positive locks at both ends, release from either side and independent fall protection still need design and testing.</p>
+<h2>Two mounts</h2><p>The March 2025 MTS study keeps the lower mount, mast, desk and monitor. It adds a proposed swivel above the mast and raises the plate. The desk surface is modeled 160 mm forward. Real adjustment travel is unknown. The SimFab study uses a proposed tube clamp and short post on a simplified frame.</p>
+<h2>Reading the opening</h2><p>The shaded strip is a front-to-back projection from the parked tray to the front saddle. The lower SimFab tee intrudes into that span. A low rail or tube remains on each rig. These values do not establish room for a person's feet, knees or hips. View the outer swing with the Top camera.</p>
+<p>Check the real rig, room beside the seat, overhead space and service loops before planning hardware. Use a restrained, unoccupied mock-up for initial fit checks.</p>
+<a href="https://github.com/robgrady/snappanel/tree/main/site/entry">Geometry and sweep method ↗</a>
+</dialog>
+<script id="model" type="application/json">@@DATA@@</script>
+<script>@@APP@@</script></body></html>

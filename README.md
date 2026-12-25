@@ -1,5 +1,9 @@
 # SnapPanel
 
+**Side entry in 3D** &nbsp; [Open the MTS](https://robgrady.github.io/snappanel/entry/) · [Try SimFab](https://robgrady.github.io/snappanel/entry/?rig=sf&side=L) · [Watch the 24-second motion](https://robgrady.github.io/snappanel/entry/motion.mp4) · [Read the E1 assumptions](site/entry/)
+
+E1 lifts both rows and the support beam together, then parks the HOTAS tray outboard. Choose either side or both. The front bridge stays fixed. Lower rig members remain beside the seat. This concept needs physical validation. The R3.7 release below retains its original motion.
+
 **Build your first panel in 3D** &nbsp; [VP-04 autopilot · 44 steps](https://robgrady.github.io/snappanel/build/) · [HG-02 TACAN · 83 steps](https://robgrady.github.io/snappanel/build/HG-02.html) · [Bench guide and offline files](site/bench/)
 
 [VP-04 paper guide](https://robgrady.github.io/snappanel/build/VP-04-Paper.pdf) · [VP-04 print pack](https://robgrady.github.io/snappanel/build/VP-04-Print.zip) · [HG-02 paper guide](https://robgrady.github.io/snappanel/build/HG-02-Paper.pdf) · [HG-02 print pack](https://robgrady.github.io/snappanel/build/HG-02-Print.zip)

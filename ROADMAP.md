@@ -92,7 +92,7 @@ Raise each complete console and keep the front fixed without exposing a pilot to
 
 - **Trial** — Use qualified review and a restrained, unoccupied fixture only. Document independent fall protection, damping, open and closed locks, seat and aisle releases, viewing adjustment, cable travel and exit clearance.
 - **Pass condition** — A competent reviewer records the load and fault tests and accepts the safeguards for the specific host before occupied use. Stop for any drop, latch fault, pinch or strain. A community vote cannot clear this item.
-- [Reference](https://robgrady.github.io/snappanel/#view=rear) · [Report a result](https://robgrady.github.io/snappanel/roadmap/#test=SP-08)
+- [Reference](https://robgrady.github.io/snappanel/entry/) · [Report a result](https://robgrady.github.io/snappanel/roadmap/#test=SP-08)
 
 ### SP-09 · Fixed bridge and sight
 
