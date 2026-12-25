@@ -32,13 +32,13 @@ Make a panel serviceable without trapping wires or blocking a latch.
 
 ### SP-03 · Inputs and panel swaps
 
-Move a control to the other side while keeping its panel and plug intact.
+Move a control with its soldered SP24-A and keyed plug while keeping the rig controller in place.
 
-**Electrical** · Browser checked · Follows SP-02
+**Electrical** · PCB draft · Follows SP-02
 
-- **Trial** — Record the controller, port keys, continuity and isolation with power disconnected. After electrical review, compare actual input events with the wiring export before and after moving HG-02 from RO5 to LO4.
-- **Pass condition** — Every contact and axis reaches its intended input on both sides. Spare inputs, returns, center positions and expansion channels are accounted for. Save both exports.
-- [Reference](https://robgrady.github.io/snappanel/interface.html) · [Report a result](https://robgrady.github.io/snappanel/roadmap/#test=SP-03)
+- **Trial** — Start with the VP-04 gauge. Record the support height, cable clearance, controller, port keys, continuity and isolation with power disconnected. Flex the supported loom gently, remate it and note cycles and intermittent readings. After electrical review, compare actual input events with the wiring export before and after moving HG-02 from RO5 to LO4.
+- **Pass condition** — The joints stay unloaded and readings stay stable. Every contact and axis reaches its intended input on both sides. Spare inputs, returns, center positions and expansion channels are accounted for. Save both exports.
+- [Reference](https://robgrady.github.io/snappanel/pcb/) · [Report a result](https://robgrady.github.io/snappanel/roadmap/#test=SP-03)
 
 ### SP-04 · Equipped MTS clearances
 

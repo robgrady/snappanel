@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SP24-A · SnapPanel solder board</title><link rel="icon" href="../icon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ee;color:#182b32;font:16px/1.5 system-ui,sans-serif}header{background:#102830;color:white}main,nav,.hero{width:min(1110px,92%);margin:auto}nav,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}nav{border-bottom:1px solid #ffffff32;padding:18px 0;font-size:14px}nav a:first-child{letter-spacing:2px;margin-right:auto}a{color:#075e61;font-weight:650;text-underline-offset:3px}header a{color:#d6f6ed;text-decoration:none}a:hover{text-decoration:underline}.hero{display:grid;grid-template-columns:1fr 1.18fr;align-items:center;gap:20px;padding:34px 0 38px}img{width:100%;display:block}.tag,label{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:1.2px;text-transform:uppercase}.tag{color:#ffce7e}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(31px,3.1vw,45px);line-height:1.1;letter-spacing:-1.2px}h2{font-size:25px;line-height:1.25}header p{color:#d8e6ea}.actions{margin-top:21px;font-size:14px}.cta,button{border:0;border-radius:5px;background:#ffcf84;color:#102830;padding:10px 15px;font:inherit;font-weight:700;cursor:pointer}button{background:#0a5558;color:white;min-height:44px}button:hover{background:#16363c}.pick{display:grid;grid-template-columns:1fr 2fr auto;gap:14px;align-items:end;margin:26px 0}select{display:block;width:100%;min-width:0;font:500 16px system-ui;border-radius:4px;border:1px solid #acb8b6;background:white;color:inherit;padding:10px;margin-top:6px;height:45px}label{min-width:0}.card,article{border:1px solid #d6dddb;border-radius:8px;background:white;margin:16px 0;padding:22px}#stats{color:#095e59;font-weight:650}#space{margin-bottom:0}.meta{font-size:14px;color:#455b62}.flag{background:#fff1d6;border-left:4px solid #c88721;padding:12px 18px;margin:16px 0}.chain{font-weight:700;color:#0e6866;margin:0 0 10px}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left;font-variant-numeric:tabular-nums}td,th{padding:7px 10px;border-bottom:1px solid #dce4e2;overflow-wrap:anywhere}th{background:#e9f0ee}td:nth-child(2),td:nth-child(3){font-family:monospace;font-weight:700}tr.bank{border-top:2px solid #849c9c}tr.open{color:#687679;background:#fafaf7}td:last-child{text-align:center}input{accent-color:#0a605e;width:18px;height:18px;cursor:pointer;vertical-align:middle;margin:0}tr:has(:checked){background:#dcf4e5}footer{margin:24px 0 55px}li{margin-bottom:8px}.links{display:flex;gap:8px 20px;flex-wrap:wrap}.selected{display:none}
+@media(max-width:740px){.hero,.pick{grid-template-columns:100%}.hero{padding:22px 0;gap:10px}img{max-width:420px;margin:auto}nav{gap:10px 14px;font-size:13px}.pick{gap:9px}article,.card{padding:12px}th,td{font-size:12px;padding:6px 3px}article{padding:11px 6px}article h3{font-size:16px}.actions{gap:10px}th:first-child{width:32%}table{table-layout:fixed}th:nth-child(2),th:nth-child(3){width:10%}th:last-child{width:13%}th:nth-child(4){width:18%}}
+@media print{@page{size:letter;margin:13mm}header,.pick,.links,footer,.flag,#intro,#tip{display:none}body,main{background:white;color:black;width:100%;font-size:10pt}.card,article{padding:0;border:0;margin:0 0 10pt}article+article{break-before:page}.selected{display:block}tr{break-inside:avoid}td,th{font-size:9pt;padding:4px}input{width:11px;height:11px}h2,h3{font-size:13pt}#space,.meta{font-size:9pt}article h3{margin-bottom:4pt}.chain{margin-bottom:7pt}article{break-inside:avoid}}
+</style></head><body>
+<header><nav><a href="../">SNAPPANEL</a><a href="../interface.html#bench">Interface</a><a href="../build/">Build guides</a><a href="../roadmap/#test=SP-03">Report a test</a></nav>
+<div class="hero"><div><p class="tag">SP24-A &nbsp; / &nbsp; Design review</p>
+<h1>Inside the panel</h1><p>Solder the control leads and plug tails to one board pattern. Unplug the WAGO pair to move the panel. Your rig keeps its controller.</p>
+<div class="actions"><a class="cta" download href="SP24-A.zip">Get the design files ↓</a><a href="SP24-A.pdf">Print the fit sheet ↗</a></div></div>
+<div><img src="SP24-A.png" width="2100" style="height:auto" alt="KiCad render of SP24-A. J1 control leads above J2 plug leads. The square pad starts each bank."></div></div></header>
+<main>
+<div class="pick"><label>Collection<select id="family"></select></label><label>Panel and default bay<select id="module"></select></label><button type="button" id="print">Print this map</button></div>
+<div class="links"><a href="#procedure">Assembly &amp; files ↓</a><a href="#modules-VP-04">VP-04 starter</a><a href="#pilot-HG-02">HG-02 TACAN</a><a href="#pilot-HG-A4">HG-A4 CDU</a><a id="report">Log this test ↗</a></div>
+<div aria-live="polite" class="card"><h2 id="name"></h2><p id="stats"></p><p id="space"></p></div>
+<p id="intro" class="flag"><strong>Fit trial only.</strong> Disconnect power and controllers. Dry-fit the <a href="SP24-A-fit.stl" download>plastic gauge</a> with leads and ties before making hardware. The mounts, full wire bends and long-term reliability still need bench tests.</p>
+<p id="tip" class="meta">Check each box after measuring the route or verifying an empty position. Marks reset when you change panels or reload. Print to keep a record.</p>
+<div id="tables"></div>
+<footer id="procedure">
+<h2>Assembly &amp; files</h2>
+<ol>
+<li><strong>Start with a mock-up.</strong> Print the <a href="SP24-A.pdf">four-page guide</a> at actual size. An 88 mm × 22 mm board needs two insulated supports on 80 mm centers. Include tie heads, solder joints and the service loop. Provide an independent carrier and keep the panel and plugs supported.</li>
+<li><strong>Follow the printed labels.</strong> Square pads mark pin 1. Solder each control lead to J1 and a separate plug tail to the same position on J2. Keep unused pads empty. Keep each return separate. The host column groups a signal with its own return. A6 uses only Z1–Z6 and one compatible axis block per three leads.</li>
+<li><strong>Secure both bundles.</strong> Use one trial tie for each populated bank on each row. Keep tension off the solder. Use the specified WAGO tool and strip length. Clamp one untinned wire per terminal. Male face, tool slots up, pin 1 left. Mirror at the female face. Code both halves.</li>
+<li><strong>Check every circuit.</strong> Meter the bare board first. Then check the assembled loom with the controller disconnected. Repeat after moving the cables and remating. Stop on any intermittent connection, short or interference. Keep P2, B4, USB, HDMI and 12 V separate.</li>
+</ol>
+<p class="links"><a href="SP24-A.kicad_pcb" download>KiCad layout</a><a href="SP24-A.step" download>STEP model</a><a href="SP24-A-fit.stl" download>STL fit gauge</a><a href="BOM.csv" download>PCB parts list</a><a href="Modules.csv" download>Module counts</a><a href="Pad-map.csv" download>All pad maps</a><a href="drc.rpt" download>KiCad report</a><a href="https://github.com/robgrady/snappanel/tree/main/prototypes/R3.7/PCB">Sources and limits ↗</a></p>
+</footer></main>
+<script type="application/json" id="records">@@DATA@@</script>
+<script>
+const $=id=>document.getElementById(id),data=JSON.parse($('records').textContent),family=$('family'),panel=$('module')
+const group=d=>d.aircraft+' · '+(d.source==='modules'?'Side sets':'Pilot kit')
+const el=(kind,parent,txt='',cls='')=>{const e=document.createElement(kind);e.textContent=txt;e.className=cls;parent.appendChild(e);return e}
+for(const name of new Set(data.map(group))) family.add(new Option(name,name))
+function choose(){
+ const d=data.find(d=>d.key===location.hash.slice(1))||data.find(d=>d.key==='modules-VP-04')
+ family.value=group(d)
+ panel.replaceChildren()
+ for(const item of data.filter(q=>group(q)===family.value))panel.add(new Option(item.code+' · '+item.function+' / '+item.bay+(item.active?'':' · alternate'),item.key))
+ panel.value=d.key
+ $('report').href='../roadmap/#'+new URLSearchParams({test:'SP-03',stage:'Inputs',part:d.code+' '+d.source+' SP24-A'})
+ const count=d.maps.length
+ $('name').textContent=d.code+'  /  '+d.function+'  ·  '+d.aircraft+'  /  '+d.bay
+ $('stats').textContent=count?count+' × SP24-A   ·   '+d.wired+' paths   ·   '+2*d.wired+' solder joints at the board   ·   '+2*d.ports.length+' trial ties':'Static insert · no electrical paths or PCB'
+ $('space').textContent=!count?'The current insert has no wired controls. A powered instrument needs its own interface review.':d.front?'Front module. Plan a dedicated carrier. Check space and service access for every copy and plug.':'Trial position, centered behind the face with a 3 mm forward margin. The nearest control envelope is '+d.planGap+' mm away in plan. Check actual depth and cable bends.'
+ $('tables').replaceChildren()
+ for(const [index,ports] of d.maps.entries()){
+  const a=el('article',$('tables'))
+  el('p',a,d.code+'   /   '+group(d)+'   /   '+d.bay+'   /   SP24-A   /   DISCONNECTED BENCH TEST','selected')
+  el('h3',a,'Board '+(index+1)+' of '+count+'    ·    '+ports.map((p,i)=>'XYZ'[i]+'  '+(p||'unused')).join('   /   '))
+  el('p',a,'Solder J1 and J2 separately. OPEN leaves both pads and the clamp empty. Never join returns.','meta')
+  const t=el('table',a),head=el('tr',el('thead',t)),body=el('tbody',t)
+  for(const title of ['Control / action','J1','J2','WAGO / pin','Host group','Test'])el('th',head,title)
+  for(const c of d.circuits.filter(c=>c.copy===index+1)){
+   const tr=el('tr',body,'',(c.pad.endsWith('1')?'bank ':'')+(c.role==='OPEN'?'open':''))
+   for(const v of [[c.ref,c.label,c.role].filter(Boolean).join(' '),c.pad,c.pad,c.pin?c.port+' / '+c.pin:'—',c.board?c.board+' '+c.input:'—'])el('td',tr,v)
+   const box=el('input',el('td',tr));box.type='checkbox';box.setAttribute('aria-label','Verify copy '+c.copy+' pad '+c.pad)
+  }
+  el('p',a,'Date ____________    Test cycles _________    Result __________________________','selected')
+ }
+}
+family.onchange=()=>{location.hash=data.find(d=>group(d)===family.value).key}
+panel.onchange=()=>{location.hash=panel.value}
+$('print').onclick=()=>window.print()
+window.addEventListener('hashchange',choose)
+choose()
+</script></body></html>

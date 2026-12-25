@@ -57,13 +57,13 @@ export function guide(kit){
  for(const [k,p] of sites){
   const {x,y,d,pins,board,to}=p,n=pins.length,b=k+'plug',l=k+'host',dir=[.1*d,-.55*d,1]
   part=code+' '+k
-  add('Mark both halves of '+k,(n===8?'231-608  +  231-108/037-000':'231-606  +  231-106/037-000'),'Work off the tray. Label both halves '+bay+' · '+k+'. View the male mating face with tool slots up. Mark logical pin 1 on the left. Mirror the female mating face.','Use distinct physical coding. Reject offset, partial or wrong mates. Keep boards disconnected.',[b,l],l,[x,y,76],80,dir,[0,-20*d,0],{pair:k,off:true,at:[x-d*2.5*(n-1),y,74]})
+  add('Mark both halves of '+k,(n===8?'231-608  +  231-108/037-000':'231-606  +  231-106/037-000'),'Check SP24-A fit and pads per the PCB sheet. Mark '+bay+' · '+k+'. Male face, tool slots up, pin 1 left. Mirror the female face.','Use distinct physical coding. Reject offset, partial or wrong mates. Keep boards disconnected.',[b,l],l,[x,y,76],80,dir,[0,-20*d,0],{pair:k,off:true,at:[x-d*2.5*(n-1),y,74]})
   const wired=[b]
   pins.forEach((v,i)=>{
    if(!v)return
-   const pin=i+1,px=x+d*5*(i-(n-1)/2),key=k+pin
+   const pin=i+1,pad=({'D8-A':'X','D8-B':'Y',A6:'Z'})[k]+pin,px=x+d*5*(i-(n-1)/2),key=k+pin
    wired.push(key)
-   add('Connect '+v,k+'  ·  Pin '+pin+'  /  '+n,'From the wire side, count from the right. Tag '+v+'. Use the specified WAGO strip length and tool. Open the spring, insert one lead fully at '+pin+' and release.','Tug gently. Trace through the matching socket to '+board+' · '+to[i]+'. '+(k==='A6'?'Do not apply voltage.':'Keep the assigned return separate.'),wired,key,[px,y+d*20,77],56,[.19*d,.72*d,1],[0,d*15,0],{pair:k,pin,off:true,at:[px,y+d*24,75]})
+   add('Connect '+v,k+'  ·  Pin '+pin+'  /  '+n,'Solder '+v+' to J1.'+pad+' and a pigtail to J2.'+pad+'. Clamp its untinned end in WAGO pin '+pin+'. Count from the right at wire entry.','Tug gently. Trace through the matching socket to '+board+' · '+to[i]+'. '+(k==='A6'?'Do not apply voltage.':'Keep the assigned return separate.'),wired,key,[px,y+d*20,77],56,[.19*d,.72*d,1],[0,d*15,0],{pair:k,pin,off:true,at:[px,y+d*24,75]})
   })
   const open=pins.flatMap((v,i)=>v?[]:[i+1]).join(', ')
   add('Trace the '+k+' harness','Host  ·  '+board+'  /  '+bay,'Terminate the matching host leads one at a time using the pin chart. Trace every path with a meter. '+(open?'Leave positions '+open+' open.':'Check every occupied position.'),k==='A6'?'Use the same compatible axis block for all three leads. Check for a swapped wiper or short.':'Check each common. Confirm no unintended connection to another circuit.',[...wired,l,k+'out'],[l,k+'out'],[x,y,76],103,dir,[0,-14*d,0],{pair:k,off:true})

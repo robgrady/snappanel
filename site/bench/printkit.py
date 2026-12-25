@@ -56,6 +56,15 @@ def build(code, source, tray):
         s = StringIO()
         csv.writer(s).writerows([rows[0]]+[r for r in rows[1:] if r and r[0]==code])
         put('Reference/'+code+'-'+file+'.csv',s.getvalue().encode('utf-8-sig'))
+    put('01 Fit checks/SP24-A-fit.stl',root/'pcb/SP24-A-fit.stl')
+    put('Reference/SP24-A.pdf',root/'pcb/SP24-A.pdf')
+    for table in ['Pad-map','BOM']:
+        rows = list(csv.reader((root/'pcb'/(table+'.csv')).read_text(encoding='utf-8-sig').splitlines()))
+        filtered = [r for r in rows[1:] if r[:2]==[source.split('/')[0],code]]
+        assert filtered
+        s = StringIO()
+        csv.writer(s).writerows([rows[0]]+filtered)
+        put('Reference/'+code+'-PCB-'+table+'.csv',s.getvalue().encode('utf-8-sig'))
     put('Reference/Hardware-B-BOM.csv',hw/'BOM.csv')
     put('Reference/LICENSE',hw/'LICENSE')
     extra = ('4. Optional HG-02 knobs. Check a single SP-D6 on a 6 mm D shaft with 4.5 mm across the flat. Print four total only if it fits. Otherwise use matching factory knobs within the 19 mm diameter limit.' if hog else '4. Use two prewired center-off toggles. VP-04 needs no printed knobs.')
@@ -76,6 +85,8 @@ The files contain geometry. Select and verify your own printer profile.
 
 STL alternative
 Use this folder instead of the 3MF prints. Print the two checks once each, one face, two copies of a single wing size and one tray. The unsuffixed SP12-Wing is 6.9 mm. The same knob choice applies.
+
+See Reference/SP24-A.pdf and the PCB pad list and BOM for the soldered internal board trial. This is a design review. Verify mounting before building. The PCB stays with the panel. The WAGO plug releases at the tray.
 
 The parts list and hardware BOM overlap. Count the same screw, wing or connector only once. Do not use plastic wings for structural retention. Support the panel and keep USB and DC disconnected for all fit checks. No physical or powered validation is claimed.
 

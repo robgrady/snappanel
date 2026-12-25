@@ -18,15 +18,15 @@
 
 <section id="bench" class="sheet">
 <p class="kicker">SnapPanel &nbsp; / &nbsp; Draft 0.2 &nbsp; / &nbsp; Bench guide</p>
-<h2>Build a solderless panel harness</h2>
+<h2>Solder inside the panel and unplug at the tray</h2>
 <div class="steps"><h3>Start at the control</h3>
 <ol>
-<li>Choose switches with screw terminals or pre-crimped push-on leads that match the tab width and thickness. Use prewired potentiometers and 12 V LED boards with leads. For a controller, choose an assembled USB board with screw or spring terminals and the inputs you need.</li>
+<li>Open the <a href="./pcb/">SP24-A pad map</a> and verify the full assembly with the rig unplugged. Use a factory control lead or insulated solder lug to J1. Solder a separate plug tail to the matching J2 pad. Support both bundles. Keep the WAGO end untinned and the existing controller on the rig.</li>
 <li>Label each lead at both ends. Use the conductor type, strip length and operating tool specified for each WAGO part. Open the spring, insert one conductor to the stop, release and tug-check. Use an enclosed distribution block for branches. Never double up a terminal.</li>
 <li>Support both cable jackets, leave a service loop and check access to the locking levers. Keep analog wiring away from dimmers and supply leads. Recheck with the shell closed and the host through its full travel.</li>
 </ol></div>
 <h3 class="sub">Examples for the prototype</h3>
-<p>The <a href="https://www.leobodnar.com/shop/index.php?cPath=94&amp;main_page=product_info&amp;products_id=180">BU0836X</a> has push-in terminals and a dedicated 5 V feed and ground for each axis. Connect each three-wire group to its own axis block. A 3.3 V-only input requires a compatible interface on the rig. Keep USB disconnected while wiring. For a rotary control, a <a href="https://www.adafruit.com/product/4493">prewired 10 kΩ pot</a> avoids soldering. Use a matching flying lead with prepared ends.</p>
+<p>The <a href="https://www.leobodnar.com/shop/index.php?cPath=94&amp;main_page=product_info&amp;products_id=180">BU0836X</a> has push-in terminals and a dedicated 5 V feed and ground for each axis. Connect each three-wire group to its own axis block. A 3.3 V-only input requires a compatible interface on the rig. Keep USB disconnected while wiring. For a rotary control, a <a href="https://www.adafruit.com/product/4493">prewired 10 kΩ pot</a> provides three leads to solder to the board.</p>
 <p>On a compatible <a href="https://www.superbrightleds.com/installation-supplies/solderless-clamp-on-led-strip-light-to-pigtail-adaptor-12-mm-rgbw-strips-22-awg">12 mm RGBW strip clip</a>, use the specified unstripped 22 AWG wire at the clip. Match pads by function. Isolate blue. Use only common-positive 12 V strips within the B4 budget.</p>
 <h3 class="sub">Power and lighting</h3>
 <p>Use an enclosed, isolated, regulated 12 V DC supply. Keep mains outside the rig. Use a separate DC-rated protected branch at the source for each P2 and B4 feed. Select protection for the wiring, load, startup current and available fault current. Select fuse values separately from the continuous load budgets. Use a qualified builder to review the protection before applying power.</p>

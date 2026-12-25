@@ -4,6 +4,8 @@
 
 [VP-04 paper guide](https://robgrady.github.io/snappanel/build/VP-04-Paper.pdf) · [VP-04 print pack](https://robgrady.github.io/snappanel/build/VP-04-Print.zip) · [HG-02 paper guide](https://robgrady.github.io/snappanel/build/HG-02-Paper.pdf) · [HG-02 print pack](https://robgrady.github.io/snappanel/build/HG-02-Print.zip)
 
+[SP24-A solder board](prototypes/R3.7/PCB/) · [Choose a module and print the pad map](https://robgrady.github.io/snappanel/pcb/) · [Full-size trial and build sheet](https://robgrady.github.io/snappanel/pcb/SP24-A.pdf)
+
 [Project memory for contributors and AI assistants](AI_MEMORY.md) · Design decisions, current kits, source files and open checks
 
 [Hardware B workshop](https://robgrady.github.io/snappanel/hardware/) · [Fit guide](https://robgrady.github.io/snappanel/hardware/Fit-guide.pdf) · [A-10C II wiring view](https://robgrady.github.io/snappanel/?rig=mts&aircraft=kitHG#view=wire)

@@ -12,6 +12,7 @@ const manual=offline?file(pdf,'application/pdf'):code+'-Build.pdf'
 const paperURL=offline?file(paper,'application/pdf'):code+'-Paper.pdf'
 const zipURL=offline?file(pack,'application/zip'):code+'-Print.zip'
 const pages=5+Math.ceil(last/4)
+const pcbLink='<a href="'+(offline?base:'../')+'pcb/#'+(code==='VP-04'?'modules-':'pilot-')+code+'" target="_blank" rel="noopener">SP24-A pad map ↗</a>'
 const printFiles='<div class="resources"><a href="'+paperURL+'" download="'+code+'-Paper.pdf">Paper guide · PDF ↓</a><a href="'+zipURL+'" download="'+code+'-Print.zip">STL + 3MF · ZIP ↓</a></div>'
 const links=Object.fromEntries(Object.entries(files).map(([id,[name,body]])=>[id,file(body,name.endsWith('.csv')?'text/csv':'application/octet-stream')]))
 let active,scene,frame,playing=false,through=false,lastStep
@@ -138,11 +139,11 @@ function open(type){
   html=printFiles+'<div class="tag">Hardware B · '+kit.station+' · 12 rows</div><h3>Print in this order</h3>Gauge first, then the standard 6.9 mm kit and one tray.'+resource(['gauge','plate','tray'])+
   '<details><summary>Use loose pieces for a different bore</summary><p>Print one loose face and two of the same wing. Skip the grouped plate.</p>'+resource(['face','6.7','6.9','7.1'])+'</details>'+
   '<h3>Test the controls</h3>Check the bushings with the SP-Fit coupon.'+(files.knob?' Test one SP-D6 on a matching 6 mm D shaft before printing four total. The grouped plate excludes knobs.':'')+resource(files.knob?['coupon','knob']:['coupon'])+
-  '<h3>Workshop files</h3>'+resource(['Parts','Wiring'])+'<div class="resources"><a href="'+manual+'" target="_blank">Printable guide ↗</a>'+(offline?'':'<a download href="'+code+'-Build.html">Offline 3D guide ↓</a>')+'<a href="'+base+'roadmap/test-card.pdf" target="_blank">Test card ↗</a></div>'+
+  '<h3>Workshop files</h3>'+resource(['Parts','Wiring'])+'<div class="resources">'+pcbLink+'<a href="'+manual+'" target="_blank">Printable guide ↗</a>'+(offline?'':'<a download href="'+code+'-Build.html">Offline 3D guide ↓</a>')+'<a href="'+base+'roadmap/test-card.pdf" target="_blank">Test card ↗</a></div>'+
   shopping(code).map(([k,v])=>'<div class="stock"><b>'+k+'</b><span>'+v+'</span></div>').join('')+'<p>'+limits+'</p>'+sources(code)
  }else if(type==='pins'){
   label='Pin chart  /  '+code
-  html='<div class="tag">Logical order · male mating face</div>'+pinChart(code,s.pair,s.pin)+wiringNotes.map(t=>'<p>'+t+'</p>').join('')+resource(['Wiring'])+sources(code)
+  html='<div class="tag">Logical order · male mating face</div>'+'<div class="resources">'+pcbLink+'</div>'+pinChart(code,s.pair,s.pin)+wiringNotes.map(t=>'<p>'+t+'</p>').join('')+resource(['Wiring'])+sources(code)
  }else if(type==='sheet'){
   label='Instructions  /  Page '+pageFor(s.id)
   const start=Math.floor((s.id-1)/4)*4

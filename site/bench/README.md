@@ -4,6 +4,8 @@
 
 [VP-04 paper guide](https://robgrady.github.io/snappanel/build/VP-04-Paper.pdf) · [VP-04 print pack](https://robgrady.github.io/snappanel/build/VP-04-Print.zip) · [HG-02 paper guide](https://robgrady.github.io/snappanel/build/HG-02-Paper.pdf) · [HG-02 print pack](https://robgrady.github.io/snappanel/build/HG-02-Print.zip)
 
+Before wiring, use the [SP24-A bench sheet](https://robgrady.github.io/snappanel/pcb/SP24-A.pdf) and [panel pad map](https://robgrady.github.io/snappanel/pcb/). Check the plastic gauge, support, tie access and lead bends first. The 3D view shows the WAGO end of each lead. The board stays inside the removable panel. Find its draft BOM, map and sheet in the Reference folder of each print pack.
+
 Choose **Print** to print the current step, open the monochrome PDF or save a kit of STL and 3MF parts. The paper guides use US Letter pages at 100% scale. Measure the 100 mm line before using the full-size face or tray reference. Keep the two templates flat. The last sheet records a test. The QR codes on assembly pages open the first step on that page.
 
 Start with VP-04 for a two-toggle, single-plug bench assembly. HG-02 uses three mated pairs in the same 12-row format. Both guides run from the clearance gauge through removal and a report. Each assumes an independently supported panel and a secured host with compatible metal rails and two transverse bars. They cover disconnected bench checks. Retention, powered operation, console mounting, loads and DCS remain separate tests.

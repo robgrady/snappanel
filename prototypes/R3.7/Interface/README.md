@@ -6,7 +6,7 @@ A builder should be able to move a panel to any matching bay with its face, moun
 
 ## Port selection
 
-[Build a connector list](https://robgrady.github.io/snappanel/interface.html#ports) · [Solderless assembly](https://robgrady.github.io/snappanel/interface.html#bench) · [Desk carriers](../Desk/)
+[Build a connector list](https://robgrady.github.io/snappanel/interface.html#ports) · [SP24-A internal board](../PCB/) · [Panel wiring](https://robgrady.github.io/snappanel/interface.html#bench) · [Desk carriers](../Desk/)
 
 Use only the ports a panel needs. These are proposed SnapPanel functions. The manufacturer defines the connector hardware. Check actual part markings, conductor specifications and mating compatibility before the first build.
 
