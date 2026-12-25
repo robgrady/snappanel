@@ -74,10 +74,10 @@ function bundle(view, scene){
 const profileText=read(dir+'Interface/profile.json')
 const profile=JSON.parse(profileText)
 copyFileSync(dir+'Interface/Panel-Interface.pdf','dist/interface.pdf')
-const {defs,meshes:facePrints}=publishPanels(dir,read,insert)
+const {defs,meshes:facePrints,pilots}=publishPanels(dir,read,insert)
 const library=read('library.html').replace('@@PANELS@@',()=>JSON.stringify(defs)).replace('@@STATS@@',()=>read(dir+'Modules/slices.json'))
 out('modules/index.html',library)
-const rules='const printedDefs='+JSON.stringify(defs)+';\n'+read('printed.js')+'\nconst panelProfile='+profileText+';\n'+read(dir+'Interface/io.js')+'\n'+read(dir+'Interface/rules.js')+'\n'
+const rules='const printedDefs='+JSON.stringify(defs)+';\n'+read('printed.js')+'\nconst pilotKits='+JSON.stringify(pilots)+';\n'+read('pilot-layouts.js')+'\nconst panelProfile='+profileText+';\n'+read(dir+'Interface/io.js')+'\n'+read(dir+'Interface/rules.js')+'\n'
 const {meshes:desktop,...deskSpec}=JSON.parse(read(dir+'Desk/geometry.json'))
 const items=commonInputs(JSON.parse(inventory).filter(([m])=>m.role!=='desktop'),stations,profile).concat(desktop)
 for(const side of ['Left','Right','Pair'])copyFileSync(dir+'Desk/Desk-'+side+'.step','dist/desk-'+side.toLowerCase()+'.step')
@@ -225,8 +225,15 @@ map=insert(map,'<aside id=insight>','<aside id=insight><p><a href="./interface.h
 map=insert(map,"$('#info').innerHTML=s\n","$('#info').innerHTML=s+'<p>'+ioNote(d)+'</p>'\n")
 map=insert(map,"const mapPlan=makePlan(D,{...aircraftControls,","const mapPlan=makePlan(D,{...printCatalog,...aircraftControls,")
 map=insert(map,"const mapQuery=new URLSearchParams","Object.assign(starters,printSets);const mapQuery=new URLSearchParams")
-map=insert(map,` return group(x,y,'<g class="pick `,` if(!io&&printCatalog[d.unit]&&d.status==='Matching size')t='<rect class="tile" x="-74.5" y="-56.85" width="149" height="113.7" fill="#122426"/><image href="./modules/Images/'+printCatalog[d.unit].code+'.svg" x="-74.5" y="-56.85" width="149" height="113.7"/>'
+map=insert(map,` return group(x,y,'<g class="pick `,` if(!io&&d.pilotPart)t='<rect class="tile" x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+h+'" fill="#122426"/><image href="./pilot/'+d.pilotPart.slice(0,2)+'/Images/'+d.pilotPart+'.svg" x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+h+'"/>'
+ if(!io&&printCatalog[d.unit]&&d.status==='Matching size'){
+ const card=printCatalog[d.unit],height=card.height||113.7
+ t='<rect class="tile" x="-74.5" y="'+(-height/2)+'" width="149" height="'+height+'" fill="#122426"/><image href="'+printImage(card)+'" x="-74.5" y="'+(-height/2)+'" width="149" height="'+height+'"/>'
+ }
  return group(x,y,'<g class="pick `)
+map=insert(map,"let mode='deck',id='RI1'", "for(const [key,p] of Object.entries(pilotFronts[mapLayout]?.map||{}))if(key!=='G1')Object.assign(find(key),pilotDesc(p));\nlet mode='deck',id='RI1'")
+map=insert(map,"$('#info').innerHTML=s+'<p>'+ioNote(d)+'</p>'",`$('#info').innerHTML=d.pilotPart?'<h2>'+d.title+'</h2><p>'+d.detail+'</p><p>'+(d.pilotPorts.join(' + ')||'Static instrument card')+'</p><a href="./pilot/#'+d.pilotPart+'">View kit and wiring ↗</a>':s+'<p>'+ioNote(d)+'</p>'`)
+map=insert(map," if(io){\n  t+=tx(0,h>150?", " if(io){\n  if(d.pilotPart)sub=d.pilotCount?d.pilotCount+' INPUTS':'STATIC';\n  t+=tx(0,h>150?")
 out('stations.html',map)
 out('panel-profile.json',profileText)
 let sheet=insert(read('interface.html'),'@@PROFILE@@',profileText)

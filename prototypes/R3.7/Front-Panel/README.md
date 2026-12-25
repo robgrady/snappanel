@@ -4,6 +4,10 @@
 
 This subproject owns the fixed bridge, five upper instrument bays and four lower control stations. The cockpit project owns the host uprights, lifting consoles, seat, keyboard, fans and electrical distribution. Its default integrated assemblies use the glass layout. FP 0.1 is an aircraft-neutral simulator fit study. The illustrated dials have no live data or calibrated indications.
 
+## Aircraft fascia kits
+
+[Browse the pilot workshop](https://robgrady.github.io/snappanel/pilot/). The aircraft kits apply these bay envelopes to simulator prototypes with mounting holes, instrument cutouts and printed inserts. See the [build notes](../Pilot/) for the proposed backing pattern. G1 is an additional sight card with a separate mount.
+
 ## Pick a layout
 
 | Layout | X1 | X2 | X3 | X4 | X5 |

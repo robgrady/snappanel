@@ -2,6 +2,12 @@
 
 [Open the cockpit](https://robgrady.github.io/snappanel/) or [inspect the station map](https://robgrady.github.io/snappanel/stations.html). Select **Copy view link** to share a camera position and console configuration. **Give feedback** attaches a link to the reviewer's view. The draft stays in the open tab until the reviewer chooses GitHub or an email app. The reviewer finishes submission there.
 
+## Pilot workshop
+
+[Open the pilot library](https://robgrady.github.io/snappanel/pilot/). Use kitPH, kitBU, kitHU or kitHG in the aircraft query to install all 16 side modules and the corresponding bridge. Front layout options include interchangeable panels. The fixed G1 sight needs independent support. The generated faces remain illustrative. Use the separate front wiring file for additional input blocks.
+
+The Python site step unpacks the four archives from prototypes/R3.7/Pilot. The side meshes are packed from the STL files and fetched only when selected. The ten front faces use dimensioned SVG previews with control proxies. Test with `node tests/pilot.cjs http://localhost:8000/` using Chrome and Playwright.
+
 ## Printable aircraft controls
 
 [Print library](https://robgrady.github.io/snappanel/modules/) · [Module source](../prototypes/R3.7/Modules/)

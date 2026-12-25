@@ -24,7 +24,7 @@ const printCatalog=Object.fromEntries(printedDefs.map(p=>[p.id,{...p,
  printable:true,icon:'switch',interface:p.note}]))
 function printPatch(b){
  const p=printCatalog[b.unit]
- if(!p||b.status!=='Matching size'||!/[LR]O[1-6]/.test(b.id))return ''
+ if(!p||b.status!=='Matching size'||!(/^[LR](O[1-6]|I[12])$/.test(b.id)))return ''
  const slot=Number(b.id[2]),extra=b.board+'-EXT'
  const board=slot<=4?extra:b.board
  const pair=slot<=4?2*slot-1:slot===5?5:7
@@ -38,6 +38,6 @@ function printPins(p){
 function printSummary(b){
  const p=printCatalog[b.unit];if(!p)return ''
  const patch=printPatch(b)
- return '<b>'+p.code+' · '+p.ports.join(' + ')+'</b><br>'+(patch?patch+'. Verify spare channels and cable space.':'Layout only. Choose a 12-row outer bay.')+
- '<br><a href="./modules/#'+p.code+'">Print files and wiring ↗</a>'
+ return '<b>'+p.code+' · '+p.ports.join(' + ')+'</b><br>'+(patch?patch+'. Verify spare channels and cable space.':'Layout only. Choose a matching '+p.rows+'-row bay.')+
+ '<br><a href="'+printPage(p)+'">Print files and wiring ↗</a>'
 }

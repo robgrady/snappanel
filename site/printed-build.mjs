@@ -1,4 +1,4 @@
-import {readFileSync,cpSync,copyFileSync,mkdirSync} from 'node:fs'
+import {writeFileSync,readFileSync,cpSync,copyFileSync,mkdirSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import assert from 'node:assert/strict'
 function pack(file){
@@ -31,12 +31,24 @@ export function publishPanels(dir,read,insert){
  for(const f of ['panels.json','slices.json','checks.json','Slices.csv','Wiring.csv','Parts.csv','Sets.csv','Plates.csv','Workshop.pdf','SnapPanel-Modules.zip'])
    copyFileSync(base+f,dest+f)
  execFileSync(process.env.PYTHON||'python3',[base+'package.py',dest,'--site'])
- return {defs,meshes}
+ const folder='dist/pilot/'
+ execFileSync(process.env.PYTHON||'python3',[dir+'Pilot/release.py','site',folder])
+ const pilots=JSON.parse(read(folder+'library.json'))
+ copyFileSync('pilot.html',folder+'index.html')
+ mkdirSync(folder+'meshes')
+ for(const [id,kit] of Object.entries(pilots)){
+  assert.equal(kit.data.filter(p=>p.active).length,26)
+  for(const p of kit.data){
+    if(p.rows&&!meshes[p.id])writeFileSync(folder+'meshes/'+p.id+'.json',JSON.stringify(pack(folder+id+'/Print/'+p.code+'.stl')))
+    if(!p.rows){delete p.windows;p.controls=p.controls.map(({x,y,type,diameter})=>({x,y,type,diameter}))}
+  }
+ }
+ return {defs,meshes,pilots}
 }
 export function fitCatalog(script,view,meshes,read,insert){
  const edit=(a,b)=>script=insert(script,a,b)
  view=insert(view,'<p id=preview>', '<div hidden id="printPreview" style="margin:12px 0;font-size:14px;line-height:1.5"></div><p id=preview>')
- view=insert(view,'<div id=arranger hidden>','<div id=arranger hidden><a href="./modules/">Printable aircraft panels ↗</a>')
+ view=insert(view,'<div id=arranger hidden>','<div id=arranger hidden><a href="./pilot/">Pilot workshop ↗</a> · <a href="./modules/">First collection ↗</a>')
  edit('const catalog={...options,...aircraftControls}',"Object.assign(starters,printSets);for(const [id,s] of Object.entries(printSets))document.querySelector('#aircraft').add(new Option(s.name,id));const catalog={...options,...aircraftControls,...printCatalog}")
  edit('const plan=makePlan','const printMeshes='+JSON.stringify(meshes)+';\n'+read('printed-scene.js')+'\nconst plan=makePlan')
  edit("g.label=name+' · reserve space'","g.label=name.endsWith('printable')?name:name+' · reserve space'")
@@ -52,5 +64,14 @@ export function fitCatalog(script,view,meshes,read,insert){
  edit("d.rows===plan.stock[unit.value]?.rows","d.rows===plan.available[unit.value]?.rows")
  edit("if(b.status==='Matching size')clone(","if(printCatalog[k]&&b.status==='Matching size'){fitPrinted(printCatalog[k],x,y,dd);continue}\n   if(b.status==='Matching size')clone(")
  edit("'Design limits'","'Design limits','Fitted control wiring','Proposed controller patch'")
+ edit('function extraVisible(d){',read('pilot-scene.js')+'\nfunction extraVisible(d){if(!dashVisible(d))return false;')
+ edit(" inspect(selection)\n}\nlet shadow=", " addDash(layout);inspect(selection)\n}\nlet shadow=")
+
+ edit("if(d.role==='display'&&/^X[1-5]$/.test(d.tag)&&d.name!=='Display_base'", "if(!d.dash&&d.role==='display'&&/^X[1-5]$/.test(d.tag)&&d.name!=='Display_base'")
+ edit("$('#ioNote').innerHTML=ioNote(d)", "$('#ioNote').innerHTML=d.pilotPart?'<a href=./pilot/#'+d.pilotPart+'>Print files and pin map ↗</a>':ioNote(d)")
+ edit(" refreshPlan();bayList(hash.get('bay')||'RO4',valid?",` const first=pilotKits[starter.prefix]&&pilotFronts[starter.layout]&&!selectedUnit?printCatalog[starter.prefix+'01']:null
+ if(first){unit.value=first.id;sidePick.value=first.station[0]}
+ refreshPlan();bayList(hash.get('bay')||first?.station||'RO4',valid?`)
+ edit("d.start?d.board+' • D'","d.pilotPart?d.pilotPart:d.start?d.board+' • D'")
  return [script,view]
 }

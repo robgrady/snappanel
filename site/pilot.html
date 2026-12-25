@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pilot workshop · SnapPanel</title><link rel="icon" href="../icon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#132f35;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}h1,h2,h3,p{margin:0}main,header>div{width:min(1340px,92%);margin:auto}header{background:#102e36;color:#edf9f7;padding:17px 0}header a{color:inherit;text-decoration:none;font-size:.92rem}header img{vertical-align:middle;width:30px;margin-right:9px}a{color:#006253;font-weight:650;text-underline-offset:3px}
+header>div,.line,nav,.actions,.tools,.tabset{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.line,header>div,.tools{justify-content:space-between}.actions{gap:15px}main{padding:25px 0 70px}nav{gap:6px;margin-bottom:24px}
+button,.btn,select,input{font:inherit;color:inherit;background:white;border:1px solid #b5c8c4;border-radius:7px;padding:9px 15px}button,.btn{cursor:pointer;font-weight:650;text-decoration:none}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #ea9720;outline-offset:4px}button:hover,.btn:hover{border-color:#0a7261}button[aria-pressed=true],.main{background:#086a5b;color:#fff;border-color:#086a5b}
+small,.cap,.meta{font:700 12px/1.4 Menlo,"Courier New",monospace;letter-spacing:1.15px;text-transform:uppercase;color:#0e6b5e}.cap{margin-bottom:4px}h1{font-size:clamp(32px,4vw,54px);letter-spacing:-1.8px;line-height:1.04}h2{font-size:26px;letter-spacing:-.6px;line-height:1.16}h3{font-size:17px}.note{color:#466263;font-size:14px}#story{margin:10px 0 18px;max-width:940px}
+#deck{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:22px;background:#13353b;padding:19px 22px 24px;border-radius:12px;box-shadow:0 2px 2px #17333822}.meta{color:#9ee1ca;display:flex;justify-content:space-between}#deck button{position:relative;display:block;padding:0;border:0;border-radius:3px;background:transparent;min-width:0;width:100%}#deck button:hover,#deck button:focus{outline:3px solid #fcb969;z-index:2}#deck img{display:block;width:100%;filter:drop-shadow(0 2px 2px #071e23b0)}
+.rail,.center,.lower{display:grid;gap:4px}.rail{grid-template-columns:repeat(2,1fr)}.rail>div{display:flex;flex-direction:column;gap:4px}.rail .inner{flex-direction:row;grid-column:span 2;align-items:flex-start}
+.center{grid-template-columns:repeat(6,1fr);align-content:start}.center button{grid-column:span 2}.center button:nth-child(4),.center button:nth-child(5){grid-column:span 3}
+.layout{display:grid;gap:3px;grid-template-columns:repeat(5,1fr);align-items:start;margin:9px 0 4px}.lower{grid-template-columns:repeat(4,1fr);width:75%;margin:auto}
+#deck .wing{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;align-content:start}.wing .meta{grid-column:span 3;margin-bottom:3px}.wing .inner{grid-column:span 3;display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:0 14%}.g1{width:24%;margin:6px auto -3px}.under{color:#c4d8d5;text-align:center;font-size:13px;max-width:405px;margin:14px auto 0}.links{display:flex;gap:20px;flex-wrap:wrap;margin:16px 0 22px;font-size:14px}
+.tools{border-top:1px solid #c5d2cc;padding:22px 0 15px}.tabset{gap:5px}.tabset button{font-size:14px;padding:8px 11px}.grid{display:grid;gap:14px;grid-template-columns:repeat(5,minmax(0,1fr))}.card{background:#fff;border-radius:9px;display:flex;flex-direction:column;border:1px solid #c9d9d5;overflow:hidden}.card>button{display:block;border:0;background:#dce5e1;border-radius:0;padding:14px;position:relative}.card img{width:100%;height:155px;object-fit:contain;display:block;filter:drop-shadow(0 3px 2px #203c3a36)}.card>button:hover{background:#c8dcd6}.card>div{padding:13px;flex:1;display:flex;flex-direction:column;align-items:flex-start}.card h3{margin:5px 0 8px}.card .note{font-size:13px;margin-bottom:12px}.card .line{font-size:14px;margin-top:auto;justify-content:flex-start}.thin{background:none;border:0;color:#096859;padding:0;text-decoration:underline;text-underline-offset:3px}
+dialog{width:min(960px,94vw);border:0;border-radius:15px;background:#fff;padding:22px;color:inherit;max-height:93dvh}dialog::backdrop{background:#091f28ce}.cols{display:grid;grid-template-columns:1fr 1.12fr;gap:24px;margin:16px 0}.cols img{width:100%;max-height:360px;object-fit:contain}.cols p{margin:12px 0}.cols .actions{font-size:14px}.scroll{overflow:auto;max-height:33vh}table{font-size:14px;border-collapse:collapse;width:100%;white-space:nowrap}td,th{text-align:left;border-bottom:1px solid #c8d5d2;padding:6px 9px}th{background:#e6eeeb;position:sticky;top:0}dialog .links{margin-bottom:0}#status{margin:0 0 10px}
+@media(max-width:1070px){.grid{grid-template-columns:repeat(4,1fr)}#deck{gap:14px;padding:15px}.under{font-size:12px}.meta{font-size:10px}}@media(max-width:850px){.grid{grid-template-columns:repeat(3,1fr)}#deck{grid-template-columns:1fr 1fr}#deck .dash{grid-area:1/1/2/3}.under{display:none}.cols{grid-template-columns:1fr}.cols img{max-height:245px}.actions{font-size:14px}.meta{letter-spacing:.4px}}@media(max-width:610px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card img{height:118px}.card>button,.card>div{padding:9px}.card h3{font-size:15px}nav button,.btn,select{padding:8px 9px;font-size:14px}header .actions{gap:11px}header a{font-size:13px}.meta span{display:none}.wing .inner{margin:0!important}#deck{padding:10px;gap:10px}.links{gap:12px}dialog{padding:14px}.cols{gap:8px}#filter{max-width:100%}small{font-size:11px}}
+</style></head><body>
+<header><div><a href="../"><img src="../icon.svg" alt="">SnapPanel</a><div class="actions"><a href="../modules/">First collection</a><a href="../interface.html">Panel standard ↗</a></div></div></header>
+<main><nav aria-label="Select aircraft" id="airframes"></nav>
+<div class="line"><div><div class="cap">Pilot workshop &nbsp; / &nbsp; 02</div><h1 id="name">Loading pilot stations…</h1></div><div class="actions"><select aria-label="Host rig" id="rig"><option value="mts">MTS</option><option value="simfab">SimFab</option></select><a id="plan" class="btn">Open in 3D ↗</a><a class="btn main" download id="zip">Aircraft ZIP ↓</a></div></div>
+<p id="story"></p><div id="deck"></div><div class="links" id="docs"></div>
+<div class="tools"><h2 id="count"></h2><div class="tabset" id="tabs"></div><input placeholder="Find a control or instrument" aria-label="Search" id="filter" type="search"></div><p id="status" class="note"></p><div class="grid" id="grid"></div>
+</main>
+<dialog id="modal"><div class="line"><small id="ref"></small><button id="close">Close</button></div><div id="body"></div></dialog>
+<script>
+const by=x=>document.getElementById(x),pt=by('modal')
+const aircraft={PH:['F-4E Phantom II','Flight director, radar and warning scopes with shore-based VOR / ILS.'],BU:['F-14B(U) Tomcat','Digital flight controls and the VDIG-R pilot station with VDI and HSD.'],HU:['F-100D Super Sabre','A round instrument panel with a J-4 compass, TACAN, radio compass and pitch/yaw damping.'],HG:['A-10C II Thunderbolt II','Two MFCDs with 20 keys each. The UFC and CDU are alternative faces or can use extra supports.']}
+let docs,active,panels,tab='All',rig='mts'
+const ids='LI1 LI2 LO1 LO2 LO3 LO4 LO5 LO6 RI1 RI2 RO1 RO2 RO3 RO4 RO5 RO6'.split(' ')
+const pic=p=>'<img src="'+active+'/Images/'+p.code+'.svg" alt="'+p.code+' '+p.kind+'">'
+const board=p=>'<button title="'+p.code+' · '+p.kind+'" data-mod="'+p.code+'">'+pic(p)+'</button>'
+function url(p){
+ const id='kit'+active,q=new URLSearchParams({rig,aircraft:id}),hash=new URLSearchParams({view:p?.rows?'arrange':'front'})
+ if(p?.rows){
+   q.set('plan',ids.map(b=>b===p.station?p.id:panels.find(t=>t.station===b&&t.active).id).join('.'))
+   hash.set('pick',p.id);hash.set('bay',p.station)
+ }else if(p&&!p.active)q.set('panel',id+p.code.slice(3))
+ return '../?'+q+'#'+hash
+}
+const file=(f,t)=>'<a href="'+active+'/'+f+'">'+t+'</a>'
+const get=(p,label='Print 3MF ↓')=>'<a href="'+active+'/'+p.file+'" download>'+label+'</a>'
+const txt=p=>p.rows?p.rows+' rows · '+p.ports.join(' + '):p.width+' mm × '+p.height+' mm'
+function filter(){
+ const v=by('filter').value.trim().toLowerCase()
+ const results=panels.filter(p=>(tab==='All'||tab==='Alternatives'&&!p.active||tab==='Installed'&&p.active||tab==='Sides'&&p.rows||tab==='Front'&&!p.rows)&&[p.code,p.kind,p.station,p.face,p.footer,...p.controls.map(c=>c.label),...(p.windows||[]).map(w=>w.name)].join(' ').toLowerCase().includes(v))
+ by('tabs').innerHTML=['All','Installed','Sides','Front','Alternatives'].map(t=>'<button aria-pressed="'+(t===tab)+'" data-tab="'+t+'">'+t+'</button>').join('')
+ by('count').textContent=results.length+' modules'
+ by('grid').innerHTML=results.map(p=>'<article class="card"><button data-mod="'+p.code+'">'+pic(p)+'</button><div><small>'+p.code+' &nbsp; / &nbsp; '+p.station+(p.active?'':' · ALT')+'</small><h3>'+p.kind+'</h3><p class="note">'+txt(p)+'</p><div class="line">'+get(p,p.rows?'Kit 3MF ↓':'Face 3MF ↓')+'<button class="thin" data-mod="'+p.code+'">Details</button></div></div></article>').join('')||'<p>Try another module name or clear the filter.</p>'
+}
+function render(){
+ const k=active,group=docs[k];panels=group.data
+ by('airframes').innerHTML=Object.keys(aircraft).map(n=>'<button data-air="'+n+'" aria-pressed="'+(n===k)+'">'+docs[n].name+'</button>').join('')
+ by('name').textContent=aircraft[k][0];by('story').textContent=aircraft[k][1]+' The 26 installed positions use about '+(group.grams/1000).toFixed(1)+' kg of PLA. Choose a face to inspect it.'
+ by('zip').href=group.zip;by('plan').href=url()
+ const f=s=>panels.find(p=>p.active&&p.station===s),unit=s=>board(f(s)),row=(s,n)=>Array.from({length:n},(_,i)=>unit(s+(i+1))).join('')
+ const rail=(side,name)=>'<div class="wing"><div class="meta">'+name+'<span>06 OUTER / 02 INNER</span></div>'+row(side+'O',6)+'<div class="inner">'+row(side+'I',2)+'</div></div>'
+ by('deck').innerHTML=rail('L','Left')+'<div class="dash"><div class="meta">Forward <span>05 UPPER / 04 LOWER / 01 SIGHT</span></div><div class="g1">'+unit('G1')+'</div><div class="layout">'+row('X',5)+'</div><div class="lower">'+row('F',4)+'</div><p class="under">Static instrument cards · Simulator fit study</p></div>'+rail('R','Right')
+ by('docs').innerHTML=[['Workshop.pdf','Workshop guide'],['Templates.pdf','Scale templates'],['Inserts.pdf','Instrument cards'],['Shopping.csv','Shopping list'],['Manifest.csv','Inventory'],['Wiring.csv','Side wiring'],['Front-Wiring.csv','Front wiring'],['Channels.csv','Controller inputs']].map(a=>file(...a)).join('')
+ by('status').textContent='Side kits include both wings. Front files contain a fascia. Check the control bores and support hardware on the bench. Additional D8 blocks need expansion inputs.'
+ filter()
+}
+function detail(p){
+ by('ref').textContent=p.code+' / '+p.station+' / '+(p.active?'Installed':'Alternative')
+ const title=p.rows?'Kit with wings ↓':'Front face ↓'
+ const list=p.controls.map(c=>'<tr><td>'+c.ref+'</td><td>'+c.label+' '+c.sub+'</td><td>'+({E:'Encoder',S:'Three positions',T:'Two positions',K:'Micro key',B:'Pushbutton',P:'10 kΩ pot'})[c.type]+'</td><td>'+c.bore+' mm</td><td>'+c.wiring.map(v=>Array.isArray(v)?v.join(' '):v).join('<br>')+'</td></tr>').join('')
+ const preview='<p class="note">'+p.width+' mm × '+p.height+' mm &nbsp; · &nbsp; '+Math.round(p.grams)+' g PLA &nbsp; · &nbsp; '+p.duration+' estimated</p>'
+ const link=(p.rows?'Print/':'Front/')+p.code
+ by('body').innerHTML='<div class="cols">'+pic(p)+'<div><h2>'+p.kind+'</h2>'+preview+'<p>'+(p.note||'Static simulator insert. Verify the fit of the backer and housing.')+'</p>'+(p.windows?.length?'<p class="note">Windows &nbsp; '+p.windows.map(w=>w.name).join(' · ')+'</p>':'')+'<div class="actions"><a class="btn main" href="'+active+'/'+p.file+'" download>'+title+'</a><a href="'+url(p)+'">View in 3D ↗</a>'+file(link+'.stl','Face STL')+file('STEP/'+p.code+'.step','STEP blank')+file('Templates.pdf#page='+(panels.indexOf(p)+1),'Template')+(p.windows?.length?file('Inserts.pdf#page='+(panels.filter(v=>v.windows?.length).indexOf(p)+1),'Insert'):'')+'</div></div></div>'+(list?'<div class="scroll"><table><tr><th>ID</th><th>Legend</th><th>Part</th><th>Bore</th><th>Contact pairs</th></tr>'+list+'</table></div>':'')+'<div class="links">'+p.refs.map((r,i)=>'<a href="'+r+'">Source '+(i+1)+' ↗</a>').join('')+'<a href="https://github.com/robgrady/snappanel/issues/new?title='+p.code+'+fit+feedback">Give feedback ↗</a></div>'
+ if(!pt.open)pt.showModal()
+}
+function sync(){
+ const token=location.hash.slice(1),k=token.slice(0,2)
+ const next=Object.hasOwn(aircraft,k)?k:'PH'
+ if(next!==active){active=next;tab='All';by('filter').value='';render()}
+ const p=panels.find(q=>q.code===token)
+ if(p)detail(p);else if(pt.open)pt.close()
+}
+document.addEventListener('click',e=>{
+ const n=e.target.closest('button')
+ if(n?.dataset.air)location.hash=n.dataset.air
+ if(n?.dataset.mod)location.hash=n.dataset.mod
+ if(n?.dataset.tab){tab=n.dataset.tab;filter()}
+})
+by('filter').oninput=filter
+by('rig').onchange=e=>{rig=e.target.value;by('plan').href=url()}
+by('close').onclick=()=>pt.close()
+pt.onclose=()=>{if(!pt.open)history.replaceState(null,'','#'+active)}
+fetch('library.json').then(r=>r.json()).then(d=>{docs=d;sync();window.addEventListener('hashchange',sync)}).catch(()=>by('name').textContent='Reload to retrieve the pilot library.')
+</script></body></html>

@@ -9,14 +9,27 @@ function fitPrinted(p,x,y,dd){
    printMaterials.set(key,Array.isArray(color)?color.map(mat):mat(color))
   }
   const o=new T.Mesh(g.translate(x+u,y+v,118+z),printMaterials.get(key))
-  put(o,{...dd,name,printed:p.id});fitted.push(o)
+  put(o,{...dd,name,printed:p.id});fitted.push(o);return o
  }
- const [verts,faces,n]=printMeshes[p.id]
+ function faceMesh([verts,faces,n]){
  const g=new T.BufferGeometry()
  g.setAttribute('position',new T.BufferAttribute(Float32Array.from(dec(verts,Int16Array),v=>v/100),3))
  const tris=dec(faces,Uint16Array)
  g.setIndex(new T.BufferAttribute(tris,1));g.addGroup(0,n,0);g.addGroup(n,tris.length-n,1)
- add(g,'Printed face',[0x252e32,0xf8f7e1])
+ return g
+ }
+ const palette=[0x252e32,0xf8f7e1]
+ if(printMeshes[p.id])add(faceMesh(printMeshes[p.id]),'Printed face',palette)
+ else {
+   const pending=add(new T.BoxGeometry(122,p.height,3).translate(0,0,1.5),'Printed face',palette)
+   fetch('./pilot/meshes/'+p.id+'.json').then(r=>{if(!r.ok)throw Error(p.code);return r.json()}).then(mesh=>{
+    printMeshes[p.id]=mesh
+    if(!pending.parent)return
+    pending.geometry.dispose()
+    pending.geometry=faceMesh(mesh).translate(x,y,118)
+    pilotRedraw()
+   }).catch(()=>{$('#warning').textContent='Reload the page to load the '+p.code+' face.'})
+ }
  for(const c of p.controls){
   const [u,v]=[c.x,c.y]
   function cylinder(radius,h,z,color,size=28){
@@ -42,5 +55,5 @@ function previewPrint(k){
  el.hidden=!p
  if(!p)return
  const patch=plan.at(k)?printPatch(info(plan.at(k))):''
- el.innerHTML='<a href="./modules/#'+p.code+'"><img style="display:block;width:min(100%,240px);margin:0 auto 10px" src="./modules/Images/'+p.code+'.svg" alt="'+p.family+' '+p.kind+' face"></a><b>'+p.family+' · '+p.kind+' · 12 rows</b><br>'+p.ports.join(' + ')+'<br>'+(patch?patch+'<br>':'')+'<a href="./modules/#'+p.code+'">Download and wire '+p.code+' ↗</a>'
+ el.innerHTML='<a href="'+printPage(p)+'"><img style="display:block;width:min(100%,240px);margin:0 auto 10px" src="'+printImage(p)+'" alt="'+p.family+' '+p.kind+' face"></a><b>'+p.family+' · '+p.kind+' · '+p.rows+' rows</b><br>'+p.ports.join(' + ')+'<br>'+(patch?patch+'<br>':'')+'<a href="'+printPage(p)+'">Download and wire '+p.code+' ↗</a>'
 }

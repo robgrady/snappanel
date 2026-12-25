@@ -2,6 +2,12 @@
 
 **SnapPanel** is an open-source, modular panel system for flight simulators — built to empower creators, DIYers, and virtual pilots with customizable, snap-together components that replicate real-world avionics and control panels.
 
+## Pilot workshop 02
+
+[Explore all four pilot cockpits](https://robgrady.github.io/snappanel/pilot/) · [Build guide and sources](prototypes/R3.7/Pilot/)
+
+Load an F-4E, F-14B(U), F-100D or A-10C II. Each set fills 16 side stations and the nine front bays and adds a separately supported sight. Choose a module for its STL, STEP, 3MF, controls, wiring and instrument card. All instruments show static illustrations. Physical fit and simulator integration remain to be checked.
+
 ## Printable side controls
 
 [Browse the aircraft panel library](https://robgrady.github.io/snappanel/modules/) · [Workshop book](https://robgrady.github.io/snappanel/modules/Workshop.pdf) · [CAD and sources](prototypes/R3.7/Modules/)

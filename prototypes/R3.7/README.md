@@ -1,5 +1,7 @@
 # SnapPanel R3.7 • Integrated simulator cockpit
 
+[Pilot workshop 02](Pilot/) adds four complete simulator layouts, cockpit instrument cutouts, printable cards and control assignments. [Open the interactive gallery](https://robgrady.github.io/snappanel/pilot/).
+
 [Aircraft print modules](Modules/) add four five-panel layouts, a mixed-aircraft picker and individual download files to the [live planner](https://robgrady.github.io/snappanel/modules/). The sixteen designs use the 12-row outer bays. See the [workshop book](Modules/Workshop.pdf) for the current mounting and wiring proposal.
 
 **[Common panel interface · Draft 0.2](Interface/)** applies to the [live planner](https://robgrady.github.io/snappanel/). The downloadable R3.7 guide, models, BOM and standalone viewers preserve the original mixed Phoenix and WAGO wiring. The draft keeps the same WAGO switch plug on every side panel and specifies separate connectors for power, backlights, analog axes, USB and video. See the [inward-facing desk clamp pair](Desk/) for the updated desktop model. Existing looms need a rig-side transition where the plugs differ.
