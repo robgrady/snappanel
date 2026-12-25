@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {scale} from './scales.mjs'
+import {placeDial,readout} from './details.js'
 import {group,box,cyl,hoop,mark,panel,rotary,bore,slab,put,transparent,steel,graphite,rubber,ink} from './components.js'
 function hood(g){
  const positions=[]
@@ -27,19 +27,10 @@ function annulus(g,z,d,h,e,n){
  s.absarc(0,0,d/2,0,Math.PI*2,false);bore(s,0,0,[d-2*e])
  slab(g,s,z,h,graphite,n)
 }
-function artwork(g,q,p,ready){
- const d=q.hole[0]
- const src=scale({dial:q.s==='ATT'?'STBY':q.s,w:d+12,name:q.n,key:p.key}).replace(/width="[^"]+mm" height="[^"]+mm"/,'width="640" height="640"')
- let resolve,reject
- ready.push(new Promise((ok,no)=>{resolve=ok;reject=no}))
- const map=new T.TextureLoader().load('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src),resolve,undefined,reject)
- map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
- put(g,new T.CircleGeometry(d/2,80),new T.MeshBasicMaterial({map}),0,0,-7,q.n)
-}
 export function rearPart(p,ready,detail=false){
  const root=group(new T.Group(),p.key+' '+p.name),layers=[]
  const layer=(name,travel)=>{const g=group(root,name);layers.push({g,travel});return g}
- const support=layer('Backs',-3),shell=layer('Shell',-2),cells=layer('Cells',-1.25),art=layer('Indications',-.8),lens=layer('Lenses',-.42),face=layer('Face',0),caps=layer('Controls',1),top=layer('Hood and trim',2)
+ const support=layer('Backs',-3),shell=layer('Shell',-2),cells=layer('Cells',-1.25),hands=layer('Pointers',-.6),art=layer('Indications',-.8),lens=layer('Lenses',-.42),face=layer('Face',0),caps=layer('Controls',1),top=layer('Hood and trim',2)
  const rail=p.mounts.length>0,w=p.w-(rail?48:5),h=p.h-5,d=p.depth
  panel(face,{...p,bolts:p.mounts},true,-3,3,graphite)
  if(detail){
@@ -62,7 +53,7 @@ export function rearPart(p,ready,detail=false){
   const g=local(caps)
   if(t==='dial'){
    annulus(g,0,a+7,5,3.5,'Bezel');hoop(g,0,0,5,a/2+1,.6,steel,'Lip')
-   artwork(local(art),q,p,ready)
+   placeDial(local(art),{key:p.key,name:q.n,dial:q.s==='ATT'?'STBY':q.s,w:a+12,side:i},ready,a/2,local(hands))
    cyl(lens,x,y,-3.7,a/2+1,1,transparent,'Clear disc',72)
    if(detail){
     const body=local(cells)
@@ -91,7 +82,8 @@ export function rearPart(p,ready,detail=false){
    if(detail)rim(cells,x,y,-12,a+2,b+2,9,1.3,'Light baffle')
    box(g,0,0,.4,a+2,b+2,.8,rubber,'Rim')
    const text=t==='lamp'?q.n:q.s
-   mark(g,0,0,1,a,b,text,/FIRE|WARN|CAUT|OUT|HOT/.test(text)?'#ff7955':t==='lamp'?'#ffca77':'#eee8d2','#121918')
+   if(t==='counter')readout(g,p,q,0,0,1,ready)
+   else mark(g,0,0,1,a,b,text,/FIRE|WARN|CAUT|OUT|HOT/.test(text)?'#ff7955':t==='lamp'?'#ffca77':'#eee8d2','#121918')
   }else if(t==='brake'){
    box(cells,x,y,-10.5,29,13,15,steel,'Slide guide')
    cyl(g,0,0,2.5,2.5,37,steel,'Stem')

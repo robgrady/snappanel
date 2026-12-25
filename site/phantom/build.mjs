@@ -1,3 +1,4 @@
+import {book} from './book.mjs'
 import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import {svg} from '../replica/draw.mjs'
@@ -17,6 +18,15 @@ export function phantom(){
   data.fp=JSON.parse(read(base+'Front-Panel/PH-03/catalog.json'))
   data.deck=JSON.parse(read(base+'Front-Panel/PH-Deck/deck.json'))
   data.rearKit=JSON.parse(read(base+'Front-Panel/PH-WSO/W2/catalog.json'))
+  book(data)
+  const modules=[...data.fp,...JSON.parse(read(base+'Pilot/Replica/data.json')).filter(p=>p.air==='PH'&&p.rows),...data.rearKit.panels]
+  if(new Set(modules.map(p=>p.key)).size!==135)throw Error('Review inventory')
+  const review=buildSync({entryPoints:['phantom/review.js'],bundle:true,minify:true,write:false,target:'es2020'}).outputFiles[0].text
+  mkdirSync('dist/front/review',{recursive:true})
+  writeFileSync('dist/front/review/index.html',read('phantom/review.html')
+    .replace('@@DATA@@',()=>JSON.stringify(modules).replaceAll('<','\\u003c'))
+    .replace('@@JS@@',()=>review.replaceAll('</script','<\\/script'))
+    .replace('@@LICENSE@@',()=>read(base+'Source/Three-license.txt')))
   data.wso=JSON.parse(read(base+'Front-Panel/PH-WSO/rear.json'))
   for(const [i,[name,x,y,w,h]] of data.wso.entries()){
     for(const [,l,t,a,b] of data.wso.slice(0,i)){

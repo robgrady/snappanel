@@ -45,11 +45,12 @@ function show(key){
  history.replaceState(null,'','#'+m.key)
  const ready=[]
  current=component(m,ready,true);scene.add(current.root)
+ $('review').hash=m.key
  $('name').textContent=m.name
  $('info').textContent=m.w+' × '+m.h+' mm · 3 mm thick · '+m.depth+' mm rear shell'
  $('badge').textContent=m.key+'　/　'+(m.variant==='Both'?'DSCG + DMAS':m.variant)
  $('source').href=m.source
- $('path').textContent='Open modules / '+m.key+' / Guide.pdf in the kit. '+(m.dial?'Dial artwork is in Face.':'Use the template in Face at actual size.')
+ $('path').textContent='Open modules / '+m.key+' / Guide.pdf in the kit. '+(m.dial?'Earlier artwork in Face. Use the instrument atlas for the revised study.':'Use the template in Face at actual size.')
  const seq=['Print the 100 mm check line at actual size. '+m.note,'Use Fit-parts.csv with Fit.step. Fit the '+m.depth+' mm shell with the cable notch up.',m.mounts.length?'Align the rail pads and check both stud rows.':'Check the cradle and retainers with the loom unplugged.']
  $('order').replaceChildren(...seq.map((s,i)=>row('0'+(i+1),s)))
  $('map').replaceChildren(...m.controls.map((q,i)=>row('C'+String(i+1).padStart(2,'0'),q.n+' · '+(q.hole.length===1?'Ø ':'')+q.hole.map(a=>+a.toFixed(1)).join(' × ')+' mm')),...m.shop.extra.map((s,i)=>row('B0'+(i+1),s.slice(2)+' · bracket pending')))

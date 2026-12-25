@@ -47,11 +47,12 @@ function show(key){
  const r1=m.key==='FP-04'
  $('adi').hidden=!r1;$('archive').hidden=r1;document.querySelector('.files').hidden=r1
  current=r1?installedADI():component(m,ready,true);scene.add(current.root)
+ $('review').hash=m.key
  $('name').textContent=m.name
  $('info').textContent=m.w+' × '+m.h+' mm · 3 mm thick · '+m.bolts.length+' trial fasteners'
  $('badge').textContent=m.key+'　/　'+(m.variant==='Both'?'DSCG + DMAS':m.variant)
  $('source').href=m.source
- $('path').textContent='Open modules / '+m.key+' / Guide.pdf in the kit. '+(m.dial?'Dial artwork is in Face.':'Use the template in Face at actual size.')
+ $('path').textContent='Open modules / '+m.key+' / Guide.pdf in the kit. '+(m.dial?'Earlier artwork in Face. Use the instrument atlas for the revised study.':'Use the template in Face at actual size.')
  const small=m.key==='FP-62',lever=m.key==='FP-31'||m.key==='FP-38'
  const seq=small?['Check the eye point with paper.','Fit a clear sheet sample.','Check the sight through the entire eye box.']:m.dial?['Check the '+(m.w-12)+' mm aperture against the lens.','Seat the insert and trial lip. Align twelve o’clock.','Test the barrel and rear drive pattern. Substitute the display mount for video.']:['Print the face and check all holes.',lever?'Bench the pivot and both limits.':'Dry fit control bodies and lamp dividers.','Route the loom and verify returns before power.']
  $('order').replaceChildren(...seq.map((s,i)=>row('0'+(i+1),s)))

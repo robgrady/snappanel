@@ -1,5 +1,9 @@
 # SnapPanel
 
+**[Review 135 F-4E assemblies in 3D](https://robgrady.github.io/snappanel/front/review/)** · [Instrument atlas](https://robgrady.github.io/snappanel/front/instruments/) · [Download R1 studies](https://github.com/robgrady/snappanel/releases/tag/f4e-instruments-r1)
+
+Pick a station, select an assembly and choose Explode. Click a part to isolate it, then copy the link or open a feedback draft. Only the pilot ADI includes a comparison with a hardware photo. The assemblies remain simulator studies. [Review criteria](site/phantom/Review.md)
+
 **[Real ADI and 3D model](https://robgrady.github.io/snappanel/front/adi/)** · [FP-04 R1 fit trial](prototypes/R3.7/Front-Panel/PH-03/ADI/) · [F-4E rebuild register](prototypes/R3.7/Front-Panel/PH-03/ADI/Rebuild.csv)
 
 **[F-4E pilot component bench](https://robgrady.github.io/snappanel/front/components/)** · [Visual catalog](https://github.com/robgrady/snappanel/releases/download/f4e-pilot-03/Face-Review.pdf) · [All pilot downloads](https://github.com/robgrady/snappanel/releases/tag/f4e-pilot-03) · [63 fit kits and build guides](prototypes/R3.7/Front-Panel/PH-03/) · [P05 workshop](https://robgrady.github.io/f4e-pilot-panel/)

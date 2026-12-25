@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {scale} from './scales.mjs'
+import {placeDial,readout} from './details.js'
 const ink=0xf4edd4,graphite=0x212528,rubber=0x111518,steel=0x889395,orange=0xdf632f
 const mats=new Map()
 function material(c){
@@ -79,11 +79,7 @@ export function component(d,ready,detail=false){
   slab(hardware,lip,0,4,rubber,'Retaining lip')
   hoop(hardware,0,0,4,r+1.5,.7,0x62686a,'Inner highlight')
   cyl(glass,0,0,-3.6,r+1.4,1,transparent,'Clear insert',72)
-  const map=new T.TextureLoader().load('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(scale(d).replaceAll(/width="[^"]+mm" height="[^"]+mm"/g,'width="640" height="640"')),()=>{})
-  ready.push(new Promise((ok,fail)=>{let k=0;function wait(){if(map.image)ok();else if(++k>900)fail(Error(d.key));else requestAnimationFrame(wait)}wait()}))
-  map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
-  put(body,new T.CircleGeometry(r+1,96),new T.MeshBasicMaterial({map}),0,0,-7,d.dial+' test image')
-  if(!['RWR','DSCG','ADI','STBY','FUEL','COMPASS'].includes(d.dial))cyl(body,0,0,-6,Math.max(1.5,r*.064),1.6,0x626467,'Hub')
+  placeDial(body,d,ready,r,layer('Pointers and pivots',-.45))
   if(detail&&!['RWR','DSCG'].includes(d.dial)){
    const drive=new T.Shape()
    let b=d.w/2;drive.moveTo(-b,-b);drive.lineTo(b,-b);drive.lineTo(b,b);drive.lineTo(-b,b);drive.closePath()
@@ -92,9 +88,20 @@ export function component(d,ready,detail=false){
    slab(rear,drive,-24,3,0x4b565c,'Shaft trial plate')
   }
   for(const [j,v] of d.shop.extra.entries()){
-   const side=j===0?-1:1,x=side*(r-8),y=-r+3
-   if(v[0]==='M'||v[0]==='T')cyl(hardware,x,y,7,4,10,steel,v)
-   else{const knob=group(hardware,v,x,y,4);knob.scale.setScalar(.65);rotary(knob,0,0,'selector')}
+   const side=(j===0)!==(d.dial==='STBY')?-1:1,x=side*r*.75,y=-r*.81
+   const knob=group(hardware,v,x,y,4)
+   const rad=Math.min(7,r*.17),push=['M','T'].includes(v[0])
+   cyl(knob,0,0,1,rad+1,2,graphite,'Ferrule',48)
+   cyl(knob,0,0,3,rad*.66,4,steel,'Shaft',24)
+   cyl(knob,0,0,7,rad,6,rubber,'Grip',48)
+   if(!push)for(let n=0;n<24;n++){
+    const a=n*Math.PI/12
+    cyl(knob,rad*Math.cos(a),rad*Math.sin(a),7,.34,6,graphite,'Knurl',6)
+   }
+   hoop(knob,0,0,10,rad*.9,.38,['CLOCK','G'].includes(d.dial)?0xb08530:graphite,'Cap rim')
+   if(d.dial==='HSI')mark(knob,0,0,10.2,rad*1.65,3,j?'COURSE':'HDG')
+   if(d.dial==='ALT'&&j)box(knob,0,0,10.6,2,rad*1.8,1,ink,'Standby index')
+   if(d.dial==='RADAR'&&j)cyl(knob,0,0,10.4,rad*.75,1,0x9b5314,'Warning lens',36)
   }
  }else{
   if(detail&&d.key!=='FP-62'){
@@ -122,7 +129,8 @@ export function component(d,ready,detail=false){
     box(body,x,y,-8,w+1,h+1,9,rubber,'Lens well')
     const color=/FIRE|CAUT|WARN|PULL|LOW|OVHT/.test(q.n)?'#ff805d':/READY|ON|SHOOT|HIGH|CTR/.test(q.n)?'#94e29a':'#ebba72'
     box(glass,x,y,.7,w+1,h+1,1.4,black,'Window gasket')
-    mark(glass,x,y,1.5,w-.5,h-.5,t==='counter'?'0  0  0':({HIGH:'∨',ON:'○',LOW:'∧'}[q.n]||q.n),color,'#221d19')
+    if(t!=='lamp')readout(glass,d,q,x,y,1.5,ready)
+    else mark(glass,x,y,1.5,w-.5,h-.5,({HIGH:'∨',ON:'○',LOW:'∧'}[q.n]||q.n),color,'#221d19')
     if(detail)cyl(body,x,y,-15,2.5,6,0xf9d78c,'Indicator envelope')
    }else if(t==='bat'){
     cyl(a,0,0,2,6,4,steel,'Nut',6);cyl(a,0,0,5,4,3,black,'Seal')
