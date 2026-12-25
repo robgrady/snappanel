@@ -6,3 +6,5 @@ Read [AI_MEMORY.md](AI_MEMORY.md) for the design decisions, source map, aircraft
 - Preserve the shared panel and connector interface across rig-specific mounts. Check the relevant generator and manifest before changing a published kit.
 - Separate CAD, slicer, browser, bench and simulator evidence in handoffs. Record units with workshop dimensions.
 - When a durable decision changes, keep the project memory current and link the evidence. Do not put private notes, credentials or local paths in the public repository.
+
+The scheduled memory sync reviews changes on main. Keep the public summary under **Shared project memory** in sync with substantive engineering changes. Use the existing bullet format and stable topic names. The rest of the GitHub handoff remains the place for technical details. Never paste personal Notion notes here. See [the sync notes](AI_MEMORY.md#keeping-this-useful).

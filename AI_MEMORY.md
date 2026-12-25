@@ -6,6 +6,15 @@
 
 Rob and Brian are designing an open standard that lets a simulator builder move a panel, its controls and its plugs between matching bays on different rigs without rebuilding it.
 
+## Shared project memory
+
+- Active design — Use integrated R3.7 with interface draft 0.2 and Hardware B. R3.8 and R3.9 are separate lift studies. Keep each side continuous and the front bridge fixed.
+- Interchange — The panel, wings and keyed plug travel together. MTS, SimFab and desk rigs supply their own mounts and harnesses. The user chooses the side and can save a personal layout.
+- Pilot kits — F-4E has 39 designs, F-14B(U) has 36, F-100D has 32 and A-10C II has 47. Each starter fits 26 positions. F-16C has a five-panel set. Instrument cards are static.
+- A-10C II — The 21 alternatives include the UFC at X3 and CDU at X5. Keeping the displaced instruments requires extra supports.
+- Hardware — Printed wing trials use a 6.9 mm bore. Keep the original tray for D8-A alone. One SP12-Tray can hold D8-A, D8-B and A6 in a 12-row side bay.
+- Verification — The release recorded 450 pilot slice checks and 44 Hardware B slice checks. Bench fit, latch motion, retention, electrical operation, rig loads and DCS behavior remain open.
+
 ## Start a new session
 
 > Read this handoff and the relevant source files on the current branch. Compare the work since the design baseline with the latest request. Preserve the agreed interfaces, name any conflicts and distinguish what was modeled, sliced, physically tested and flown in DCS. Continue from the first unresolved check relevant to the request.
@@ -66,4 +75,6 @@ Use PH-06 VOR/ILS for the F-4E. PH-03 represents an F-4N naval alternative. The 
 
 For a design change, follow the relevant generator instructions above. Regenerate affected print files, BOMs, guides, wiring and archives together, then rebuild the site. From `site/`, run `npm ci --ignore-scripts`, `npm run build` and `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist`. Run the relevant tests with Playwright and Chrome, for example `node tests/trays.cjs http://127.0.0.1:8000/`. Use a scratch directory for screenshot output. Compare published downloads with the validated archives before claiming a live release.
 
-When a decision or result changes, update the affected section, date, evidence link and next open check. Keep the reason for superseded decisions. Keep private workspace details out of the public repository. The maintainer keeps a separate SnapPanel Work memory in Notion. Carry durable decisions across when authorized. Updates are manual. This document stands on its own.
+When a decision or result changes, update the affected section, date, evidence link and next open check. Keep the reason for superseded decisions. Keep private workspace details out of the public repository. This document stands on its own. The maintainer’s scheduled Codex task reviews changes on main and synchronizes **Shared project memory** with the corresponding Notion Work memory. Only that section is shared in both directions. Keep private context outside it in Notion.
+
+Use one plain bullet per topic in the form `- Topic — Public text.` Keep the topic name stable. Put links, tables and detailed evidence elsewhere in this file. The [merge helper](tools/memory_sync.py) compares each topic with the last synchronized revision. Independent changes merge together. Conflicting edits, removed topics or unsafe content need review. The task updates the Notion checkpoint after verifying GitHub. It leaves unchanged records alone.
