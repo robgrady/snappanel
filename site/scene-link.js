@@ -44,6 +44,9 @@ function restoreScene(){
  if(q.has('fit'))fitMode(q.get('fit'))
  which=q.get('side')==='L'?'L':'R'
  if(q.has('plan')){plan.decode(q.get('plan'));refreshPlan()}
+ else if(q.get('lights')==='right'){
+   plan.swap('LO4','RO4');plan.swap('LO5','RO5');refreshPlan()
+ }
  selectView(key)
  if(key==='arrange'){
     if(Object.hasOwn(plan.available,q.get('pick')))unit.value=q.get('pick')

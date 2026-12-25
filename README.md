@@ -2,6 +2,14 @@
 
 **SnapPanel** is an open-source, modular panel system for flight simulators — built to empower creators, DIYers, and virtual pilots with customizable, snap-together components that replicate real-world avionics and control panels.
 
+## One panel across different rigs
+
+[Compare mounts and plugs](https://robgrady.github.io/snappanel/interface.html) · [Read draft 0.1](prototypes/R3.7/Interface/) · [Download the workshop sheet](https://robgrady.github.io/snappanel/interface.pdf)
+
+The same panel and plug travel together between matching bays. MONSTERTECH MTS, SimFab and desk rigs can each use their own brackets and harnesses. The draft covers three side-panel sizes and four passive switch inputs on a common WAGO 231 pair. [Try moving the lighting panel to the right](https://robgrady.github.io/snappanel/?rig=mts#view=arrange&lights=right). Only the input board and simulator bindings change. The physical transfer test is still open.
+
+## Building with SnapPanel
+
 Whether you're building a single desktop module or a full-blown cockpit, SnapPanel is designed to be:
 
 - 🧩 **Modular** – Mix and match panels using standardized dimensions and mounting points.

@@ -571,7 +571,7 @@ function refreshPlan(){
  items=items.filter(o=>!o.userData.temporary);fitted=[]
  for(const o of planOriginals){
     let d=o.userData
-    d.retired=plan.occupant(d.tag)!==d.tag&&(movable.includes(o)||(d.name==='Face'&&d.tag==='RI1'))
+    d.retired=plan.occupant(d.tag)!==d.tag&&(movable.includes(o)||(d.name==='Face'&&(d.tag==='RI1'||info(d.tag).status==='Matching size')))
  }
  for(const b of plan.bays){
    let k=b.unit
@@ -583,7 +583,17 @@ function refreshPlan(){
      const [xx,yy]=datum(plan.stock[from]),copy=new T.Mesh(o.geometry.clone().translate(x-xx,y-yy,0),o.material)
      put(copy,{...dd,name:o.userData.name});fitted.push(copy)
    }
-   if(b.id==='RI1')clone(planOriginals.find(o=>o.userData.tag==='RI2'&&o.userData.name==='Face'),'RI2')
+   // A same-size transfer moves the original face, including its cutouts.
+   // Other sizes remain layout reservations on an uncut blank.
+   if(b.status==='Matching size')clone(planOriginals.find(o=>o.userData.tag===k&&o.userData.name==='Face'),k)
+   else if(b.id==='RI1')clone(planOriginals.find(o=>o.userData.tag==='RI2'&&o.userData.name==='Face'),'RI2')
+   if(b.status&&b.status!=='Matching size'){
+     for(const [title,dy] of [[b.name,10],[b.status.toUpperCase(),-10]]){
+       plate(title,[x,y+dy,121.5],104,14,'#ffd48e',{...dd,name:'Legend',transient:true})
+       fitted.push(items.at(-1))
+     }
+     continue
+   }
    const model=catalog[k]?.model||k
    if(plan.stock[model]){
      for(let o of movable)if(o.userData.tag===model&&o.userData.name!=='Legend')clone(o,model)

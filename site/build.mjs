@@ -1,3 +1,4 @@
+import {commonInputs} from './wiring.mjs'
 import {readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync} from 'node:fs'
 import {buildSync} from 'esbuild'
 import {fileURLToPath} from 'node:url'
@@ -68,7 +69,16 @@ function bundle(view, scene){
  assert(!view.includes('@@') && view.includes('id="feedback"'))
  return view
 }
-let cockpit=insert(main,'@@DATA@@',inventory)
+const profileText=read(dir+'Interface/profile.json')
+const profile=JSON.parse(profileText)
+copyFileSync(dir+'Interface/Panel-Interface.pdf','dist/interface.pdf')
+const rules='const panelProfile='+profileText+';\n'+read(dir+'Interface/rules.js')+'\n'
+const items=commonInputs(JSON.parse(inventory),stations,profile)
+const activeStations=stations.map(b=>b.start?{...b,detail:b.detail.replace(/^Phoenix IMC \/ MC/,'WAGO 231')}:b)
+let cockpit=insert(main,'@@DATA@@',JSON.stringify(items))
+cockpit=insert(cockpit,JSON.stringify(stations),JSON.stringify(activeStations))
+cockpit=insert(cockpit,'<div id=wagoPanel hidden>',`<div id=wagoPanel hidden><p><a href="./interface.html">Common panel interface · draft 0.1 ↗</a></p>`)
+cockpit=insert(cockpit,'<div id=arranger hidden>','<div id=arranger hidden><p><a href="./interface.html">Panel sizes and common plug ↗</a></p>')
 cockpit=insert(cockpit,'<head>',`<head><script>
 function routeStudy(){
  if(['direct','retrofit'].includes(new URLSearchParams(location.hash.slice(1)).get('view'))){
@@ -84,7 +94,25 @@ cockpit=insert(cockpit,'<p id="gearStatus"',`<div class="line"><button id="right
 cockpit=insert(cockpit,'<b>635</b>','<b>635 mm</b>')
 cockpit=insert(cockpit,'<b>345</b>','<b>345 mm</b>')
 cockpit=insert(cockpit,'<b>540</b>','<b>540 mm</b>')
-let connected=src('scene.js')
+let connected=rules+src('scene.js')
+connected=insert(connected,'makePlan(data,catalog)','makePlan(data,catalog,panelFit)')
+connected=connected.replaceAll('The bay keeps its input numbers and plug.','The panel keeps its plug. The bay supplies the input numbers.')
+connected=insert(connected,'Gray WAGO plugs sit in teal trays on the right. Green Phoenix plugs stay on the left. Amber lines mark harness routes.', 'Draft 0.1 uses the same WAGO pair on both sides. The short bays show a crosswise tray. Amber harness paths are schematic.')
+connected=insert(connected,'RI1 and RI2 use WAGO 231 pairs. The two left stations retain Phoenix plugs.','All four switch bays use the same WAGO pair. Check the crosswise trays on the left.')
+
+connected=insert(connected,'Check plugs and bindings on both sides.','Keep both panel plugs and update the software bindings.')
+const startPreview=connected.indexOf("+(d.board==='R'?'WAGO 231':'Phoenix')")
+const endPreview=connected.indexOf(" if(!plan.stock[k]&&k==='D01')",startPreview)
+assert(startPreview>0&&endPreview>startPreview)
+connected=connected.slice(0,startPreview)+`+(plan.stock[k]?panelProfile.electrical.family:'Reservation')+'.'
+ const warn=[previewTransfer(plan,k,dest)]
+ if(!same&&(!plan.stock[k]||plan.stock[k].rows!==d.rows||src&&plan.stock[plan.occupant(dest)]?.rows!==info(src).rows))$('#assign').textContent='Preview layout'
+`+connected.slice(endPreview)
+connected=insert(connected,"'Connector','Fit review'","'Connector','Fit review','Module ID','Panel rows','Size check','Panel plug','Harness plug','Logical contact pairs','Draft'")
+const rowStart=connected.indexOf('rows.push([b.id,b.title,b.rows')
+const rowEnd=connected.indexOf('\n',rowStart)
+assert(rowStart>0)
+connected=connected.slice(0,rowStart)+'rows.push(exportPanel(b))'+connected.slice(rowEnd)
 connected=insert(connected,"if(!Object.hasOwn(hosts,rig))rig='simfab'","if(!Object.hasOwn(hosts,rig))rig='mts'")
 connected=insert(connected,"if(k==='all'&&gearParts.monitor!==undefined)return [-39,28,2510,[0,495,28],'MTS • Equipment comparison','Combined layout','Use My MTS to check the factory equipment and proposed adapter conflicts.']","")
 connected=insert(connected,"[-39,31,2320,[0,456,-49],'March 2025 • MTS','Two independent consoles','Choose Mounts to inspect the base, three lower brackets per side and the separate instrument bridge.']","[34,40,2250,[0,426,-56],'March 2025 • MTS','Integrated twin-row cockpit','The right stick, armrest and both panel rows share one frame. The front instruments stay fixed. My MTS overlays the factory HOTAS mounts, desk and monitor for a separate fit check.']")
@@ -168,7 +196,17 @@ map = insert(map,'</style>', '</style>'+head)
 map = map.replace(/<header>.*?<\/header>/s, () => header.replace('href="./stations.html">Station map', 'href="./">3D cockpit'))
 map = insert(map,'</script></html>', read('map-link.js')+'\n</script></html>')
 assert(map.includes('id="feedback"') && map.includes('>3D cockpit</a>'))
+const planStart=map.indexOf('const D=['),planEnd=map.indexOf('// Order matches the physical side bay IDs',planStart)
+const helpers=map.indexOf('const $=s=>',planStart),oldPlan=map.indexOf('function makePlan(',helpers)
+assert(planStart>0&&planEnd>oldPlan&&oldPlan>helpers&&helpers>planStart)
+map=map.slice(0,planStart)+'const D='+JSON.stringify(activeStations)+';\n'+map.slice(helpers,oldPlan).split('// A bay owns')[0]+rules+src('placements.js').replace('export function makePlan','function makePlan').replace('review=legacyFit','review=panelFit')+'\n'+map.slice(planEnd)
+map=insert(map,"(d.board==='R'?'231-608 + 231-108/037-000':'1857948 + 1803633')","(panelProfile.electrical.panel+' + '+panelProfile.electrical.harness)")
+map=insert(map,"if(a&&mode!='frame'){","if(a&&mode!='frame'&&d.status!=='Reservation'){")
+map=insert(map,'<aside id=insight>','<aside id=insight><p><a href="./interface.html">Common panel interface ↗</a></p>')
 out('stations.html',map)
+out('panel-profile.json',profileText)
+out('interface.html',insert(read('interface.html'),'@@PROFILE@@',profileText))
+
 for(const name of ['review.css','review.js','icon.svg']) copyFileSync(name,'dist/'+name)
 copyFileSync(dir+'SnapPanel-R37-Overview.png','dist/overview.png')
 copyFileSync(dir+'SnapPanel-R37-Guide.pdf','dist/guide.pdf')
@@ -186,7 +224,7 @@ assert(modules.includes('mfd')&&modules.includes('rwr'))
 out('front/index.html',front.replace('</head>','<link rel="icon" href="../icon.svg"></head>').replace(/modules\/([a-z0-9-]+)\/index.html/g,'$1/'))
 for(const file of ['modules.csv','reference-index.csv','glass.png','hybrid.png','steam.png'])copyFileSync(dir+'Front-Panel/'+file,'dist/front/'+file)
 const parts=read(dir+'SnapPanel-R37-Parts.html').replaceAll('SnapPanel-R37-Cockpit.html','./').replaceAll('SnapPanel-R37-Guide.pdf','./guide.pdf').replaceAll('SnapPanel-R37-BOM.xlsx','./bom.xlsx').replaceAll('Print/06_WAGO_tray.3mf','./tray.3mf')
-out('parts.html',parts.replace('</head>','<link rel="icon" href="./icon.svg"></head>'))
+out('parts.html',parts.replace('<main>',`<main><p><b>R3.7 prototype BOM.</b> The sheet and guide document the original mixed wiring. For the new common plug on both sides, use the <a href="./interface.html">draft interface and connector counts</a>.</p>`).replace('</head>','<link rel="icon" href="./icon.svg"></head>'))
 copyFileSync(dir+'Print/06_WAGO_tray.3mf','dist/tray.3mf')
 for (const id of ['simfab','mts','desktop']) assert(models.some(([m])=>m.role===id))
 assert.equal(models.filter(([m])=>m.name==='Panel_231_608').length,8)

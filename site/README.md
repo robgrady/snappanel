@@ -4,9 +4,15 @@
 
 ## Integrated view
 
-The main page contains only the original R3.7 inventory. It starts on MTS, with both inner and outer rows connected. **Play right entry** moves the right console with its stick and armrest. **Check MTS fit** opens a static comparison with the factory mounts, desk and monitor. **Right HOTAS detail** shows the rear attachment conflicts. Returning to Overview keeps the equipment settings and clears the overlay. The motion view represents the base frame alone.
+The main page uses the integrated R3.7 cockpit with the [draft 0.1 panel interface](../prototypes/R3.7/Interface/). It starts on MTS, with both inner and outer rows connected. **Play right entry** moves the right console with its stick and armrest. **Check MTS fit** opens a static comparison with the factory mounts, desk and monitor. **Right HOTAS detail** shows the rear attachment conflicts. Returning to Overview keeps the equipment settings and clears the overlay. The motion view represents the base frame alone.
 
 After a build, run `node tests/integrated.cjs http://localhost:8000/` with Playwright and Chrome. The equipment and aircraft tests cover saved setups and sharing. The motion clip and fit illustrations in `media/` use the integrated model.
+
+## Panel interchange
+
+Open [the illustrated standard](https://robgrady.github.io/snappanel/interface.html) and switch hosts. The panel and connector pair stay in place. The live planner and station map use the same profile and fit rules from `prototypes/R3.7/Interface/`. The build uses `wiring.mjs` to adapt the original wiring meshes for the live viewer. It preserves the original standalone snapshots.
+
+Run `node tests/standard.cjs http://localhost:8000/` against the built site with Playwright and Chrome. It checks the host selector, common plug inventory, desk subset, side swaps, row mismatches, catalog reservations, station map and CSV export.
 
 ## Archive
 
@@ -34,7 +40,7 @@ Use `?rig=simfab`, `?rig=mts` or `?rig=desk`. Add `#view=mount` for the support 
 
 The Front Panel source lives under `prototypes/R3.7/Front-Panel/`. Add functions in `modules/<slug>/module.json`, reuse entries from `references.json`, then run `python3 catalog.py` there. The builder emits the module briefs, lookup tables, catalog and the option list for Arrange. The station map also embeds those options. The standard upper instrument layout is glass. Each saved side profile stores the destination assignments, host, thickness and instrument layout in the local browser. Shared links omit the saved profile name.
 
-Review the right-side lighting example with `?rig=mts#view=arrange&lights=right`. Confirm RO4 and RO5 are on WAGO, and LO4 and LO5 are on Phoenix. For a catalog module, confirm the placement note is visible. The front reference stays unchanged when reserving a side position.
+Review the right-side lighting example with `?rig=mts#view=arrange&lights=right`. Confirm LO4, LO5, RO4 and RO5 keep the same WAGO pair and use the destination input board. For a catalog module, confirm the placement note is visible. The front reference stays unchanged when reserving a side position.
 
 ## Equipment and starter checks
 

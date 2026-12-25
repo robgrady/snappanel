@@ -1,5 +1,7 @@
 # SnapPanel R3.7 • Integrated simulator cockpit
 
+**[Common panel interface · Draft 0.1](Interface/)** applies to the [live planner](https://robgrady.github.io/snappanel/). The downloadable R3.7 guide, models, BOM and standalone viewers preserve the original mixed Phoenix and WAGO wiring. The draft keeps the same WAGO switch plug on every side panel. Existing looms need a rig-side transition where the plugs differ.
+
 Open **SnapPanel-R37-Cockpit.html** in a WebGL 2 browser. All data is local. Toggle the outer rows independently, try the auxiliary grip and use Entry to sweep the two decks. Choose Locks to inspect the right or left sector with a seat-side or aisle-side release request. The separate service pin disappears in the release preview. Both handles operate the same local mechanism in the concept. The cable linkage is still to be detailed. The two controls in the viewer illustrate the intended result. They do not actuate real hardware.
 
 **SnapPanel-R37-Guide.pdf** covers the frame, control layout, fit checks, provisional quantities and the solderless bench build. **SnapPanel-R37-Station-Map.html** gives the row and input assignments, including a calculation of added static roll moment under Structure. Its plan is schematic. Use the STEP models for dimensions. The display art and light tints demonstrate placement and color options only.
@@ -32,7 +34,7 @@ Choose the aircraft starter, use **Arrange** to move modules and set the grip, t
 
 ## Configure a build
 
-Use **Arrange** to swap any of the 16 small control functions between left and right. Try the lighting shortcut. RO4 and RO5 take interior and exterior lights. TACAN and IFF move to LO4 and LO5 from the default arrangement. Select a new side and bay for other designs. Treat a different row count as a new face design and a change of side as a connector and input reassignment. Review switch, display, axis and power requirements separately. Export a CSV and mark both ends before rewiring. Disconnect USB first.
+Use **Arrange** to swap any of the 16 small control functions between left and right. Try the lighting shortcut. RO4 and RO5 take interior and exterior lights. TACAN and IFF move to LO4 and LO5 from the default arrangement. Select a new side and bay for other designs. In the live planner, match the row count and check rear clearance. Keep the plug and update the destination input mapping. A larger opening needs a carrier or blank. A smaller one cannot take the panel. Review switch, display, axis and power requirements separately. Export a CSV and mark both ends before rewiring. Disconnect USB first.
 
 Profiles are local to one browser. Copy a view link on [the live site](https://robgrady.github.io/snappanel/) to share your arrangement. The default STEP files, guide, workbook and 34-station baseline stay unchanged. A front module placed on a side appears as a reservation. Its real device may span multiple bays or require a separate support.
 

@@ -1,0 +1,25 @@
+# SnapPanel common panel interface · Draft 0.1
+
+A builder should be able to move a panel to any matching bay with its face, mounting wings, controls, pigtail and plug intact. The rig builder chooses the bracket and supplies the matching receptacle on a supported harness. The two connectors mate by hand. This draft assumes no blind docking.
+
+[Compare MTS, SimFab and desk mounts](https://robgrady.github.io/snappanel/interface.html) · [Workshop sheet](Panel-Interface.pdf) · [Dimensions and pinout](profile.json) · [Try moving the lighting panel](https://robgrady.github.io/snappanel/?rig=mts#view=arrange&lights=right)
+
+## What travels with a panel
+
+- The side family uses a 122 mm wide, 3 mm thick face with a 149 mm span across the wings. Choose 8, 10 or 12 rows on a 3/8 in pitch. Use the second stud position from each end. The [reference geometry](../Source/geometry.py) and profile give the design values. The sheet rounds workshop dimensions.
+- The panel carries a [WAGO 231-608](https://www.wago.com/global/pluggable-connectors/1-conductor-male-connector/p/231-608) for up to four passive contacts. Number the contact pairs 1/2, 3/4, 5/6 and 7/8. Odd contacts carry the input, even contacts return to the same board. Mark pin 1 on both halves while mated. Publish an end view showing the key and pin 1 and verify continuity with all power disconnected.
+- Publish the module ID, revision, size, rear clearance including the cable bend, plug, function of each pair, unused positions and any additional connections. Use physically distinct connectors for separate functions such as lamps, axes, USB, power and displays. A matching plug alone cannot establish compatibility.
+
+## What the host supplies
+
+Each host supplies retention, clearance, cable support, the [231-108/037-000](https://www.wago.com/global/pluggable-connectors/1-conductor-female-connector/p/231-108_037-000) harness half and a mapping to its input board. Keep any transition to an existing Phoenix loom here. An MTS extrusion bracket, a SimFab clamp and a fixed desk pod can have different shapes. Front instruments have their own outlines. Only their passive switch inputs share this pinout.
+
+Use one pair per populated four-input block. The full twin-row layout has 16 side positions. The desk has four. Fixed controls can use up to five more pairs. The original R3.7 guide, STEP files, BOM and standalone viewers preserve the mixed-connector prototype. The live planner and wiring export use this draft.
+
+## How to test interchange
+
+1. Take the same [RI1 four-button panel](../Print/02_Four_inputs.3mf) and two different hosts with 10-row bays. Record the host, bay ID and module revision. Check continuity on all four pairs with the harness disconnected.
+2. Fit and remove the panel on each host. Check fastener access, retention, rear clearance, wire bends and nearby controls. Record the smallest measured clearance in mm. Keep the panel intact.
+3. Compare each input with the destination wiring export. Report any mismatched pair, interference or required change to the panel. A carrier belongs on the host. An oversized panel needs a larger bay.
+
+[Share the results](https://github.com/robgrady/snappanel/issues/new) with the measurements and photos of both installations. The first two-host physical test is still open. The model checks nominal geometry only.

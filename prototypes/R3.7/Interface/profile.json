@@ -1,0 +1,31 @@
+{
+  "name": "SnapPanel common panel interface",
+  "version": "0.1",
+  "status": "draft for bench testing",
+  "mechanical": {
+    "units": "mm",
+    "rows": [8, 10, 12],
+    "pitch_in": "3/8",
+    "pitch_mm": 9.525,
+    "face_width_mm": 122,
+    "face_thickness_mm": 3,
+    "length_deduction_mm": 0.6,
+    "wing_span_mm": 149,
+    "face_screw_centers_mm": 114,
+    "stud_centers_mm": 136.27,
+    "stud_rows_from_front_and_rear": 2,
+    "source": "prototypes/R3.7/Source/geometry.py"
+  },
+  "electrical": {
+    "scope": "Four passive switch contacts only",
+    "family": "WAGO 231",
+    "panel": "231-608",
+    "harness": "231-108/037-000",
+    "pairs": [[1,2],[3,4],[5,6],[7,8]],
+    "pin_order": "Logical pairs in channel order. Odd signal, even return to the same input board. Verify by continuity before use.",
+    "orientation": "Mark logical pin 1 on both halves while mated. Publish a keyed mating-face view. Verify each position against the reference harness by continuity before connecting the board.",
+    "excludes": ["power","lighting current","analog axes","USB","video","data","actuators"]
+  },
+  "required_panel_record": ["module_id","revision","mechanical_size","rear_clearance_mm","panel_connector","keyed_pin_1_view","contact_assignments","auxiliary_interfaces"],
+  "rig_side": ["brackets","carrier","retention","cable_support","harness_adapter","board_assignment","software_mapping"]
+}
