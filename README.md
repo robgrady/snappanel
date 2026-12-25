@@ -1,5 +1,7 @@
 # SnapPanel
 
+**[F-4E front assembly in 3D](https://robgrady.github.io/snappanel/front/phantom/)** · [SimFab pilot](https://robgrady.github.io/snappanel/front/phantom/?rig=sf) · [Nine removable clusters and fit notes](prototypes/R3.7/Front-Panel/PH-Deck/)
+
 **[F-4E pilot edition · 48 modules](https://robgrady.github.io/snappanel/workshop/#PH-comm)** · [F-4E manual](https://robgrady.github.io/snappanel/workshop/SnapPanel-F-4E.pdf) · [F-4E kits](https://robgrady.github.io/snappanel/workshop/SnapPanel-F-4E.zip) · [Side planner](https://robgrady.github.io/snappanel/planner/#PH-study) · [Front index](https://robgrady.github.io/snappanel/planner/#PH-director)
 
 **[Replica workshop · 81 module guides](https://robgrady.github.io/snappanel/workshop/)** · [723-page PDF](https://robgrady.github.io/snappanel/workshop/SnapPanel-Workshop.pdf) · [All print and wiring kits](https://robgrady.github.io/snappanel/workshop/SnapPanel-Workshop.zip) · [Module standard](prototypes/R3.7/Pilot/Replica/Workshop/#the-module-standard)

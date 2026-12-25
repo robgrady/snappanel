@@ -1,0 +1,38 @@
+import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs'
+import {execFileSync} from 'node:child_process'
+import {svg} from '../replica/draw.mjs'
+import {buildSync} from 'esbuild'
+
+// Keep the offline page and the published page byte-identical.
+export function phantom(){
+  const read=p=>readFileSync(p,'utf8')
+  const base='../prototypes/R3.7/'
+  const inventory=JSON.parse(read(base+'SnapPanel-R37-Cockpit.html').match(/id=inventory>(.*?)<\/script>/s)[1])
+  const data=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-B','entry/floor.py'],{encoding:'utf8'}))
+  data.deck=JSON.parse(read(base+'Front-Panel/PH-Deck/deck.json'))
+  data.faces={}
+  for(const p of JSON.parse(read(base+'Pilot/Replica/data.json')).filter(p=>p.air==='PH'&&!p.rows)){
+    data.faces[p.key.slice(3)]={w:p.w,h:p.h,controls:p.controls,img:Buffer.from(svg(p).replace(/(width|height)="([\d.]+)mm"/g,(_,k,n)=>k+'="'+Math.round(n*6)+'"')).toString('base64')}
+  }
+  const seen=new Set(['bow','index'])
+  for(const [name,l,t,w,h,z,plates] of data.deck){
+    const boxes=[]
+    for(const [id,x,y,crop=0] of plates){
+      const p=data.faces[id],r=x+p.w,b=y-p.h+crop
+      if(seen.has(id)||x<l||r>l+w||y>t||b<t-h||boxes.some(([a,d,e,f])=>a<r&&e>x&&d>b&&f<y))throw Error(name+' / '+id)
+      seen.add(id);boxes.push([x,y,r,b])
+    }
+  }
+  if(seen.size!==Object.keys(data.faces).length)throw Error('Incomplete deck')
+  data.mesh={}
+  for(const {b} of data.items) if(Number.isInteger(b)){
+    const [d,v,t]=inventory[b]
+    data.mesh[b]=[d.scale||32,v,t]
+  }
+  const js=buildSync({entryPoints:['phantom/app.js'],bundle:true,minify:true,write:false,target:'es2020'}).outputFiles[0].text
+  const page=read('phantom/view.html').replace('@@LICENSE@@',()=>read(base+'Source/Three-license.txt')+'\n')
+    .replace('@@DATA@@',()=>JSON.stringify(data).replaceAll('<','\\u003c'))
+    .replace('@@APP@@',()=>js.replaceAll('</script','<\\/script'))
+  mkdirSync('dist/front/phantom',{recursive:true})
+  writeFileSync('dist/front/phantom/index.html',page)
+}

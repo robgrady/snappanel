@@ -107,7 +107,7 @@ function board(){
  $('boardtitle').textContent=frontMap?(phantom?'Phantom · Pilot front':'Tomcat · Pilot front'):'Console layout'
  if(frontMap){
    $('totals').textContent=Object.keys(layout).length+' studies · select a group'
-   $('frontStudy').innerHTML='<div><div class="cap">'+chosen.family+' &nbsp; / &nbsp; Reference index</div><h3>From the pilot’s seat</h3><p>Choose a face to inspect it. The groups are spread out for review. Their relative spacing and support geometry still need measurement.</p></div><div id="faceMap" style="aspect-ratio:1140/'+height+'">'+Object.entries(layout).map(([k,[x,y]])=>{
+   $('frontStudy').innerHTML='<div><div class="cap">'+chosen.family+' &nbsp; / &nbsp; Reference index</div><h3>From the pilot’s seat</h3>'+(phantom?'<p><a href="'+url('front/phantom/')+'">View the assembled F-4E in 3D ↗</a></p>':'')+'<p>Choose a face to inspect it. The groups are spread out for review. Their relative spacing and support geometry still need measurement.</p></div><div id="faceMap" style="aspect-ratio:1140/'+height+'">'+Object.entries(layout).map(([k,[x,y]])=>{
     const p=find[k]
     return '<button data-related="'+k+'" aria-label="'+esc(p.name)+'" title="'+esc(p.name)+'" style="left:'+100*x/1140+'%;top:'+100*y/height+'%;width:'+100*p.w/1140+'%;height:'+100*p.h/height+'%" class="'+(chosen===p?'chosen':'')+'"><img src="'+p.url+'" alt=""></button>'
    }).join('')+'</div><div class="dim"><div class="cap">'+maps[chosen.region]+'</div><h3>'+esc(chosen.name)+'</h3><p>Check the sight and both displays from the normal eye point. Try the gear and hook with hands on the controls. Keep knees clear at full pedal travel.</p></div>'

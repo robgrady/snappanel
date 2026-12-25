@@ -285,6 +285,8 @@ import {gauges} from './gauges/build.mjs'
 gauges()
 import {entry} from './entry/build.mjs'
 entry()
+import {phantom} from './phantom/build.mjs'
+phantom()
 import {roadmap} from './roadmap-build.mjs'
 import {bench} from './bench/build.mjs'
 execFileSync(process.env.PYTHON||'python3',['-B','../prototypes/R3.7/PCB/release.py','dist'],{stdio:'inherit'})
