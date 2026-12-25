@@ -1,0 +1,21 @@
+# SnapPanel bench guides
+
+[VP-04 autopilot](https://robgrady.github.io/snappanel/build/) · [HG-02 TACAN](https://robgrady.github.io/snappanel/build/HG-02.html)
+
+Start with VP-04 for a two-toggle, single-plug bench assembly. HG-02 uses three mated pairs in the same 12-row format. Both guides run from the clearance gauge through removal and a report. Each assumes an independently supported panel and a secured host with compatible metal rails and two transverse bars. They cover disconnected bench checks. Retention, powered operation, console mounting, loads and DCS remain separate tests.
+
+- Open **Parts & files** before printing. Pick one bore. The grouped plate contains the face and two 6.9 mm wings. Loose wings and faces are an alternative. The tray, test coupons and optional knobs print separately.
+- Select **Play** or scrub the slider to see the placement. **Whole step** widens the view. Drag to rotate and pinch to zoom. The orange ring marks a location. Control bodies, fasteners and harness routes are simplified. Colors are illustrative.
+- Use the image to inspect the current printed instruction. The pin chart uses logical male mating-face order. Wire entry is shown from the other side. Follow the actual connector drawing, label pin 1 and verify every path with a meter.
+- Bookmark a step or use **Copy step link**. **Report this test** opens the project form with the step attached. A public issue requires review and submission. Stop on a hazard. Never repeat an unsafe test for a photo.
+- Download each offline HTML from **Parts & files**. Keep both HTML files alongside one another for offline switching. Each contains its own illustrations, 3MF downloads, parts and wiring extracts, PDF and 3D viewer. Reporting and external references use the internet.
+
+## Updating the guides
+
+Run commands from the site directory. The normal site build reads the published kit geometry and checks illustration fingerprints. For a changed kit, let the site build unpack the new files into dist. It stops at the bench stage if the checked-in sheets need regeneration. Install Playwright and Chrome separately for rendering and testing. PLAY may point to a local Playwright package.
+
+1. Reconcile controls, station, pin assignments and measurements in guide.mjs against the chosen release. Keep old links working. Update the accepted step range in roadmap.js if the count changes.
+2. Run `node bench/illustrations.mjs` followed by `node bench/manuals.mjs`. Inspect the JPEGs, the PDF pages and the printed step links before committing the updated art directory.
+3. Run `npm run build`. Serve dist locally, then run `node tests/bench.cjs http://127.0.0.1:18797/` with the correct local port. Run the roadmap and hardware regressions as well.
+
+The viewer uses the Hardware B model, R3.7 support geometry, released face and tray meshes, optional SP-D6 print and the installed control records. Disconnected subassemblies may be isolated in the viewer for visibility. The single-tray tie layout is proposed for the fit trial. Verify tie length, housing support and head clearance on actual hardware. The guides do not change the print geometry, component specifications or board allocations.

@@ -194,16 +194,23 @@ function openForm(id='',opts={}){
  $('feature').value=ids.has(id)?id:''
  suggest()
  for(const k of ['part','previous','rig','stage']){
-  if(opts[k]&&String(opts[k]).length<=75)$(k).value=opts[k]
+  if(opts[k]&&String(opts[k]).length<=75&&(k!=='stage'||Object.hasOwn(stages,opts[k])))$(k).value=opts[k]
+ }
+ view=''
+ const max={'VP-04':44,'HG-02':83}
+ if(Object.hasOwn(max,opts.build)&&/^[1-9][0-9]?$/.test(opts.step)&&Number(opts.step)<=max[opts.build]){
+  const url='https://robgrady.github.io/snappanel/build/'+(opts.build==='HG-02'?'HG-02.html':'')+'#s'+opts.step
+  view=url
+  $('goal').textContent='Reporting '+opts.build+' step '+opts.step+'. Add what you tried in Setup and steps. Use the revision you actually tested.'
  }
  hint()
- view=''
  try{
   if(opts.view&&opts.view.length<=3500){
    const url=new URL(opts.view)
    if(url.origin==='https://robgrady.github.io'&&!url.username&&!url.password&&/^\/snappanel\/(stations\.html|studies\.html)?$/.test(url.pathname))view=url.href
   }
  }catch{}
+ $('viewRow').lastChild.textContent=view.includes('/snappanel/build/')?'Include this assembly step':'Include my cockpit view and configuration'
  $('viewRow').hidden=!view
  $('include').checked=!!view
  for(const el of $('report').elements)el.setCustomValidity?.('')
@@ -256,7 +263,7 @@ function route(){
   if(ids.has(args.get('reports')))$('byFeature').value=args.get('reports')
   render();scrollTo(0,0)
  }else if(args.has('test')){
-  openForm(args.get('test'),{part:args.get('part'),rig:({mts:'MONSTERTECH MTS',simfab:'SimFab',desk:'Desk'})[args.get('rig')],view:args.get('view')})
+  openForm(args.get('test'),{part:args.get('part'),stage:args.get('stage'),build:args.get('build'),step:args.get('step'),rig:({mts:'MONSTERTECH MTS',simfab:'SimFab',desk:'Desk'})[args.get('rig')],view:args.get('view')})
   history.replaceState(null,'','#plan')
  }else if(ids.has(h)){
   $(h).open=true;$(h).scrollIntoView({block:'start'})

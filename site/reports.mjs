@@ -13,7 +13,7 @@ export function draft(d){
   ...Object.entries({Feature:d.id,Outcome:outcome,Stage:d.stage,Rig:d.rig,Part:d.part,Revision:d.revision,Stop:d.stop?'Yes':'No',Retest:d.previous?'#'+d.previous:'Original'}).map(([k,v])=>'- '+k+' — '+clean(v)),
   '', '### Setup and steps',clean(d.setup),'','### Expected',clean(d.expected),'','### Observed',clean(d.observed),
   ...(d.evidence?['','### Measurements or evidence',clean(d.evidence)]:[]),
-  ...(d.view?['','### Planner view',d.view]:[])].join('\n')
+  ...(d.view?['',d.view.includes('/snappanel/build/')?'### Assembly step':'### Planner view',d.view]:[])].join('\n')
  return {title,body}
 }
 export function parse(issue,ids){

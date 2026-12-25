@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>@@CODE@@ · SnapPanel assembly</title><style>@@STYLE@@</style></head>
+<body>
+<header><a class="brand" href="https://robgrady.github.io/snappanel/"><svg width="30" height="32" viewBox="0 0 30 32" fill="none" aria-hidden="true"><path stroke="#87e0c2" stroke-width="2" d="M2 2v28m26-28v28M6 6h18v20H6z"/><g fill="#87e0c2"><circle cx="11" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M9 18h12v3H9z"/></g></svg><span>SnapPanel</span></a>
+<label><select id="kits" aria-label="Select build"><option value="VP-04">VP-04 · F-16C autopilot</option><option value="HG-02">HG-02 · A-10C II TACAN</option></select></label>
+<div class="tools"><button id="parts">Parts <span>&amp; files</span></button><button id="list"><span>☷ &nbsp;</span>Steps</button><button id="help" aria-label="Help">?</button></div></header>
+<div class="track"><div id="progress"></div></div>
+<main>
+<section class="stage" aria-label="Assembly view">
+ <canvas id="model" aria-label="Rotatable 3D assembly. Drag to orbit, pinch to zoom."></canvas><img id="still" hidden alt="Illustrated assembly step">
+ <div id="point" hidden></div>
+ <div class="float upper"><div><button id="zoom">↻ <span>Replay </span>zoom</button><button id="whole">Whole step</button><button id="ghost" aria-pressed="false">See through</button></div>
+ <div><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button></div></div>
+ <div class="float lower"><button id="locate"><img id="full" alt=""><span>Find this step</span></button>
+ <div id="playbar"><button id="play">▶ &nbsp;Play</button><input id="slide" type="range" min="0" max="100" value="0" aria-label="Part placement"><button id="end">End view</button></div>
+ <div id="static">Drag to rotate &nbsp; · &nbsp; Pinch or scroll to zoom</div></div>
+</section>
+<aside>
+ <div id="panel"><div class="meta"><span id="chapter"></span><span id="number"></span></div>
+ <h1 id="title" aria-live="polite"></h1><div id="item"></div>
+ <p id="action"></p><p id="check"></p>
+ <div id="pinbar" hidden></div>
+ <button id="sheet"><img id="picture" alt=""><span><strong id="sheetTitle"></strong><small>View illustrated instructions ↗</small></span></button>
+ <div class="actions"><button id="extra"></button><button id="pins">Pin chart</button><a id="pdf" target="_blank" rel="noopener">Open PDF ↗</a></div>
+ <button id="more">More ↓</button>
+ </div>
+ <footer><div class="links"><a id="report" target="_blank" rel="noopener">Report this test ↗</a><button id="save">Copy step link</button></div>
+ <div class="nav"><button id="prev">← &nbsp; Back</button><button id="next">Next &nbsp; →</button></div></footer>
+</aside></main>
+<dialog id="dialog"><div class="bar"><h2 id="modalName"></h2><button id="close" aria-label="Close dialog">✕</button></div><div id="content"></div></dialog>
+<noscript>Enable JavaScript for the interactive guide or open the PDF in the build folder.</noscript>
+<script type="application/json" id="raw">@@DATA@@</script><script>@@SCRIPT@@</script></body></html>

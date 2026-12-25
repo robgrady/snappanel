@@ -276,4 +276,6 @@ assert.equal(models.filter(([m])=>m.name==='Loom_231_108').length,8)
 console.log('Packed',models.length,'geometry groups and',stations.length,'stations')
 
 import {roadmap} from './roadmap-build.mjs'
+import {bench} from './bench/build.mjs'
 roadmap()
+bench()

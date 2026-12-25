@@ -16,6 +16,7 @@ Rob and Brian are designing an open standard that lets a simulator builder move 
 - Verification — The release recorded 450 pilot slice checks and 44 Hardware B slice checks. Bench fit, latch motion, retention, electrical operation, rig loads and DCS behavior remain open.
 - Next test — Measure one stud and printed wing pair, then compare VP-04 with HG-02 TACAN at RO5. Check all three connector pairs, latch access and wiring clearance before power.
 - Roadmap — Prove panel fit, WAGO service access, input transfer and equipped MTS clearances first. Collect hands-on results separately by host, revision and stage. Link fixes to retests before changing compatibility claims.
+- Build guides — Start with the 44-step VP-04 autopilot or the 83-step HG-02 TACAN. Both cover unpowered bench assembly and service. Link a report to the step where a check passed or failed.
 
 ## Start a new session
 
@@ -65,6 +66,12 @@ Use PH-06 VOR/ILS for the F-4E. PH-03 represents an F-4N naval alternative. The 
 - Prefer solderless, keyed connections. One WAGO 231 D8 pair carries four dry contacts. D8-B needs separate inputs. A6 carries analog axes. Power P2, lighting B4, USB and HDMI remain separate. The early magnetic docking and shared data bus ideas are outside the current hand-mated draft.
 - Keep `06_WAGO_tray` for D8-A alone. A multi-port 12-row side bay gets one `SP12-Tray` with D8-A, optional D8-B and optional reversed A6. The A-10C II starter uses 12 multi-port and four single trays. The 132 new ties cover multi-port trays only. Front connector support is separate.
 - The release recorded 450 Pilot slice checks and 44 Hardware B slice checks. The closed model showed 5.8 mm between housings, 2.2 mm to the side loom and at least 9.6 mm above a keeper. These exclude latch motion, tie heads and real cable bends. Browser checks covered panel moves, wiring exports and tray changes on MTS and SimFab. Physical, electrical and DCS validation remain open.
+
+## Build along
+
+[VP-04 single pair](https://robgrady.github.io/snappanel/build/) · [HG-02 three pairs](https://robgrady.github.io/snappanel/build/HG-02.html) · [Source and regeneration](site/bench/)
+
+Each step links to an illustrated page and a test draft. The guide assumes supported hardware, matching host rails and disconnected USB and DC. Pin charts use the male mating face. The wire entry view is reversed. Moving parts and a completed walkthrough are illustrations. Check real hardware separately.
 
 ## Roadmap and field evidence
 
