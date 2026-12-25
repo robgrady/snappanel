@@ -14,6 +14,10 @@ The dedicated team behind the [OpenPhantom Cockpit Project](https://github.com/B
 
 Thanks to [Biggus (Biggus22)](https://github.com/Biggus22) for the pilot panels and X27 stepper board files, and to [Des (Des-mundo)](https://github.com/Des-mundo) for the altimeter and vertical-speed indicator models we used to check the space behind the front panel. [Contributions and original designs](RWR/CREDITS.md)
 
+**[PH-X2B in 3D](https://robgrady.github.io/snappanel/front/gauges/)** · [Full front](https://robgrady.github.io/snappanel/front/gauges/?view=full) · [Case clearance](https://robgrady.github.io/snappanel/front/gauges/?view=section) · [Remove the panel](https://robgrady.github.io/snappanel/front/gauges/?view=service) · [Bench fit kit](https://robgrady.github.io/snappanel/front/gauges/PH-X2B-Fit.zip)
+
+The new X2 face places Des’s OpenPhantom altimeter and VVI above the intact beam. The cases clear it by 11.7 mm and 24.5 mm in CAD. Physical fit and clamp loads remain unverified. [Fit evidence](PH-X2/)
+
 ## Aircraft fascia kits
 
 [Browse the pilot workshop](https://robgrady.github.io/snappanel/pilot/). The aircraft kits apply these bay envelopes to simulator prototypes with mounting holes, instrument cutouts and printed inserts. See the [build notes](../Pilot/) for the proposed backing pattern. G1 is an additional sight card with a separate mount.

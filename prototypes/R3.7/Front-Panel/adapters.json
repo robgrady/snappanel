@@ -14,5 +14,21 @@
     "revision": "RW-01",
     "status": "modeled",
     "evidence": "67 mm opening, 72 mm rim. Six nominal interference checks passed. Paper target only. Physical fit remains open."
+  },
+  {
+    "module": "G03",
+    "reference": "op-alt",
+    "carrier": "PH-X2B",
+    "revision": "OpenPhantom 1e88154",
+    "status": "modeled",
+    "evidence": "11.7 mm nominal case gap to the intact beam. Printed fit, clamp loads and powered operation remain open."
+  },
+  {
+    "module": "G06",
+    "reference": "op-vvi",
+    "carrier": "PH-X2B",
+    "revision": "OpenPhantom 1e88154",
+    "status": "modeled",
+    "evidence": "24.5 mm nominal case gap to the intact beam. Printed fit, clamp loads and powered operation remain open."
   }
 ]

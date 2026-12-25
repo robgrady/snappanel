@@ -101,7 +101,7 @@ function mfd(g,idx){
 }
 // The cockpit uses the same datum and reference bays as Front-Panel/bridge.py.
 // Local X right, Y up, Z toward the pilot, origin at the X3 fascia plane.
-export function makePanel(data,layout='ph',inCockpit=false){
+export function makePanel(data,layout='ph',inCockpit=false,raised=false){
  const ph=layout==='ph',root=new T.Group(),body=parent(root),bay=parent(root)
  const parts=data.parts,read=k=>loader.parse(Uint8Array.from(atob(parts[k]),c=>c.charCodeAt(0)).buffer)
  const tasks=[]
@@ -110,7 +110,7 @@ export function makePanel(data,layout='ph',inCockpit=false){
  const tray=parent(bay,...center.toArray())
  const envelope=parent(root)
  if(!inCockpit){
-   box(body,0,-23,-84,1214,76,56,dark,2)
+   if(!raised)box(body,0,-23,-84,1214,76,56,dark,2)
    box(body,0,-154,-51,754,68,34,dark,2)
    for(const s of [-1,1]){
     box(body,s*337,-107.5,-73,35,93,10,steel)
@@ -147,7 +147,7 @@ export function makePanel(data,layout='ph',inCockpit=false){
    }))
  }
  for(let i=1;i<=5;i++){
-   if(ph&&i===4)continue
+   if(ph&&(i===4||(raised&&i===2)))continue
    const g=parent(body,(i-3)*203)
    box(g,0,0,-28,194,204,56,face,5)
    if(ph)fascia(g,'X'+i,194,204)

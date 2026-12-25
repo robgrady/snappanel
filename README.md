@@ -1,5 +1,9 @@
 # SnapPanel
 
+**[PH-X2B in 3D](https://robgrady.github.io/snappanel/front/gauges/)** · [Full front](https://robgrady.github.io/snappanel/front/gauges/?view=full) · [Case clearance](https://robgrady.github.io/snappanel/front/gauges/?view=section) · [Remove the panel](https://robgrady.github.io/snappanel/front/gauges/?view=service) · [Bench fit kit](https://robgrady.github.io/snappanel/front/gauges/PH-X2B-Fit.zip)
+
+The new X2 face places Des’s OpenPhantom altimeter and VVI above the intact beam. The cases clear it by 11.7 mm and 24.5 mm in CAD. Physical fit and clamp loads remain unverified. [Review the design](prototypes/R3.7/Front-Panel/PH-X2/)
+
 **Front panel and RWR** &nbsp; [Phantom in 3D](https://robgrady.github.io/snappanel/front/lab/) · [Universal F3](https://robgrady.github.io/snappanel/front/lab/?mode=std) · [Exploded assembly](https://robgrady.github.io/snappanel/front/lab/?view=parts) · [Printable kit](https://robgrady.github.io/snappanel/front/lab/RW-01-Kit.zip) · [OpenPhantom comparison](https://robgrady.github.io/snappanel/front/lab/?view=op)
 
 The RW-01 bezel and back clamp through the existing PH-X4 aperture or a dedicated F3 face. Start with the coupon and a paper target. [Fit evidence and build notes](prototypes/R3.7/Front-Panel/RWR/).

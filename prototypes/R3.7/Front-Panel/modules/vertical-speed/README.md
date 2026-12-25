@@ -12,9 +12,13 @@ Steam gauges · X4 lower · Hybrid / Steam
 
 The dedicated [OpenPhantom team](https://github.com/Biggus22/OpenPhantom) is working toward fully functional F-4 Phantom simulator cockpits for home builders. Thanks to Biggus for the pilot panels and Des for the gauge models. [Contributions and sources](../../RWR/CREDITS.md)
 
+[PH-X2B · Des’s OpenPhantom gauges in 3D](https://robgrady.github.io/snappanel/front/gauges/) · SnapPanel · fit study
+
+Review the raised pair, check each side section and pull the replacement carrier forward. Trial parts are for unpowered checks.
+
 [OpenPhantom · Vertical Velocity Indicator](https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Vertical%20Velocity%20Indicator) · OpenPhantom contributor · Des (Des-mundo)
 
-The chassis reaches about 90 mm into a 56 mm gap at PH-X2. A new support and front adapter would be needed here.
+Including its end cap the VVI is about 94 mm deep. It crosses the beam in PH-X2. The revised left opening seats the case 24.5 mm above the beam in CAD.
 
 [OpenPhantom · X27 stepper board](https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/PCB%20Gerbers/Microcontroller-agnostic/X27%20stepper%20board) · OpenPhantom contributor · Biggus (Biggus22)
 
@@ -26,6 +30,6 @@ Physical instrument reference. Measure each case and shaft separately and check 
 
 ## Adapter evidence
 
-No adapter has verified fit. A product listing or a community build alone cannot establish compatibility.
+op-vvi / PH-X2B / OpenPhantom 1e88154 / modeled / 24.5 mm nominal case gap to the intact beam. Printed fit, clamp loads and powered operation remain open.
 
 Edit [module.json](module.json) for this function. Reuse the [reference library](../../references.json) and record each tested combination in the [adapter log](../../adapters.json).

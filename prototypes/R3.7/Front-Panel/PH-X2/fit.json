@@ -1,0 +1,24 @@
+{
+  "ALT": {
+    "top_is_volume": false,
+    "axis_pitch_mm": 74.55,
+    "minimum_case_cutout_clearance_mm": 0.72,
+    "depth_from_bezel_mm": 125.98,
+    "seated_depth_from_face_mm": 116.46,
+    "body_to_beam_vertical_mm": 11.72,
+    "desk_screen_plane_gap_mm": 111.54,
+    "original_beam_envelope_hit": true,
+    "raised_beam_envelope_hit": false
+  },
+  "VVI": {
+    "top_is_volume": true,
+    "axis_pitch_mm": 46.67,
+    "minimum_case_cutout_clearance_mm": 0.6,
+    "depth_from_bezel_mm": 93.9,
+    "seated_depth_from_face_mm": 84.38,
+    "body_to_beam_vertical_mm": 24.5,
+    "desk_screen_plane_gap_mm": 143.62,
+    "original_beam_envelope_hit": true,
+    "raised_beam_envelope_hit": false
+  }
+}

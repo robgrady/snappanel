@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {assembly} from '../gauges/assembly.js'
 import {makePanel} from '../front-lab/panel.js'
 import {makePath} from './walk.js'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
@@ -7,7 +8,7 @@ const $=id=>document.getElementById(id)
 const q=new URLSearchParams(location.search)
 const choice=(key,choices)=>choices.includes(q.get(key))?q.get(key):choices[0]
 let rig=choice('rig',['mts','sf']),side=choice('side',['R','L','both']),view=choice('view',['entry','frame','rig','side','top','joint','pilot','front'])
-const front=choice('front',['original','ph','std'])
+const front=choice('front',['original','ph','std','des'])
 let base=choice('base',['E2','E1'])
 let u=Math.min(1,Math.max(0,Number(q.get('p'))||0)),dir=1,playing=false,last=0
 $('big').checked=q.get('desk')==='big'
@@ -204,7 +205,7 @@ function buildGeometry(){
 }
 buildGeometry()
 if(front!=='original'){
-  const fascia=makePanel(data.front,front,true)
+  const fascia=front==='des'?assembly(data.front,true):makePanel(data.front,front,true)
   fascia.root.rotation.x=Math.PI/2
   fascia.root.position.set(0,716,350)
   parent('all|fixed').add(fascia.root)
@@ -343,7 +344,8 @@ function anchors(){
   const flip=view==='top'?-sign:sign
   const hot=point('hot',411,184,121),beam=point('lift',586,108,40)
   if(view==='front'){
-    if(front!=='original')label(front==='ph'?'RW-01 · PH-X4':'RW-01 · F3',V(front==='ph'?161:93,front==='ph'?711:697,front==='ph'?303:181),87,88,teal)
+    if(front==='des')label('PH-X2B · ALT + VVI',V(-203,705,418),-80,-75,teal)
+    if(front!=='original')label(front!=='std'?'RW-01 · PH-X4':'RW-01 · F3',V(front!=='std'?161:93,front!=='std'?711:697,front!=='std'?303:181),87,88,teal)
     return
   }
   if(view==='entry'||view==='frame'){

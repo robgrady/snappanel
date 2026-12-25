@@ -12,9 +12,13 @@ Steam gauges · X4 upper · Hybrid / Steam
 
 The dedicated [OpenPhantom team](https://github.com/Biggus22/OpenPhantom) is working toward fully functional F-4 Phantom simulator cockpits for home builders. Thanks to Biggus for the pilot panels and Des for the gauge models. [Contributions and sources](../../RWR/CREDITS.md)
 
+[PH-X2B · Des’s OpenPhantom gauges in 3D](https://robgrady.github.io/snappanel/front/gauges/) · SnapPanel · fit study
+
+Review the raised pair, check each side section and pull the replacement carrier forward. Trial parts are for unpowered checks.
+
 [OpenPhantom · Altitude Indicator](https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator) · OpenPhantom contributor · Des (Des-mundo)
 
-On the PH-X2 centerline the base reaches about 126 mm behind the face. Only 56 mm separates the face and beam where they overlap. Review the carrier before printing.
+The body crosses the beam at the original PH-X2 location. In PH-X2B the raised case clears it by 11.7 mm. Check the flange on a printed coupon.
 
 [OpenPhantom · X27 stepper board](https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/PCB%20Gerbers/Microcontroller-agnostic/X27%20stepper%20board) · OpenPhantom contributor · Biggus (Biggus22)
 
@@ -26,6 +30,6 @@ Physical instrument reference. Measure each case and shaft separately and check 
 
 ## Adapter evidence
 
-No adapter has verified fit. A product listing or a community build alone cannot establish compatibility.
+op-alt / PH-X2B / OpenPhantom 1e88154 / modeled / 11.7 mm nominal case gap to the intact beam. Printed fit, clamp loads and powered operation remain open.
 
 Edit [module.json](module.json) for this function. Reuse the [reference library](../../references.json) and record each tested combination in the [adapter log](../../adapters.json).

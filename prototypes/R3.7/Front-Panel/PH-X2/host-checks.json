@@ -1,0 +1,17 @@
+{
+  "mts small": {
+    "static_and_translation_box_pairs": 4176,
+    "side_motion_poses": 364,
+    "overlaps": 0
+  },
+  "mts large": {
+    "static_and_translation_box_pairs": 4168,
+    "side_motion_poses": 364,
+    "overlaps": 0
+  },
+  "sf": {
+    "static_and_translation_box_pairs": 3776,
+    "side_motion_poses": 364,
+    "overlaps": 0
+  }
+}

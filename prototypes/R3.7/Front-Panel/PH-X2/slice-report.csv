@@ -1,0 +1,13 @@
+Part,Format,Program,Machine,Layer (mm),PLA (g),Estimated time,Check
+Check-ALT,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,12.94,34m 9s,Slice only
+Check-ALT,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,12.94,34m 9s,Slice only
+Check-VVI,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,11.98,30m 47s,Slice only
+Check-VVI,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,11.98,30m 47s,Slice only
+PH-X2B-Face,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,82.38,2h 22m 50s,Slice only
+PH-X2B-Face,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,82.38,2h 22m 50s,Slice only
+Check-ALT,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,12.93,25m 59s,Slice only
+Check-ALT,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,12.93,25m 59s,Slice only
+Check-VVI,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,12.11,23m 21s,Slice only
+Check-VVI,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,12.11,23m 20s,Slice only
+PH-X2B-Face,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,82.35,2h 12m 23s,Slice only
+PH-X2B-Face,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,82.35,2h 12m 23s,Slice only

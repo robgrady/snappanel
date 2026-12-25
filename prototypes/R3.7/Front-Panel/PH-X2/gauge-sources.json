@@ -1,0 +1,81 @@
+{
+  "project": "https://github.com/Biggus22/OpenPhantom",
+  "revision": "1e88154644d8ccc0b458b6a366ce9adecfe1e06b",
+  "copyright": "2025 Biggus22",
+  "license": "MIT",
+  "contributor": "Des-mundo",
+  "files": {
+    "AI_BASE": {
+      "path": "Shared/Altitude Indicator/AI_BASE.stl",
+      "blob": "a7c6673553d1164f351d7e372cc4272fe82f9ffb"
+    },
+    "AI_FACE": {
+      "path": "Shared/Altitude Indicator/AI_FACE.stl",
+      "blob": "22772258943a5e7e492185798aa2c32ded68c0c4"
+    },
+    "AI_FACE_TEXT": {
+      "path": "Shared/Altitude Indicator/AI_FACE_TEXT.stl",
+      "blob": "d16bcdde775851d1241277564cb96088852e3da4"
+    },
+    "AI_MMHG_KNOB": {
+      "path": "Shared/Altitude Indicator/AI_MMHG_KNOB.stl",
+      "blob": "068d11e7e50df5e489ad0a03408ef09d7300a0b2"
+    },
+    "AI_POINTER_FWD": {
+      "path": "Shared/Altitude Indicator/AI_POINTER_FWD.stl",
+      "blob": "1d820ea70b7b75de9efc940bcc2a3aa5ba9b5ed6"
+    },
+    "AI_POINTER_MAIN": {
+      "path": "Shared/Altitude Indicator/AI_POINTER_MAIN.stl",
+      "blob": "7c1bf8424b8036f0e6396359137fed11fc32b5da"
+    },
+    "AI_SHELL": {
+      "path": "Shared/Altitude Indicator/AI_SHELL.stl",
+      "blob": "41b8aec03d9a19fbc1f252de5422365cf23de9ce"
+    },
+    "AI_STBY_FLAG_COVER": {
+      "path": "Shared/Altitude Indicator/AI_STBY_FLAG_COVER.stl",
+      "blob": "c8b69aa1b3d20355ac777f44108f34d3a61b96e4"
+    },
+    "AI_STBY_KNOB": {
+      "path": "Shared/Altitude Indicator/AI_STBY_KNOB.stl",
+      "blob": "079e233ceb5a6a00739e476a22a7f9cc07d58659"
+    },
+    "AI_Text": {
+      "path": "Shared/Altitude Indicator/AI_Text.stl",
+      "blob": "b507bb9a58d4352169339cdbf81e5e5ee736f7d3"
+    },
+    "AI_Top_chassis": {
+      "path": "Shared/Altitude Indicator/AI_Top_chassis.stl",
+      "blob": "1919c144a80ac45a0b6c675eb236d957a57753cf"
+    },
+    "Chassis": {
+      "path": "Shared/Vertical Velocity Indicator/Chassis.stl",
+      "blob": "3a8d1bc9963306c2b2ea0dfd1cfa06aecf6b6183"
+    },
+    "End_cap": {
+      "path": "Shared/Vertical Velocity Indicator/End_cap.stl",
+      "blob": "7f0ada119d3a114187f1aafdeb8a6deadb2591fa"
+    },
+    "Face": {
+      "path": "Shared/Vertical Velocity Indicator/Face.stl",
+      "blob": "52237daca9fa1755e20c80e6e51d0e2c72b1ab45"
+    },
+    "Face_text": {
+      "path": "Shared/Vertical Velocity Indicator/Face_text.stl",
+      "blob": "e31281769f80b8c6f3a8f0eff9acb5f6a0e59b31"
+    },
+    "VVI_Pointer": {
+      "path": "Shared/Vertical Velocity Indicator/VVI_Pointer.stl",
+      "blob": "9f3885c36a387e97b45ee7acae02cf42703a4ff2"
+    },
+    "VVI_Pointer_W": {
+      "path": "Shared/Vertical Velocity Indicator/VVI_Pointer_W.stl",
+      "blob": "96eefb78f10559abe4c23ef2bfdc26227d4c1030"
+    },
+    "VVI_Top_chassis": {
+      "path": "Shared/Vertical Velocity Indicator/VVI_Top_chassis.stl",
+      "blob": "39f806721d3f115a7e261baa4bf3516d643200d3"
+    }
+  }
+}
