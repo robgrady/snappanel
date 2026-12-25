@@ -1,0 +1,28 @@
+# SnapPanel PH-02 · F-4E rear workshop W1
+
+[Open tandem](https://robgrady.github.io/snappanel/tandem/?view=wso) · [Get all modules](https://raw.githubusercontent.com/robgrady/snappanel/main/prototypes/R3.7/Front-Panel/PH-WSO/Workshop/WSO-W1.zip) · [Station sources and limitations](https://github.com/robgrady/snappanel/tree/main/prototypes/R3.7/Front-Panel/PH-WSO/)
+
+## Start with the scope
+
+1. Open register/DSCG-Index.csv or DMAS-Index.csv to select the baseline. The full library includes alternate panels. W numbers identify WSO modules. E, L and S host numbers refer to the WSO controller pool only. Use separate controller identities for the pilot. Simulator bindings and driven exports remain pending.
+2. Read modules/WS-07A/Guide.pdf. Print Face/Template.pdf at actual size and measure the 100 mm bar. Compare the 141 × 118 mm opening with the active image and the panel body. Select one display route. Both scope routes require video. Physical means a dedicated screen here. Mechanical gauges use separate pointer or drum paths.
+3. Print a single 3 mm face from STL or 3MF, flat back on the bed. Print shared/Print/Fit-hood with the broad sight line toward the eye. The upper opening shifts up 28 mm over 39 mm of depth. Trial the hood above the screen and check access to WS-07B. A slice is not a support or print quality test.
+4. In Frames/Layout.csv, locate 07B, 07A and 07C from the top left. Use card first. Frame-07.dxf and the STEP stock relate to a 6 mm thick trial frame. DXF uses the lower left as origin, positive Y upward. The opening leaves 2 mm of seat around the insert. A removable clamp or independent bezel must retain each insert. Frame files are full size, some larger than desktop beds. Do not use the seat alone to support loaded instruments.
+5. Mount the unpowered case on a bench. Check every contact against Pads.csv, the board drawings and the numbered guide. The optional screen and physical paths have separate purchase and wiring files. Use a soldered SP24-A and keyed WAGO connections for panel inputs. Video, illumination and driven outputs have their own circuits. Measure cable lengths after routing. Use no live equipment until power, drivers, current limits, strain relief and protection have been reviewed.
+6. Test the view at the actual sitting height. Move the centre grip through its full range. Withdraw it before removing 07. Leave clearance for plugs, hand access and both emergency handles. Record each step in Tests.csv. Repeat with another builder before claiming a fit.
+
+## What to install
+
+All 49 numbered face studies have editable definitions, proposed artwork, an actual-size template, STEP, STL, 3MF, guide, parts, controller and test records. The nine frames use the geometry in Frames/Layout.csv. Substitute 03D for 03C in DMAS. The right keyer replaces R4 and R5 together. R1 and R2 occupy 20 inboard rows. R3, R4 and R5 or the keyer, R6 and R8 use 64 of 72 outboard rows. Left L1 and L4 take 16 inboard rows. L2, L3, L5, L6 and L7 use 68 outboard rows. Fit L8 instead of L6, or R7 instead of R6, or design additional supports. Check real lever reach, plug lengths and panel depth.
+
+For procurement take the variant BOM. Include Core once, add Lighting only if wanted, then pick Screen or Physical per module with outputs. Shared controllers are counted once per distinct controller ID. BOM-Screen and BOM-Physical are option subsets only. The library totals include alternatives. Do not order all rows together.
+
+## Fit aids and boundaries
+
+- Print one rail-pad per wing location. Use the Hardware B trial interface. Fit-board-strip checks 80 mm spacing, and Fit-cable-stay tests a tie position. The small faces may need a separate board carrier. Insulate and support production electronics independently.
+- Match Fit-bezel suffix to nominal dial diameter. Fit-lamp-well is a 27 × 15 mm test pocket. Fit-keycap, Fit-knob, Fit-handle, Fit-encoder-spacer and Fit-switch-shield are one-size samples. Check each shaft and donor before multiplying quantities. The grab mockup uses one Fit-grab and two Fit-grab-foot parts per side. No printed grip, frame, mirror or bracket carries human loads.
+- The three grip, throttle and antenna interface plates are bench input breakouts for donor controls. They do not reproduce control mechanisms. The command and pedal inserts simulate inputs. No live aircraft systems are intended.
+- Mechanical dial drives, display mounts, final fasteners, optical quality, active electronics, wiring on the bench, software bindings, exact cockpit fidelity, egress, structural capacity and independent tests remain open. The nine cassette drawings describe flat inserts and carriers, not completed housings. Variant-specific key order and panel location need an identified donor.
+- [Heatblur WSO manual](https://f4.manuals.heatblur.se/cockpit/wso/overview.html) informs the groupings. The late comparison uses a [secondary modeling reference](https://modelingmadness.com/review/viet/brownf4e.bak). Thanks to Biggus, Des and the dedicated [OpenPhantom team](https://github.com/Biggus22/OpenPhantom) building fully functional Phantom simulator cockpits. W1 uses independent SnapPanel geometry.
+
+For regeneration in the repository set W and STAGE to new absolute scratch folders and run faces.py, art.mjs, schedule.py and the pilot workshop print.cjs from its own folder with PLAY set to Playwright. Run mechanical.py. Reconcile catalog.json panels and layout with the generated data.json and Frames/Layout.csv. Supply a slice-report.csv in W covering both formats in both slicers before release.py. Use the Python CAD and PDF dependencies of the pilot workshop.

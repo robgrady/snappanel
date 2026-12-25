@@ -1,5 +1,7 @@
 # PH-02 · F-4E rear cockpit
 
+This page records the standalone PH-02 study. See [W1 for rear fabrication prototypes](Workshop/) and [PH-03 for tandem connections](../Tandem/).
+
 [DSCG on MTS](https://robgrady.github.io/snappanel/front/phantom/?seat=wso&rig=mts) · [DSCG on SimFab](https://robgrady.github.io/snappanel/front/phantom/?seat=wso&rig=sf) · [DMAS on MTS](https://robgrady.github.io/snappanel/front/phantom/?seat=wso&rig=mts&variant=dmas) · [DMAS on SimFab](https://robgrady.github.io/snappanel/front/phantom/?seat=wso&rig=sf&variant=dmas)
 
 Choose **WSO** for the seated eye point, **Scope** for a closer look through the hood and **Left** or **Right** to inspect the consoles. The crew selector loads either pilot or WSO equipment on one simulator frame. Two people would use separate stations. No tandem chassis or simulator connection is represented.

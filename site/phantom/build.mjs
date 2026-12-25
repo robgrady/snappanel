@@ -1,5 +1,6 @@
 import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
+import {rearArt} from '../tandem/rear-art.mjs'
 import {svg} from '../replica/draw.mjs'
 import {buildSync} from 'esbuild'
 
@@ -41,4 +42,17 @@ export function phantom(){
     .replace('@@APP@@',()=>js.replaceAll('</script','<\\/script'))
   mkdirSync('dist/front/phantom',{recursive:true})
   writeFileSync('dist/front/phantom/index.html',page)
+  data.docks=JSON.parse(read(base+'Front-Panel/Tandem/dock.json'))
+  const workshop=JSON.parse(read(base+'Front-Panel/PH-WSO/Workshop/catalog.json'))
+  data.layout=workshop.layout
+  for(const p of workshop.panels){
+    const image=rearArt(p).replace(/(width|height)="([\d.]+)mm"/g,(_,k,n)=>k+'="'+Math.round(n*4)+'"')
+    data.faces[p.key]={w:p.w,h:p.h,rows:p.rows,controls:p.controls,img:Buffer.from(image).toString('base64')}
+  }
+  const combined=buildSync({entryPoints:['tandem/app.js'],bundle:true,minify:true,write:false,target:'es2020'}).outputFiles[0].text
+  mkdirSync('dist/tandem',{recursive:true})
+  writeFileSync('dist/tandem/index.html',read('tandem/view.html')
+    .replace('@@LICENSE@@',()=>read(base+'Source/Three-license.txt'))
+    .replace('@@DATA@@',()=>JSON.stringify(data).replaceAll('<','\\u003c'))
+    .replace('@@APP@@',()=>combined.replaceAll('</script','<\\/script')))
 }

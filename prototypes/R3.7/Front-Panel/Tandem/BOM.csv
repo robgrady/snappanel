@@ -1,0 +1,8 @@
+Host,Item,Quantity,Trial geometry,Status
+MTS,Square tube,2,25 × 25 mm with 3 mm wall and 434 mm length,Metal study
+MTS,End plate,4,78 × 78 mm and 8 mm thick with four 9 mm holes on 40 mm square,Confirm profile
+MTS,End fastener,16,M8 envelope,Thread and length unresolved
+SimFab,Square tube,2,40 × 40 mm with 3 mm wall and 596 mm length,Metal study
+SimFab,Upper jaw,4,60 × 104 mm and 34.5 mm thick for 50 mm tube,Two 9 mm holes on 80 mm centres
+SimFab,Lower shoe,4,60 × 104 mm and 30.5 mm thick for 50 mm tube,Check floor access
+SimFab,Through fastener with nut,8,M8 envelope,Length and retention unresolved

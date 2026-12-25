@@ -1,5 +1,7 @@
 # SnapPanel
 
+**[F-4E tandem on MTS](https://robgrady.github.io/snappanel/tandem/)** · [SimFab](https://robgrady.github.io/snappanel/tandem/?rig=sf) · [Coupling CAD](prototypes/R3.7/Front-Panel/Tandem/) · [49 WSO workshop kits](prototypes/R3.7/Front-Panel/PH-WSO/Workshop/)
+
 **[F-4E WSO rear station](https://robgrady.github.io/snappanel/front/phantom/?seat=wso)** · [SimFab DMAS](https://robgrady.github.io/snappanel/front/phantom/?seat=wso&rig=sf&variant=dmas) · [Rear cockpit design notes](prototypes/R3.7/Front-Panel/PH-WSO/)
 
 **[F-4E front assembly in 3D](https://robgrady.github.io/snappanel/front/phantom/)** · [DMAS comparison](https://robgrady.github.io/snappanel/front/phantom/?variant=dmas&view=nav) · [SimFab pilot](https://robgrady.github.io/snappanel/front/phantom/?rig=sf) · [Nine removable clusters and fit notes](prototypes/R3.7/Front-Panel/PH-Deck/)

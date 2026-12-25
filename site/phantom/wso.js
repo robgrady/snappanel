@@ -168,7 +168,8 @@ export function rearStation({T,deck,packs,box,bar,disc,ring,flat,texture,bolt,di
  disc(stick,-13,-318,238,10,9,0xa63822);disc(stick,12,-325,238,9,8,steel)
  // Convert world side rail positions to the local vertical deck frame.
  const sides=group(deck);sides.rotation.x=-Math.PI/2;sides.position.set(0,-432,630)
- const l=group(sides),r=group(sides)
+ const leftDeck=group(sides),rightDeck=group(sides),hand=group(sides)
+ const l=group(leftDeck),r=group(rightDeck)
  l.position.set(-550,0,122);r.position.set(550,0,122)
  const cards=[
   [['INTERCOM','VOL','*MIC','ILS'],['CONTROL MON','*TEST','MODE','*ON'],['RADAR SET','RNG','*MODE','GAIN'],['ALE-40','*CHAFF','*FLARE','QTY'],['TACAN','CHAN','*BAND','VOL'],['COMMS','UHF','*ICS','VOL']],
@@ -187,9 +188,9 @@ export function rearStation({T,deck,packs,box,bar,disc,ring,flat,texture,bolt,di
  }
  dial(keyer,-28,9,-.7);dial(keyer,28,9,.5);print(keyer,0,31,9,96,9,'ARN-101    KEYER')
  for(const [s,y,t,items] of [[-1,503,'RADAR',['*PWR','TEST','MODE']],[-1,427,'SCOPE',['GAIN','*VID','PWR']],[1,493,'NAVIGATION',['*NAV','SET','*REF']],[1,398,'AUDIO',['VOL','*INT','UHF']]]){
-  const face=group(sides);face.position.set(368*s,y,122);panel(face,0,0,118,s===1?91:72,t,items)
+  const face=group(s<0?leftDeck:rightDeck);face.position.set(368*s,y,122);panel(face,0,0,118,s===1?91:72,t,items)
  }
- const ahc=group(sides);ahc.position.set(368,160,121)
+ const ahc=group(hand);ahc.position.set(368,160,121)
  disc(ahc,0,0,7,42,14,black);disc(ahc,0,0,18,29,11,gun)
  bar(ahc,[0,0,20],[0,-16,102],15,black)
  box(ahc,0,-20,115,49,48,53,rubber,9)
@@ -217,5 +218,5 @@ export function rearStation({T,deck,packs,box,bar,disc,ring,flat,texture,bolt,di
   $('caption').innerHTML='<small>F-4E   /   WSO   /   '+(host==='mts'?'MTS':'SIMFAB')+'</small><br>'+(d?'DMAS':'DSCG')+' · '+$(v).textContent
   $('note').textContent=({pilot:'Rear seat · Check the lower scope over the centre stick. '+(host==='sf'?'SimFab shown without display.':'Small desk assumed. Compare monitor heights.'),left:'Left · Radar controls, throttle, communications and countermeasures.',right:'Right · Antenna hand control and '+(d?'proposed ARN-101 keyer.':'navigation, cursor and WRCS controls.'),sight:'Lean-in view · Check the lower display through the hood. The centre stick needs a full travel check.',nav:d?'ARN-101 keyer study · Key order and location need confirmation.':'WRCS and cursor panel · Select DMAS to compare the proposed keyer.',wide:'One rear station on the shared frame. Side decks use simulator spacing.',rear:'The continuous beam supports the rear instrument frame. Check post offsets on your host.',service:'Choose a cassette to preview the withdrawal direction. Verify hand, stick and cable clearance.'})[v]
  }
- return {cams,change,update,stick}
+ return {cams,change,update,stick,moving:{liftL:leftDeck,liftR:rightDeck,hotR:hand}}
 }
