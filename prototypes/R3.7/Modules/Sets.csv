@@ -1,0 +1,89 @@
+﻿Set,Source,Item,Quantity,Details
+F-4E,Print,PH-01,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
+F-4E,Print,SP12-Wing,10,Turn the second wing 180 degrees in the plane. Tap M3 pilots after coupon testing.
+F-4E,Buy,M3 face screw,20,Low head. Try 6 mm long. Check engagement and projection against your rail.
+F-4E,Buy,Stud and matching receptacle,20,Use a compatible set for your actual rails and 3 mm wing. Verify grip and fit on the bench.
+F-4E,Buy,"Quadrature encoder, no push",6,"Prewired, no tab or locating pin. Hole 7.4 mm. Bezel up to 19 mm. Body up to 20 mm across including terminals. Rear projection up to 22 mm before a cable bend. Verify 3 mm grip."
+F-4E,Buy,Linear 10 kΩ potentiometer,7,"Prewired, no tab or locating pin. Hole 7.4 mm. Bezel up to 19 mm. Body up to 20 mm across including terminals. Rear projection up to 22 mm before a cable bend. Verify 3 mm grip."
+F-4E,Buy,Momentary NO pushbutton,4,"Prewired, no tab or locating pin. Hole 12.4 mm. Bezel up to 16 mm. Body up to 18 mm across including terminals. Rear projection up to 24 mm before a cable bend. Verify 3 mm grip."
+F-4E,Buy,Maintained two-position toggle,9,"Prewired, no tab or locating pin. Hole 6.6 mm. Bezel up to 12 mm. Body up to 18 mm across including terminals. Rear projection up to 23 mm before a cable bend. Verify 3 mm grip."
+F-4E,Print or buy,SP-D6 knob,13,"Optional 6 mm D shaft with 4.5 mm across flat. Match the shaft or use a factory knob, maximum OD 19 mm."
+F-4E,Buy,231-608,9,Panel D8 half. Isolate and physically code A and B separately.
+F-4E,Buy,231-108/037-000,9,Host D8 half. Isolate and physically code A and B separately.
+F-4E,Buy,231-606,4,Panel A6 passive axes. Use a 5 V compatible host.
+F-4E,Buy,231-106/037-000,4,Host A6 passive axes. Use a 5 V compatible host.
+F-4E,Host,D8-A,5,Reserve four board inputs on the original bay. The first tray takes this one pair.
+F-4E,Host,D8-B,4,Additional independent four-input block on a separate expansion board. Remote harness and cable support required.
+F-4E,Host,5 V analog input,7,One compatible input per pot on the specified board. Confirm unused channels.
+F-4E,Supply,"Lead set, identification and strain relief",5,Size conductors and clamps for actual terminals. Use existing rig strain relief or add one before service.
+F-4E,Print,PH-02,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
+F-4E,Print,PH-04,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
+F-4E,Print,PH-05,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
+F-4E,Buy,ON-OFF-ON center-off toggle,1,"Prewired, no tab or locating pin. Hole 6.6 mm. Bezel up to 12 mm. Body up to 18 mm across including terminals. Rear projection up to 23 mm before a cable bend. Verify 3 mm grip."
+F-4E,Print,PH-06,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
+F-4 with F-4N ACLS,Print,PH-01,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
+F-4 with F-4N ACLS,Print,SP12-Wing,10,Turn the second wing 180 degrees in the plane. Tap M3 pilots after coupon testing.
+F-4 with F-4N ACLS,Buy,M3 face screw,20,Low head. Try 6 mm long. Check engagement and projection against your rail.
+F-4 with F-4N ACLS,Buy,Stud and matching receptacle,20,Use a compatible set for your actual rails and 3 mm wing. Verify grip and fit on the bench.
+F-4 with F-4N ACLS,Buy,"Quadrature encoder, no push",5,"Prewired, no tab or locating pin. Hole 7.4 mm. Bezel up to 19 mm. Body up to 20 mm across including terminals. Rear projection up to 22 mm before a cable bend. Verify 3 mm grip."
+F-4 with F-4N ACLS,Buy,Linear 10 kΩ potentiometer,5,"Prewired, no tab or locating pin. Hole 7.4 mm. Bezel up to 19 mm. Body up to 20 mm across including terminals. Rear projection up to 22 mm before a cable bend. Verify 3 mm grip."
+F-4 with F-4N ACLS,Buy,Momentary NO pushbutton,3,"Prewired, no tab or locating pin. Hole 12.4 mm. Bezel up to 16 mm. Body up to 18 mm across including terminals. Rear projection up to 24 mm before a cable bend. Verify 3 mm grip."
+F-4 with F-4N ACLS,Buy,Maintained two-position toggle,11,"Prewired, no tab or locating pin. Hole 6.6 mm. Bezel up to 12 mm. Body up to 18 mm across including terminals. Rear projection up to 23 mm before a cable bend. Verify 3 mm grip."
+F-4 with F-4N ACLS,Print or buy,SP-D6 knob,10,"Optional 6 mm D shaft with 4.5 mm across flat. Match the shaft or use a factory knob, maximum OD 19 mm."
+F-4 with F-4N ACLS,Buy,231-608,8,Panel D8 half. Isolate and physically code A and B separately.
+F-4 with F-4N ACLS,Buy,231-108/037-000,8,Host D8 half. Isolate and physically code A and B separately.
+F-4 with F-4N ACLS,Buy,231-606,3,Panel A6 passive axes. Use a 5 V compatible host.
+F-4 with F-4N ACLS,Buy,231-106/037-000,3,Host A6 passive axes. Use a 5 V compatible host.
+F-4 with F-4N ACLS,Host,D8-A,5,Reserve four board inputs on the original bay. The first tray takes this one pair.
+F-4 with F-4N ACLS,Host,D8-B,3,Additional independent four-input block on a separate expansion board. Remote harness and cable support required.
+F-4 with F-4N ACLS,Host,5 V analog input,5,One compatible input per pot on the specified board. Confirm unused channels.
+F-4 with F-4N ACLS,Supply,"Lead set, identification and strain relief",5,Size conductors and clamps for actual terminals. Use existing rig strain relief or add one before service.
+F-4 with F-4N ACLS,Print,PH-02,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
+F-4 with F-4N ACLS,Print,PH-03,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
+F-4 with F-4N ACLS,Print,PH-04,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
+F-4 with F-4N ACLS,Print,PH-05,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
+F-4 with F-4N ACLS,Buy,ON-OFF-ON center-off toggle,1,"Prewired, no tab or locating pin. Hole 6.6 mm. Bezel up to 12 mm. Body up to 18 mm across including terminals. Rear projection up to 23 mm before a cable bend. Verify 3 mm grip."
+F-14B,Print,TC-01,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
+F-14B,Print,SP12-Wing,10,Turn the second wing 180 degrees in the plane. Tap M3 pilots after coupon testing.
+F-14B,Buy,M3 face screw,20,Low head. Try 6 mm long. Check engagement and projection against your rail.
+F-14B,Buy,Stud and matching receptacle,20,Use a compatible set for your actual rails and 3 mm wing. Verify grip and fit on the bench.
+F-14B,Buy,"Quadrature encoder, no push",4,"Prewired, no tab or locating pin. Hole 7.4 mm. Bezel up to 19 mm. Body up to 20 mm across including terminals. Rear projection up to 22 mm before a cable bend. Verify 3 mm grip."
+F-14B,Buy,Linear 10 kΩ potentiometer,4,"Prewired, no tab or locating pin. Hole 7.4 mm. Bezel up to 19 mm. Body up to 20 mm across including terminals. Rear projection up to 22 mm before a cable bend. Verify 3 mm grip."
+F-14B,Buy,Momentary NO pushbutton,5,"Prewired, no tab or locating pin. Hole 12.4 mm. Bezel up to 16 mm. Body up to 18 mm across including terminals. Rear projection up to 24 mm before a cable bend. Verify 3 mm grip."
+F-14B,Buy,Maintained two-position toggle,9,"Prewired, no tab or locating pin. Hole 6.6 mm. Bezel up to 12 mm. Body up to 18 mm across including terminals. Rear projection up to 23 mm before a cable bend. Verify 3 mm grip."
+F-14B,Buy,ON-OFF-ON center-off toggle,5,"Prewired, no tab or locating pin. Hole 6.6 mm. Bezel up to 12 mm. Body up to 18 mm across including terminals. Rear projection up to 23 mm before a cable bend. Verify 3 mm grip."
+F-14B,Print or buy,SP-D6 knob,8,"Optional 6 mm D shaft with 4.5 mm across flat. Match the shaft or use a factory knob, maximum OD 19 mm."
+F-14B,Buy,231-608,9,Panel D8 half. Isolate and physically code A and B separately.
+F-14B,Buy,231-108/037-000,9,Host D8 half. Isolate and physically code A and B separately.
+F-14B,Buy,231-606,3,Panel A6 passive axes. Use a 5 V compatible host.
+F-14B,Buy,231-106/037-000,3,Host A6 passive axes. Use a 5 V compatible host.
+F-14B,Host,D8-A,5,Reserve four board inputs on the original bay. The first tray takes this one pair.
+F-14B,Host,D8-B,4,Additional independent four-input block on a separate expansion board. Remote harness and cable support required.
+F-14B,Host,5 V analog input,4,One compatible input per pot on the specified board. Confirm unused channels.
+F-14B,Supply,"Lead set, identification and strain relief",5,Size conductors and clamps for actual terminals. Use existing rig strain relief or add one before service.
+F-14B,Print,TC-02,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
+F-14B,Print,TC-03,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
+F-14B,Print,TC-04,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
+F-14B,Print,TC-05,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
+F-16C,Print,VP-01,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
+F-16C,Print,SP12-Wing,10,Turn the second wing 180 degrees in the plane. Tap M3 pilots after coupon testing.
+F-16C,Buy,M3 face screw,20,Low head. Try 6 mm long. Check engagement and projection against your rail.
+F-16C,Buy,Stud and matching receptacle,20,Use a compatible set for your actual rails and 3 mm wing. Verify grip and fit on the bench.
+F-16C,Buy,"Quadrature encoder, no push",5,"Prewired, no tab or locating pin. Hole 7.4 mm. Bezel up to 19 mm. Body up to 20 mm across including terminals. Rear projection up to 22 mm before a cable bend. Verify 3 mm grip."
+F-16C,Buy,Momentary NO pushbutton,10,"Prewired, no tab or locating pin. Hole 12.4 mm. Bezel up to 16 mm. Body up to 18 mm across including terminals. Rear projection up to 24 mm before a cable bend. Verify 3 mm grip."
+F-16C,Buy,Maintained two-position toggle,3,"Prewired, no tab or locating pin. Hole 6.6 mm. Bezel up to 12 mm. Body up to 18 mm across including terminals. Rear projection up to 23 mm before a cable bend. Verify 3 mm grip."
+F-16C,Buy,ON-OFF-ON center-off toggle,3,"Prewired, no tab or locating pin. Hole 6.6 mm. Bezel up to 12 mm. Body up to 18 mm across including terminals. Rear projection up to 23 mm before a cable bend. Verify 3 mm grip."
+F-16C,Print or buy,SP-D6 knob,9,"Optional 6 mm D shaft with 4.5 mm across flat. Match the shaft or use a factory knob, maximum OD 19 mm."
+F-16C,Buy,231-608,9,Panel D8 half. Isolate and physically code A and B separately.
+F-16C,Buy,231-108/037-000,9,Host D8 half. Isolate and physically code A and B separately.
+F-16C,Host,D8-A,5,Reserve four board inputs on the original bay. The first tray takes this one pair.
+F-16C,Host,D8-B,4,Additional independent four-input block on a separate expansion board. Remote harness and cable support required.
+F-16C,Supply,"Lead set, identification and strain relief",5,Size conductors and clamps for actual terminals. Use existing rig strain relief or add one before service.
+F-16C,Print,VP-02,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
+F-16C,Buy,Linear 10 kΩ potentiometer,4,"Prewired, no tab or locating pin. Hole 7.4 mm. Bezel up to 19 mm. Body up to 20 mm across including terminals. Rear projection up to 22 mm before a cable bend. Verify 3 mm grip."
+F-16C,Buy,231-606,3,Panel A6 passive axes. Use a 5 V compatible host.
+F-16C,Buy,231-106/037-000,3,Host A6 passive axes. Use a 5 V compatible host.
+F-16C,Host,5 V analog input,4,One compatible input per pot on the specified board. Confirm unused channels.
+F-16C,Print,VP-03,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
+F-16C,Print,VP-04,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.
+F-16C,Print,VP-05,1,Choose STL or 3MF. Print flat. Body 3 mm plus 0.4 mm type.

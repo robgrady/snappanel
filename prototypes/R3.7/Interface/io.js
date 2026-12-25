@@ -22,18 +22,27 @@ readIO(new URLSearchParams(location.search).get('io'))
 window.planIO=writeIO
 function panelPorts(b){
  if(b.status==='Reservation')return []
+ if(printCatalog[b.unit])return printCatalog[b.unit].ports
  if(knownIO.test(b.unit))return ['D8',...(selectedIO[b.unit]||[])]
  if(b.start)return ['D8']
  if(b.icon==='display'||b.icon==='ufc')return panelProfile.examples[examplesIO[b.id]]||[]
  return []
 }
 function ioNote(b){
+ if(printCatalog[b.unit])return printSummary(b)
  const codes=panelPorts(b)
  if(!codes.length)return ''
  const text=b.start?'Planned ports':'Display example'
  return '<a href="./interface.html?ports='+codes.join('.')+'#ports">'+text+' · '+codes.join(' + ')+' ↗</a>'
 }
 function exportExtras(b){
+ if(printCatalog[b.unit]){
+   const p=printCatalog[b.unit],e=panelProfile.ports
+   const add=p.ports.slice(1)
+   return [p.ports.join(' + '),add.map(k=>{const a=k==='A6'?e.A6:e.D8;return k+' '+a.panel+' / '+a.harness}).join(' | '),
+    add.map(k=>k+' '+(k==='A6'?e.A6:e.D8).pins.join(' / ')).join(' | '),
+    (p.blocks>1?'Separate D8-B at an expansion board. ':'')+(p.analog?'A6 uses 5 V axes. ':'')+'Verify actual hardware and bindings.']
+ }
  const extras=panelPorts(b).filter(code=>code!=='D8')
  const port=code=>panelProfile.ports[code]
  return [panelPorts(b).join(' + '),extras.map(k=>k+' '+port(k).panel+' / '+port(k).harness).join(' | '),

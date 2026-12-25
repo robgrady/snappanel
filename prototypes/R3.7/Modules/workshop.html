@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<title>SnapPanel • Side console print book 01</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f37;font:10pt/1.37 Arial,sans-serif;background:#ddeae7}
+@page{size:letter;margin:0}article{position:relative;width:215.9mm;height:279.4mm;overflow:hidden;padding:13mm 14mm 12mm;margin:0 auto;background:white;break-after:page}
+article:last-child{break-after:auto}header,footer,.bar,.flex{display:flex;align-items:center;justify-content:space-between;gap:4mm}
+header{font:bold 9pt Arial;letter-spacing:1px;padding-bottom:3mm;border-bottom:1px solid #98b4ae}
+header b{font-size:11pt}header span,small{color:#076759}footer{position:absolute;bottom:9mm;left:14mm;right:14mm;border-top:1px solid #a2bdb5;padding-top:3mm;color:#466367;font-size:8.5pt}
+h1{font-size:25pt;letter-spacing:-.8pt;line-height:1.05;margin:5mm 0 3mm}h2{font-size:15pt;line-height:1.1;letter-spacing:-.45pt;margin:5mm 0 2mm}
+h3{font-size:11pt;margin:0 0 1mm}p{margin:1.6mm 0 2.5mm}b,strong{font-weight:700}a{color:#086455}small{letter-spacing:.6px;font:bold 8pt Arial}
+.hero{background:#12333b;padding:6mm 6mm 6mm;color:#fff;margin-top:5mm;border-radius:3mm}.hero h1{font-size:30pt;margin:2mm 0 3mm}.hero p{font-size:10.5pt;color:#e2f3ed;margin:0}.hero small{color:#83dfbd}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:2.5mm}.tiles a{text-decoration:none;color:inherit;font-size:8.3pt}.tiles img{display:block;width:100%;margin:0 0 1mm}.tiles b{color:#087061}
+.dark{margin:4mm 0 0;background:#e8f2ed;padding:3.5mm 4mm;border-radius:1.5mm}.warn{background:#fff2dd;color:#75431a;border-left:1.4mm solid #da933d;padding:3mm 4mm;margin-top:4mm}
+table{width:100%;border-collapse:collapse;font-size:9.3pt;line-height:1.26}td,th{text-align:left;vertical-align:middle;border-bottom:1px solid #ccdbd7;padding:1.65mm 1.7mm}th{color:white;background:#18414a;font-size:8.4pt}tr:nth-child(odd) td{background:#f0f5f3}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5mm}ol{padding-left:5mm;margin:2mm 0}li{padding-left:1mm;margin-bottom:2mm}li::marker{color:#006656;font-weight:bold}
+.tab{display:inline-block;font:bold 10pt monospace;padding:1.5mm 2.5mm;background:#086654;color:white;letter-spacing:1px;border-radius:1mm;white-space:nowrap}
+.tpl{margin:2mm auto 1mm;width:149mm;height:113.7mm;display:block}
+.details h1{font-size:21pt;margin:3.5mm 0 2mm}.details .flex{align-items:start}
+.details p{font-size:9.3pt}.details .note{min-height:9.2mm;margin:0}
+.details table{font-size:8.8pt}.details td{padding:1.2mm 1.5mm}.details th{font-size:8pt;padding:1.1mm 1.5mm}
+.smol{font-size:8.4pt;color:#36575d}.rule{width:100mm;height:2mm;margin:0 auto 1mm;border:solid #12333b;border-width:0 .3mm .3mm}
+.details .dark{margin:2mm 0;padding:2.4mm 3mm;font-size:8.7pt}.details .link{font-size:8.5pt}.details .link a{margin-right:3mm}
+figure{margin:4mm 0 3mm}.key{font-size:9pt}.key div{border-top:1px solid #d6e8df;padding:2mm 0}
+</style><body>
+<div id="app"></div>
+<script>
+const panels=@@PANELS@@
+const stats=@@STATS@@
+const map=Object.fromEntries(stats.filter(x=>x.format==='stl').map(t=>[t.name,t]))
+const names={E:'Encoder',P:'10 kΩ pot',T:'2-position',S:'3-position',B:'Pushbutton'}
+const el=document.getElementById('app'),url='https://robgrady.github.io/snappanel/modules/'
+let pg=0
+function sheet(chapter,body,css=''){
+ const n=++pg
+ el.insertAdjacentHTML('beforeend','<article id="page'+n+'" class="'+css+'"><header><b>SNAPPANEL &nbsp; / &nbsp; LAB</b><span>'+chapter+'</span></header>'+body+'<footer><span>HOME SIMULATOR &nbsp; / &nbsp; PRINT SET 01 &nbsp; / &nbsp; INTERFACE 0.2</span><a href="'+url+'">Module library</a><b>'+String(n).padStart(2,'0')+' &nbsp;/&nbsp; 19</b></footer></article>')
+}
+function table(head,rows){
+ return '<table><thead><tr>'+head.map(i=>'<th>'+i+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+const types=['PH','TC','VP'],titles=['F-4 Phantom II','F-14B Tomcat','F-16C Viper']
+sheet('01 &nbsp; / &nbsp; SIDE CONSOLES',`
+<div class="hero"><small>PRINT BOOK &nbsp; / &nbsp; FIRST ARTICLE</small><h1>Three cockpits. One rail pattern.</h1><p>16 interchangeable 12-row faces &nbsp; · &nbsp; 3 shared parts &nbsp; · &nbsp; STL and 3MF</p></div>
+`+types.map((family,i)=>'<h2>'+titles[i]+'</h2><div class="tiles">'+panels.filter(p=>p.code.startsWith(family)).slice(0,5).map(p=>'<a href="#page'+(panels.indexOf(p)+4)+'"><img src="Images/'+p.code+'.svg"><b>'+p.code+'</b><br>'+p.kind+'</a>').join('')+'</div>').join('')+`
+<div class="dark"><div class="flex"><img src="Images/PH-06.svg" style="width:31mm"><div><h3>PH-06 &nbsp; / &nbsp; F-4E VOR and ILS &nbsp; · &nbsp; Page 9</h3>Use this shore approach face in place of the naval F-4N ACLS adaptation. The Tomcat ACLS panel combines several pilot controls. The Viper uses ILS for approaches.</div></div></div>
+<p class="smol">Start with the fit coupon on page 2. Each thumbnail shows a proposed installation with bought controls. The print files contain the face and raised markings. Exact control shapes and simulator bindings require verification.</p>`)
+sheet('02 &nbsp; / &nbsp; FIRST PRINT',`
+<h1>Print one bay before the batch</h1>
+<p>Start with SP-Fit, then one face and two copies of SP12-Wing. Files use millimeters. Choose one format for each part. All geometry is flat on the build plane. Keep 100% scale.</p>
+`+table(['File or feature','Nominal size','Bench check'],[
+ ['SP-Fit','98 mm × 34 mm','Test your screws, switch bushings and D shaft first.'],
+ ['Face','122 mm × 113.7 mm','3 mm base plus 0.4 mm raised markings.'],
+ ['Wing, print twice','22.5 mm × 113.7 mm','3 mm thick, M3 pilot holes and flared stud seats.'],
+ ['Face screws','Ø3.5 mm clearance','114 mm across. Use four low-profile M3 screws.'],
+ ['Rail attachment','136.3 mm across','Use positions 2 and 11, about 85.7 mm apart.'],
+ ['SP-D6 knob','19 mm diameter','Trial 6 mm D shaft, 4.5 mm across flat. Socket depth 12 mm.']
+])+`
+<h2>Assembly sequence</h2>
+<ol>
+<li><b>Choose an outer bay.</b> LO1–LO6 and RO1–RO6 accept 12 rows. An 8- or 10-row slot is too short. A desk carrier would need a new 12 + 8 rail arrangement and a rear clearance check.</li>
+<li><b>Print the coupon.</b> Check a 3 mm grip with washers and nuts. Confirm each hole, the printed lettering and access behind the face. Adjust the matching bore in the design source if needed. Scaling the entire part changes the mounting pitch.</li>
+<li><b>Print the face flat, legends up.</b> The reference slice uses generic PLA, a 0.4 mm nozzle, 0.2 mm layers, three walls and no support. For white markings, swap filament after the 3 mm body, immediately before the first 3.2 mm path. The last two layers form the markings. Alternatively, dry-brush the tops.</li>
+<li><b>Fit the controls.</b> Use prewired or terminal-mounted parts without locating lugs. Check washer diameter and thread length. Fit knobs after the nuts. SP-D6 prints pointer down and socket up. The pointer is recessed. Verify the flat orientation and retention before use.</li>
+<li><b>Fit the wings.</b> Turn the second wing 180° in the plane. Put the flares toward the rails. Carefully tap the two 2.5 mm pilot holes per wing M3 × 0.5. Test short M3 screws for engagement and projection. A trial length is 6 mm. Replace worn wings.</li>
+<li><b>Trial the rail hardware.</b> Offer up all four stud locations with the controls disconnected. Check receptacle type and actual grip. Ensure cables are supported and clear of adjacent bays. Remove the face to finish wiring.</li>
+</ol>
+<div class="warn"><b>Prototype for home simulation.</b> Fit the correct studs and receptacles for your actual rail. The wing pattern alone does not establish compatibility with a commercial fastener. Keep loads off printed test parts. No physical print, travel test or controller binding is certified.</div>`)
+sheet('03 &nbsp; / &nbsp; WIRING',`
+<h1>Keep the harness with the panel</h1>
+<p>Mark both ends with the module code and port. Use prewired switches, encoders and pots or suitable screw and spring terminals. A loose encoder with bare PCB pins may need an assembled breakout or a prewired version.</p>
+`+table(['Port','Panel half','Rig harness','Connections'],[
+ ['D8-A','231-608','231-108/037-000','Up to four contacts on the bay board.'],
+ ['D8-B','231-608','231-108/037-000','Up to four more on a separate expansion board.'],
+ ['A6','231-606','231-106/037-000','Two passive 10 kΩ linear axes at 5 V.']
+])+`
+<div class="cols"><div><h2>Contact pairs</h2><p>D8 pins 1/2, 3/4, 5/6 and 7/8 are signal and return. Return each contact to its own board. For a quadrature encoder use the odd pins for A and B and connect common to the first even pin only. Leave the second even pin open.</p>
+<p>For an ON-OFF-ON toggle, wire up and down to the two odd pins. Use the first even pin for common and leave the second even pin open. Center opens both contacts. Set release actions for the center state. An ON/OFF toggle closes when up. A pushbutton closes while pressed.</p></div>
+<div><h2>Analog inputs</h2><p>A6 pins 1/2/3 carry X excitation, wiper and return. Pins 4/5/6 carry Y in the same order. Use the respective axis block’s 5 V and ground. Leave unused pins open. A 3.3 V-only controller needs a suitable interface.</p>
+<p>These lighting modules send simulator inputs. No LED power, backlighting current, USB supply or external voltage belongs on D8 or a pot wiper. The optional B4 and P2 ports are separate.</p></div></div>
+<h2>Proposed host addresses</h2>
+<p>D8-A uses the existing L or R board. D8-B uses the same numbers on a separate L-EXT or R-EXT input board. Each outer bay reserves four consecutive inputs. LO1 and RO1 start at D9, then D13, D17, D21, D25 and D29. The bay’s original single tray holds only D8-A. Support additional plugs separately on the rig.</p>
+<p>For bays 1–4, A6 uses expansion axis pairs 1/2 through 7/8. Bays 5 and 6 reserve the main board’s axis pairs 5/6 and 7/8. Check for conflicts with your other hardware. After a move, use the live wiring export for the new addresses. The bundled CSV assumes the suggested bay.</p>
+<div class="warn"><b>Disconnect USB and every supply before rewiring.</b> Look into the male panel mating face with spring tool openings up. Logical pin 1 is on the left. The opposite face mirrors it. Mark both halves while mated. Physically key A and B independently. Verify continuity, isolation and strain relief before connection. Follow the terminal maker’s wire and strip specifications.</div>
+<p class="smol"><a href="https://robgrady.github.io/snappanel/interface.html#ports">Pinouts and current budgets</a> &nbsp; / &nbsp; <a href="https://www.leobodnar.com/shop/index.php?cPath=94&amp;main_page=product_info&amp;products_id=180">BU0836X reference</a> &nbsp; / &nbsp; <a href="https://www.wago.com/global/products/electrical-interconnections/discover-pluggable-connectors/mcs">WAGO MCS</a></p>`)
+function template(p){
+ const holes=p.controls.map(c=>[c.x,c.y,c.bore,c.ref]).concat([-57,57].flatMap(x=>[-42.8625,42.8625].map(y=>[x,y,3.5,''])))
+ return '<svg class="tpl" viewBox="-74.5 -56.85 149 113.7" xmlns="http://www.w3.org/2000/svg"><rect x="-74.3" y="-56.65" width="148.6" height="113.3" rx="1" fill="#e7efec"/><rect x="-61" y="-56.85" width="122" height="113.7" rx="2" fill="#fbfcfb" stroke="#134548" stroke-width=".27"/>'+
+ [-68.135,68.135].flatMap(x=>[-42.8625,42.8625].map(y=>'<g transform="translate('+x+' '+y+')"><circle r="3.075" fill="none" stroke="#6a847e" stroke-dasharray="1 1" stroke-width=".28"/><path d="M-4 0h8M0 -4v8" stroke="#477870" stroke-width=".18"/></g>')).join('')+
+ holes.map(([x,y,d,txt])=>'<g transform="translate('+x+' '+(-y)+')"><circle r="'+d/2+'" stroke="#153a40" stroke-width=".25" fill="white"/><path d="M-8 0H8M0 -8V8" stroke="#597c75" stroke-width=".16"/><text x="0" y="-10" text-anchor="middle" style="font:bold 3.5px Arial;fill:#006857">'+txt+'</text></g>').join('')+
+ '<text text-anchor="middle" y="-46" style="font:bold 3.4px Arial;letter-spacing:.35px;fill:#18404a">FORWARD   /   '+p.code+'</text><text y="49" text-anchor="middle" style="font:3px Arial;fill:#526c6b">FACE 122 mm   /   WINGS 149 mm   /   SHOWN FROM ABOVE</text></svg>'
+}
+for(const p of panels){
+ const rows=p.controls.map(c=>[c.ref,c.label+' · '+c.sub,names[c.type],c.x+' / '+c.y,'Ø'+c.bore,c.wiring.map(s=>s.replace('D8-','')).join(' + ')])
+ const bay=p.station,n=Number(bay[2]),side=bay[0],first=9+4*(n-1),ax=n<=4?2*n-1:n===5?5:7
+ const info=[side+' D'+first+'–'+(first+3),p.blocks>1?side+'-EXT D'+first+'–'+(first+3):'',p.analog?(n<=4?side+'-EXT':side)+' AX'+ax+(p.analog===2?'–AX'+(ax+1):''):''].filter(Boolean).join(' &nbsp; / &nbsp; ')
+ sheet(p.family+' &nbsp; / &nbsp; '+p.code+' &nbsp; / &nbsp; '+bay,`
+ <div class="flex"><div style="flex:1"><h1>${p.family} &nbsp;·&nbsp; ${p.kind}</h1><p class="note">${p.note}</p></div><img src="Images/${p.code}.svg" style="width:42mm"></div>
+ ${template(p)}<div class="rule"></div><div class="smol" style="text-align:center">100 mm scale check &nbsp; · &nbsp; Print at actual size &nbsp; · &nbsp; Dashed marks show stud centers only</div>
+ <p style="margin:2mm 0 1mm"><b>Holes in mm</b> &nbsp; / &nbsp; Origin at face center, X right, Y forward &nbsp; / &nbsp; A and B identify D8 blocks</p>
+ ${table(['ID','Legend / states','Control','X / Y','Hole','Pin assignment'],rows)}
+ <div class="dark"><b>${p.ports.join(' + ')}</b> &nbsp; · &nbsp; ${info}<br>Face only &nbsp; · &nbsp; ${map[p.code].grams.toFixed(0)} g PLA &nbsp; · &nbsp; ${map[p.code].total_time} estimated &nbsp; · &nbsp; Add two wings and four M3 fasteners.</div>
+ <div class="link"><a href="${url}#${p.code}">Files</a> ${p.refs.map((r,i)=>'<a href="'+r+'">Cockpit reference '+(i+1)+'</a>').join('')}<span>0.4 mm nozzle study · Verify live bindings.</span></div>`,'details')
+}
+</script></body></html>

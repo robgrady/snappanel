@@ -67,7 +67,7 @@
   byId('copyNote').onclick=()=>copy(draft().body,'Feedback and view link copied.')
   for(const a of document.querySelectorAll('.site-head a[href^="./"],#frontCatalog')){
     const raw=a.getAttribute('href')
-    if(raw.endsWith('.pdf'))continue
+    if(raw.endsWith('.pdf')||raw==='./modules/')continue
     const update=()=>{const rig=window.reviewState?.().rig||new URLSearchParams(location.search).get('rig')
       const params=new URLSearchParams()
       if(['mts','desk'].includes(rig))params.set('rig',rig)

@@ -1,0 +1,402 @@
+[
+  {
+    "name": "PH-01",
+    "format": "stl",
+    "layers": 17,
+    "grams": 32.69,
+    "model_time": "53m 9s",
+    "total_time": "59m 26s",
+    "legend_regions": 117,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "PH-01",
+    "format": "3mf",
+    "layers": 17,
+    "grams": 32.69,
+    "model_time": "53m 9s",
+    "total_time": "59m 26s",
+    "legend_regions": 117,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "PH-02",
+    "format": "stl",
+    "layers": 17,
+    "grams": 32.6,
+    "model_time": "52m 35s",
+    "total_time": "58m 52s",
+    "legend_regions": 120,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "PH-02",
+    "format": "3mf",
+    "layers": 17,
+    "grams": 32.6,
+    "model_time": "52m 35s",
+    "total_time": "58m 52s",
+    "legend_regions": 120,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "PH-03",
+    "format": "stl",
+    "layers": 17,
+    "grams": 32.79,
+    "model_time": "49m 54s",
+    "total_time": "56m 11s",
+    "legend_regions": 76,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "PH-03",
+    "format": "3mf",
+    "layers": 17,
+    "grams": 32.79,
+    "model_time": "49m 54s",
+    "total_time": "56m 11s",
+    "legend_regions": 76,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "PH-04",
+    "format": "stl",
+    "layers": 17,
+    "grams": 32.8,
+    "model_time": "51m 14s",
+    "total_time": "57m 31s",
+    "legend_regions": 86,
+    "missing": 0,
+    "max_distance_mm": 0.21
+  },
+  {
+    "name": "PH-04",
+    "format": "3mf",
+    "layers": 17,
+    "grams": 32.8,
+    "model_time": "51m 13s",
+    "total_time": "57m 30s",
+    "legend_regions": 86,
+    "missing": 0,
+    "max_distance_mm": 0.21
+  },
+  {
+    "name": "PH-05",
+    "format": "stl",
+    "layers": 17,
+    "grams": 32.68,
+    "model_time": "51m 56s",
+    "total_time": "58m 13s",
+    "legend_regions": 97,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "PH-05",
+    "format": "3mf",
+    "layers": 17,
+    "grams": 32.68,
+    "model_time": "51m 56s",
+    "total_time": "58m 13s",
+    "legend_regions": 97,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "PH-06",
+    "format": "stl",
+    "layers": 17,
+    "grams": 32.61,
+    "model_time": "51m 48s",
+    "total_time": "58m 5s",
+    "legend_regions": 101,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "PH-06",
+    "format": "3mf",
+    "layers": 17,
+    "grams": 32.61,
+    "model_time": "51m 48s",
+    "total_time": "58m 5s",
+    "legend_regions": 101,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "TC-01",
+    "format": "stl",
+    "layers": 17,
+    "grams": 32.47,
+    "model_time": "52m 10s",
+    "total_time": "58m 26s",
+    "legend_regions": 92,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "TC-01",
+    "format": "3mf",
+    "layers": 17,
+    "grams": 32.47,
+    "model_time": "52m 9s",
+    "total_time": "58m 26s",
+    "legend_regions": 92,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "TC-02",
+    "format": "stl",
+    "layers": 17,
+    "grams": 32.59,
+    "model_time": "52m 23s",
+    "total_time": "58m 40s",
+    "legend_regions": 112,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "TC-02",
+    "format": "3mf",
+    "layers": 17,
+    "grams": 32.59,
+    "model_time": "52m 23s",
+    "total_time": "58m 40s",
+    "legend_regions": 112,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "TC-03",
+    "format": "stl",
+    "layers": 17,
+    "grams": 32.5,
+    "model_time": "49m 41s",
+    "total_time": "55m 58s",
+    "legend_regions": 60,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "TC-03",
+    "format": "3mf",
+    "layers": 17,
+    "grams": 32.5,
+    "model_time": "49m 41s",
+    "total_time": "55m 58s",
+    "legend_regions": 60,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "TC-04",
+    "format": "stl",
+    "layers": 17,
+    "grams": 32.81,
+    "model_time": "52m 1s",
+    "total_time": "58m 18s",
+    "legend_regions": 95,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "TC-04",
+    "format": "3mf",
+    "layers": 17,
+    "grams": 32.81,
+    "model_time": "52m 1s",
+    "total_time": "58m 18s",
+    "legend_regions": 95,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "TC-05",
+    "format": "stl",
+    "layers": 17,
+    "grams": 32.85,
+    "model_time": "52m 47s",
+    "total_time": "59m 4s",
+    "legend_regions": 107,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "TC-05",
+    "format": "3mf",
+    "layers": 17,
+    "grams": 32.85,
+    "model_time": "52m 48s",
+    "total_time": "59m 5s",
+    "legend_regions": 107,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "VP-01",
+    "format": "stl",
+    "layers": 17,
+    "grams": 32.53,
+    "model_time": "52m 51s",
+    "total_time": "59m 8s",
+    "legend_regions": 111,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "VP-01",
+    "format": "3mf",
+    "layers": 17,
+    "grams": 32.53,
+    "model_time": "52m 51s",
+    "total_time": "59m 8s",
+    "legend_regions": 111,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "VP-02",
+    "format": "stl",
+    "layers": 17,
+    "grams": 32.03,
+    "model_time": "51m 55s",
+    "total_time": "58m 12s",
+    "legend_regions": 82,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "VP-02",
+    "format": "3mf",
+    "layers": 17,
+    "grams": 32.03,
+    "model_time": "51m 56s",
+    "total_time": "58m 13s",
+    "legend_regions": 82,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "VP-03",
+    "format": "stl",
+    "layers": 17,
+    "grams": 32.32,
+    "model_time": "51m 30s",
+    "total_time": "57m 47s",
+    "legend_regions": 90,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "VP-03",
+    "format": "3mf",
+    "layers": 17,
+    "grams": 32.32,
+    "model_time": "51m 31s",
+    "total_time": "57m 48s",
+    "legend_regions": 90,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "VP-04",
+    "format": "stl",
+    "layers": 17,
+    "grams": 32.83,
+    "model_time": "49m 46s",
+    "total_time": "56m 3s",
+    "legend_regions": 78,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "VP-04",
+    "format": "3mf",
+    "layers": 17,
+    "grams": 32.83,
+    "model_time": "49m 46s",
+    "total_time": "56m 3s",
+    "legend_regions": 78,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "VP-05",
+    "format": "stl",
+    "layers": 17,
+    "grams": 32.81,
+    "model_time": "53m 25s",
+    "total_time": "59m 42s",
+    "legend_regions": 140,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "VP-05",
+    "format": "3mf",
+    "layers": 17,
+    "grams": 32.81,
+    "model_time": "53m 25s",
+    "total_time": "59m 42s",
+    "legend_regions": 140,
+    "missing": 0,
+    "max_distance_mm": 0.22
+  },
+  {
+    "name": "SP-Fit",
+    "format": "stl",
+    "layers": 17,
+    "grams": 7.97,
+    "model_time": "16m 26s",
+    "total_time": "22m 43s"
+  },
+  {
+    "name": "SP-Fit",
+    "format": "3mf",
+    "layers": 17,
+    "grams": 7.97,
+    "model_time": "16m 26s",
+    "total_time": "22m 43s"
+  },
+  {
+    "name": "SP-D6",
+    "format": "stl",
+    "layers": 70,
+    "grams": 2.56,
+    "model_time": "13m 10s",
+    "total_time": "19m 27s"
+  },
+  {
+    "name": "SP-D6",
+    "format": "3mf",
+    "layers": 70,
+    "grams": 2.56,
+    "model_time": "13m 10s",
+    "total_time": "19m 27s"
+  },
+  {
+    "name": "SP12-Wing",
+    "format": "stl",
+    "layers": 15,
+    "grams": 6.38,
+    "model_time": "12m 44s",
+    "total_time": "19m 1s"
+  },
+  {
+    "name": "SP12-Wing",
+    "format": "3mf",
+    "layers": 15,
+    "grams": 6.38,
+    "model_time": "12m 44s",
+    "total_time": "19m 1s"
+  }
+]

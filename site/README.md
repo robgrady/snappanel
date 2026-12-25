@@ -2,6 +2,14 @@
 
 [Open the cockpit](https://robgrady.github.io/snappanel/) or [inspect the station map](https://robgrady.github.io/snappanel/stations.html). Select **Copy view link** to share a camera position and console configuration. **Give feedback** attaches a link to the reviewer's view. The draft stays in the open tab until the reviewer chooses GitHub or an email app. The reviewer finishes submission there.
 
+## Printable aircraft controls
+
+[Print library](https://robgrady.github.io/snappanel/modules/) · [Module source](../prototypes/R3.7/Modules/)
+
+Use `?rig=mts&aircraft=p16#view=arrange` to start with the five Viper faces. Other print set IDs are `p4e`, `p4n` and `p14`. Use `rig=simfab` for the other cockpit. Legacy starter IDs and saved views remain separate. Use `modules/#VP-04` for a specific part. The rail positions use the same codes as the regular planner.
+
+The site packs the STL face meshes, adds approximate switch hardware, copies the master download and builds three aircraft ZIPs with Python's standard library. Regenerate the master download and records from the module sources when you change geometry or assignments. Run `node tests/printed.cjs http://localhost:8000/` to test the gallery, each starter, moves, CSV and station map.
+
 ## Integrated view
 
 The main page uses the integrated R3.7 cockpit with the [draft 0.2 panel interface](../prototypes/R3.7/Interface/). It starts on MTS, with both inner and outer rows connected. **Play right entry** moves the right console with its stick and armrest. **Check MTS fit** opens a static comparison with the factory mounts, desk and monitor. **Right HOTAS detail** shows the rear attachment conflicts. Returning to Overview keeps the equipment settings and clears the overlay. The motion view represents the base frame alone.
@@ -22,7 +30,7 @@ Explicit links with `#view=direct` or `#view=retrofit` open `studies.html` with 
 
 ## Run locally
 
-Use a recent Node.js LTS with npm. From this directory, run the following commands and open [the local preview](http://localhost:8000/).
+Use a recent Node.js LTS with npm and Python 3. Set PYTHON if your interpreter has a different name from python3. From this directory, run the following commands and open [the local preview](http://localhost:8000/).
 
 ```sh
 npm ci --ignore-scripts

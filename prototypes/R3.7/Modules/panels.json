@@ -1,0 +1,1636 @@
+[
+  {
+    "id": "PH01",
+    "code": "PH-01",
+    "family": "F-4E",
+    "kind": "Radio",
+    "face": "UHF COMM",
+    "footer": "PRESET TUNING",
+    "station": "RO1",
+    "rows": 12,
+    "refs": [
+      "https://f4.manuals.heatblur.se/cockpit/pilot/right_console/front_section.html"
+    ],
+    "note": "The preset channel and audio controls come from the front right console. Manual frequency wheels and the auxiliary channel selector stay in the simulator.",
+    "controls": [
+      {
+        "type": "E",
+        "label": "COMM CH",
+        "sub": "DEC   INC",
+        "x": -33,
+        "y": 18,
+        "ref": "C1",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "D8-A 1/2 A",
+          "D8-A 3/4 B"
+        ]
+      },
+      {
+        "type": "T",
+        "label": "PRESET",
+        "sub": "MANUAL",
+        "x": 0,
+        "y": 18,
+        "ref": "C2",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-A 5/6 up"
+        ]
+      },
+      {
+        "type": "B",
+        "label": "COMM CMD",
+        "sub": "PUSH",
+        "x": 33,
+        "y": 18,
+        "ref": "C3",
+        "bore": 12.4,
+        "diameter": 16,
+        "keep": 18,
+        "rear": 24,
+        "wiring": [
+          "D8-B 1/2 press"
+        ]
+      },
+      {
+        "type": "P",
+        "label": "COMM VOL",
+        "sub": "MIN   MAX",
+        "x": -33,
+        "y": -22,
+        "ref": "C4",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "A6 X 1,2,3"
+        ]
+      },
+      {
+        "type": "T",
+        "label": "SQUELCH",
+        "sub": "ON / OFF",
+        "x": 0,
+        "y": -22,
+        "ref": "C5",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-A 7/8 up"
+        ]
+      },
+      {
+        "type": "P",
+        "label": "AUX VOL",
+        "sub": "MIN   MAX",
+        "x": 33,
+        "y": -22,
+        "ref": "C6",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "A6 Y 4,5,6"
+        ]
+      }
+    ],
+    "digital": 5,
+    "analog": 2,
+    "blocks": 2,
+    "ports": [
+      "D8-A",
+      "D8-B",
+      "A6"
+    ]
+  },
+  {
+    "id": "PH02",
+    "code": "PH-02",
+    "family": "F-4E",
+    "kind": "TACAN",
+    "face": "TACAN",
+    "footer": "NAVIGATION",
+    "station": "RO2",
+    "rows": 12,
+    "refs": [
+      "https://f4.manuals.heatblur.se/cockpit/pilot/right_console/front_section.html"
+    ],
+    "note": "The TEST button sits between separate channel controls. The original outer X/Y ring becomes a toggle. The mode encoder steps through the five simulated functions.",
+    "controls": [
+      {
+        "type": "E",
+        "label": "HUND TENS",
+        "sub": "DEC   INC",
+        "x": -33,
+        "y": 18,
+        "ref": "C1",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "D8-A 1/2 A",
+          "D8-A 3/4 B"
+        ]
+      },
+      {
+        "type": "B",
+        "label": "TEST",
+        "sub": "PUSH",
+        "x": 0,
+        "y": 18,
+        "ref": "C2",
+        "bore": 12.4,
+        "diameter": 16,
+        "keep": 18,
+        "rear": 24,
+        "wiring": [
+          "D8-B 7/8 press"
+        ]
+      },
+      {
+        "type": "E",
+        "label": "UNITS",
+        "sub": "DEC   INC",
+        "x": 33,
+        "y": 18,
+        "ref": "C3",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "D8-A 5/6 A",
+          "D8-A 7/8 B"
+        ]
+      },
+      {
+        "type": "E",
+        "label": "FUNCTION",
+        "sub": "MODE STEP",
+        "x": -33,
+        "y": -22,
+        "ref": "C4",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "D8-B 1/2 A",
+          "D8-B 3/4 B"
+        ]
+      },
+      {
+        "type": "T",
+        "label": "BAND",
+        "sub": "X / Y",
+        "x": 0,
+        "y": -22,
+        "ref": "C5",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-B 5/6 up"
+        ]
+      },
+      {
+        "type": "P",
+        "label": "VOL",
+        "sub": "MIN   MAX",
+        "x": 33,
+        "y": -22,
+        "ref": "C6",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "A6 X 1,2,3"
+        ]
+      }
+    ],
+    "digital": 8,
+    "analog": 1,
+    "blocks": 2,
+    "ports": [
+      "D8-A",
+      "D8-B",
+      "A6"
+    ]
+  },
+  {
+    "id": "PH03",
+    "code": "PH-03",
+    "family": "F-4N",
+    "kind": "ACLS",
+    "face": "ACLS",
+    "footer": "NAVAL SIM",
+    "station": "LO3",
+    "rows": 12,
+    "refs": [
+      "https://simworksstudios.com/docs/f-4bn-phantom-ii-manuals/automatic-carrier-landing-system/"
+    ],
+    "note": "Naval simulator adaptation of the F-4N. ICLS power and channel share this face with the coupler. Data-link setup and navigation source selection remain in the simulator. The F-4E uses PH-06 for shore approaches.",
+    "controls": [
+      {
+        "type": "T",
+        "label": "ICLS PWR",
+        "sub": "ON / OFF",
+        "x": -25,
+        "y": 18,
+        "ref": "C1",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-A 5/6 up"
+        ]
+      },
+      {
+        "type": "E",
+        "label": "ICLS CHAN",
+        "sub": "DEC   INC",
+        "x": 25,
+        "y": 18,
+        "ref": "C2",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "D8-A 1/2 A",
+          "D8-A 3/4 B"
+        ]
+      },
+      {
+        "type": "T",
+        "label": "COUPLER",
+        "sub": "ON / OFF",
+        "x": 0,
+        "y": -22,
+        "ref": "C3",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-A 7/8 up"
+        ]
+      }
+    ],
+    "digital": 4,
+    "analog": 0,
+    "blocks": 1,
+    "ports": [
+      "D8-A"
+    ]
+  },
+  {
+    "id": "PH04",
+    "code": "PH-04",
+    "family": "F-4E",
+    "kind": "Autopilot",
+    "face": "AFCS",
+    "footer": "STAB AUG",
+    "station": "LO2",
+    "rows": 12,
+    "refs": [
+      "https://f4.manuals.heatblur.se/cockpit/pilot/left_console/center_section.html"
+    ],
+    "note": "The three augmentation channels follow the F-4E yaw, roll, pitch order. The two lower switches operate AFCS and altitude hold. Check the maintained switches after a simulated dropout.",
+    "controls": [
+      {
+        "type": "T",
+        "label": "YAW",
+        "sub": "ENG / OFF",
+        "x": -33,
+        "y": 18,
+        "ref": "C1",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-A 1/2 up"
+        ]
+      },
+      {
+        "type": "T",
+        "label": "ROLL",
+        "sub": "ENG / OFF",
+        "x": 0,
+        "y": 18,
+        "ref": "C2",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-A 3/4 up"
+        ]
+      },
+      {
+        "type": "T",
+        "label": "PITCH",
+        "sub": "ENG / OFF",
+        "x": 33,
+        "y": 18,
+        "ref": "C3",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-A 5/6 up"
+        ]
+      },
+      {
+        "type": "T",
+        "label": "AFCS",
+        "sub": "ON / OFF",
+        "x": -25,
+        "y": -22,
+        "ref": "C4",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-A 7/8 up"
+        ]
+      },
+      {
+        "type": "T",
+        "label": "ALT HOLD",
+        "sub": "ON / OFF",
+        "x": 25,
+        "y": -22,
+        "ref": "C5",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-B 1/2 up"
+        ]
+      }
+    ],
+    "digital": 5,
+    "analog": 0,
+    "blocks": 2,
+    "ports": [
+      "D8-A",
+      "D8-B"
+    ]
+  },
+  {
+    "id": "PH05",
+    "code": "PH-05",
+    "family": "F-4E",
+    "kind": "Lighting",
+    "face": "LIGHTING",
+    "footer": "COCKPIT",
+    "station": "RO4",
+    "rows": 12,
+    "refs": [
+      "https://f4.manuals.heatblur.se/cockpit/pilot/right_console/center_section.html"
+    ],
+    "note": "Instrument and console intensity are two analog axes. Map the red flood center to MED. The warning test is a separate momentary input. The standby compass position stays in the simulator. This panel sends commands only.",
+    "controls": [
+      {
+        "type": "P",
+        "label": "INST PNL",
+        "sub": "OFF   BRT",
+        "x": -25,
+        "y": 18,
+        "ref": "C1",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "A6 X 1,2,3"
+        ]
+      },
+      {
+        "type": "P",
+        "label": "CONSOLES",
+        "sub": "OFF   BRT",
+        "x": 25,
+        "y": 18,
+        "ref": "C2",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "A6 Y 4,5,6"
+        ]
+      },
+      {
+        "type": "T",
+        "label": "WHITE FLD",
+        "sub": "ON / OFF",
+        "x": -33,
+        "y": -22,
+        "ref": "C3",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-A 5/6 up"
+        ]
+      },
+      {
+        "type": "S",
+        "label": "RED FLD",
+        "sub": "BRT MED DIM",
+        "x": 0,
+        "y": -22,
+        "ref": "C4",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-A 1/2 up",
+          "D8-A 3/4 down"
+        ]
+      },
+      {
+        "type": "B",
+        "label": "WARN LT",
+        "sub": "TEST",
+        "x": 33,
+        "y": -22,
+        "ref": "C5",
+        "bore": 12.4,
+        "diameter": 16,
+        "keep": 18,
+        "rear": 24,
+        "wiring": [
+          "D8-A 7/8 press"
+        ]
+      }
+    ],
+    "digital": 4,
+    "analog": 2,
+    "blocks": 1,
+    "ports": [
+      "D8-A",
+      "A6"
+    ]
+  },
+  {
+    "id": "PH06",
+    "code": "PH-06",
+    "family": "F-4E",
+    "kind": "VOR / ILS",
+    "face": "VOR / ILS",
+    "footer": "SHORE NAV",
+    "station": "LO3",
+    "rows": 12,
+    "refs": [
+      "https://f4.manuals.heatblur.se/systems/nav_com/vor_ils.html"
+    ],
+    "note": "F-4E shore approach alternative for the PH-03 position. Two encoders step whole and fractional frequency. Map NAV VOL and marker audio separately. The power detent is omitted.",
+    "controls": [
+      {
+        "type": "E",
+        "label": "MHZ",
+        "sub": "DEC   INC",
+        "x": -25,
+        "y": 18,
+        "ref": "C1",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "D8-A 1/2 A",
+          "D8-A 3/4 B"
+        ]
+      },
+      {
+        "type": "E",
+        "label": "FRACTION",
+        "sub": "DEC   INC",
+        "x": 25,
+        "y": 18,
+        "ref": "C2",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "D8-A 5/6 A",
+          "D8-A 7/8 B"
+        ]
+      },
+      {
+        "type": "P",
+        "label": "NAV VOL",
+        "sub": "MIN   MAX",
+        "x": -33,
+        "y": -22,
+        "ref": "C3",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "A6 X 1,2,3"
+        ]
+      },
+      {
+        "type": "B",
+        "label": "VOR MKR",
+        "sub": "TEST",
+        "x": 0,
+        "y": -22,
+        "ref": "C4",
+        "bore": 12.4,
+        "diameter": 16,
+        "keep": 18,
+        "rear": 24,
+        "wiring": [
+          "D8-B 1/2 press"
+        ]
+      },
+      {
+        "type": "P",
+        "label": "MB VOL",
+        "sub": "MIN   MAX",
+        "x": 33,
+        "y": -22,
+        "ref": "C5",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "A6 Y 4,5,6"
+        ]
+      }
+    ],
+    "digital": 5,
+    "analog": 2,
+    "blocks": 2,
+    "ports": [
+      "D8-A",
+      "D8-B",
+      "A6"
+    ]
+  },
+  {
+    "id": "TC01",
+    "code": "TC-01",
+    "family": "F-14B",
+    "kind": "Radio",
+    "face": "UHF 1",
+    "footer": "ARC 159",
+    "station": "LO1",
+    "rows": 12,
+    "refs": [
+      "https://f14.manuals.heatblur.se/f14ab/systems/nav_com/com/uhf.html",
+      "https://f14.manuals.heatblur.se/f14ab/cockpit/pilot/left_console.html"
+    ],
+    "note": "Pilot preset controls for the AN/ARC-159. READ is a momentary button. The compact mode toggle selects GUARD, MAN and PRESET. The frequency rockers and power selector stay in the simulator.",
+    "controls": [
+      {
+        "type": "P",
+        "label": "VOL",
+        "sub": "MIN   MAX",
+        "x": -33,
+        "y": 18,
+        "ref": "C1",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "A6 X 1,2,3"
+        ]
+      },
+      {
+        "type": "E",
+        "label": "CHAN SEL",
+        "sub": "01    20",
+        "x": 0,
+        "y": 18,
+        "ref": "C2",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "D8-A 1/2 A",
+          "D8-A 3/4 B"
+        ]
+      },
+      {
+        "type": "T",
+        "label": "SQL",
+        "sub": "ON / OFF",
+        "x": 33,
+        "y": 18,
+        "ref": "C3",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-B 1/2 up"
+        ]
+      },
+      {
+        "type": "B",
+        "label": "READ",
+        "sub": "PUSH",
+        "x": -33,
+        "y": -22,
+        "ref": "C4",
+        "bore": 12.4,
+        "diameter": 16,
+        "keep": 18,
+        "rear": 24,
+        "wiring": [
+          "D8-B 3/4 press"
+        ]
+      },
+      {
+        "type": "S",
+        "label": "MODE",
+        "sub": "G MAN PRE",
+        "x": 0,
+        "y": -22,
+        "ref": "C5",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-A 5/6 up",
+          "D8-A 7/8 down"
+        ]
+      },
+      {
+        "type": "B",
+        "label": "LOAD",
+        "sub": "PUSH",
+        "x": 33,
+        "y": -22,
+        "ref": "C6",
+        "bore": 12.4,
+        "diameter": 16,
+        "keep": 18,
+        "rear": 24,
+        "wiring": [
+          "D8-B 5/6 press"
+        ]
+      }
+    ],
+    "digital": 7,
+    "analog": 1,
+    "blocks": 2,
+    "ports": [
+      "D8-A",
+      "D8-B",
+      "A6"
+    ]
+  },
+  {
+    "id": "TC02",
+    "code": "TC-02",
+    "family": "F-14B",
+    "kind": "TACAN",
+    "face": "TACAN",
+    "footer": "PILOT NAV",
+    "station": "LO2",
+    "rows": 12,
+    "refs": [
+      "https://f14.manuals.heatblur.se/f14ab/cockpit/pilot/left_console.html",
+      "https://f14.manuals.heatblur.se/f14ab/systems/nav_com/tacan.html"
+    ],
+    "note": "Two encoders replace the dual channel knob. BIT and X/Y sit below. MODE steps the simulated functions. The command transfer and GO / NO-GO lamps remain in the simulator.",
+    "controls": [
+      {
+        "type": "E",
+        "label": "CH HIGH",
+        "sub": "DEC   INC",
+        "x": -33,
+        "y": 18,
+        "ref": "C1",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "D8-A 1/2 A",
+          "D8-A 3/4 B"
+        ]
+      },
+      {
+        "type": "E",
+        "label": "CH LOW",
+        "sub": "DEC   INC",
+        "x": 0,
+        "y": 18,
+        "ref": "C2",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "D8-A 5/6 A",
+          "D8-A 7/8 B"
+        ]
+      },
+      {
+        "type": "P",
+        "label": "VOL",
+        "sub": "MIN   MAX",
+        "x": 33,
+        "y": 18,
+        "ref": "C3",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "A6 X 1,2,3"
+        ]
+      },
+      {
+        "type": "T",
+        "label": "BAND",
+        "sub": "X / Y",
+        "x": -33,
+        "y": -22,
+        "ref": "C4",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-B 5/6 up"
+        ]
+      },
+      {
+        "type": "B",
+        "label": "BIT",
+        "sub": "PUSH",
+        "x": 0,
+        "y": -22,
+        "ref": "C5",
+        "bore": 12.4,
+        "diameter": 16,
+        "keep": 18,
+        "rear": 24,
+        "wiring": [
+          "D8-B 7/8 press"
+        ]
+      },
+      {
+        "type": "E",
+        "label": "MODE",
+        "sub": "MODE STEP",
+        "x": 33,
+        "y": -22,
+        "ref": "C6",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "D8-B 1/2 A",
+          "D8-B 3/4 B"
+        ]
+      }
+    ],
+    "digital": 8,
+    "analog": 1,
+    "blocks": 2,
+    "ports": [
+      "D8-A",
+      "D8-B",
+      "A6"
+    ]
+  },
+  {
+    "id": "TC03",
+    "code": "TC-03",
+    "family": "F-14B",
+    "kind": "ACLS",
+    "face": "ACLS",
+    "footer": "REMOTE MODES",
+    "station": "LO3",
+    "rows": 12,
+    "refs": [
+      "https://f14.manuals.heatblur.se/f14ab/cockpit/pilot/left_console.html",
+      "https://f14.manuals.heatblur.se/f14ab/systems/flight_controls_gear/flight_controls.html",
+      "https://f14.manuals.heatblur.se/f14ab/cockpit/pilot/center_panel.html"
+    ],
+    "note": "Simulator composite of the AFCS remote selector and controls normally on the grip and throttle. The selector reads VEC/PCD, OFF, ACL. VEC/PCD is a reserved position. REF/NWS and PLM have other functions by context. VDI indications stay on screen.",
+    "controls": [
+      {
+        "type": "S",
+        "label": "VEC / PCD",
+        "sub": "OFF  /  ACL",
+        "x": 0,
+        "y": 18,
+        "ref": "C1",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-A 1/2 up",
+          "D8-A 3/4 down"
+        ]
+      },
+      {
+        "type": "B",
+        "label": "AP REF",
+        "sub": "NWS",
+        "x": -25,
+        "y": -22,
+        "ref": "C2",
+        "bore": 12.4,
+        "diameter": 16,
+        "keep": 18,
+        "rear": 24,
+        "wiring": [
+          "D8-A 5/6 press"
+        ]
+      },
+      {
+        "type": "B",
+        "label": "PLM",
+        "sub": "PUSH",
+        "x": 25,
+        "y": -22,
+        "ref": "C3",
+        "bore": 12.4,
+        "diameter": 16,
+        "keep": 18,
+        "rear": 24,
+        "wiring": [
+          "D8-A 7/8 press"
+        ]
+      }
+    ],
+    "digital": 4,
+    "analog": 0,
+    "blocks": 1,
+    "ports": [
+      "D8-A"
+    ]
+  },
+  {
+    "id": "TC04",
+    "code": "TC-04",
+    "family": "F-14B",
+    "kind": "Autopilot",
+    "face": "AFCS",
+    "footer": "AUTO PILOT",
+    "station": "LO4",
+    "rows": 12,
+    "refs": [
+      "https://f14.manuals.heatblur.se/f14ab/cockpit/pilot/left_console.html",
+      "https://f14.manuals.heatblur.se/f14ab/systems/flight_controls_gear/flight_controls.html"
+    ],
+    "note": "Legacy F-14B pilot AFCS. The upper row follows the pitch, roll, yaw order. HDG is up, OFF is center and GT is down. The remote selector is on TC-03. Resynchronize maintained switches after automatic disengagement.",
+    "controls": [
+      {
+        "type": "T",
+        "label": "PITCH",
+        "sub": "ON / OFF",
+        "x": -33,
+        "y": 18,
+        "ref": "C1",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-A 5/6 up"
+        ]
+      },
+      {
+        "type": "T",
+        "label": "ROLL",
+        "sub": "ON / OFF",
+        "x": 0,
+        "y": 18,
+        "ref": "C2",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-A 7/8 up"
+        ]
+      },
+      {
+        "type": "T",
+        "label": "YAW",
+        "sub": "ON / OFF",
+        "x": 33,
+        "y": 18,
+        "ref": "C3",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-B 1/2 up"
+        ]
+      },
+      {
+        "type": "T",
+        "label": "ALT",
+        "sub": "ON / OFF",
+        "x": -33,
+        "y": -22,
+        "ref": "C4",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-B 3/4 up"
+        ]
+      },
+      {
+        "type": "S",
+        "label": "HDG",
+        "sub": "OFF  /  GT",
+        "x": 0,
+        "y": -22,
+        "ref": "C5",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-A 1/2 up",
+          "D8-A 3/4 down"
+        ]
+      },
+      {
+        "type": "T",
+        "label": "ENGAGE",
+        "sub": "ON / OFF",
+        "x": 33,
+        "y": -22,
+        "ref": "C6",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-B 5/6 up"
+        ]
+      }
+    ],
+    "digital": 7,
+    "analog": 0,
+    "blocks": 2,
+    "ports": [
+      "D8-A",
+      "D8-B"
+    ]
+  },
+  {
+    "id": "TC05",
+    "code": "TC-05",
+    "family": "F-14B",
+    "kind": "Lighting",
+    "face": "MASTER LTS",
+    "footer": "FLOOD CONTROL",
+    "station": "RO4",
+    "rows": 12,
+    "refs": [
+      "https://f14.manuals.heatblur.se/f14ab/cockpit/pilot/right_console.html"
+    ],
+    "note": "The INST and CONSOLE pots stand in for thumbwheels. White flood uses OFF at center. Red flood uses MED at center. Anti-collision and taxi are separate contacts. Mechanical pull locks and other lamps stay in the simulator.",
+    "controls": [
+      {
+        "type": "P",
+        "label": "INST",
+        "sub": "0    14",
+        "x": -33,
+        "y": 18,
+        "ref": "C1",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "A6 X 1,2,3"
+        ]
+      },
+      {
+        "type": "T",
+        "label": "ANTI COL",
+        "sub": "ON / OFF",
+        "x": 0,
+        "y": 18,
+        "ref": "C2",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-B 1/2 up"
+        ]
+      },
+      {
+        "type": "P",
+        "label": "CONSOLE",
+        "sub": "0    14",
+        "x": 33,
+        "y": 18,
+        "ref": "C3",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "A6 Y 4,5,6"
+        ]
+      },
+      {
+        "type": "S",
+        "label": "WHITE",
+        "sub": "BRT OFF DIM",
+        "x": -33,
+        "y": -22,
+        "ref": "C4",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-A 1/2 up",
+          "D8-A 3/4 down"
+        ]
+      },
+      {
+        "type": "T",
+        "label": "TAXI",
+        "sub": "ON / OFF",
+        "x": 0,
+        "y": -22,
+        "ref": "C5",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-B 3/4 up"
+        ]
+      },
+      {
+        "type": "S",
+        "label": "RED",
+        "sub": "BRT MED DIM",
+        "x": 33,
+        "y": -22,
+        "ref": "C6",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-A 5/6 up",
+          "D8-A 7/8 down"
+        ]
+      }
+    ],
+    "digital": 6,
+    "analog": 2,
+    "blocks": 2,
+    "ports": [
+      "D8-A",
+      "D8-B",
+      "A6"
+    ]
+  },
+  {
+    "id": "VP01",
+    "code": "VP-01",
+    "family": "F-16C",
+    "kind": "Radio",
+    "face": "UHF BACKUP",
+    "footer": "PRESET CTRL",
+    "station": "LO1",
+    "rows": 12,
+    "refs": [
+      "https://www.digitalcombatsimulator.com/en/downloads/documentation/dcs-viper_early_access_manual_en/"
+    ],
+    "note": "Backup UHF preset subset. MODE reads MNL, PRESET and GRD. C and I brings the separate backup selector here. Set the function and manual digits in the sim. See the Eagle Dynamics F-16C guide, pp. 62 and 260\u2013262.",
+    "controls": [
+      {
+        "type": "T",
+        "label": "C AND I",
+        "sub": "BUP / UFC",
+        "x": -33,
+        "y": 18,
+        "ref": "C1",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-B 1/2 up"
+        ]
+      },
+      {
+        "type": "E",
+        "label": "CHAN",
+        "sub": "DEC   INC",
+        "x": 0,
+        "y": 18,
+        "ref": "C2",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "D8-A 1/2 A",
+          "D8-A 3/4 B"
+        ]
+      },
+      {
+        "type": "S",
+        "label": "MODE",
+        "sub": "MNL PRE GRD",
+        "x": 33,
+        "y": 18,
+        "ref": "C3",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-A 5/6 up",
+          "D8-A 7/8 down"
+        ]
+      },
+      {
+        "type": "B",
+        "label": "STATUS",
+        "sub": "PUSH",
+        "x": -33,
+        "y": -22,
+        "ref": "C4",
+        "bore": 12.4,
+        "diameter": 16,
+        "keep": 18,
+        "rear": 24,
+        "wiring": [
+          "D8-B 5/6 press"
+        ]
+      },
+      {
+        "type": "B",
+        "label": "TEST",
+        "sub": "DISPLAY",
+        "x": 0,
+        "y": -22,
+        "ref": "C5",
+        "bore": 12.4,
+        "diameter": 16,
+        "keep": 18,
+        "rear": 24,
+        "wiring": [
+          "D8-B 7/8 press"
+        ]
+      },
+      {
+        "type": "T",
+        "label": "SQL",
+        "sub": "ON / OFF",
+        "x": 33,
+        "y": -22,
+        "ref": "C6",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-B 3/4 up"
+        ]
+      }
+    ],
+    "digital": 8,
+    "analog": 0,
+    "blocks": 2,
+    "ports": [
+      "D8-A",
+      "D8-B"
+    ]
+  },
+  {
+    "id": "VP02",
+    "code": "VP-02",
+    "family": "F-16C",
+    "kind": "TACAN",
+    "face": "TACAN",
+    "footer": "ICP REMOTE",
+    "station": "LO2",
+    "rows": 12,
+    "refs": [
+      "https://www.digitalcombatsimulator.com/en/downloads/documentation/dcs-viper_early_access_manual_en/"
+    ],
+    "note": "Custom remote for the shared T-ILS page. Bind 1, SEQ, data control down, 0 and ENTR to ICP inputs. Enter channel digits on the ICP. The volume pot represents AUDIO 2. See pp. 65\u201366 and 236\u2013237.",
+    "controls": [
+      {
+        "type": "B",
+        "label": "1 T-ILS",
+        "sub": "PAGE",
+        "x": -33,
+        "y": 18,
+        "ref": "C1",
+        "bore": 12.4,
+        "diameter": 16,
+        "keep": 18,
+        "rear": 24,
+        "wiring": [
+          "D8-A 1/2 press"
+        ]
+      },
+      {
+        "type": "B",
+        "label": "DCS",
+        "sub": "SEQ",
+        "x": 0,
+        "y": 18,
+        "ref": "C2",
+        "bore": 12.4,
+        "diameter": 16,
+        "keep": 18,
+        "rear": 24,
+        "wiring": [
+          "D8-A 3/4 press"
+        ]
+      },
+      {
+        "type": "B",
+        "label": "DCS",
+        "sub": "DOWN",
+        "x": 33,
+        "y": 18,
+        "ref": "C3",
+        "bore": 12.4,
+        "diameter": 16,
+        "keep": 18,
+        "rear": 24,
+        "wiring": [
+          "D8-A 5/6 press"
+        ]
+      },
+      {
+        "type": "P",
+        "label": "TCN VOL",
+        "sub": "MIN   MAX",
+        "x": -33,
+        "y": -22,
+        "ref": "C4",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "A6 X 1,2,3"
+        ]
+      },
+      {
+        "type": "B",
+        "label": "0 M-SEL",
+        "sub": "X / Y",
+        "x": 0,
+        "y": -22,
+        "ref": "C5",
+        "bore": 12.4,
+        "diameter": 16,
+        "keep": 18,
+        "rear": 24,
+        "wiring": [
+          "D8-A 7/8 press"
+        ]
+      },
+      {
+        "type": "B",
+        "label": "ENTR",
+        "sub": "PUSH",
+        "x": 33,
+        "y": -22,
+        "ref": "C6",
+        "bore": 12.4,
+        "diameter": 16,
+        "keep": 18,
+        "rear": 24,
+        "wiring": [
+          "D8-B 1/2 press"
+        ]
+      }
+    ],
+    "digital": 5,
+    "analog": 1,
+    "blocks": 2,
+    "ports": [
+      "D8-A",
+      "D8-B",
+      "A6"
+    ]
+  },
+  {
+    "id": "VP03",
+    "code": "VP-03",
+    "family": "F-16C",
+    "kind": "ILS approach",
+    "face": "ILS APPR",
+    "footer": "T-ILS REMOTE",
+    "station": "LO3",
+    "rows": 12,
+    "refs": [
+      "https://www.digitalcombatsimulator.com/en/downloads/documentation/dcs-viper_early_access_manual_en/"
+    ],
+    "note": "Shore ILS approach remote for the F-16C. The Viper has no carrier ACLS. Use the ICP for digits. The HSI course encoder changes the HSI setting. The ILS audio pot omits the power detent. See pp. 66, 232 and 242\u2013243.",
+    "controls": [
+      {
+        "type": "P",
+        "label": "ILS VOL",
+        "sub": "MIN   MAX",
+        "x": -25,
+        "y": 18,
+        "ref": "C1",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "A6 X 1,2,3"
+        ]
+      },
+      {
+        "type": "E",
+        "label": "HSI CRS",
+        "sub": "DEC   INC",
+        "x": 25,
+        "y": 18,
+        "ref": "C2",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "D8-A 1/2 A",
+          "D8-A 3/4 B"
+        ]
+      },
+      {
+        "type": "B",
+        "label": "1 T-ILS",
+        "sub": "PAGE",
+        "x": -33,
+        "y": -22,
+        "ref": "C3",
+        "bore": 12.4,
+        "diameter": 16,
+        "keep": 18,
+        "rear": 24,
+        "wiring": [
+          "D8-A 5/6 press"
+        ]
+      },
+      {
+        "type": "B",
+        "label": "DCS",
+        "sub": "DOWN",
+        "x": 0,
+        "y": -22,
+        "ref": "C4",
+        "bore": 12.4,
+        "diameter": 16,
+        "keep": 18,
+        "rear": 24,
+        "wiring": [
+          "D8-A 7/8 press"
+        ]
+      },
+      {
+        "type": "B",
+        "label": "ENTR",
+        "sub": "PUSH",
+        "x": 33,
+        "y": -22,
+        "ref": "C5",
+        "bore": 12.4,
+        "diameter": 16,
+        "keep": 18,
+        "rear": 24,
+        "wiring": [
+          "D8-B 1/2 press"
+        ]
+      }
+    ],
+    "digital": 5,
+    "analog": 1,
+    "blocks": 2,
+    "ports": [
+      "D8-A",
+      "D8-B",
+      "A6"
+    ]
+  },
+  {
+    "id": "VP04",
+    "code": "VP-04",
+    "family": "F-16C",
+    "kind": "Autopilot",
+    "face": "AUTO PILOT",
+    "footer": "MISC",
+    "station": "LO4",
+    "rows": 12,
+    "refs": [
+      "https://www.digitalcombatsimulator.com/en/downloads/documentation/dcs-viper_early_access_manual_en/"
+    ],
+    "note": "The two MISC-panel switches move to the side console. ROLL center is ATT HOLD. PITCH center is A/P OFF. Map releases to the center state and resynchronize after disengagement. See pp. 130\u2013131.",
+    "controls": [
+      {
+        "type": "S",
+        "label": "ROLL",
+        "sub": "HDG ATT STRG",
+        "x": -33,
+        "y": -3,
+        "ref": "C1",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-A 1/2 up",
+          "D8-A 3/4 down"
+        ]
+      },
+      {
+        "type": "S",
+        "label": "PITCH",
+        "sub": "ALT OFF ATT",
+        "x": 17,
+        "y": -3,
+        "ref": "C2",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-A 5/6 up",
+          "D8-A 7/8 down"
+        ]
+      }
+    ],
+    "digital": 4,
+    "analog": 0,
+    "blocks": 1,
+    "ports": [
+      "D8-A"
+    ]
+  },
+  {
+    "id": "VP05",
+    "code": "VP-05",
+    "family": "F-16C",
+    "kind": "Lighting",
+    "face": "INT LIGHTS",
+    "footer": "PRIMARY / FLOOD",
+    "station": "RO4",
+    "rows": 12,
+    "refs": [
+      "https://www.digitalcombatsimulator.com/en/downloads/documentation/dcs-viper_early_access_manual_en/"
+    ],
+    "note": "Two pots represent primary console and instrument levels. DED and both flood knobs use incremental encoders to fit one A6 port. MAL and IND is a brightness switch. Confirm step bindings and detents in the sim. See p. 76.",
+    "controls": [
+      {
+        "type": "P",
+        "label": "CONSOLES",
+        "sub": "PRIMARY",
+        "x": -33,
+        "y": 18,
+        "ref": "C1",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "A6 X 1,2,3"
+        ]
+      },
+      {
+        "type": "P",
+        "label": "INST PNL",
+        "sub": "PRIMARY",
+        "x": 0,
+        "y": 18,
+        "ref": "C2",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "A6 Y 4,5,6"
+        ]
+      },
+      {
+        "type": "E",
+        "label": "DED",
+        "sub": "PRIMARY",
+        "x": 33,
+        "y": 18,
+        "ref": "C3",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "D8-A 1/2 A",
+          "D8-A 3/4 B"
+        ]
+      },
+      {
+        "type": "E",
+        "label": "CONSOLES",
+        "sub": "FLOOD",
+        "x": -33,
+        "y": -22,
+        "ref": "C4",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "D8-A 5/6 A",
+          "D8-A 7/8 B"
+        ]
+      },
+      {
+        "type": "E",
+        "label": "INST PNL",
+        "sub": "FLOOD",
+        "x": 0,
+        "y": -22,
+        "ref": "C5",
+        "bore": 7.4,
+        "diameter": 19,
+        "keep": 20,
+        "rear": 22,
+        "wiring": [
+          "D8-B 1/2 A",
+          "D8-B 3/4 B"
+        ]
+      },
+      {
+        "type": "T",
+        "label": "MAL IND",
+        "sub": "BRT / DIM",
+        "x": 33,
+        "y": -22,
+        "ref": "C6",
+        "bore": 6.6,
+        "diameter": 12,
+        "keep": 18,
+        "rear": 23,
+        "wiring": [
+          "D8-B 5/6 up"
+        ]
+      }
+    ],
+    "digital": 7,
+    "analog": 2,
+    "blocks": 2,
+    "ports": [
+      "D8-A",
+      "D8-B",
+      "A6"
+    ]
+  }
+]

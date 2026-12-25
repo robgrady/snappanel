@@ -1,3 +1,4 @@
+import {publishPanels,fitCatalog} from './printed-build.mjs'
 import {deskHost} from './desk-build.mjs'
 import {commonInputs} from './wiring.mjs'
 import {readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync} from 'node:fs'
@@ -73,7 +74,10 @@ function bundle(view, scene){
 const profileText=read(dir+'Interface/profile.json')
 const profile=JSON.parse(profileText)
 copyFileSync(dir+'Interface/Panel-Interface.pdf','dist/interface.pdf')
-const rules='const panelProfile='+profileText+';\n'+read(dir+'Interface/io.js')+'\n'+read(dir+'Interface/rules.js')+'\n'
+const {defs,meshes:facePrints}=publishPanels(dir,read,insert)
+const library=read('library.html').replace('@@PANELS@@',()=>JSON.stringify(defs)).replace('@@STATS@@',()=>read(dir+'Modules/slices.json'))
+out('modules/index.html',library)
+const rules='const printedDefs='+JSON.stringify(defs)+';\n'+read('printed.js')+'\nconst panelProfile='+profileText+';\n'+read(dir+'Interface/io.js')+'\n'+read(dir+'Interface/rules.js')+'\n'
 const {meshes:desktop,...deskSpec}=JSON.parse(read(dir+'Desk/geometry.json'))
 const items=commonInputs(JSON.parse(inventory).filter(([m])=>m.role!=='desktop'),stations,profile).concat(desktop)
 for(const side of ['Left','Right','Pair'])copyFileSync(dir+'Desk/Desk-'+side+'.step','dist/desk-'+side.toLowerCase()+'.step')
@@ -147,6 +151,7 @@ cockpit=insert(cockpit,'<p id="gearLog"','<p><a href="./MTS-Fit-Overlay.png" tar
 connected=insert(connected,"$('#gearSeat').setAttribute", "$('#rightFit').disabled=!$('#hotR').checked; $('#gearSeat').setAttribute")
 connected=insert(connected,"all('[data-layer]').forEach(b=>b.onclick=()=>{layer=b.dataset.layer;equipmentRefresh()})","all('[data-layer]').forEach(b=>b.onclick=()=>{layer=b.dataset.layer;equipmentRefresh();reset()})")
 ;[connected,cockpit]=deskHost(connected,cockpit,deskSpec,read,insert)
+;[connected,cockpit]=fitCatalog(connected,cockpit,facePrints,read,insert)
 out('index.html',bundle(cockpit,connected))
 for(const f of ['MTS-Integrated-Entry.mp4','MTS-Integrated.png','MTS-Fit-Overlay.png'])copyFileSync('media/'+f,'dist/'+f)
 
@@ -218,6 +223,10 @@ map=insert(map,"(d.board==='R'?'231-608 + 231-108/037-000':'1857948 + 1803633')"
 map=insert(map,"if(a&&mode!='frame'){","if(a&&mode!='frame'&&d.status!=='Reservation'){")
 map=insert(map,'<aside id=insight>','<aside id=insight><p><a href="./interface.html">Common panel interface ↗</a></p>')
 map=insert(map,"$('#info').innerHTML=s\n","$('#info').innerHTML=s+'<p>'+ioNote(d)+'</p>'\n")
+map=insert(map,"const mapPlan=makePlan(D,{...aircraftControls,","const mapPlan=makePlan(D,{...printCatalog,...aircraftControls,")
+map=insert(map,"const mapQuery=new URLSearchParams","Object.assign(starters,printSets);const mapQuery=new URLSearchParams")
+map=insert(map,` return group(x,y,'<g class="pick `,` if(!io&&printCatalog[d.unit]&&d.status==='Matching size')t='<rect class="tile" x="-74.5" y="-56.85" width="149" height="113.7" fill="#122426"/><image href="./modules/Images/'+printCatalog[d.unit].code+'.svg" x="-74.5" y="-56.85" width="149" height="113.7"/>'
+ return group(x,y,'<g class="pick `)
 out('stations.html',map)
 out('panel-profile.json',profileText)
 let sheet=insert(read('interface.html'),'@@PROFILE@@',profileText)

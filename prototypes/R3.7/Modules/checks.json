@@ -1,0 +1,249 @@
+[
+  {
+    "name": "PH-01",
+    "through_holes": 10,
+    "triangles": 16198,
+    "volume_mm3": 40900,
+    "size_mm": [
+      122.0,
+      113.7,
+      3.4
+    ],
+    "stl_sha256": "4bbfd77ce08f2c4c472db0d1a7653ad049e2c84c064ba0e177f1536a41d5e184",
+    "mf_sha256": "f0d6a289609c9c2b96841c7ae490b022c7f06ffb68b35bee9260465441aa9e66"
+  },
+  {
+    "name": "PH-02",
+    "through_holes": 10,
+    "triangles": 14620,
+    "volume_mm3": 40823,
+    "size_mm": [
+      122.0,
+      113.7,
+      3.4
+    ],
+    "stl_sha256": "50d3a012e161eb7a70df273a16bce7c6bf2a5e9312b3d3bded84bfebfa927fd0",
+    "mf_sha256": "0f4ec2a78a7b0488d3dffb75e6d02bddfdcba3659b4c1444c019c6ff910d4c9a"
+  },
+  {
+    "name": "PH-03",
+    "through_holes": 7,
+    "triangles": 9146,
+    "volume_mm3": 41403,
+    "size_mm": [
+      122.0,
+      113.7,
+      3.4
+    ],
+    "stl_sha256": "1c517470521c03dd90dc5f9208fa700c7126bbd885b8d5d5ff34a2ff09379a3c",
+    "mf_sha256": "217726e7de338c4d1a182d9a8325aae9c9a0e305b010467ca31a6a53898908ac"
+  },
+  {
+    "name": "PH-04",
+    "through_holes": 9,
+    "triangles": 11072,
+    "volume_mm3": 41250,
+    "size_mm": [
+      122.0,
+      113.7,
+      3.4
+    ],
+    "stl_sha256": "cae9098dc7a25ea74e0e91bfe38f5c4a666dbbff0a5e5344ad49f8003d2f822e",
+    "mf_sha256": "1049eef99d1c1ba0cbb10ee45385840352deda371675bd8b315986af7dacbbc2"
+  },
+  {
+    "name": "PH-05",
+    "through_holes": 9,
+    "triangles": 14140,
+    "volume_mm3": 40995,
+    "size_mm": [
+      122.0,
+      113.7,
+      3.4
+    ],
+    "stl_sha256": "0fdd0e4b9001d56f884d18294bbcb24eee2c0eff3c715c5b8e4efa9e97de6833",
+    "mf_sha256": "a8b47960c383e31e25ba57a78c428aa66b4b1b1b34aec8cade3dfd2abf868e1f"
+  },
+  {
+    "name": "PH-06",
+    "through_holes": 9,
+    "triangles": 13758,
+    "volume_mm3": 40911,
+    "size_mm": [
+      122.0,
+      113.7,
+      3.4
+    ],
+    "stl_sha256": "2d4decfd5f38cba257b86257ef02c3f58d435471f9543fbeae8c4d237a6be81d",
+    "mf_sha256": "901002fc9193652da00fb2d9e91e873b116e75dc9a6dad678782e3f252ea28d2"
+  },
+  {
+    "name": "TC-01",
+    "through_holes": 10,
+    "triangles": 13742,
+    "volume_mm3": 40608,
+    "size_mm": [
+      122.0,
+      113.7,
+      3.4
+    ],
+    "stl_sha256": "fc3a34301c2b46f6a41ac6931ecade36c704c0bd26126d062a9a8fb4a8469fc5",
+    "mf_sha256": "d55d0c55e49788ae73e55f431d4e39396324d96404e4331777979b58a9e43b17"
+  },
+  {
+    "name": "TC-02",
+    "through_holes": 10,
+    "triangles": 13958,
+    "volume_mm3": 40805,
+    "size_mm": [
+      122.0,
+      113.7,
+      3.4
+    ],
+    "stl_sha256": "6413d9f6aa41279a90eb0223131d7302581800028e5e27d0dd10628e6ec47cf3",
+    "mf_sha256": "33c89121d916ee796fb56cb91b13f938e10b0fb9f14d9a0e21e0093b70931188"
+  },
+  {
+    "name": "TC-03",
+    "through_holes": 7,
+    "triangles": 9240,
+    "volume_mm3": 40916,
+    "size_mm": [
+      122.0,
+      113.7,
+      3.4
+    ],
+    "stl_sha256": "227f5092ca3ac4555342c9006665fbd7195696110e666562d31cae24853db5b6",
+    "mf_sha256": "eca008e4f5f592bd06146f63a55ddb6f74b3cc292ac542c30b167c39e3ac5ad2"
+  },
+  {
+    "name": "TC-04",
+    "through_holes": 10,
+    "triangles": 12120,
+    "volume_mm3": 41171,
+    "size_mm": [
+      122.0,
+      113.7,
+      3.4
+    ],
+    "stl_sha256": "cdf3c5e04d687233bfeee29ddad259c71b50fe4397ede420bb7f13474dcef19a",
+    "mf_sha256": "d191f73973788b2659705d438a25816b2aaeab7c95d78df102003e7acc60b9bf"
+  },
+  {
+    "name": "TC-05",
+    "through_holes": 10,
+    "triangles": 15060,
+    "volume_mm3": 41171,
+    "size_mm": [
+      122.0,
+      113.7,
+      3.4
+    ],
+    "stl_sha256": "dfd32f629dbefc7f51e3acf0c20f32bc947c0b51f3c2c0325412e448dd900df1",
+    "mf_sha256": "f5a2ee71ef385af6635c12bfedb2eaa94e23341d7974d03f4c8d98eab1702684"
+  },
+  {
+    "name": "VP-01",
+    "through_holes": 10,
+    "triangles": 14794,
+    "volume_mm3": 40675,
+    "size_mm": [
+      122.0,
+      113.7,
+      3.4
+    ],
+    "stl_sha256": "9a1dd9bb7f4ba34f884cdeb54e8f9c9e73c1fb5861919c41d219c689e1e5744e",
+    "mf_sha256": "113ac5db205c4d04c328e434e6775946f73e5a9c91efd612ad1fc163cd6feef5"
+  },
+  {
+    "name": "VP-02",
+    "through_holes": 10,
+    "triangles": 14426,
+    "volume_mm3": 39879,
+    "size_mm": [
+      122.0,
+      113.7,
+      3.4
+    ],
+    "stl_sha256": "1657de1effc4bd3ce21df065ced8ce28a7a01f87c55e561625c444a3cb026939",
+    "mf_sha256": "2b8f4ec69f4de6e6f9baa99d59b405d5a5dab6ea1c63400fc1afde35b577c7ad"
+  },
+  {
+    "name": "VP-03",
+    "through_holes": 9,
+    "triangles": 13586,
+    "volume_mm3": 40450,
+    "size_mm": [
+      122.0,
+      113.7,
+      3.4
+    ],
+    "stl_sha256": "7815524b2e5434cafd4c5ebe2f38463a836a90b856e20f0b1d07ef083b527e35",
+    "mf_sha256": "3fc4377a79cba142732074a3100ebcdf422b245d2bc97f08d3db15d1b87f8ce0"
+  },
+  {
+    "name": "VP-04",
+    "through_holes": 6,
+    "triangles": 9022,
+    "volume_mm3": 41532,
+    "size_mm": [
+      122.0,
+      113.7,
+      3.4
+    ],
+    "stl_sha256": "a96d208fe351e132b8ff696d2949ac6e16f122d8b95e6da8e9ca70d5aa28e9e5",
+    "mf_sha256": "c9d08b9441ae1a7e3416bb927be04ce66ee745786d4a2d4cdca8729535a31adc"
+  },
+  {
+    "name": "VP-05",
+    "through_holes": 10,
+    "triangles": 16744,
+    "volume_mm3": 41101,
+    "size_mm": [
+      122.0,
+      113.7,
+      3.4
+    ],
+    "stl_sha256": "ea8648449660ffbec8f591a4fde67a0b0ad681b95f3b7ae39caf06d9c32b3ab2",
+    "mf_sha256": "5031d5c43ecf5fa3b310727ba1cd42751aec544e6fbdb7c0b8d266606fe9b5fe"
+  },
+  {
+    "name": "SP-Fit",
+    "through_holes": 5,
+    "triangles": 5122,
+    "volume_mm3": 9340,
+    "size_mm": [
+      98.0,
+      34.0,
+      3.4
+    ],
+    "stl_sha256": "9f01dafa153e16b8b48863fcdc8f453cbe0ebd685fb728aaccc9ce889aa44c33",
+    "mf_sha256": "5d4b428cbd4d122a86ce997e57e4270e77d075443dd49f263537f0c7635acd3d"
+  },
+  {
+    "name": "SP-D6",
+    "through_holes": 0,
+    "triangles": 1912,
+    "volume_mm3": 3471,
+    "size_mm": [
+      18.92,
+      18.92,
+      14.0
+    ],
+    "stl_sha256": "35b293490dafae3d4bca5941ffd934468b48bdde3ae6bb19de42971a98e192a9",
+    "mf_sha256": "63ec77db8e963655790b9a86081c1c28345c5610b4a715c58d5815db64a77565"
+  },
+  {
+    "name": "SP12-Wing",
+    "through_holes": 4,
+    "triangles": 3564,
+    "volume_mm3": 7427,
+    "size_mm": [
+      22.5,
+      113.7,
+      3.0
+    ],
+    "stl_sha256": "adf21e288bafb34d38462dd75a4b28cd4bd212fe9f813cecce8e3b653d52ebc5",
+    "mf_sha256": "5e2c4d8fd30917bc9087f82769175961104a4d5989f803cbe8b5bf6dfb4daeab"
+  }
+]

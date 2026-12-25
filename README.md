@@ -2,6 +2,12 @@
 
 **SnapPanel** is an open-source, modular panel system for flight simulators — built to empower creators, DIYers, and virtual pilots with customizable, snap-together components that replicate real-world avionics and control panels.
 
+## Printable side controls
+
+[Browse the aircraft panel library](https://robgrady.github.io/snappanel/modules/) · [Workshop book](https://robgrady.github.io/snappanel/modules/Workshop.pdf) · [CAD and sources](prototypes/R3.7/Modules/)
+
+Build five controls for the Phantom, Tomcat or Viper. The 16 faces cover radio, TACAN, approach, autopilot and lighting with both naval and shore options for the Phantom. Choose a rig and **Load five in 3D**, or mix aircraft in **Arrange**. Use the 12-row outer positions on either side. Start with the fit coupon and check your hardware on the bench.
+
 ## One panel across different rigs
 
 [Compare mounts and plugs](https://robgrady.github.io/snappanel/interface.html) · [Read draft 0.2](prototypes/R3.7/Interface/) · [Download the workshop sheet](https://robgrady.github.io/snappanel/interface.pdf)

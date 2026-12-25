@@ -1,5 +1,7 @@
 # SnapPanel R3.7 • Integrated simulator cockpit
 
+[Aircraft print modules](Modules/) add four five-panel layouts, a mixed-aircraft picker and individual download files to the [live planner](https://robgrady.github.io/snappanel/modules/). The sixteen designs use the 12-row outer bays. See the [workshop book](Modules/Workshop.pdf) for the current mounting and wiring proposal.
+
 **[Common panel interface · Draft 0.2](Interface/)** applies to the [live planner](https://robgrady.github.io/snappanel/). The downloadable R3.7 guide, models, BOM and standalone viewers preserve the original mixed Phoenix and WAGO wiring. The draft keeps the same WAGO switch plug on every side panel and specifies separate connectors for power, backlights, analog axes, USB and video. See the [inward-facing desk clamp pair](Desk/) for the updated desktop model. Existing looms need a rig-side transition where the plugs differ.
 
 Open **SnapPanel-R37-Cockpit.html** in a WebGL 2 browser. All data is local. Toggle the outer rows independently, try the auxiliary grip and use Entry to sweep the two decks. Choose Locks to inspect the right or left sector with a seat-side or aisle-side release request. The separate service pin disappears in the release preview. Both handles operate the same local mechanism in the concept. The cable linkage is still to be detailed. The two controls in the viewer illustrate the intended result. They do not actuate real hardware.
