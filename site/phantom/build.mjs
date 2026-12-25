@@ -7,6 +7,11 @@ import {buildSync} from 'esbuild'
 export function phantom(){
   const read=p=>readFileSync(p,'utf8')
   const base='../prototypes/R3.7/'
+  const adi=buildSync({entryPoints:['phantom/adi/app.js'],bundle:true,minify:true,write:false,target:'es2020'}).outputFiles[0].text
+  mkdirSync('dist/front/adi',{recursive:true})
+  writeFileSync('dist/front/adi/index.html',read('phantom/adi/index.html')
+    .replace('@@LICENSE@@',()=>read(base+'Source/Three-license.txt'))
+    .replace('@@JS@@',()=>adi.replaceAll('</script','<\\/script')))
   const inventory=JSON.parse(read(base+'SnapPanel-R37-Cockpit.html').match(/id=inventory>(.*?)<\/script>/s)[1])
   const data=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-B','entry/floor.py'],{encoding:'utf8'}))
   data.fp=JSON.parse(read(base+'Front-Panel/PH-03/catalog.json'))

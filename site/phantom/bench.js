@@ -1,3 +1,4 @@
+import {installedADI} from './adi/model.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 import panels from '../../prototypes/R3.7/Front-Panel/PH-03/catalog.json'
@@ -43,7 +44,9 @@ function show(key){
  m=panels.find(p=>p.key===key)||panels[3];$('pick').value=m.key
  history.replaceState(null,'','#'+m.key)
  const ready=[]
- current=component(m,ready,true);scene.add(current.root)
+ const r1=m.key==='FP-04'
+ $('adi').hidden=!r1;$('archive').hidden=r1;document.querySelector('.files').hidden=r1
+ current=r1?installedADI():component(m,ready,true);scene.add(current.root)
  $('name').textContent=m.name
  $('info').textContent=m.w+' × '+m.h+' mm · 3 mm thick · '+m.bolts.length+' trial fasteners'
  $('badge').textContent=m.key+'　/　'+(m.variant==='Both'?'DSCG + DMAS':m.variant)
@@ -54,6 +57,12 @@ function show(key){
  $('order').replaceChildren(...seq.map((s,i)=>row('0'+(i+1),s)))
  $('map').replaceChildren(...m.controls.map((q,i)=>row('C'+String(i+1).padStart(2,'0'),q.n+' · '+(q.hole.length===1?'Ø ':'')+q.hole.join(' × ')+' mm')),...m.shop.extra.map((s,i)=>row('B0'+(i+1),s.slice(2)+' · bezel fixture pending')))
  $('check').textContent=m.shop.check
+ if(r1){
+  $('info').textContent='R1 · 127 mm face · 146 mm simulator carrier'
+  $('path').innerHTML='<a href="https://github.com/robgrady/snappanel/releases/tag/f4e-adi-r1">R1 fit parts and guide</a> · The original Layout 03 FP-04 kit has a different opening.'
+  $('order').replaceChildren(...['Check the 100 mm reference and 112 mm trial pattern.','Dry-fit the trim wheel and optical stack.','Compare the screen insert with the two hemispheres.'].map((s,i)=>row('0'+(i+1),s)))
+  $('map').replaceChildren(row('C01','Attitude, heading, steering and failure flags'),row('B01','Pitch trim · encoder trial'))
+ }
  spread(+$('slide').value,mode)
  Promise.all(ready).then(()=>{if(version===n){draw();document.body.dataset.ready=m.key}})
 }

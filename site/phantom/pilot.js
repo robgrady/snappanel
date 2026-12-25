@@ -1,3 +1,4 @@
+import {installedADI} from './adi/model.js'
 import {component} from './components.js'
 import {pilotPanel} from './p05.js'
 export function pilot({T,deck,packs,box,bar,disc,ring,flat,texture,bolt,dial,black,gun,steel,rubber,metal,$,data,promises}){
@@ -49,8 +50,8 @@ export function pilot({T,deck,packs,box,bar,disc,ring,flat,texture,bolt,dial,bla
   const parent=item.variant==='DSCG'?early:item.variant==='DMAS'?late:
    item.group===6?frame:packs[i===17||i===18||i===19?8:[0,1,2,3,5,7][item.group]]
   const [x,y,z]=item.place
-  const {root}=component(item,promises)
-  parent.add(root);root.position.set(x,-y,z-(parent===frame?0:parent.position.z))
+  const {root}=i===4?installedADI():component(item,promises)
+  parent.add(root);root.position.set(x,-y,z+(i===4?12.5:0)-(parent===frame?0:parent.position.z))
  }
  return late
 }
