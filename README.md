@@ -4,6 +4,14 @@
 
 The RW-01 bezel and back clamp through the existing PH-X4 aperture or a dedicated F3 face. Start with the coupon and a paper target. [Fit evidence and build notes](prototypes/R3.7/Front-Panel/RWR/).
 
+## OpenPhantom Cockpit Project
+
+The dedicated team behind the [OpenPhantom Cockpit Project](https://github.com/Biggus22/OpenPhantom) is working to build fully functional F-4 Phantom simulator cockpits for DCS World. Their goal is to make a complete cockpit practical to build at home.
+
+Thanks to [Biggus (Biggus22)](https://github.com/Biggus22) for the pilot panels and X27 stepper board files, and to [Des (Des-mundo)](https://github.com/Des-mundo) for the altimeter and vertical-speed indicator models we used to check the space behind the front panel. [See the team’s designs and our measurements](prototypes/R3.7/Front-Panel/RWR/CREDITS.md)
+
+## Cockpit and build guides
+
 **Open floor in 3D** &nbsp; [MTS](https://robgrady.github.io/snappanel/entry/?rig=mts&side=R) · [SimFab](https://robgrady.github.io/snappanel/entry/?rig=sf&side=L) · [Compare bases](https://robgrady.github.io/snappanel/entry/?view=frame&p=1) · [26-second video](https://robgrady.github.io/snappanel/entry/floor.mp4) · [Geometry and checks](site/entry/)
 
 E2 carries the structure under the seat and at the ends of the opening. Choose **Open + test** to raise both rows and the beam, park the HOTAS and slide a shoe gauge in from the side. Select **E1** to see where the earlier design blocks the gauge. Both E2 bases require custom supports and physical validation. The R3.7 release below retains its original motion.

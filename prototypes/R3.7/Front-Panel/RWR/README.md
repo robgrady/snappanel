@@ -4,6 +4,10 @@
 
 This removable simulator insert lets a builder test the viewing angle, graphics, bezel and rear access before choosing a screen. The paper target and the browser's synthetic test pattern are independent. No aircraft data, receiver electronics, driver or DCS export is included. [Heatblur's F-4E manual](https://f4.manuals.heatblur.se/systems/defensive_systems/radar_warning_receiver.html) is the cockpit reference. The compact round bezel is a SnapPanel design.
 
+The dedicated team behind the [OpenPhantom Cockpit Project](https://github.com/Biggus22/OpenPhantom) is working to build fully functional F-4 Phantom simulator cockpits for DCS World. Their goal is to make a complete cockpit practical to build at home.
+
+Thanks to [Biggus (Biggus22)](https://github.com/Biggus22) for the pilot panels and X27 stepper board files, and to [Des (Des-mundo)](https://github.com/Des-mundo) for the altimeter and vertical-speed indicator models we used to check the space behind the front panel. [Contributions and original designs](CREDITS.md)
+
 ## Start small
 
 1. Print **RW-01-Coupon**, **RW-01-Bezel** and **RW-01-Back** from parts. Choose one format per part, in millimeters at 100%. Put the bezel's smooth front on the bed, the back pocket up and the coupon's raised features up. Inspect the narrow outer lip in the slicer. The trial used PLA, a 0.4 mm nozzle and 0.2 mm layers.
@@ -30,7 +34,7 @@ The [MTS](https://robgrady.github.io/snappanel/entry/?rig=mts&front=ph&view=fron
 
 ## OpenPhantom options
 
-[Biggus22's OpenPhantom at the reviewed revision](https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b) has promising instrument and control designs. I found no RWR assembly there. This kit includes measurements and links only. The original designs and license are upstream.
+[The reviewed OpenPhantom revision](https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b) has promising instrument and control designs. I found no RWR assembly there. This kit includes measurements and links only. The original designs and license are upstream.
 
 [See the depth comparison](https://robgrady.github.io/snappanel/front/lab/?view=op) · [Measured STL extents and blob IDs](openphantom-extents.csv)
 

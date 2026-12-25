@@ -10,11 +10,13 @@ Steam gauges · X4 lower · Hybrid / Steam
 
 ## References
 
-[OpenPhantom · Vertical Velocity Indicator](https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Vertical%20Velocity%20Indicator) · Community project
+The dedicated [OpenPhantom team](https://github.com/Biggus22/OpenPhantom) is working toward fully functional F-4 Phantom simulator cockpits for home builders. Thanks to Biggus for the pilot panels and Des for the gauge models. [Contributions and sources](../../RWR/CREDITS.md)
+
+[OpenPhantom · Vertical Velocity Indicator](https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Vertical%20Velocity%20Indicator) · OpenPhantom contributor · Des (Des-mundo)
 
 The chassis reaches about 90 mm into a 56 mm gap at PH-X2. A new support and front adapter would be needed here.
 
-[OpenPhantom · X27 stepper board](https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/PCB%20Gerbers/Microcontroller-agnostic/X27%20stepper%20board) · Community project
+[OpenPhantom · X27 stepper board](https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/PCB%20Gerbers/Microcontroller-agnostic/X27%20stepper%20board) · OpenPhantom contributor · Biggus (Biggus22)
 
 Optional gauge driver reference. Check motor, driver, power and firmware separately before any electrical trial.
 

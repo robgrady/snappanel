@@ -10,7 +10,9 @@ Steam gauges · X5 upper · Steam
 
 ## References
 
-[OpenPhantom · pilot VOR-ILS controls](https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Pilot/VOR-ILS) · Community project
+The dedicated [OpenPhantom team](https://github.com/Biggus22/OpenPhantom) is working toward fully functional F-4 Phantom simulator cockpits for home builders. Thanks to Biggus for the pilot panels and Des for the gauge models. [Contributions and sources](../../RWR/CREDITS.md)
+
+[OpenPhantom · pilot VOR-ILS controls](https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Pilot/VOR-ILS) · OpenPhantom contributor · Biggus (Biggus22)
 
 Related tuning controls for PH-06. This work in progress covers the navigation control panel. The CDI needle and drive need a separate design.
 

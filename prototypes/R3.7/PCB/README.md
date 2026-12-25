@@ -4,6 +4,8 @@
 
 **Draft for home simulator bench review.** Keep the WAGO 231 loom and existing host controller. The panel carries a passive board with two rows of through-hole solder lands. Each connection runs from a control lead at J1 to a plug tail at the matching J2 position. Use factory leads or insulated solder lugs. A preassembled board and loom can save the builder the solder work. Solderless breadboards and loose jumper leads are for development only.
 
+**Design credit** &nbsp; [Des (Des-mundo)](https://github.com/Des-mundo) recommended a common board with soldered connections inside each module to avoid loose breadboard contacts over time. SP24-A keeps the external harness removable.
+
 ![Top view of routed board](SP24-A.png)
 
 ## Use the same board across panel layouts

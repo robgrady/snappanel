@@ -10,7 +10,9 @@ Navigation and radios · Lower · Candidate
 
 ## References
 
-[OpenPhantom · pilot transponder](https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Pilot/Transponder) · Community project
+The dedicated [OpenPhantom team](https://github.com/Biggus22/OpenPhantom) is working toward fully functional F-4 Phantom simulator cockpits for home builders. Thanks to Biggus for the pilot panels and Des for the gauge models. [Contributions and sources](../../RWR/CREDITS.md)
+
+[OpenPhantom · pilot transponder](https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Pilot/Transponder) · OpenPhantom contributor · Biggus (Biggus22)
 
 Compare panel geometry and Gerbers with PH-12. Connector compatibility has not been checked.
 

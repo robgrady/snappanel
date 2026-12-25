@@ -8,6 +8,12 @@ This subproject owns the fixed bridge, five upper instrument bays and four lower
 
 See the [RW-01 build and measurements](RWR/) for the two carriers, paper inserts and current gauge clearance limits.
 
+## OpenPhantom Cockpit Project
+
+The dedicated team behind the [OpenPhantom Cockpit Project](https://github.com/Biggus22/OpenPhantom) is working to build fully functional F-4 Phantom simulator cockpits for DCS World. Their goal is to make a complete cockpit practical to build at home.
+
+Thanks to [Biggus (Biggus22)](https://github.com/Biggus22) for the pilot panels and X27 stepper board files, and to [Des (Des-mundo)](https://github.com/Des-mundo) for the altimeter and vertical-speed indicator models we used to check the space behind the front panel. [Contributions and original designs](RWR/CREDITS.md)
+
 ## Aircraft fascia kits
 
 [Browse the pilot workshop](https://robgrady.github.io/snappanel/pilot/). The aircraft kits apply these bay envelopes to simulator prototypes with mounting holes, instrument cutouts and printed inserts. See the [build notes](../Pilot/) for the proposed backing pattern. G1 is an additional sight card with a separate mount.

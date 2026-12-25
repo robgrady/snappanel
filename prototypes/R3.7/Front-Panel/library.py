@@ -39,6 +39,9 @@ def build():
     summary=m['group']+' · '+m['bay']+' · '+m['layout']
     md=['# '+heading,summary,'**Interface**  '+m['interface'],'**Fit check**  '+m['review'],'[Review in browser]('+path+') · [Propose a reference]('+propose+')','## References']
     cards=''
+    if any(k.startswith('op-') or k=='rw-01' for k in m['references']):
+        cards+='<p>The dedicated <a href="https://github.com/Biggus22/OpenPhantom">OpenPhantom</a> team is working toward fully functional F-4 Phantom simulator cockpits for home builders. Thanks to <a href="https://github.com/Biggus22">Biggus</a> for the pilot panels and <a href="https://github.com/Des-mundo">Des</a> for the gauge models. <a href="https://github.com/robgrady/snappanel/blob/main/prototypes/R3.7/Front-Panel/RWR/CREDITS.md">Credits ↗</a></p>'
+        md.append('The dedicated [OpenPhantom team](https://github.com/Biggus22/OpenPhantom) is working toward fully functional F-4 Phantom simulator cockpits for home builders. Thanks to Biggus for the pilot panels and Des for the gauge models. [Contributions and sources](../../RWR/CREDITS.md)')
     for k in m['references']:
         a=refs[k];source=a['url']
         cards+='<article><small>'+e(a['kind'])+'</small><h3><a href="'+e(source)+'" target="_blank" rel="noopener">'+e(a['name'])+' ↗</a></h3><p>'+e(a['note'])+'</p></article>'

@@ -10,6 +10,8 @@ Controls and alerts · F3 · All · envelope
 
 ## References
 
+The dedicated [OpenPhantom team](https://github.com/Biggus22/OpenPhantom) is working toward fully functional F-4 Phantom simulator cockpits for home builders. Thanks to Biggus for the pilot panels and Des for the gauge models. [Contributions and sources](../../RWR/CREDITS.md)
+
 [SnapPanel · RW-01 in 3D](https://robgrady.github.io/snappanel/front/lab/) · Printable prototype
 
 Try the same removable paper target on PH-X4 and the universal F3 plate. Review the stack, download the printable parts and log a fit result.

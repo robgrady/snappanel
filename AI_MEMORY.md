@@ -21,6 +21,7 @@ Rob and Brian are designing an open standard that lets a simulator builder move 
 - Roadmap — Prove panel fit, WAGO service access, input transfer and equipped MTS clearances first. Collect hands-on results separately by host, revision and stage. Link fixes to retests before changing compatibility claims.
 - Build guides — Start with the 44-step VP-04 autopilot or the 83-step HG-02 TACAN. Both cover unpowered bench assembly and service. Use Print for the paper guide, individual steps and separate STL and 3MF packs. Link test reports to steps.
 - Front panel — RW-01 uses the 67 mm PH-X4 opening or the C03-F3 plate. It takes a paper target. Four new parts passed 16 slicer checks. The OpenPhantom altimeter and VVI exceed bay depth in the model. Bench and DCS tests remain open.
+- Phantom credits — Lead with the dedicated OpenPhantom team working toward fully functional F-4 Phantom simulator cockpits for home builders. Credit Biggus for pilot panels and X27 board files and Des for gauge models and the suggestion to use soldered boards in SnapPanel.
 
 ## Start a new session
 
@@ -74,6 +75,8 @@ E2 is the default [floor comparison](https://robgrady.github.io/snappanel/entry/
 ## Front panel and RWR
 
 [Review RW-01 in 3D](https://robgrady.github.io/snappanel/front/lab/) or see the [parts, fit evidence and OpenPhantom measurements](prototypes/R3.7/Front-Panel/RWR/). PH-X4 retains the pilot F3 controls. The universal alternative occupies F3. The scope has a 52 mm sight and a paper target. Its browser pattern is synthetic. No physical panel, display, driver or DCS export has been validated for this insert. Use SP-12 for results.
+
+Keep [OpenPhantom credits and original sources](prototypes/R3.7/Front-Panel/RWR/CREDITS.md) with the viewer and print kit. The gauge comparison uses measurements from OpenPhantom. RW-01 is a SnapPanel design.
 
 ## Hardware and evidence
 

@@ -144,37 +144,37 @@
     "note": "Multi-function module. Check support for each control and account for the shared panel width."
   },
   "op-x27": {
-    "kind": "Community project",
+    "kind": "OpenPhantom contributor · Biggus (Biggus22)",
     "name": "OpenPhantom · X27 stepper board",
     "url": "https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/PCB%20Gerbers/Microcontroller-agnostic/X27%20stepper%20board",
     "note": "Optional gauge driver reference. Check motor, driver, power and firmware separately before any electrical trial."
   },
   "op-alt": {
-    "kind": "Community project",
+    "kind": "OpenPhantom contributor · Des (Des-mundo)",
     "name": "OpenPhantom · Altitude Indicator",
     "url": "https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Altitude%20Indicator",
     "note": "On the PH-X2 centerline the base reaches about 126 mm behind the face. Only 56 mm separates the face and beam where they overlap. Review the carrier before printing."
   },
   "op-vvi": {
-    "kind": "Community project",
+    "kind": "OpenPhantom contributor · Des (Des-mundo)",
     "name": "OpenPhantom · Vertical Velocity Indicator",
     "url": "https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared/Vertical%20Velocity%20Indicator",
     "note": "The chassis reaches about 90 mm into a 56 mm gap at PH-X2. A new support and front adapter would be needed here."
   },
   "op-afcs": {
-    "kind": "Community project",
+    "kind": "OpenPhantom contributor · Biggus (Biggus22)",
     "name": "OpenPhantom · pilot AFCS",
     "url": "https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Pilot/AFCS",
     "note": "Compare this work in progress with PH-04. Check the switch bodies and fastener pattern separately."
   },
   "op-vor": {
-    "kind": "Community project",
+    "kind": "OpenPhantom contributor · Biggus (Biggus22)",
     "name": "OpenPhantom · pilot VOR-ILS controls",
     "url": "https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Pilot/VOR-ILS",
     "note": "Related tuning controls for PH-06. This work in progress covers the navigation control panel. The CDI needle and drive need a separate design."
   },
   "op-xpdr": {
-    "kind": "Community project",
+    "kind": "OpenPhantom contributor · Biggus (Biggus22)",
     "name": "OpenPhantom · pilot transponder",
     "url": "https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Pilot/Transponder",
     "note": "Compare panel geometry and Gerbers with PH-12. Connector compatibility has not been checked."

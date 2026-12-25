@@ -17,7 +17,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .seg{background:#eef3f2;padding:3px;border:1px solid #ccdad9;border-radius:10px;gap:2px}.seg button{flex:1;white-space:nowrap}
 main{display:grid;grid-template-columns:minmax(0,1fr) 336px;background:#fff;border-bottom:1px solid #cad9d8}
 figure{margin:0;min-width:0;display:flex;flex-direction:column}
-#stage{position:relative;min-height:545px;height:clamp(565px,calc(100dvh - 175px),960px);flex:1;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#fff 0,#e2ebea 76%,#d9e4e4)}
+#stage{position:relative;min-height:545px;height:clamp(565px,calc(100dvh - 203px),960px);flex:1;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#fff 0,#e2ebea 76%,#d9e4e4)}
 canvas{width:100%;height:100%;display:block;touch-action:none}#view{position:absolute;inset:0;cursor:grab}#view:active{cursor:grabbing}
 .views{position:absolute;top:18px;left:50%;transform:translateX(-50%);background:#ffffffed;box-shadow:0 3px 14px #173c4611}.views button{font-size:13px}
 .badge{position:absolute;bottom:20px;left:22px;pointer-events:none;max-width:88%;color:#243f47;background:#f9fcf9ed;border-radius:9px;border-left:4px solid #118179;padding:10px 14px;box-shadow:0 6px 18px #1239390c}.badge b{display:block;font-size:16px}.badge span{color:#4a6468;font-size:13px}
@@ -42,7 +42,8 @@ p{font-size:14px;margin:9px 0;color:#405b62}
 a.primary{background:#08746d;color:white;flex:1.4}.actions a:hover{filter:brightness(.94)}
 .links{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-top:13px}
 #info{line-height:1.48}#op p{font-size:13px}#op ul{font-size:13px;padding-left:16px}#op b{font-size:14px}
-footer{padding:15px 2.5%;justify-content:space-between;color:#496369;font-size:13px;flex-wrap:wrap}.footlink{font-size:13px;border:1px solid #bfd1cf;padding:7px 10px}
+footer{padding:10px 2.5%;justify-content:space-between;color:#496369;font-size:13px;flex-wrap:wrap}.footlink{font-size:13px;border:1px solid #bfd1cf;padding:7px 10px}
+.credit{font-size:14px;color:#183b42;margin-bottom:3px}footer>div{min-width:0;flex:1 1 450px}footer>div>span{font-size:12px}.credit a{white-space:nowrap}
 [hidden]{display:none!important}
 @media(max-width:1050px){main{grid-template-columns:minmax(0,1fr) 297px}.views button{font-size:12px;padding:9px}.badge{bottom:13px;left:13px}.rail{padding:11px 13px}.rail span{display:none}aside{padding:19px 16px}.brand span{display:none}h1{font-size:27px}}
 @media(max-width:860px){main{display:flex;flex-direction:column}aside,figure{display:contents}.selection{order:1;padding:11px 15px;display:flex;align-items:center;justify-content:space-between;gap:9px}.selection small,.selection h2{display:none}.selection h1{margin:0;font-size:19px}
@@ -72,11 +73,14 @@ footer{padding:15px 2.5%;justify-content:space-between;color:#496369;font-size:1
 <h2>Choose a layout</h2>
 <div class="seg" role="group" aria-label="Layout"><button data-mode="ph">F-4E pilot</button><button data-mode="std">Universal</button></div></div>
 <div class="lower">
-<div id="op" hidden><h2>OpenPhantom · X2 check</h2>
-<p>SnapPanel places ALT and VVI in the right column of PH-X2. The orange fronts and red bodies are dimension envelopes from selected files. The dark crossbar is the existing bridge.</p>
+<div id="op" hidden><h2>OpenPhantom Cockpit Project</h2>
+<p>The dedicated team behind <a href="https://github.com/Biggus22/OpenPhantom">OpenPhantom</a> is working to build fully functional F-4 Phantom simulator cockpits for DCS World.</p>
+<h2>PH-X2 clearance</h2>
+<p>We measured <a href="https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared">Des’s altimeter and vertical-speed indicator</a>. Orange shows the faces, red the bodies and dark gray the bridge.</p>
 <div class="status warn"><div><b>Both need more room</b><p>56 mm available to the beam. The measured altimeter stack spans about 126 mm. The VVI spans about 90 mm.</p></div></div>
 <p>The 66 mm holes also need different mounts. The altimeter shell is too wide. The VVI top chassis is smaller than the opening.</p>
 <p><a href="https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Shared">Open the gauge sources ↗</a></p>
+<p><a href="https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Pilot">Biggus’s pilot panel designs ↗</a> · <a href="https://github.com/robgrady/snappanel/blob/main/prototypes/R3.7/Front-Panel/RWR/CREDITS.md">All credits ↗</a></p>
 <p><a href="https://github.com/robgrady/snappanel/tree/main/prototypes/R3.7/Front-Panel/RWR">See measurements and panel options ↗</a></p>
 </div>
 <div id="normal">
@@ -92,6 +96,6 @@ footer{padding:15px 2.5%;justify-content:space-between;color:#496369;font-size:1
 <div class="links"><a href="https://robgrady.github.io/snappanel/front/lab/RW-01-Targets.pdf">1:1 targets</a><a id="feedback" href="https://robgrady.github.io/snappanel/roadmap/#test=SP-12">Report fit ↗</a></div>
 </div></aside>
 </main>
-<footer><span>Simulation hardware · CAD and slicer checks only · Assembly and DCS tests pending</span><button class="footlink" id="copy">Copy view link</button></footer></div>
+<footer><div><div class="credit">The dedicated <a href="https://github.com/Biggus22/OpenPhantom">OpenPhantom</a> team is working toward fully functional F-4 Phantom simulator cockpits for home builders.<br>Thanks to <a href="https://github.com/Biggus22">Biggus</a> for the pilot panels and <a href="https://github.com/Des-mundo">Des</a> for the gauge models. &nbsp;<a href="https://github.com/robgrady/snappanel/blob/main/prototypes/R3.7/Front-Panel/RWR/CREDITS.md">Credits ↗</a></div><span>Simulation hardware · CAD and slicer checks only · Assembly and DCS tests pending</span></div><button class="footlink" id="copy">Copy view link</button></footer></div>
 <script type="application/json" id="data">@@PARTS@@</script><script>if(!document.getElementById('view').getContext('webgl2',{alpha:true,antialias:true}))document.getElementById('fault').hidden=false</script>
 <script>@@APP@@</script></body></html>

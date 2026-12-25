@@ -10,7 +10,9 @@ Navigation and radios · Lower pair · Candidate
 
 ## References
 
-[OpenPhantom · pilot AFCS](https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Pilot/AFCS) · Community project
+The dedicated [OpenPhantom team](https://github.com/Biggus22/OpenPhantom) is working toward fully functional F-4 Phantom simulator cockpits for home builders. Thanks to Biggus for the pilot panels and Des for the gauge models. [Contributions and sources](../../RWR/CREDITS.md)
+
+[OpenPhantom · pilot AFCS](https://github.com/Biggus22/OpenPhantom/tree/1e88154644d8ccc0b458b6a366ce9adecfe1e06b/Pilot/AFCS) · OpenPhantom contributor · Biggus (Biggus22)
 
 Compare this work in progress with PH-04. Check the switch bodies and fastener pattern separately.
 
