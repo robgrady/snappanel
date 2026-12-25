@@ -6,7 +6,7 @@ export function mountModel(p,root,back){
  renderer.setPixelRatio(Math.min(devicePixelRatio,2));root.append(renderer.domElement)
  const c=new T.OrthographicCamera(-100,100,100,-100,1,2000)
  const ctrl=new OrbitControls(c,renderer.domElement);ctrl.minZoom=.6;ctrl.maxZoom=7
- c.position.set(back?230:-174,back?155:219,back?-600:630);ctrl.update()
+ c.position.set(back?230:-155,back?155:95,back?-600:630);ctrl.update()
  const draw=()=>renderer.render(scene,c)
  ctrl.addEventListener('change',draw)
  function resize(){
@@ -72,17 +72,36 @@ export function mountModel(p,root,back){
    cyl(x,y-h*.4,12,2.5,w,chrome).rotation.y=1.57
   }else if(['key','push','dark','redcap','digit','light'].includes(t)){
    if(t==='key')box(x,y,5,w,h,4,cream)
-   cyl(x,y,5,r,4,silver);cyl(x,y,8,r-.95,4,t==='push'?cream:t==='light'||t==='redcap'?red:t==='key'?chrome:black)
+   if(t==='digit'){
+    box(x,y,4,w,h,2,black)
+    cyl(x,y,6,r-1.3,7,chrome,24).rotation.x=-.12
+   }else{
+    const cap=t==='push'?cream:t==='light'?mat(({green:0x73b26b,amber:0xd4a055,red:0xaf4230})[a.s]):t==='redcap'?red:t==='key'?chrome:black
+    cyl(x,y,5,r,4,silver);cyl(x,y,8,r-.95,4,cap)
+   }
   }else{
    const z=['handle','gear'].includes(t)?8:t==='dial'?9:6
    const top=t==='dial'?new T.CircleGeometry(r,64):new T.PlaneGeometry(w,h)
    const aUV=top.attributes.uv,pos=top.attributes.position
    for(let i=0;i<aUV.count;i++)aUV.setXY(i,(x+pos.getX(i))/p.w,1-(y-pos.getY(i))/p.h)
-   add(top,materials,x,y,z+.05)
+   if(t==='wheel'){
+    // A shallow, cylindrical exposed sector carries the numbers across the wheel.
+    const sector=new T.PlaneGeometry(w-2,h-2,24,1)
+    const pos=sector.attributes.position,uv=sector.attributes.uv
+    for(let i=0;i<pos.count;i++){
+     const u=pos.getX(i),v=pos.getY(i)
+     pos.setZ(i,3.6*Math.cos(Math.PI*u/(w-2)))
+     uv.setXY(i,(x+u)/p.w,1-(y-v)/p.h)
+    }
+    add(sector,materials,x,y,z+.08)
+    for(let side of [-1,1])box(x,y+side*(h/2-.9),z+1.6,w-2,1,3.4,dark)
+    }else if(t!=='gear'&&t!=='handle')add(top,materials,x,y,z+.05)
    if(t==='dial')cyl(x,y,z/2,r,z,black)
    else box(x,y,z/2,w,h,z,black)
    if(t==='gear'||t==='handle'){
-    box(x,y,21,8,8,30,chrome);cyl(x,y,39,7,22,cream).rotation.y=1.57
+    const pos=y+(t==='gear'?1:-1)*h*.29
+    box(x,y,8.3,9,h-5,1,dark)
+    box(x,pos,21,8,8,30,chrome);cyl(x,pos,39,7,22,cream).rotation.y=1.57
    }
   }
  }

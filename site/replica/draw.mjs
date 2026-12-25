@@ -79,7 +79,8 @@ export function svg(p,mode='model'){
  const {w,h,perimeter,controls,mounts}=p
  let base='<polygon points="'+perimeter.join(' ')+'" fill="#202529" stroke="#4f5556" stroke-width=".35"/>'
  let art=p.art.map(([t,...v])=>({t:label,b:box,l:line})[t](...v)).join('')
- let tops=controls.map(c=>group(c.x,c.y,control(c))).join('')
+ // Mechanical parts have their own geometry. Only glass and insert art belong on their 3D faces.
+ let tops=controls.filter(c=>mode!=='skin'||['dial','screen','tape','scale','bank','slats','surface','wheels','window','fault','command','lamp','counter','green','red','wheel','stripe','rocker','brake','trim'].includes(c.t)).map(c=>group(c.x,c.y,control(c))).join('')
  let mount=mounts.map(([x,y,u])=>screw(x,y,2.85)+screw(u,y,4.75)).join('')
  let pads=mounts.map(([x,y,u])=>box(u<73?-1.5:125,y-6.5,22.5,13,'#484f52')).join('')
  let holes=controls.map(c=>group(c.x,c.y,c.hole.length===1?disk(c.b/2,'white'):rect(...c.b,'white',0))).join('')+mounts.map(([x,y])=>disk(1.75,'white',x,y)).join('')
