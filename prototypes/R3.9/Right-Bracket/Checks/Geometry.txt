@@ -1,0 +1,11 @@
+A-Rail-plate   156 mm x 76 mm x 10 mm   one closed solid
+B-Setback   22 mm x 50 mm x 5 mm   one closed solid
+C-Wide   60 mm x 60 mm x 126.6 mm   one closed solid
+C-Standard   60 mm x 60 mm x 41.6 mm   one closed solid
+D1-Top   166.5 mm x 182 mm x 30 mm   one closed solid
+D2-Base   166.5 mm x 182 mm x 30 mm   one closed solid
+E-Upright   193.5 mm x 60 mm x 60 mm   one closed solid
+F-Flange   120 mm x 144 mm x 8 mm   one closed solid
+Wide   six solids in STEP, seven contact checks passed, no overlapping interiors. Outside face 309.5 mm from rail.
+Standard   six solids in STEP, seven contact checks passed, no overlapping interiors. Outside face 224.5 mm from rail.
+Model checks only. No physical fit or load test.

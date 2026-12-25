@@ -1,5 +1,7 @@
 # SnapPanel R3.9 · Direct mounts for MTS and SimFab
 
+**MTS right rear bracket** · [Rotate the printed parts](https://robgrady.github.io/snappanel/bracket.html) · [Illustrated guide and 1:1 template](https://robgrady.github.io/snappanel/right-bracket.pdf) · [First print](https://robgrady.github.io/snappanel/first-fit.3mf) · [Complete fit kit](https://robgrady.github.io/snappanel/right-bracket.zip)
+
 [Equipped MTS](https://robgrady.github.io/snappanel/?rig=mts&gear=11u11#view=direct&lift=0,90) · [SimFab #13](https://robgrady.github.io/snappanel/?rig=simfab#view=direct&lift=90,0) · [Pilot view](https://robgrady.github.io/snappanel/?rig=mts&gear=11u11#view=direct&look=eye) · [Six-page fit guide](Fit-guide.pdf) · [Parts list](Parts.csv) · [STEP download](https://robgrady.github.io/snappanel/direct-step.zip)
 
 ![Direct MTS installation with right console raised](Overview.png)

@@ -32,6 +32,7 @@ const base=process.argv[2]||'http://127.0.0.1:18769/'
  await shot('mts')
  A((await p.innerText('#desc')).includes('HOTAS'))
  A(await p.isVisible('#resources39'))
+ A(await p.isVisible('#bracketRH'))
  A(await p.isHidden('#resources38'))
  A((await read(p)).hash.includes('view=direct'))
  if(process.env.MEDIA)await p.screenshot({path:process.env.MEDIA+'/ui.png',fullPage:true})
@@ -61,6 +62,7 @@ const base=process.argv[2]||'http://127.0.0.1:18769/'
  await pose('90,90');await check()
  await p.click('[data-rig=simfab]')
  A(await p.isHidden('#surface'))
+ A(await p.isHidden('#bracketRH'))
  await pose('0,90');await shot('sim');await check()
  await p.check('#setAside');await shot('tray');await check()
  for(const k of ['paths','tower','attach']){await look(k);await shot('sf'+k)}

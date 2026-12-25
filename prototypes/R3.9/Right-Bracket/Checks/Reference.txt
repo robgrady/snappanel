@@ -1,0 +1,5 @@
+Wide • Matched installed R3.9 aft RH shoe, upright, host flange and outer arm bounds. Corrected for 1.6 mm insertion into printed shoe.
+Verified four Ø9 mm rail bores and four Ø11 mm flange bores at original CAD centers in the exported STEP.
+Standard • Matched installed R3.9 aft RH shoe, upright, host flange and outer arm bounds. Corrected for 1.6 mm insertion into printed shoe.
+Verified four Ø9 mm rail bores and four Ø11 mm flange bores at original CAD centers in the exported STEP.
+Reference from R3.9 Source/direct.json and mounting pattern in direct.py. No slot cross-section, actual host, fastener or load simulation.

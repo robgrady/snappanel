@@ -28,6 +28,7 @@ function retrofitSelect(key){
    loadEquipment()
  }
  $('#chooseDesk').hidden=rig!=='mts'
+ $('#bracketRH').hidden=rig!=='mts'||!direct
  $('#surface').value=$('#deskType').value
  $('#rigHint').textContent=direct?(rig==='mts'?'R3.9  /  Lower frame slots':'R3.9  /  SimFab #13 tube clamps'):'R3.8  /  Independent mounting platform'
  $('#fullControls').hidden=$('#readout').hidden=true
@@ -58,6 +59,7 @@ $('#pull39').oninput=()=>{if(!isDetail(look38))retroLook('attach');else draw()}
 function retrofitSetup(l,r){
  const mts=rig==='mts',type=$('#deskType').value
  const wide=mts&&['u','b'].includes(type)
+ $('#bracketWalk').href='./bracket.html'+(wide?'':'?desk=standard')
  const mount=wide?665:580
  if(look38==='pivot')focus.x=mount
  const plate=$('#bare').checked,devices=$('#devices').checked

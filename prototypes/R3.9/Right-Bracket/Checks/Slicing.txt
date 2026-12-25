@@ -1,0 +1,12 @@
+Bambu Studio 02.09.02.65 • X1 Carbon • 0.4 mm nozzle • Bambu PLA Basic
+0.2 mm layers • 3 walls • 4 top and bottom layers • 8% gyroid • supports off • no brim
+AB-First-fit.3mf    71 min    49 g    inside build area, no support
+C-Standard.3mf    34 min    24 g    inside build area, no support
+C-Wide.3mf    87 min    71 g    inside build area, no support
+D1-Top.3mf    158 min    134 g    inside build area, no support
+D2-Base.3mf    158 min    134 g    inside build area, no support
+E-Upright.3mf    152 min    136 g    inside build area, no support
+F-Flange.3mf    75 min    57 g    inside build area, no support
+Wide with AB included    701 min    582 g
+Standard with AB included    648 min    534 g
+Slicer estimates only. No printer connection or physical test.

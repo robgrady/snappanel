@@ -11,6 +11,8 @@ Whether you're building a single desktop module or a full-blown cockpit, SnapPan
 
 ## R3.9 · Direct mounts for MTS and SimFab
 
+**MTS right rear bracket** · [Rotate the printed parts](https://robgrady.github.io/snappanel/bracket.html) · [Illustrated guide and 1:1 template](https://robgrady.github.io/snappanel/right-bracket.pdf) · [First print](https://robgrady.github.io/snappanel/first-fit.3mf) · [Complete fit kit](https://robgrady.github.io/snappanel/right-bracket.zip)
+
 [Your MTS with both HOTAS, desk and monitor](https://robgrady.github.io/snappanel/?rig=mts&gear=11u11#view=direct&lift=0,90) · [SimFab #13](https://robgrady.github.io/snappanel/?rig=simfab#view=direct&lift=90,0) · [Mounting details](prototypes/R3.9/) · [Fit guide and full-size plate check](https://robgrady.github.io/snappanel/direct.pdf) · [BOM](https://robgrady.github.io/snappanel/direct.csv) · [STEP files](https://robgrady.github.io/snappanel/direct-step.zip)
 
 **Direct mount** is the default view on both full rigs. Each side row lifts independently. The fixed front bridge and both rows connect to six posts using the same flanges. The MTS uses the lower frame slots. SimFab uses split clamps on the #13 side assemblies. Inspect **Rig joint** and **Front mounts** for the attachment details. Real mounting dimensions, entry clearance, stability and load capacity require validation.
