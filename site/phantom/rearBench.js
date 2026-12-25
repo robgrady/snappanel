@@ -45,6 +45,7 @@ function show(key){
  history.replaceState(null,'','#'+m.key)
  const ready=[]
  current=component(m,ready,true);scene.add(current.root)
+ $('r2').hash=m.key
  $('review').hash=m.key
  $('name').textContent=m.name
  $('info').textContent=m.w+' × '+m.h+' mm · 3 mm thick · '+m.depth+' mm rear shell'

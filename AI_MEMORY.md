@@ -14,7 +14,7 @@ Rob and Brian are designing an open standard that lets a simulator builder move 
 - Aircraft fidelity — Preserve each variant and crew position on every side and front panel. Keep real groupings, allow multiple bays and adapt the support. Check reach, sight lines, HOTAS travel and entry. Compact kits remain distinct from replica studies.
 - Console planner — Plan either side and save a PDF with the rail map, inventory and seated fit checks. The 81 face patterns and shared pad are provisional. The 328 slices do not establish installed fit.
 - Replica workshop — Require printable parts, soldered PCB maps, wiring, BOMs, illustrated build steps and recorded tests for every module. W2 covers 81 replica drafts with separate screen and physical schedules for 44 readout designs. Fit, electronics and simulator tests remain open.
-- Phantom deck — PH-01 pilot and PH-02 WSO support DSCG and provisional DMAS. PH-03 joins two E2 frames at 1850 mm MTS or 1400 mm SimFab pitch. Check the 115 mm MTS screen rise, 5 mm reticle margin and egress. Keep the separate P05 assembly and harness for pilot cluster 05. Review 63 pilot front, 23 side and 49 WSO studies by assembly and part ID. The atlas covers 93 indications. Only FP-04 has a hardware photo comparison. Verify each against P05 detail before promotion. Rig fit, electronics and DCS remain untested.
+- Phantom deck — PH-01 pilot and PH-02 WSO support DSCG and provisional DMAS. PH-03 joins two E2 frames at 1850 mm MTS or 1400 mm SimFab pitch. Check the 115 mm MTS screen rise, 5 mm reticle margin and egress. Keep P05 and its harness separate. R2 covers 63 pilot front, 23 side and 49 WSO studies, 621 features and 1074 input leads. Use R2 schedules for clock, Mach and fuel revisions. All 58 pointer trials sliced. Only FP-04 has a hardware photo comparison. P05 fidelity, fit, electrical and DCS checks remain open.
 - Phantom workshop — The DSCG pilot edition includes 48 draft kits, 23 side and 25 forward or vertical. The sample layout uses 17. Keep Des’s raised gauge carrier separate from the shallow altimeter mask. Verify physical fit, electrical loads and DCS support.
 - Pilot kits — F-4E has 39 designs, F-14B(U) has 36, F-100D has 32 and A-10C II has 47. Each starter fits 26 positions. F-16C has a five-panel set. Instrument cards are static.
 - A-10C II — The 21 alternatives include the UFC at X3 and CDU at X5. Keeping the displaced instruments requires extra supports.
@@ -89,6 +89,8 @@ E2 is the default [floor comparison](https://robgrady.github.io/snappanel/entry/
 ## Front panel and RWR
 
 [OpenPhantom review](https://robgrady.github.io/snappanel/front/openphantom/) uses attributed derivatives. Retain the [source inventory and MIT license](site/phantom/open/) with releases. Do not substitute the source hardware or firmware for SnapPanel fit kits without an adapter check.
+
+[Open the R2 workshop](https://robgrady.github.io/snappanel/front/assembly/) and [R2 evidence](site/phantom/r2/). Keep the pilot and WSO host maps independent. Verify WS-09 B03 at E02 B26 and the stopwatch minute drive at S05.21. The FP-20 fuel counter uses four digits and leaves S03.09 unassigned.
 
 [Review F-4E assemblies](https://robgrady.github.io/snappanel/front/review/) and [93 indications](https://robgrady.github.io/snappanel/front/instruments/). Follow the [review criteria](site/phantom/Review.md). Preserve the original build archives as earlier fit studies. Check feedback by assembly and revision before changing hardware.
 

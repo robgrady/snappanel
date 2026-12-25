@@ -1,3 +1,4 @@
+import {workshop} from './r2/build.mjs'
 import {book} from './book.mjs'
 import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
@@ -23,6 +24,7 @@ export function phantom(){
   if(new Set(modules.map(p=>p.key)).size!==135)throw Error('Review inventory')
   const op=JSON.parse(read('phantom/open/catalog.json'))
   for(const p of modules)p.upstream=op.filter(q=>q.related.some(t=>t===p.key||t.startsWith(p.key+'-C'))).map(({key,name})=>({key,name}))
+  workshop(modules)
   const documents=JSON.parse(read('phantom/open/files.json')).filter(x=>/\.pdf$/i.test(x.path))
   for(const p of modules){
     const chosen=p.dial==='FLOW'?'6599C':p.dial==='RPM'||p.key==='WS-03B'?'25623B':p.key.startsWith('PH-')?'25212C':p.dial?'33585B':null

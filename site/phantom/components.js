@@ -88,7 +88,7 @@ export function component(d,ready,detail=false){
    slab(rear,drive,-24,3,0x4b565c,'Shaft trial plate')
   }
   for(const [j,v] of d.shop.extra.entries()){
-   const side=(j===0)!==(d.dial==='STBY')?-1:1,x=side*r*.75,y=-r*.81
+   const side=(j===0)!==(d.dial==='STBY')?-1:1,x=side*r*.75,y=d.dial==='CLOCK'&&j?r*.81:-r*.81
    const knob=group(hardware,v,x,y,4)
    const rad=Math.min(7,r*.17),push=['M','T'].includes(v[0])
    cyl(knob,0,0,1,rad+1,2,graphite,'Ferrule',48)

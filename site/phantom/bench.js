@@ -47,6 +47,7 @@ function show(key){
  const r1=m.key==='FP-04'
  $('adi').hidden=!r1;$('archive').hidden=r1;document.querySelector('.files').hidden=r1
  current=r1?installedADI():component(m,ready,true);scene.add(current.root)
+ $('r2').hash=m.key
  $('review').hash=m.key
  $('name').textContent=m.name
  $('info').textContent=m.w+' × '+m.h+' mm · 3 mm thick · '+m.bolts.length+' trial fasteners'

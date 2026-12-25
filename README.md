@@ -1,5 +1,9 @@
 # SnapPanel
 
+**[F-4E component workshop R2](https://robgrady.github.io/snappanel/front/assembly/)** · [Download 135 individual kits](https://github.com/robgrady/snappanel/releases/tag/f4e-r2) · [Printable review register](https://github.com/robgrady/snappanel/releases/download/f4e-r2/F-4E-Review.pdf)
+
+Choose the pilot or WSO station, select a control and open its layers. Trace individual leads under Wiring. Use Feedback to record the part, measurement or result. [R2 evidence and limits](site/phantom/r2/)
+
 **[Review 135 F-4E assemblies in 3D](https://robgrady.github.io/snappanel/front/review/)** · [Instrument atlas](https://robgrady.github.io/snappanel/front/instruments/) · [Download R1 studies](https://github.com/robgrady/snappanel/releases/tag/f4e-instruments-r1)
 
 Pick a station, select an assembly and choose Explode. Click a part to isolate it, then copy the link or open a feedback draft. Only the pilot ADI includes a comparison with a hardware photo. The assemblies remain simulator studies. [Review criteria](site/phantom/Review.md)

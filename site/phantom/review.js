@@ -109,6 +109,7 @@ function show(key,part='',view='front',spread=0,alone=false){
   m.root.traverse(o=>{o.geometry?.dispose();for(const mat of [o.material].flat())if(mat?.map||upstream){mat?.map?.dispose();mat?.dispose()}})
  }
  p=data.find(v=>v.key===key)||data.find(v=>v.key==='FP-04')||data[0]
+ $('r2').href=home+'front/assembly/#'+(upstream?p.related[0].split('-C')[0]:p.key)
  $('pick').value=p.key
  const adi=p.key==='FP-04',side=p.key.startsWith('PH-'),rear=p.key.startsWith('WS-'),ready=[]
  m=upstream?openPart(p,ready):adi?installedADI():side?panelModel(p,ready,true):rear?rearPart(p,ready,true):component(p,ready,true)

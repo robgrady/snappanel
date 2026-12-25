@@ -50,11 +50,13 @@ export function dialStudy(p,blank=false){
   hand(135,88,0,0,7);labels.push('Nonlinear height scale','Low-altitude bug','Test and warning lamp')
  }else if(k==='KNOTS'){
   scale([8,10,12,'15','20','25',30,35,40,'',50,'',60,'',70,'',80,''],[18,31,46,65,95,148,185,207,224,232,240,248,256,264,272,280,288,296],3,ws?69:62,ws?56:51,7.5,0,0,true)
+  s+='<g id="mach-ring">'
   scale(['.4','.5','.6','.7','.8','.9','1.0','1.2','1.4','1.6','2.0','2.5'],[147,172,198,217,235,252,268,293,313,329,345,365],5,97,81,11,0,0,true)
+  s+='</g>'
   g(-9);text('KNOTS',0,-64,8);text('× 10',0,-54,8);end()
   g(-32);text('M A C H',0,67,7);end()
   for(const a of [14,279]){g(a);poly([[-4,-96],[4,-96],[0,-83]]);end()}
-  hand(ws?194:208,43,0,0,5);hand(198,96,0,0,4,ivory,8,4)
+  hand(ws?194:208,96,0,0,5,ivory,8,4)
   labels.push('Inner knots scale','Mach ring','Two movable reference bugs')
  }else if(k==='AOA'){
   scale([0,5,10,15,20,25,30],[254,215,176,137,98,49,0],5,95,72,13)
@@ -188,8 +190,8 @@ export function dialStudy(p,blank=false){
     g(a);text(i||60,0,-80,7);end()
    }
   }
-  hand(36,57,0,0,9);hand(-28,80,0,0,5);hand(71,94,0,0,1.5,ivory,19,4,'bar')
-  labels.push('Hour and minute hands','Outer elapsed scale','Setting and timer controls')
+  hand(36,57,0,0,9);hand(-28,80,0,0,5);hand(144,74,0,0,3,'#bdbdaf',10,4,'fork');hand(71,94,0,0,1.5,ivory,19,4,'bar')
+  labels.push('Hour and minute hands','Elapsed minute and second hands','Setting and timer controls')
  }else if(k==='COMPASS'){
   rect(-74,-47,148,94,'#393a39',12);rect(-69,-42,138,84,shadow,8)
   for(let i=-6;i<=6;i++){line(i*10,-3,i*10,i%3?6:13,1.4);if(i%3===0)text(['30','W','24','21','S'][i/3+2],i*10,-16,12)}

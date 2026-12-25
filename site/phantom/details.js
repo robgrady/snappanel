@@ -2,7 +2,21 @@ import * as T from 'three'
 import {dialStudy} from './instruments.mjs'
 export function placeDial(body,d,ready,r,arms){
  const {pic,hands}=dialStudy(d,true)
- const src=pic.replace(/width="[^"]+mm" height="[^"]+mm"/,'width="1024" height="1024"')
+ let src=pic.replace(/width="[^"]+mm" height="[^"]+mm"/,'width="1024" height="1024"')
+ if(d.movingMach){
+  const xml=new DOMParser().parseFromString(src,'image/svg+xml')
+  const ring=xml.getElementById('mach-ring')
+  ring.remove()
+  const out=new XMLSerializer()
+  src=out.serializeToString(xml)
+  xml.documentElement.firstElementChild.replaceChildren(ring)
+  let done,err
+  ready.push(new Promise((ok,no)=>{done=ok;err=no}))
+  const map=new T.TextureLoader().load('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(out.serializeToString(xml)),done,undefined,err)
+  map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
+  const annulus=new T.Mesh(new T.CircleGeometry(r,128),new T.MeshBasicMaterial({map,transparent:true,alphaTest:.04}))
+  annulus.name='Mach ring';annulus.position.z=-7.31;arms.add(annulus)
+ }
  let load,fail
  ready.push(new Promise((ok,no)=>{load=ok;fail=no}))
  const map=new T.TextureLoader().load('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src),load,undefined,fail)
