@@ -1,0 +1,11 @@
+#clampPanel{border-block:1px solid #c8d7d5;padding:13px 0 3px;margin:12px 0}
+#clampPanel button{flex:1}
+#clampPanel [aria-pressed="true"]{background:#126a60;color:#fff}
+#clampPanel p{margin:6px 0 10px}
+#clampPanel label:not([hidden]){display:block;margin-top:9px}
+.deskSpacing input{width:100%;margin:4px 0 0;display:block}
+.deskSpacing output{float:right;color:#12645c;font-weight:700;font-variant-numeric:tabular-nums}
+#clampPanel .deskNote{font-size:12px}
+#podGap{font-weight:650}
+#clampPanel[hidden],#clampPanel [hidden]{display:none}
+#ioPanel{border:1px solid #bed3cf;border-radius:6px;padding:10px;margin:12px 0;background:#edf4f1} #ioPanel summary{cursor:pointer;color:#16574e;font-weight:700} #ioPanel .line{display:flex;flex-wrap:wrap;gap:10px} #ioPanel a,#ioNote a,#clampPanel a,#arranger a,#frontPanel a{color:#116059}

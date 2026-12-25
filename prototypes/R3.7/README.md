@@ -1,6 +1,6 @@
 # SnapPanel R3.7 • Integrated simulator cockpit
 
-**[Common panel interface · Draft 0.1](Interface/)** applies to the [live planner](https://robgrady.github.io/snappanel/). The downloadable R3.7 guide, models, BOM and standalone viewers preserve the original mixed Phoenix and WAGO wiring. The draft keeps the same WAGO switch plug on every side panel. Existing looms need a rig-side transition where the plugs differ.
+**[Common panel interface · Draft 0.2](Interface/)** applies to the [live planner](https://robgrady.github.io/snappanel/). The downloadable R3.7 guide, models, BOM and standalone viewers preserve the original mixed Phoenix and WAGO wiring. The draft keeps the same WAGO switch plug on every side panel and specifies separate connectors for power, backlights, analog axes, USB and video. See the [inward-facing desk clamp pair](Desk/) for the updated desktop model. Existing looms need a rig-side transition where the plugs differ.
 
 Open **SnapPanel-R37-Cockpit.html** in a WebGL 2 browser. All data is local. Toggle the outer rows independently, try the auxiliary grip and use Entry to sweep the two decks. Choose Locks to inspect the right or left sector with a seat-side or aisle-side release request. The separate service pin disappears in the release preview. Both handles operate the same local mechanism in the concept. The cable linkage is still to be detailed. The two controls in the viewer illustrate the intended result. They do not actuate real hardware.
 
@@ -51,7 +51,7 @@ Profiles are local to one browser. Copy a view link on [the live site](https://r
 ## Mechanical files
 
 - **SimFab_assembly.step** uses tube references. **MTS_assembly.step** uses a March 2025 base-frame study with custom mast, lower eye and front supports. Both use the glass front layout. The seat is context in the browser. Host dimensions and anchor assumptions require measurements.
-- **Desk_assembly.step** shows a pair of fixed switch pods with four clamps on a 25 mm plane. The thickness slider illustrates pad positions only. Set SNAP_DESK_MM between 18 and 45 when rebuilding the CAD to change the reference top. The offline viewer assumes the distributed 25 mm mesh. Restore the default before packing a viewer.
+- **Desk_assembly.step** is the archived flat version. It shows a pair of fixed switch pods with four clamps on a 25 mm plane. The thickness slider illustrates pad positions only. Set SNAP_DESK_MM between 18 and 45 when rebuilding the CAD to change the reference top. The offline viewer assumes the distributed 25 mm mesh. Restore the default before packing a viewer.
 - **Front-Panel/FP_glass.step**, **FP_hybrid.step** and **FP_steam.step** isolate the bridge and four lower stations. See pages 17–18.
 - L_Frame and R_Frame isolate the structural studies and tray interfaces. L_Upright and R_Upright show each complete side at 90 degrees in the same coordinates. The sector is inboard, the hydraulic link outboard. Upright and level restraints are represented separately.
 - Coordinates are in mm. The centerline between the rear pivots is the origin. X runs right, Y forward, Z up. Rear pivots are at X ±344. Beam depth is 60. The 50 mm change in face height requires a seated mock-up. Moving the supports also changes the damper geometry. Recheck the full travel if changed.

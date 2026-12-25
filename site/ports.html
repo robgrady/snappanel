@@ -1,0 +1,38 @@
+<section id="ports" class="sheet">
+<p class="kicker">SnapPanel &nbsp; / &nbsp; Draft 0.2 &nbsp; / &nbsp; Electrical interface</p>
+<h2>Choose the connections each panel needs</h2>
+<p>Use a separate plug for each function. For the four WAGO 231 pairs, the male half travels with the panel. The rig harness ends in the locking female half. The pin assignments and current budgets below are SnapPanel proposals.</p>
+<div id="builder" class="web study">
+<div class="selector"><label for="example">Panel example</label>
+<select id="example"><option value="lit">Backlit switch panel</option><option value="buttons">Four switches</option><option value="powered">Powered and backlit</option><option value="stick">Two-axis stick</option><option value="radio">Backlit USB radio</option><option value="controller">USB controller</option><option value="display">MFD with USB</option><option value="four">Four MFDs with USB</option><option value="custom" disabled>Custom selection</option></select>
+<label for="qty">Quantity</label><input id="qty" type="number" value="1" min="1" max="32"></div>
+<div id="choices"></div>
+<p id="load" aria-live="polite"></p>
+<p class="note">Planning limits only. Confirm each device’s supply, inrush and port requirements. The parts list covers mating pairs and leads. Add controls, any converters, protective devices, cable supports and keyed guards separately.</p>
+<div class="row"><button id="csv">Download connector list ↓</button><a href="#ports" id="reopen">Link to this selection ↗</a></div>
+</div>
+<div id="portCards"></div>
+<p class="note"><b>Reading the pins.</b> Look into the male panel connector with the spring tool openings up. SnapPanel numbers contacts left to right. The facing harness is mirrored. Mark pin 1 on both halves while mated. Prove every circuit by continuity before hookup. Do not infer pin order from wire colors.</p>
+<div class="notice"><strong>Stop before energizing.</strong> Pole count and labels alone cannot prevent an offset connection. Use a different mechanical key or guarded recess for each function. With every supply unplugged, prove that a wrong, reversed or shifted mate cannot touch any contact. Leave power disconnected if this check fails.</div>
+</section>
+
+<section id="bench" class="sheet">
+<p class="kicker">SnapPanel &nbsp; / &nbsp; Draft 0.2 &nbsp; / &nbsp; Bench guide</p>
+<h2>Build a solderless panel harness</h2>
+<div class="steps"><h3>Start at the control</h3>
+<ol>
+<li>Choose switches with screw terminals or pre-crimped push-on leads that match the tab width and thickness. Use prewired potentiometers and 12 V LED boards with leads. For a controller, choose an assembled USB board with screw or spring terminals and the inputs you need.</li>
+<li>Label each lead at both ends. Use the conductor type, strip length and operating tool specified for each WAGO part. Open the spring, insert one conductor to the stop, release and tug-check. Use an enclosed distribution block for branches. Never double up a terminal.</li>
+<li>Support both cable jackets, leave a service loop and check access to the locking levers. Keep analog wiring away from dimmers and supply leads. Recheck with the shell closed and the host through its full travel.</li>
+</ol></div>
+<h3 class="sub">Examples for the prototype</h3>
+<p>The <a href="https://www.leobodnar.com/shop/index.php?cPath=94&amp;main_page=product_info&amp;products_id=180">BU0836X</a> has push-in terminals and a dedicated 5 V feed and ground for each axis. Connect each three-wire group to its own axis block. A 3.3 V-only input requires a compatible interface on the rig. Keep USB disconnected while wiring. For a rotary control, a <a href="https://www.adafruit.com/product/4493">prewired 10 kΩ pot</a> avoids soldering. Use a matching flying lead with prepared ends.</p>
+<p>On a compatible <a href="https://www.superbrightleds.com/installation-supplies/solderless-clamp-on-led-strip-light-to-pigtail-adaptor-12-mm-rgbw-strips-22-awg">12 mm RGBW strip clip</a>, use the specified unstripped 22 AWG wire at the clip. Match pads by function. Isolate blue. Use only common-positive 12 V strips within the B4 budget.</p>
+<h3 class="sub">Power and lighting</h3>
+<p>Use an enclosed, isolated, regulated 12 V DC supply. Keep mains outside the rig. Use a separate DC-rated protected branch at the source for each P2 and B4 feed. Select protection for the wiring, load, startup current and available fault current. Select fuse values separately from the continuous load budgets. Use a qualified builder to review the protection before applying power.</p>
+<p>For B4, route the positive lead to the LED common and each color to its own low-side dimmer channel. For white-only lighting, fit pins 1 and 2. Leave the others open. Never tie a dimmer output to a switch return. Keep indicator data on USB. Prevent backfeeding between USB and P2.</p>
+<h3 class="sub">Commission one function at a time</h3>
+<p>Disconnect DC and USB before changing a harness. Verify contact isolation, polarity and the keyed plug test above. Confirm the host voltage on a suitable protected test fixture first. Test the panel with a current-limited source. Record normal and startup draw. Exercise each color separately and together. Stop for unexpected current, heating or loss of control.</p>
+<p>For A6, start with the pots disconnected and verify that wiper resistance changes smoothly. Check both axes in the input software from end to end. For displays, verify the specified video mode, USB enumeration, touch and button mapping. Repeat on a second host without replacing the panel plug.</p>
+<p class="note">Reference material &nbsp; · &nbsp; <a href="https://www.wago.com/global/products/electrical-interconnections/discover-pluggable-connectors/mcs">WAGO MCS</a> &nbsp; · &nbsp; <a href="https://docs.arduino.cc/tutorials/uno-rev3/AnalogReadSerial">Arduino analog input</a> &nbsp; · &nbsp; <a href="https://learn.adafruit.com/rgb-led-strips/usage">Adafruit LED drivers</a> &nbsp; · &nbsp; <a href="https://www.usb.org/cable_connector">USB-IF</a> &nbsp; · &nbsp; <a href="https://www.hdmi.org/spec21sub/ultrahighspeedcable/">HDMI cables</a> &nbsp; · &nbsp; <a href="https://www.littelfuse.com/assetdocs/fuseology-selection-guide?assetguid=fa4aa360-f6c4-4eec-88a6-3d7ec3fe57d5">Littelfuse selection guide</a></p>
+</section>

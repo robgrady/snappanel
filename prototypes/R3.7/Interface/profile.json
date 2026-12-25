@@ -1,10 +1,14 @@
 {
   "name": "SnapPanel common panel interface",
-  "version": "0.1",
-  "status": "draft for bench testing",
+  "version": "0.2",
+  "status": "Proposed for low-voltage simulator bench trials",
   "mechanical": {
     "units": "mm",
-    "rows": [8, 10, 12],
+    "rows": [
+      8,
+      10,
+      12
+    ],
     "pitch_in": "3/8",
     "pitch_mm": 9.525,
     "face_width_mm": 122,
@@ -17,15 +21,187 @@
     "source": "prototypes/R3.7/Source/geometry.py"
   },
   "electrical": {
-    "scope": "Four passive switch contacts only",
+    "scope": "D8 only. All other functions use separate ports.",
     "family": "WAGO 231",
     "panel": "231-608",
     "harness": "231-108/037-000",
-    "pairs": [[1,2],[3,4],[5,6],[7,8]],
+    "pairs": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        7,
+        8
+      ]
+    ],
     "pin_order": "Logical pairs in channel order. Odd signal, even return to the same input board. Verify by continuity before use.",
-    "orientation": "Mark logical pin 1 on both halves while mated. Publish a keyed mating-face view. Verify each position against the reference harness by continuity before connecting the board.",
-    "excludes": ["power","lighting current","analog axes","USB","video","data","actuators"]
+    "orientation": "SnapPanel local numbering. Look into the panel male mating face with the spring tool openings on top. Pin 1 is at left. Identify its opposite cavity on the mated harness and mark both. Check every circuit against the keyed drawing with all sources disconnected.",
+    "excludes": [
+      "power",
+      "lighting current",
+      "analog axes",
+      "USB",
+      "video",
+      "data",
+      "actuators"
+    ]
   },
-  "required_panel_record": ["module_id","revision","mechanical_size","rear_clearance_mm","panel_connector","keyed_pin_1_view","contact_assignments","auxiliary_interfaces"],
-  "rig_side": ["brackets","carrier","retention","cable_support","harness_adapter","board_assignment","software_mapping"]
+  "required_panel_record": [
+    "module_id",
+    "revision",
+    "mechanical_size",
+    "rear_clearance_mm",
+    "panel_connector",
+    "keyed_pin_1_view",
+    "contact_assignments",
+    "auxiliary_interfaces",
+    "ports_fitted",
+    "voltage_and_current_per_port",
+    "startup_current",
+    "host_driver_and_display_mode",
+    "cable_exit_and_strain_relief"
+  ],
+  "rig_side": [
+    "brackets",
+    "carrier",
+    "retention",
+    "cable_support",
+    "harness_adapter",
+    "board_assignment",
+    "software_mapping"
+  ],
+  "ports": {
+    "D8": {
+      "name": "Switches",
+      "panel": "231-608",
+      "harness": "231-108/037-000",
+      "pins": [
+        "IN1",
+        "RET1",
+        "IN2",
+        "RET2",
+        "IN3",
+        "RET3",
+        "IN4",
+        "RET4"
+      ],
+      "notes": "Four dry contacts. Return each pair to its own input board. No external voltage, lamps or axes."
+    },
+    "P2": {
+      "name": "Panel power",
+      "panel": "231-602",
+      "harness": "231-102/037-000",
+      "pins": [
+        "+12 V",
+        "0 V"
+      ],
+      "notes": "Regulated 12 V DC input only. Allow 1 A continuous per branch. Declare startup current. Use an assembled converter inside the panel for other voltages.",
+      "voltage_V": 12,
+      "max_continuous_A": 1
+    },
+    "B4": {
+      "name": "Backlighting",
+      "panel": "231-604",
+      "harness": "231-104/037-000",
+      "pins": [
+        "+12 V",
+        "White −",
+        "Green −",
+        "Red −"
+      ],
+      "notes": "Common positive. The host dimmer sinks white, green and red separately. Allow 250 mA per channel and 750 mA total. Use current-limited 12 V LED assemblies. Leave unused pins open.",
+      "voltage_V": 12,
+      "max_channel_A": 0.25,
+      "max_continuous_A": 0.75
+    },
+    "A6": {
+      "name": "Analog axes",
+      "panel": "231-606",
+      "harness": "231-106/037-000",
+      "pins": [
+        "X +5 V",
+        "X wiper",
+        "X return",
+        "Y +5 V",
+        "Y wiper",
+        "Y return"
+      ],
+      "notes": "Two passive 10 kΩ linear potentiometers. Each reference comes from its own 5 V axis input block. Use the center terminal for the wiper. Leave pins 4–6 open for a single axis.",
+      "excitation_V": 5,
+      "nominal_pot_ohm": 10000
+    },
+    "USB": {
+      "name": "Digital controls",
+      "panel": "USB-C device receptacle",
+      "harness": "USB data cable to host",
+      "pins": [],
+      "notes": "USB 2.0 data for a controller, touch or bezel. Use a factory data cable to a compatible host or powered hub. Declare the device class and draw. No assumed video or USB Power Delivery."
+    },
+    "HDMI": {
+      "name": "Display video",
+      "panel": "HDMI Type A input",
+      "harness": "HDMI cable from video source",
+      "pins": [],
+      "notes": "One independent video path per screen. Publish the mode, refresh rate and power method. Add USB for touch or buttons. Only use P2 for a compatible 12 V screen within budget. Otherwise retain its rated supply."
+    }
+  },
+  "requirements": [
+    "Use dedicated keyed or shrouded outlets. Prove that an incorrect or offset mate cannot touch live contacts. Labels and pole counts alone are insufficient.",
+    "Use an enclosed isolated regulated DC source, independent source-end DC branch protection and wiring rated for the load and fault energy. Disconnect DC and USB before changes.",
+    "No exposed mains, no hot plug of WAGO connectors, no connection of PWM returns to signal ground, no backfeed between USB and P2."
+  ],
+  "examples": {
+    "buttons": [
+      "D8"
+    ],
+    "lit": [
+      "D8",
+      "B4"
+    ],
+    "powered": [
+      "D8",
+      "P2",
+      "B4"
+    ],
+    "stick": [
+      "D8",
+      "A6"
+    ],
+    "radio": [
+      "D8",
+      "B4",
+      "USB"
+    ],
+    "display": [
+      "USB",
+      "HDMI"
+    ],
+    "four": [
+      "USB",
+      "HDMI"
+    ],
+    "controller": [
+      "USB"
+    ]
+  },
+  "station_examples": {
+    "RI2": "stick",
+    "RO1": "radio",
+    "RO2": "radio",
+    "RO3": "radio",
+    "X1": "display",
+    "X2": "display",
+    "X4": "display",
+    "X5": "display",
+    "X3": "controller"
+  }
 }

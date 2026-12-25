@@ -14,7 +14,7 @@ function sceneState(){
   if(rig==='mts'&&mode==='mount')q.set('fit',mountView)
   if(grip!=='right'||aircraft!=='standard')q.set('grip',grip)
   if(mode==='wago')q.set('gap',$('#gap').value)
-  if(rig==='desk')q.set('mm',$('#thick').value)
+  if(rig==='desk'){q.set('mm',$('#thick').value);window.deskReview?.save(q)}
   q.set('lift', [$('#L').value, $('#R').value].join(','))
   q.set('kit', ['left','right','aux','desk'].map(k=>Number($('#'+k).checked)).join(''))
   q.set('light',lit)
@@ -39,6 +39,7 @@ function restoreScene(){
  }
  if(q.has('gap')&&/^\d+$/.test(q.get('gap'))&&+q.get('gap')<=36)$('#gap').value=q.get('gap')
  if(+q.get('mm')>=18&&+q.get('mm')<=45)$('#thick').value=q.get('mm')
+ if(rig==='desk')window.deskReview?.restore(q)
  if(q.has('panel'))setLayout(q.get('panel'))
  if(q.has('grip'))changeGrip(q.get('grip'))
  if(q.has('fit'))fitMode(q.get('fit'))
@@ -76,7 +77,8 @@ function restoreScene(){
  }
  target=info(q.get('target'))?.id||(mode==='arrange'&&q.get('lights')==='right'?'RO4':null)
  let id=info(q.get('station'))?.id||target||(mode==='front'?'X3':'RI1')
- if(rig==='desk'&&!deskIds.includes(id)||mode==='wago'){id='RI1';target=null}
+ if(rig==='desk'&&!deskIds.includes(id)){id=deskIds[0];target=null}
+ if(mode==='wago'){id='RI1';target=null}
  inspect(id)
  draw()
 }

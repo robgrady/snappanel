@@ -4,9 +4,9 @@
 
 ## One panel across different rigs
 
-[Compare mounts and plugs](https://robgrady.github.io/snappanel/interface.html) · [Read draft 0.1](prototypes/R3.7/Interface/) · [Download the workshop sheet](https://robgrady.github.io/snappanel/interface.pdf)
+[Compare mounts and plugs](https://robgrady.github.io/snappanel/interface.html) · [Read draft 0.2](prototypes/R3.7/Interface/) · [Download the workshop sheet](https://robgrady.github.io/snappanel/interface.pdf)
 
-The same panel and plug travel together between matching bays. MONSTERTECH MTS, SimFab and desk rigs can each use their own brackets and harnesses. The draft covers three side-panel sizes and four passive switch inputs on a common WAGO 231 pair. [Try moving the lighting panel to the right](https://robgrady.github.io/snappanel/?rig=mts#view=arrange&lights=right). Only the input board and simulator bindings change. The physical transfer test is still open.
+The same panel and plug travel together between matching bays. MONSTERTECH MTS, SimFab and desk rigs can each use their own brackets and harnesses. The draft covers three side-panel sizes with separate ports for switches, 12 V power, dimmable lighting, analog controls, USB and HDMI. [Build a connector list](https://robgrady.github.io/snappanel/interface.html#ports). [Try moving the lighting panel to the right](https://robgrady.github.io/snappanel/?rig=mts#view=arrange&lights=right). Only the input board and simulator bindings change. The physical transfer test is still open.
 
 ## Building with SnapPanel
 
@@ -51,7 +51,7 @@ Each instrument type has its own folder. For example, [MFD](https://robgrady.git
 
 [SimFab](https://robgrady.github.io/snappanel/?rig=simfab#view=all) · [MONSTERTECH MTS supports](https://robgrady.github.io/snappanel/?rig=mts#view=mount) · [Desk clamps](https://robgrady.github.io/snappanel/?rig=desk) · [Explore the WAGO 231 pair](https://robgrady.github.io/snappanel/#view=wago) · [Compare parts](https://robgrady.github.io/snappanel/parts.html)
 
-The full rigs share the console geometry. The compact desk version reuses four stations across two fixed plates. Inspect **Mounts** to see what changes. Each assembly has its own STEP file. The previous [R3.6 study](prototypes/R3.6/) remains available.
+The full rigs share the console geometry. The [desktop setup](prototypes/R3.7/Desk/) has separate left and right clamps. [See the pilot view](https://robgrady.github.io/snappanel/?rig=desk#view=pilot&pods=LR) and move each base to suit your reach. Inspect **Mounts** to see what changes. Each assembly has its own STEP file. The previous [R3.6 study](prototypes/R3.6/) remains available.
 
 Rob and Brian designed this aircraft-neutral cockpit with two independently lifting consoles, optional outboard panel rows and a fixed front bridge for four displays and a UFC.
 

@@ -39,7 +39,7 @@ try{
      A.equal(row[9],'Matching size')
      A.equal(row[10],'231-608')
      A.equal(row[11],'231-108/037-000')
-     A.equal(row[13],'0.1')
+     A.equal(row[13],'0.2')
    }
    if(rig!=='desk'){
      await p.click('#lightsRight')

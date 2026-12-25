@@ -34,5 +34,5 @@ function previewTransfer(plan, key, dest) {
 }
 function exportPanel(b){
  const map=panelProfile.electrical.pairs.map(([s,r],i)=>s+'/'+r+' → '+b.board+' D'+(b.start+i)+'/GND').join(' | ')
- return [b.id,b.title,b.rows,b.board,'D'+b.start+'-D'+(b.start+3),b.socket,b.fit.trim(),b.unit,b.panelRows,b.status,b.panelPlug,b.loomPlug,b.panelPlug?map:'',panelProfile.version]
+ return [b.id,b.title,b.rows,b.board,'D'+b.start+'-D'+(b.start+3),b.socket,b.fit.trim(),b.unit,b.panelRows,b.status,b.panelPlug,b.loomPlug,b.panelPlug?map:'',panelProfile.version,...exportExtras(b)]
 }
