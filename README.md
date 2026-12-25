@@ -1,5 +1,7 @@
 # SnapPanel
 
+**[F-4E WSO rear station](https://robgrady.github.io/snappanel/front/phantom/?seat=wso)** · [SimFab DMAS](https://robgrady.github.io/snappanel/front/phantom/?seat=wso&rig=sf&variant=dmas) · [Rear cockpit design notes](prototypes/R3.7/Front-Panel/PH-WSO/)
+
 **[F-4E front assembly in 3D](https://robgrady.github.io/snappanel/front/phantom/)** · [DMAS comparison](https://robgrady.github.io/snappanel/front/phantom/?variant=dmas&view=nav) · [SimFab pilot](https://robgrady.github.io/snappanel/front/phantom/?rig=sf) · [Nine removable clusters and fit notes](prototypes/R3.7/Front-Panel/PH-Deck/)
 
 **[F-4E pilot edition · 48 modules](https://robgrady.github.io/snappanel/workshop/#PH-comm)** · [F-4E manual](https://robgrady.github.io/snappanel/workshop/SnapPanel-F-4E.pdf) · [F-4E kits](https://robgrady.github.io/snappanel/workshop/SnapPanel-F-4E.zip) · [Side planner](https://robgrady.github.io/snappanel/planner/#PH-study) · [Front index](https://robgrady.github.io/snappanel/planner/#PH-director)

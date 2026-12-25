@@ -10,6 +10,12 @@ export function phantom(){
   const inventory=JSON.parse(read(base+'SnapPanel-R37-Cockpit.html').match(/id=inventory>(.*?)<\/script>/s)[1])
   const data=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-B','entry/floor.py'],{encoding:'utf8'}))
   data.deck=JSON.parse(read(base+'Front-Panel/PH-Deck/deck.json'))
+  data.wso=JSON.parse(read(base+'Front-Panel/PH-WSO/rear.json'))
+  for(const [i,[name,x,y,w,h]] of data.wso.entries()){
+    for(const [,l,t,a,b] of data.wso.slice(0,i)){
+      if(x<l+a&&x+w>l&&y>t-b&&y-h<t)throw Error('WSO overlap '+name)
+    }
+  }
   data.faces={}
   for(const p of JSON.parse(read(base+'Pilot/Replica/data.json')).filter(p=>p.air==='PH'&&!p.rows)){
     data.faces[p.key.slice(3)]={w:p.w,h:p.h,controls:p.controls,img:Buffer.from(svg(p).replace(/(width|height)="([\d.]+)mm"/g,(_,k,n)=>k+'="'+Math.round(n*6)+'"')).toString('base64')}

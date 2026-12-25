@@ -3,6 +3,15 @@ import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 const $=id=>document.getElementById(id)
 const data=JSON.parse($('model').textContent)
+import {rearStation} from './wso.js'
+const wso=new URLSearchParams(location.search).get('seat')==='wso'
+$('seat').value=wso?'wso':'pilot'
+$('seat').onchange=()=>{
+ const url=new URL(location.href)
+ for(const [k,v] of Object.entries({seat:$('seat').value,rig,variant:$('variant').value,screen:raised?'raised':'stock',view:'pilot'}))url.searchParams.set(k,v)
+ location.href=url
+}
+if(wso)data.deck=data.wso
 const V=(...a)=>new T.Vector3(...a)
 const stage=$('stage'),canvas=$('scene')
 const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
@@ -130,6 +139,7 @@ function buildGeometry(){
   const batches=new Map()
   for(const d of data.items){
     if(d.g==='front'&&d.t)continue
+    if(wso&&((d.g==='lift'&&d.t&&!['Wing','M3','Stud','Face'].includes(d.n))||(d.t==='RI3'&&(/^(Grip|Boot)/.test(d.n)))))continue
     const screenPart=['Display','Glass','VESA','VESA_lip'].includes(d.n)
     const key=(screenPart?'screen':d.r)+(d.ed||d.lower?'~'+(d.ed||'all')+'~'+(d.lower?'base':'body'):'')+'|'+(d.g==='hot'||d.g==='lift'?d.g+d.s:'fixed')
     if(!batches.has(key))batches.set(key,[])
@@ -140,7 +150,7 @@ function buildGeometry(){
       const {x,y,z}=g.boundingBox.getCenter(V())
       if(d.n==='Glass')decal(key,texture(1024,576,monitor),705,401,x,944,z)
       if(d.n==='Radio_readout')decal(key,texture(256,96,c=>{c.font='600 59px monospace';c.fillStyle='#9ae7bb';c.fillText(['124.80','256.10','112.30'][+d.t[2]-1],22,68)}),58,23,x,y,124.3,true)
-      if(d.n==='Face')decal(key,texture(256,54,c=>{c.font='600 36px monospace';c.textAlign='center';c.fillStyle='#ecf1de';c.fillText(d.t,128,40)}),92,19,x,g.boundingBox.max.y-11,121.4,true)
+      if(!wso&&d.n==='Face')decal(key,texture(256,54,c=>{c.font='600 36px monospace';c.textAlign='center';c.fillStyle='#ecf1de';c.fillText(d.t,128,40)}),92,19,x,g.boundingBox.max.y-11,121.4,true)
     }
   }
   for(const [name,list] of batches){
@@ -229,6 +239,7 @@ function scope(c,w,h){
  c.font='18px monospace';c.fillText('40',26,62);c.fillText('20',26,262)
  for(let i=0;i<60;i++)c.fillRect(92+Math.sin(i*141)*30+147+117*Math.cos(i*23),358+42*Math.sin(i*13)+18*Math.cos(i),12,1)
 }
+if(!wso){
 // Return the skin at each end, and close the pedestal sides.
 for(const [x,t,h,d,z] of [[-512,153,447,69,-42],[542,153,447,69,-42],[-276,-270,195,66,45],[285,-270,178,66,45]]){
  box(deck,x,t-h/2,z,7,h,d,gun,3)
@@ -236,6 +247,7 @@ for(const [x,t,h,d,z] of [[-512,153,447,69,-42],[542,153,447,69,-42],[-276,-270,
 for(const x of [-106,104])box(deck,x,-364,46,9,201,48,gun,3)
 for(const x of [-198,195])box(deck,x,-271,60,170,10,16,steel)
 box(deck,0,-260,60,196,10,16,steel)
+}
 const packs=data.deck.map(([name,l,t,w,h,z,plates],i)=>{
  const p=new T.Group();deck.add(p);p.position.z=z
  const x=l+w/2,y=t-h/2
@@ -247,7 +259,7 @@ const packs=data.deck.map(([name,l,t,w,h,z,plates],i)=>{
   if(args[0]==='nav'){p.add(standardNav,modifiedNav);plate(standardNav,...args)}
   else plate(p,...args)
  }
- if(i===3)p.add(coursePlate)
+ if(i===3&&!wso)p.add(coursePlate)
  if(i===0||i===2||i===3||i===5){
   for(let j=1;j<=5;j++)bolt(p,l+5,t-h*j/6,1)
   for(let j=1;j<=5;j++)bolt(p,l+w-5,t-h*j/6,1)
@@ -258,6 +270,8 @@ const packs=data.deck.map(([name,l,t,w,h,z,plates],i)=>{
  $('cluster').add(new Option(String(i+1).padStart(2,'0')+'  '+name,i))
  return p
 })
+let rear
+if(wso)rear=rearStation({T,deck,packs,box,bar,disc,ring,flat,texture,bolt,dial,scope,black,gun,steel,rubber,metal,$})
 // Use the same navigation envelope on both fits. Retain pilot display hardware.
 box(modifiedNav,-198,-307.5,3,148,69,6,gun,2)
 flat(modifiedNav,-198,-307.5,6.2,148,69,texture(1184,552,selector))
@@ -279,6 +293,7 @@ dial(coursePlate,-144,-265,.34)
 for(const x of [-174,-114])for(const y of [-190,-280])bolt(coursePlate,x,y,8)
 function variant(){
  $('variant').value=dmas?'dmas':'dscg'
+ if(wso){rear.change(dmas);return}
  standardNav.visible=!dmas;modifiedNav.visible=coursePlate.visible=dmas
  $('cluster').options[3].text=dmas?'04  Landing, trim and course':'04  Landing and trim'
  $('cluster').options[6].text=dmas?'07  DMAS navigation and source':'07  Navigation and source'
@@ -292,6 +307,8 @@ for(const x of [-511,-105,105,493]){
  box(deck,x,-107,-76,16,16,112,gun)
 }
 box(deck,15,-107,-27,1062,14,14,gun)
+const head=new T.Group()
+if(!wso){
 for(const x of [-108,108]){
  box(deck,x,-271,24,10,10,88,steel)
  box(deck,x,-190,-26,10,176,12,gun)
@@ -311,7 +328,7 @@ for(const s of [-1,1]){
 }
 box(deck,0,189,-42,201,20,175,rubber,8)
 for(const s of [-1,1])box(deck,s*84,199,-21,16,8,68,steel,3)
-const head=new T.Group();deck.add(head)
+deck.add(head)
 box(head,0,213,-26,168,22,120,gun,8)
 box(head,0,224,-26,136,6,91,black,3)
 const lens=disc(head,0,228,-26,37,3,0x285554);lens.rotation.x=Math.PI/2
@@ -349,6 +366,7 @@ const index=new T.Group();bow.add(index);index.position.set(-189,-40,0)
 box(bow,-189,303,-8,175,94,16,gun,6)
 bar(bow,[-189,344,-8],[-189,403,-8],10,gun)
 plate(index,'index',-88,393)
+}
 let raised=new URLSearchParams(location.search).get('screen')!=='stock'
 const extension=new T.Group();scene.add(extension)
 for(const s of [-1,1]){
@@ -373,6 +391,7 @@ const cams={
  rear:[[-1370,1690,690],[0,707,160],1850,1570],
  service:[[872,-568,732],[0,600,380],1500,1040]
 }
+if(wso)Object.assign(cams,rear.cams)
 function draw(){renderer.render(scene,camera)}
 function host(v){
  rig=v
@@ -388,6 +407,7 @@ function host(v){
  update();draw()
 }
 function update(){
+ if(wso){rear.update(view,rig,dmas);return}
  const screenZ=cams.pilot[0][2]+(432+227+52*Math.cos(.35)-4*Math.sin(.35)-cams.pilot[0][2])*1034/(720-17+52*Math.sin(.35)-4*Math.cos(.35))
  const gap=Math.round(673+(raised?115:0)-screenZ)
  $('reading').textContent=rig==='mts'&&['sight','pilot'].includes(view)?'Reticle centre '+Math.abs(gap)+' mm '+(gap>=0?'below':'above')+' screen top':''
@@ -411,20 +431,21 @@ function resize(){
 }
 let token=0
 function reset(){
- token++;packs.forEach((p,i)=>{p.visible=true;p.position.z=data.deck[i][5]});head.visible=true;head.position.set(0,0,0);draw()
+ token++;if(wso)rear.stick.visible=true;packs.forEach((p,i)=>{p.visible=true;p.position.z=data.deck[i][5]});head.visible=true;head.position.set(0,0,0);draw()
 }
 function pull(){
  reset();pose('service')
- const i=+$('cluster').value,id=token,t=performance.now(),lower=i===3||i===5,first=lower||i===1
+ const i=+$('cluster').value,id=token,t=performance.now(),lower=!wso&&(i===3||i===5),first=lower||(!wso&&i===1)
+ if(wso&&i===6)rear.stick.visible=false
  function frame(now){
   if(id!==token)return
   const u=Math.min(1,(now-t)/650)
   if(lower)for(const p of packs.slice(6)){p.position.z=88+u*145;p.visible=u<1}
-  if(i===1){head.position.y=u*21;head.position.z=u*165;head.visible=u<1}
+  if(!wso&&i===1){head.position.y=u*21;head.position.z=u*165;head.visible=u<1}
   const v=Math.max(0,Math.min(1,(now-t-(first?660:0))/880))
   packs[i].position.z=data.deck[i][5]+165*v*v*(3-2*v)
   draw();if(v<1)requestAnimationFrame(frame)
-  else $('note').textContent=data.deck[i][0]+' · 165 mm illustrative travel. Support the cluster and unplug before removal. Drag to inspect the back.'
+  else $('note').textContent=(wso&&i===6?'Centre stick removed · ':'')+data.deck[i][0]+' · 165 mm illustrative travel. Support the cluster and unplug before removal. Drag to inspect the back.'
  }
  requestAnimationFrame(frame)
 }

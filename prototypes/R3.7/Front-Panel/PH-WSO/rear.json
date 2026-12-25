@@ -1,0 +1,11 @@
+[
+ ["Flight instruments",-510,50,404,154,0,[]],
+ ["Heading and air data",-104,50,208,154,0,[]],
+ ["Engine and navigation",106,50,404,154,0,[]],
+ ["Course and warning",-135,330,270,278,0,[]],
+ ["Radar warning and identification",137,195,260,143,0,[]],
+ ["Emergency and oxygen",-510,-106,402,186,0,[]],
+ ["DSCG scope and designator",-106,-106,212,321,84,[]],
+ ["ECM and timing",108,-106,402,186,0,[]],
+ ["Clock and acceleration",-292,147,155,95,0,[]]
+]
