@@ -28,7 +28,7 @@ export function publishPanels(dir,read,insert){
  const meshes=Object.fromEntries(defs.map(p=>[p.id,pack(base+'Print/'+p.code+'.stl')]))
  mkdirSync(dest)
  for(const folder of ['Print','Images','STEP'])cpSync(base+folder,dest+folder,{recursive:true})
- for(const f of ['panels.json','slices.json','checks.json','Slices.csv','Wiring.csv','Parts.csv','Sets.csv','Workshop.pdf','SnapPanel-Modules.zip'])
+ for(const f of ['panels.json','slices.json','checks.json','Slices.csv','Wiring.csv','Parts.csv','Sets.csv','Plates.csv','Workshop.pdf','SnapPanel-Modules.zip'])
    copyFileSync(base+f,dest+f)
  execFileSync(process.env.PYTHON||'python3',[base+'package.py',dest,'--site'])
  return {defs,meshes}

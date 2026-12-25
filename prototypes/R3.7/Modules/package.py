@@ -34,7 +34,7 @@ def pack(dest,group=''):
   return [r for r in json.loads((root/file).read_text()) if take(r.get('name',r.get('code')))]
  files={'LICENSE':(root.parents[2]/'LICENSE').read_bytes()}
  for name in ['Workshop.pdf','README.md']:files[name]=(root/name).read_bytes()
- for name in ['Parts.csv','Wiring.csv','Slices.csv','Sets.csv']:
+ for name in ['Parts.csv','Wiring.csv','Slices.csv','Plates.csv','Sets.csv']:
   h,*rows=read(name)
   if group:
    prefix={'PH':'F-4','TC':'F-14','VP':'F-16'}[group]
@@ -52,7 +52,23 @@ def pack(dest,group=''):
   suffix='.step' if f['name']=='SP12-Wing' else '-Blank.step'
   key='STEP/'+f['name']+suffix
   files[key]=(root/key).read_bytes()
+ for code,name,_,_,_,_,_,digest in read('Plates.csv')[1:]:
+  if not take(code):continue
+  key='Plates/'+code+'-Kit.3mf'
+  assert name==Path(key).name
+  if group:
+   with zipfile.ZipFile(root/'SnapPanel-Modules.zip') as src:blob=src.read(key)
+  else:
+   from plates import plate
+   blob=plate(code)
+  assert hashlib.sha256(blob).hexdigest()==digest
+  files[key]=blob
+  if '--site' in sys.argv:
+   path=dest.parent/key
+   path.parent.mkdir(exist_ok=True)
+   path.write_bytes(blob)
  for p in records('panels.json'):
+  assert 'Plates/'+p['code']+'-Kit.3mf' in files
   key='Images/'+p['code']+'.svg'
   files[key]=(root/key).read_bytes()
  assert len(records('panels.json'))=={'':16,'PH':6,'VP':5,'TC':5}[group]

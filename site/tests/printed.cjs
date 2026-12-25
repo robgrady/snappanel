@@ -22,6 +22,7 @@ const root=process.argv[2]||'http://127.0.0.1:18784/'
    await p.goto(root+'modules/#'+doc.code)
    await p.waitForFunction(c=>document.querySelector('#detail').open&&document.querySelector('#ref').innerText.includes(c),doc.code)
    A.equal(await p.locator('#panel a[download][href*="'+doc.code+'"]').count()>=2,true)
+   A.equal(await p.locator('#panel a[href="Plates/'+doc.code+'-Kit.3mf"]').count(),1)
    A((await p.innerText('#panel')).includes(doc.ports.join(' + ')))
    await p.click('#close');await p.waitForFunction(()=>location.hash.length===3)
   }
