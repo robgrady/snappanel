@@ -106,7 +106,7 @@ function cameraView(v){
  const {d,pitch,target,isM,iso}=state()
  const mid=((isM?1324:838)-d-251)/2,length=d+(isM?1575:1089)
  const table={
-  p05:[[45,60,245],[0,512,184],405,348],bench:[[0,0-d,438],[0,610-d,404],1160,820],
+  p05:[[-141,60,340],[-143,621,279],405,348],bench:[[0,0-d,438],[0,610-d,404],1160,820],
   both:[[3400,mid-2520,2060],[0,mid,-98],length+950,3040],
   side:[[4250,mid,330],[0,mid,105],length+380,1750],
   top:[[0,mid-1,4350],[0,mid,0],2240,length+620],
@@ -127,7 +127,7 @@ function cameraView(v){
   both:'Pilot forward · WSO aft. Drag to orbit and scroll to zoom. Choose Coupling to reveal the gold links.',
   side:'Model length '+length.toLocaleString('en-US')+' mm · both frames stand independently. Verify your own pedal and display clearances.',
   top:'Both side lanes remain outside the couplers. Check each entry sweep on the physical rigs.',
-  pilot:'Front seat · Select WSO to move to the rear eye point.',
+  pilot:'Pilot layout 02 · P05 left of the flight instruments. Visual study only. Earlier cut files differ.',
   wso:'Rear seat · Check the monitor or pilot seat ahead of the WSO tower. Scope visibility depends on seated height.',
   join:isM?'Two 434 mm links with 78 mm square end plates replace the facing trim caps. Upper hardware hidden.':'Two 596 mm links join the proposed 50 mm cross tubes. Check floor access before assembly.',
   detail:(isM?'MTS · 8 mm thick end plates with four 9 mm holes per tab.':'SimFab · Lower shoe and upper jaw around each cross tube.')+' Select Separate for an exploded view.'

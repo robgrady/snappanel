@@ -1,9 +1,9 @@
-import {pilotPanel} from './p05.js'
+import {pilot} from './pilot.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {rearStation} from './wso.js'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
-import {selector,course} from './dmas.js'
+
 const V=(...a)=>new T.Vector3(...a)
 export function texture(w,h,paint){
   const cv=document.createElement('canvas')
@@ -113,7 +113,7 @@ function buildGeometry(){
   }
 }
 buildGeometry()
-const standardNav=new T.Group(),modifiedNav=new T.Group(),coursePlate=new T.Group()
+
 let dmas=new URLSearchParams(location.search).get('variant')==='dmas'
 const deck=new T.Group()
 deck.rotation.x=Math.PI/2
@@ -206,43 +206,18 @@ function scope(c,w,h){
  c.font='18px monospace';c.fillText('40',26,62);c.fillText('20',26,262)
  for(let i=0;i<60;i++)c.fillRect(92+Math.sin(i*141)*30+147+117*Math.cos(i*23),358+42*Math.sin(i*13)+18*Math.cos(i),12,1)
 }
-if(!wso){
-// Return the skin at each end, and close the pedestal sides.
-for(const [x,t,h,d,z] of [[-512,153,447,69,-42],[542,153,447,69,-42],[-310,-270,195,66,45],[322,-270,178,66,45]]){
- box(deck,x,t-h/2,z,7,h,d,gun,3)
-}
-// Locate the one-piece carrier on a shallow bridge. The aircraft-specific shell stays full size.
-box(deck,0,-180,0,200,144,8,gun,2)
-for(const x of [-139,139]){
- box(deck,x,-327,20,10,446,18,gun)
- box(deck,x,-475,48,10,150,38,gun)
-}
-for(const y of [-242,-342])box(deck,0,y,20,268,14,18,steel)
-for(const y of [-404,-537])box(deck,0,y,60,270,10,14,steel)
-for(const [i,dx] of [[6,-34],[8,37]]){
- const row=data.deck[i]
- data.deck[i]=[row[0],row[1]+dx,...row.slice(2,6),row[6].map(([id,x,y])=>[id,x+dx,y])]
-}
-data.deck[4]=['P05 pilot panel',-122,-110,244,275,118,[]]
-data.deck[7]=['Pressure instruments',-99,-392,198,152,88,[['pedestal',-92,-399]]]
-}
 const packs=data.deck.map(([name,l,t,w,h,z,plates],i)=>{
  const p=new T.Group();deck.add(p);p.position.z=z
- if(!wso&&i===4){
-  pilotPanel(p,{disc,bar})
-  $('cluster').add(new Option('05  P05 pilot panel',i))
-  return p
- }
+ if(!wso)return p
  const x=l+w/2,y=t-h/2
  box(p,x,y,-3,w,h,6,0x424b4f,3)
  box(p,x,y,-26,w-26,h-26,40,rubber,5)
  box(p,x,y,-47,55,18,9,0x637573,2)
  for(let j=-3;j<=3;j++)box(p,x+j*7,y,-52,5,10,3,0xd57829)
  for(const args of plates){
-  if(args[0]==='nav'){p.add(standardNav,modifiedNav);plate(standardNav,...args)}
-  else plate(p,...args)
+  plate(p,...args)
  }
- if(i===3&&!wso)p.add(coursePlate)
+
  if(i===0||i===2||i===3||i===5){
   for(let j=1;j<=5;j++)bolt(p,l+5,t-h*j/6,1)
   for(let j=1;j<=5;j++)bolt(p,l+w-5,t-h*j/6,1)
@@ -255,31 +230,17 @@ const packs=data.deck.map(([name,l,t,w,h,z,plates],i)=>{
 })
 let rear
 if(wso)rear=rearStation({T,deck,packs,box,bar,disc,ring,flat,texture,bolt,dial,scope,black,gun,steel,rubber,metal,$})
-// Use the same navigation envelope on both fits. Retain pilot display hardware.
-box(modifiedNav,-198,-307.5,3,148,69,6,gun,2)
-flat(modifiedNav,-198,-307.5,6.2,148,69,texture(1184,552,selector))
-for(const x of [-267,-129])for(const y of [-278,-337])bolt(modifiedNav,x,y,8)
+const late=wso?null:pilot({T,deck,packs,box,bar,disc,ring,flat,texture,bolt,dial,black,gun,steel,rubber,metal,$,data})
 function dial(p,x,y,a){
  disc(p,x,y,9,13,5,black);disc(p,x,y,15,10,10,gun)
  const k=new T.Group();p.add(k);k.position.set(x,y,21);k.rotation.z=a
  box(k,0,0,0,6,25,6,rubber,2);box(k,0,8,3,1.6,8,.5,0xf1eddc)
 }
-dial(modifiedNav,-239,-309,-.26);dial(modifiedNav,-160,-309,.63)
-box(coursePlate,-144,-235,3,70,98,6,gun,2)
-flat(coursePlate,-144,-235,6.2,70,98,texture(560,784,course))
-for(const x of [-162,-126]){
- disc(coursePlate,x,-230,9,6,5,metal)
- bar(coursePlate,[x,-230,10],[x,-230,28],2,steel)
- disc(coursePlate,x,-230,28,3,5,metal)
-}
-dial(coursePlate,-144,-265,.34)
-for(const x of [-174,-114])for(const y of [-190,-280])bolt(coursePlate,x,y,8)
 function variant(){
  $('variant').value=dmas?'dmas':'dscg'
  if(wso){rear.change(dmas);return}
- standardNav.visible=!dmas;modifiedNav.visible=coursePlate.visible=dmas
- $('cluster').options[3].text=dmas?'04  Landing, trim and course':'04  Landing and trim'
- $('cluster').options[6].text=dmas?'07  DMAS navigation and source':'07  Navigation and source'
+ late.visible=dmas;late.early.visible=!dmas
+ $('cluster').options[6].text=dmas?'07  DMAS navigation and course':'07  Navigation selector'
 }
 variant()
 // Split collars close around the 56 mm deep forebeam. Four returns carry the perimeter.
@@ -291,26 +252,10 @@ for(const x of [-511,-105,105,493]){
 box(deck,15,-107,-27,1062,14,14,gun)
 const head=new T.Group()
 if(!wso){
-for(const x of [-108,108]){
- box(deck,x,-271,24,10,10,88,steel)
- box(deck,x,-190,-26,10,176,12,gun)
- box(deck,x,-266,62,20,18,12,steel)
-}
-for(const s of [-1,1]){
- const end=s<0?522:552
- box(deck,s*(end+101)/2,165,-39,end-101,22,188,rubber,9)
- box(deck,s*(end+101)/2,162,56,end-101,23,23,black,10)
- box(deck,s*end,126,-39,17,94,181,rubber,7)
- box(deck,s*end,122,54,18,101,24,black,8)
- box(deck,s*(end-5),49,-22,13,145,102,rubber,6)
- for(let j=0;j<4;j++)bolt(deck,s*(end-6),76-j*27,31)
- box(deck,s*106,174,-37,10,42,176,rubber,7)
- for(let j=0;j<10;j++)box(deck,s*(166+j*13),176,-64,7,1,48,black)
- box(deck,s*200,152,18,124,5,36,black,2)
-}
-box(deck,0,189,-42,201,20,175,rubber,8)
-for(const s of [-1,1])box(deck,s*84,199,-21,16,8,68,steel,3)
-deck.add(head)
+const shelf=new T.Group();deck.add(shelf);shelf.position.y=54
+box(shelf,0,189,-42,201,20,175,rubber,8)
+for(const s of [-1,1])box(shelf,s*84,199,-21,16,8,68,steel,3)
+shelf.add(head)
 box(head,0,213,-26,168,22,120,gun,8)
 box(head,0,224,-26,136,6,91,black,3)
 const lens=disc(head,0,228,-26,37,3,0x285554);lens.rotation.x=Math.PI/2
@@ -329,25 +274,6 @@ flat(optic,0,52,4,87,87,texture(512,512,c=>{
  for(let i=0;i<12;i++){c.fillStyle='#ffd977';c.fillRect(-3,133,6,i%3?17:44);c.rotate(Math.PI/6)}
  c.fillRect(-5,-5,10,10)
 }))
-// Independent bow. Keep the index lights near the optical axis.
-const bow=new T.Group();deck.add(bow);bow.position.z=-86
-for(const s of [-1,1]){
- bar(bow,[s*414,176,0],[s*247,390,0],14,gun)
- bar(bow,[s*247,390,0],[s*100,423,0],14,gun)
- bar(bow,[s*414,176,14],[s*247,390,14],5,black)
- box(bow,s*247,390,0,31,32,33,gun,8)
- box(bow,s*213,398,18,44,22,20,black,4)
- box(bow,s*213,398,29,37,14,3,0x66532a)
- box(deck,s*130,209,15,24,68,28,black,4)
- for(let j=0;j<3;j++)disc(deck,s*130,224-21*j,30,6,4,new T.MeshBasicMaterial({color:[0x4ac996,0xffb938,0x9f3d2c][j]}))
-}
-box(bow,0,400,0,213,80,28,gun,7)
-const strip=new T.Group();bow.add(strip);strip.position.z=15
-plate(strip,'bow',-105.5,440)
-const index=new T.Group();bow.add(index);index.position.set(-189,-40,0)
-box(bow,-189,303,-8,175,94,16,gun,6)
-bar(bow,[-189,344,-8],[-189,403,-8],10,gun)
-plate(index,'index',-88,393)
 }
 const extension=new T.Group();scene.add(extension)
 for(const s of [-1,1]){

@@ -67,9 +67,9 @@ $('eye').oninput=()=>{
  pose(view==='sight'?'sight':'pilot')
 }
 const cams={
- nav:[[-188,202,264],[-188,590,174],415,324],
+ nav:[[143,170,296],[144,630,209],394,296],
  pilot:[[0,-90,709],[0,630,470],1280,1100],
- sight:[[0,-90,709],[0,630,673],660,395],
+ sight:[[0,-90,709],[0,630,727],660,395],
  wide:[[1290,-1230,1160],[0,435,165],2180,1860],
  rear:[[-1370,1690,690],[0,707,160],1850,1570],
  service:[[872,-568,732],[0,600,380],1500,1040]
@@ -87,12 +87,12 @@ function host(v){
 function update(){
  const dmas=$("variant").value==="dmas"
  if(wso){rear.update(view,rig,dmas);return}
- const screenZ=cams.pilot[0][2]+(432+227+52*Math.cos(.35)-4*Math.sin(.35)-cams.pilot[0][2])*1034/(720-17+52*Math.sin(.35)-4*Math.cos(.35))
+ const screenZ=cams.pilot[0][2]+(432+54+227+52*Math.cos(.35)-4*Math.sin(.35)-cams.pilot[0][2])*1034/(720-17+52*Math.sin(.35)-4*Math.cos(.35))
  const gap=Math.round(673+(raised?115:0)-screenZ)
  $('reading').textContent=rig==='mts'&&['sight','pilot'].includes(view)?'Reticle centre '+Math.abs(gap)+' mm '+(gap>=0?'below':'above')+' screen top':''
  $('adjust').hidden=!['sight','pilot'].includes(view)
- $('caption').innerHTML='<small>F-4E &nbsp; / &nbsp; '+(rig==='sf'?'SIMFAB':'MTS • MAR 2025')+' &nbsp; / &nbsp; '+$(view).textContent.toUpperCase()+'</small><br>'+(dmas?'DMAS':'DSCG')+' &nbsp; · &nbsp; Fit study 01'
- $('note').textContent=({nav:dmas?'DMAS · Course panel above, CMPTR NAV and APR below. Placement is provisional. Switch to DSCG to compare.':'DSCG · Original navigation selector. Choose DMAS to compare the modified selector and course panel.',pilot:'Drag to orbit · Scroll to zoom. '+(rig==='sf'?'SimFab posts carry the shared beam. No screen assumed.':(raised?'Proposed 115 mm monitor rise · Select Screen +115 mm to see the original position.':'Original crossbar height · The sight is above the display at this eye point.')),sight:(rig==='mts'?(raised?'Proposed riser · Check VESA support and real eye height.':'Original position · Reticle is above the screen. Try Screen +115 mm.'):'SimFab · No display assumed. Static reticle at the proposed eye point.'),wide:'E2 entry frame study · Check knee clearance and HOTAS travel before building.',rear:rig==='mts'?'Outboard uprights carry the beam independently of the desk and monitor tower.':'Two inboard posts support the same continuous beam from the SimFab rails.',service:'Choose a cluster and pull toward the seat. The lower pod or sight head moves clear first. Refit all to reset.'})[view]
+ $('caption').innerHTML='<small>F-4E &nbsp; / &nbsp; '+(rig==='sf'?'SIMFAB':'MTS • MAR 2025')+' &nbsp; / &nbsp; '+$(view).textContent.toUpperCase()+'</small><br>'+(dmas?'DMAS':'DSCG')+' &nbsp; · &nbsp; Pilot layout 02'
+ $('note').textContent=({nav:dmas?'DMAS · Course window and CMPTR NAV / APR selector. Placement is provisional. Switch to DSCG to compare.':'DSCG · Original navigation selector. Choose DMAS to compare the modified selector and course panel.',pilot:'Drag to orbit · Scroll to zoom. '+(rig==='sf'?'SimFab posts carry the shared beam. No screen assumed.':(raised?'Proposed 115 mm monitor rise · Select Screen +115 mm to see the original position.':'Original crossbar height · The sight is above the display at this eye point.')),sight:(rig==='mts'?(raised?'Proposed riser · Check VESA support and real eye height.':'Original position · Reticle is above the screen. Try Screen +115 mm.'):'SimFab · No display assumed. Static reticle at the proposed eye point.'),wide:'E2 entry frame study · Check knee clearance and HOTAS travel before building.',rear:rig==='mts'?'Outboard uprights carry the beam independently of the desk and monitor tower.':'Two inboard posts support the same continuous beam from the SimFab rails.',service:'Choose a cluster and pull toward the seat. Remove the projecting pedestal first where needed. Refit all to reset.'})[view]
 }
 function pose(v){
  view=cams[v]?v:'pilot'
@@ -114,12 +114,11 @@ function reset(){
 }
 function pull(){
  reset();pose('service')
- const i=+$('cluster').value,id=token,t=performance.now(),lower=!wso&&(i===3||i===5),first=lower||(!wso&&i===1)
+ const i=+$('cluster').value,id=token,t=performance.now(),first=!wso&&i===1
  if(wso&&i===6)rear.stick.visible=false
  function frame(now){
   if(id!==token)return
   const u=Math.min(1,(now-t)/650)
-  if(lower)for(const p of [packs[4],...packs.slice(6)]){p.position.z=(p===packs[4]?118:88)+u*145;p.visible=u<1}
   if(!wso&&i===1){head.position.y=u*21;head.position.z=u*165;head.visible=u<1}
   const v=Math.max(0,Math.min(1,(now-t-(first?660:0))/880))
   packs[i].position.z=data.deck[i][5]+165*v*v*(3-2*v)
