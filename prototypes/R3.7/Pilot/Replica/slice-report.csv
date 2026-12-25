@@ -3,8 +3,102 @@ HG-tacan,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,23.99,47m 5s,Slice only
 HG-tacan,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,23.99,47m 5s,Slice only
 HU-tacan,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,24.94,46m 10s,Slice only
 HU-tacan,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,24.94,46m 10s,Slice only
-PH-tacan,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,20.81,42m 54s,Slice only
-PH-tacan,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,20.81,42m 55s,Slice only
+PH-afcs,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,25.20,46m 47s,Slice only
+PH-afcs,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,25.20,46m 46s,Slice only
+PH-ale,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,41.07,1h 8m 43s,Slice only
+PH-ale,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,41.07,1h 8m 43s,Slice only
+PH-alt,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,28.08,50m 41s,Slice only
+PH-alt,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,28.08,50m 41s,Slice only
+PH-anti,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,18.85,37m 45s,Slice only
+PH-anti,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,18.85,37m 46s,Slice only
+PH-bow,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,37.17,1h 6m 54s,Slice only
+PH-bow,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,37.17,1h 6m 54s,Slice only
+PH-canopy,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,27.99,50m 40s,Slice only
+PH-canopy,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,28.00,50m 39s,Slice only
+PH-climate,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,22.06,41m 24s,Slice only
+PH-climate,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,22.06,41m 24s,Slice only
+PH-comm,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,47.52,1h 24m 38s,Slice only
+PH-comm,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,47.53,1h 24m 38s,Slice only
+PH-compass,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,28.00,50m 52s,Slice only
+PH-compass,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,28.00,50m 51s,Slice only
+PH-director,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,36.55,1h 2m 58s,Slice only
+PH-director,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,36.55,1h 2m 58s,Slice only
+PH-dscg,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,39.65,1h 9m 3s,Slice only
+PH-dscg,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,39.65,1h 9m 3s,Slice only
+PH-engines,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,52.68,1h 29m 11s,Slice only
+PH-engines,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,52.68,1h 29m 12s,Slice only
+PH-erect,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,18.83,37m 45s,Slice only
+PH-erect,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,18.83,37m 46s,Slice only
+PH-exterior,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,25.24,46m 15s,Slice only
+PH-exterior,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,25.24,46m 15s,Slice only
+PH-fire,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,25.78,47m 49s,Slice only
+PH-fire,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,25.78,47m 49s,Slice only
+PH-flood,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,21.98,42m 20s,Slice only
+PH-flood,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,21.98,42m 20s,Slice only
+PH-formation,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,22.02,41m 53s,Slice only
+PH-formation,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,22.02,41m 54s,Slice only
+PH-fuel,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,37.95,1h 3m 50s,Slice only
+PH-fuel,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,37.95,1h 3m 50s,Slice only
+PH-fuelqty,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,18.92,37m 48s,Slice only
+PH-fuelqty,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,18.92,37m 49s,Slice only
+PH-gear,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,51.73,1h 24m 12s,Slice only
+PH-gear,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,51.73,1h 24m 13s,Slice only
+PH-hook,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,45.07,1h 13m 47s,Slice only
+PH-hook,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,45.07,1h 13m 47s,Slice only
+PH-ics,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,22.02,41m 52s,Slice only
+PH-ics,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,22.02,41m 52s,Slice only
+PH-iff,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,50.44,1h 24m 18s,Slice only
+PH-iff,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,50.44,1h 24m 18s,Slice only
+PH-inboard,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,34.81,59m 12s,Slice only
+PH-inboard,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,34.81,59m 11s,Slice only
+PH-index,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,32.47,55m 36s,Slice only
+PH-index,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,32.47,55m 37s,Slice only
+PH-intensity,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,28.30,51m 9s,Slice only
+PH-intensity,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,28.30,51m 9s,Slice only
+PH-interval,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,24.03,41m 36s,Slice only
+PH-interval,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,24.03,41m 36s,Slice only
+PH-lighting,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,28.39,50m 51s,Slice only
+PH-lighting,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,28.39,50m 51s,Slice only
+PH-los,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,9.28,24m 7s,Slice only
+PH-los,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,9.28,24m 6s,Slice only
+PH-nav,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,24.07,41m 36s,Slice only
+PH-nav,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,24.07,41m 35s,Slice only
+PH-outboard,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,22.03,42m 19s,Slice only
+PH-outboard,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,22.03,42m 19s,Slice only
+PH-oxygen,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,30.48,56m 6s,Slice only
+PH-oxygen,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,30.48,56m 4s,Slice only
+PH-pedestal,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,38.23,1h 7m 14s,Slice only
+PH-pedestal,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,38.23,1h 7m 12s,Slice only
+PH-remote,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,30.08,52m 38s,Slice only
+PH-remote,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,30.08,52m 37s,Slice only
+PH-reset,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,8.92,20m 42s,Slice only
+PH-reset,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,8.92,20m 41s,Slice only
+PH-rwr,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,16.00,31m 59s,Slice only
+PH-rwr,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,16.00,31m 59s,Slice only
+PH-sight,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,42.82,1h 10m 15s,Slice only
+PH-sight,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,42.82,1h 10m 15s,Slice only
+PH-slats,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,28.06,49m 57s,Slice only
+PH-slats,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,28.06,49m 56s,Slice only
+PH-source,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,39.41,1h 3m 20s,Slice only
+PH-source,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,39.41,1h 3m 22s,Slice only
+PH-speed,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,22.05,42m 34s,Slice only
+PH-speed,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,22.05,42m 34s,Slice only
+PH-standby,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,28.04,50m 32s,Slice only
+PH-standby,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,28.05,50m 32s,Slice only
+PH-status,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,32.54,1h 0m 41s,Slice only
+PH-status,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,32.54,1h 0m 43s,Slice only
+PH-stores,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,52.84,1h 24m 17s,Slice only
+PH-stores,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,52.84,1h 24m 17s,Slice only
+PH-tacan,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,20.81,42m 55s,Slice only
+PH-tacan,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,20.81,42m 57s,Slice only
+PH-tele,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,21.08,47m 42s,Slice only
+PH-tele,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,21.08,47m 42s,Slice only
+PH-trim,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,35.66,1h 2m 21s,Slice only
+PH-trim,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,35.66,1h 2m 21s,Slice only
+PH-utility,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,40.13,1h 8m 40s,Slice only
+PH-utility,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,40.13,1h 8m 40s,Slice only
+PH-vor,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,23.98,46m 13s,Slice only
+PH-vor,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,23.98,46m 13s,Slice only
 VP-misc,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,37.58,1h 1m 29s,Slice only
 VP-misc,stl,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,37.58,1h 1m 24s,Slice only
 acm,3mf,OrcaSlicer 2.4.2,A1 / 0.4 mm,0.2,35.08,1h 3m 26s,Slice only
@@ -73,8 +167,102 @@ HG-tacan,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,24.15,41m 24s,Slice only
 HG-tacan,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,24.15,41m 23s,Slice only
 HU-tacan,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,25.12,41m 0s,Slice only
 HU-tacan,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,25.12,41m 10s,Slice only
-PH-tacan,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,20.96,36m 34s,Slice only
-PH-tacan,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,20.96,36m 40s,Slice only
+PH-afcs,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,25.40,41m 36s,Slice only
+PH-afcs,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,25.40,41m 34s,Slice only
+PH-ale,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,41.33,1h 4m 50s,Slice only
+PH-ale,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,41.33,1h 4m 50s,Slice only
+PH-alt,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,28.16,46m 45s,Slice only
+PH-alt,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,28.16,46m 45s,Slice only
+PH-anti,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,18.93,31m 40s,Slice only
+PH-anti,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,18.93,31m 40s,Slice only
+PH-bow,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,37.33,1h 3m 24s,Slice only
+PH-bow,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,37.33,1h 3m 25s,Slice only
+PH-canopy,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,28.17,45m 45s,Slice only
+PH-canopy,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,28.17,45m 45s,Slice only
+PH-climate,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,22.25,35m 59s,Slice only
+PH-climate,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,22.24,35m 59s,Slice only
+PH-comm,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,47.78,1h 20m 1s,Slice only
+PH-comm,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,47.79,1h 20m 9s,Slice only
+PH-compass,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,28.19,45m 48s,Slice only
+PH-compass,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,28.19,45m 48s,Slice only
+PH-director,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,36.70,59m 56s,Slice only
+PH-director,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,36.70,59m 56s,Slice only
+PH-dscg,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,39.78,1h 5m 26s,Slice only
+PH-dscg,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,39.78,1h 5m 26s,Slice only
+PH-engines,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,52.85,1h 28m 14s,Slice only
+PH-engines,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,52.85,1h 28m 14s,Slice only
+PH-erect,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,18.92,31m 50s,Slice only
+PH-erect,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,18.92,31m 51s,Slice only
+PH-exterior,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,25.42,41m 15s,Slice only
+PH-exterior,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,25.42,41m 10s,Slice only
+PH-fire,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,25.91,43m 15s,Slice only
+PH-fire,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,25.91,43m 15s,Slice only
+PH-flood,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,22.17,36m 28s,Slice only
+PH-flood,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,22.17,36m 35s,Slice only
+PH-formation,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,22.22,36m 20s,Slice only
+PH-formation,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,22.22,36m 20s,Slice only
+PH-fuel,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,38.29,59m 46s,Slice only
+PH-fuel,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,38.28,59m 38s,Slice only
+PH-fuelqty,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,18.98,32m 38s,Slice only
+PH-fuelqty,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,18.98,32m 38s,Slice only
+PH-gear,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,51.92,1h 22m 5s,Slice only
+PH-gear,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,51.92,1h 22m 4s,Slice only
+PH-hook,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,45.29,1h 11m 28s,Slice only
+PH-hook,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,45.29,1h 11m 28s,Slice only
+PH-ics,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,22.22,36m 20s,Slice only
+PH-ics,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,22.22,36m 20s,Slice only
+PH-iff,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,50.77,1h 20m 21s,Slice only
+PH-iff,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,50.77,1h 20m 30s,Slice only
+PH-inboard,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,35.01,55m 0s,Slice only
+PH-inboard,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,35.01,55m 7s,Slice only
+PH-index,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,32.68,51m 43s,Slice only
+PH-index,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,32.67,51m 43s,Slice only
+PH-intensity,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,28.47,46m 4s,Slice only
+PH-intensity,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,28.47,45m 57s,Slice only
+PH-interval,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,24.23,37m 15s,Slice only
+PH-interval,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,24.23,37m 15s,Slice only
+PH-lighting,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,28.56,45m 37s,Slice only
+PH-lighting,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,28.56,45m 43s,Slice only
+PH-los,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,9.25,17m 51s,Slice only
+PH-los,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,9.25,17m 51s,Slice only
+PH-nav,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,24.24,37m 11s,Slice only
+PH-nav,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,24.24,37m 11s,Slice only
+PH-outboard,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,22.20,36m 34s,Slice only
+PH-outboard,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,22.20,36m 34s,Slice only
+PH-oxygen,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,30.60,51m 24s,Slice only
+PH-oxygen,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,30.60,51m 18s,Slice only
+PH-pedestal,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,38.46,1h 4m 45s,Slice only
+PH-pedestal,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,38.46,1h 4m 47s,Slice only
+PH-remote,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,30.25,48m 39s,Slice only
+PH-remote,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,30.25,48m 39s,Slice only
+PH-reset,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,8.96,14m 39s,Slice only
+PH-reset,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,8.96,14m 38s,Slice only
+PH-rwr,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,16.10,27m 0s,Slice only
+PH-rwr,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,16.10,27m 0s,Slice only
+PH-sight,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,43.08,1h 7m 29s,Slice only
+PH-sight,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,43.08,1h 7m 29s,Slice only
+PH-slats,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,28.25,45m 8s,Slice only
+PH-slats,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,28.25,45m 8s,Slice only
+PH-source,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,39.62,1h 0m 18s,Slice only
+PH-source,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,39.62,1h 0m 18s,Slice only
+PH-speed,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,22.17,38m 5s,Slice only
+PH-speed,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,22.17,38m 5s,Slice only
+PH-standby,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,28.19,46m 27s,Slice only
+PH-standby,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,28.19,46m 33s,Slice only
+PH-status,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,32.65,56m 34s,Slice only
+PH-status,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,32.65,56m 33s,Slice only
+PH-stores,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,53.12,1h 22m 29s,Slice only
+PH-stores,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,53.12,1h 22m 28s,Slice only
+PH-tacan,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,20.96,36m 44s,Slice only
+PH-tacan,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,20.96,36m 44s,Slice only
+PH-tele,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,21.15,41m 55s,Slice only
+PH-tele,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,21.15,41m 55s,Slice only
+PH-trim,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,35.77,59m 11s,Slice only
+PH-trim,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,35.77,59m 11s,Slice only
+PH-utility,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,40.37,1h 4m 56s,Slice only
+PH-utility,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,40.37,1h 4m 57s,Slice only
+PH-vor,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,24.14,40m 55s,Slice only
+PH-vor,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,24.14,40m 47s,Slice only
 VP-misc,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,37.81,57m 54s,Slice only
 VP-misc,stl,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,37.81,57m 57s,Slice only
 acm,3mf,BambuStudio 02.09.02.65,A1 / 0.4 mm,0.2,35.25,59m 40s,Slice only

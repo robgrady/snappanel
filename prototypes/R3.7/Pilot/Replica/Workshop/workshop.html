@@ -48,18 +48,21 @@
 }
 </style></head><body>
 <header class="top"><strong>SNAP<span>PANEL</span></strong><a href="https://robgrady.github.io/snappanel/planner/">Planner</a><a href="https://robgrady.github.io/snappanel/interface.html">Standard</a><a href="https://robgrady.github.io/snappanel/pcb/">PCB</a><a href="https://github.com/robgrady/snappanel/tree/main/prototypes/R3.7/Pilot/Replica/Workshop">Source</a></header>
-<div class="tools"><h1>Replica workshop</h1><p>34 home simulator modules &nbsp;·&nbsp; W1 bench drafts<br>Choose a module to trace its wiring and mark off build steps. Check component fit and the unpowered harness before applying power.</p>
-<div class="flex"><a id="book" class="buy" href="#">All guides · PDF ↓</a><a id="all" class="buy" href="#">All kits · ZIP ↓</a><a id="idx" class="buy" href="#">Module index · CSV ↓</a></div></div>
+<div class="tools"><h1>Replica workshop</h1><p>81 home simulator modules &nbsp;·&nbsp; W2 bench drafts<br>Choose a module to trace its wiring and mark off build steps. Check component fit and the unpowered harness before applying power.</p>
+<div class="flex"><a id="phkit" class="buy primary">F-4E kits · ZIP ↓</a><a id="phbook" class="buy">F-4E manual ↓</a><a id="book" class="buy" href="#">All guides · PDF ↓</a><a id="all" class="buy" href="#">All kits · ZIP ↓</a><a id="idx" class="buy" href="#">Module index · CSV ↓</a></div></div>
 <div class="shell">
 <aside class="dash"><label for="air">Aircraft</label><select id="air"><option value="">All aircraft</option></select>
 <label for="search">Find a panel</label><input id="search" type="search" placeholder="Find a panel">
-<h4 id="count">34 panels</h4><nav aria-label="Select a module" id="list"></nav></aside>
+<h4 id="count">81 panels</h4><nav aria-label="Select a module" id="list"></nav></aside>
 <div><div class="controls"><div id="current" style="width:100%;font-size:19px;font-weight:bold"></div><a id="zip" class="primary" href="#">Module kit ↓</a><a id="pdf" href="#">Guide PDF ↓</a><button id="print">Print guide</button><a id="report" href="#">Report a test ↗</a>
-<div class="selectbar"><select id="jump" aria-label="Jump to a sheet"></select><output id="progress" aria-live="polite"></output><button class="text" id="clear">Reset ticks</button></div>
+<div id="phinfo" hidden style="line-height:1.5;font-size:14px">F-4E DSCG pilot · <a class="text" href="https://robgrady.github.io/snappanel/planner/#PH-study">Load a layout</a> · <a class="text" href="https://robgrady.github.io/snappanel/planner/#PH-director">Front group index</a> · <a class="text" href="https://robgrady.github.io/snappanel/front/gauges/">Des’s instrument fit study</a><br>The dedicated <a class="text" href="https://github.com/Biggus22/OpenPhantom">OpenPhantom team</a> is building fully functional Phantom simulator cockpits. Thanks to Biggus and Des. These SnapPanel drafts use independent geometry.</div><div class="selectbar"><select id="jump" aria-label="Jump to a sheet"></select><output id="progress" aria-live="polite"></output><button class="text" id="clear">Reset ticks</button></div>
 </div><main id="main"></main></div></div>
 <script>
 const entries=/*INDEX*/,sheets=/*HTML*/, $=id=>document.getElementById(id)
 const root=location.protocol==='file:'?'https://robgrady.github.io/snappanel/workshop/':'./'
+$('phkit').href=root+'SnapPanel-F-4E.zip'
+$('phbook').href=root+'SnapPanel-F-4E.pdf'
+if(location.hash.startsWith('#PH-'))$('air').value=''
 $('all').href=root+'SnapPanel-Workshop.zip'
 $('book').href=root+'SnapPanel-Workshop.pdf'
 $('idx').href=root+'Index.csv'
@@ -81,17 +84,18 @@ function filter(){
  if(!items.length)$('list').textContent='No matches. Clear the search or change aircraft.'
 }
 function read(){
- try{return JSON.parse(localStorage.getItem('sp-w1-'+chosen.key)||'[]')}catch{writing=false;return []}
+ try{return JSON.parse(localStorage.getItem('sp-w2-'+chosen.key)||'[]')}catch{writing=false;return []}
 }
 function tally(save){
  const all=[...$('main').querySelectorAll('input')]
  const ids=all.filter(i=>i.checked).map(i=>i.dataset.id)
- if(save)try{localStorage.setItem('sp-w1-'+chosen.key,JSON.stringify(ids))}catch{writing=false}
+ if(save)try{localStorage.setItem('sp-w2-'+chosen.key,JSON.stringify(ids))}catch{writing=false}
  $('progress').textContent=ids.length+' / '+all.length+' steps · '+(writing?'local checklist':'this session')
 }
 function select(){
  chosen=entries.find(m=>m.key===location.hash.slice(1))||entries[0]
  document.title=chosen.family+' · '+chosen.title+' | SnapPanel'
+ $('phinfo').hidden=chosen.family!=='F-4E'
  $('current').textContent=chosen.number+' · '+chosen.family+' · '+chosen.title
  $('main').innerHTML=sheets[chosen.key]
  for(const t of $('main').querySelectorAll('table,.plug')){
@@ -115,7 +119,8 @@ $('main').onchange=()=>tally(true)
 $('clear').onclick=()=>{if(confirm('Clear checks for this module on this device?')){for(const i of $('main').querySelectorAll('input'))i.checked=false;tally(true)}}
 $('print').onclick=()=>window.print()
 $('air').onchange=filter;$('search').oninput=filter
-addEventListener('hashchange',select);select()
+if(location.hash.startsWith('#PH-'))$('air').value='F-4E'
+addEventListener('hashchange',()=>{$('air').value=location.hash.startsWith('#PH-')?'F-4E':''; $('search').value='';select()});select()
 const active=document.querySelector('[aria-current]')
 if(active){const el=innerWidth>820?document.querySelector('.dash'):$('list');el.scrollTop=Math.max(0,active.getBoundingClientRect().top-el.getBoundingClientRect().top-el.clientHeight/2)}
 </script></body></html>

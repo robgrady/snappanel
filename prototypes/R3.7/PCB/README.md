@@ -10,7 +10,7 @@
 
 ## Replica modules
 
-The [replica workshop](https://robgrady.github.io/snappanel/workshop/) provides a separate pad and harness map for each of the 34 W1 designs. Use its board numbers and host allocations only with the matching replica face. The counts below describe the compact library. Eleven W1 designs use multiple boards. Repeat the X and Y digital banks and the Z analog bank on side panels. Front banks are all digital. External lighting, video and movement controllers have separate schedules.
+The [replica workshop](https://robgrady.github.io/snappanel/workshop/) provides a separate pad and harness map for each of the 81 W2 designs. Use its board numbers and host allocations only with the matching replica face. The counts below describe the compact library. Eighteen W2 designs use multiple boards. Repeat the X and Y digital banks and the Z analog bank on side panels. Front banks are all digital. External lighting, video and movement controllers have separate schedules.
 
 ## Use the same board across panel layouts
 

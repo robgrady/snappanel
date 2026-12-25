@@ -6,7 +6,7 @@ A builder should be able to move a panel to any matching bay with its face, moun
 
 ## Module build standard
 
-Apply [the module checklist](../Pilot/Replica/Workshop/#the-module-standard) to every aircraft, seat, standalone instrument and compact or replica module. Include fabrication files, a counted BOM, soldered board maps, wiring and plug views, a printable assembly sequence, calibration, simulator assignments and test evidence. Document the physical and screen alternatives separately. Keep unverified work at draft status. The [34 W1 examples](https://robgrady.github.io/snappanel/workshop/) use this interface without changing pin assignments.
+Apply [the module checklist](../Pilot/Replica/Workshop/#the-module-standard) to every aircraft, seat, standalone instrument and compact or replica module. Include fabrication files, a counted BOM, soldered board maps, wiring and plug views, a printable assembly sequence, calibration, simulator assignments and test evidence. Document the physical and screen alternatives separately. Keep unverified work at draft status. The [81 W2 examples](https://robgrady.github.io/snappanel/workshop/) use this interface without changing pin assignments.
 
 ## Aircraft-specific geometry
 

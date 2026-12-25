@@ -1,8 +1,20 @@
-# SnapPanel · Replica workshop W1
+# SnapPanel · Replica workshop W2
 
 [Choose a module](https://robgrady.github.io/snappanel/workshop/) · [All guides](https://robgrady.github.io/snappanel/workshop/SnapPanel-Workshop.pdf) · [All print and wiring kits](https://robgrady.github.io/snappanel/workshop/SnapPanel-Workshop.zip) · [Parts index](https://robgrady.github.io/snappanel/workshop/Index.csv) · [File a test](https://robgrady.github.io/snappanel/roadmap/#test=SP-03)
 
-**Home simulator engineering drafts.** The 34 replica studies start with 30 F-14B(U) pilot modules, followed by the F-4E, F-100D and A-10C II TACAN panels and F-16C MISC. W1 is a documentation revision of the integrated R3.7 system. Its wiring follows interface draft 0.2. The older compact designs have separate wiring maps.
+**Home simulator engineering drafts.** The 81 studies cover 48 F-4E and 30 F-14B(U) pilot groups plus F-100D TACAN, A-10C II TACAN and F-16C MISC. W2 is a documentation revision of the integrated R3.7 system. Its wiring follows interface draft 0.2. The older compact designs have separate wiring maps.
+
+## F-4E pilot edition
+
+[Open the workshop](https://robgrady.github.io/snappanel/workshop/#PH-comm) · [416-page manual](https://robgrady.github.io/snappanel/workshop/SnapPanel-F-4E.pdf) · [F-4E kit](https://robgrady.github.io/snappanel/workshop/SnapPanel-F-4E.zip) · [Side layout](https://robgrady.github.io/snappanel/planner/#PH-study) · [Forward index](https://robgrady.github.io/snappanel/planner/#PH-director)
+
+The [dedicated OpenPhantom team](https://github.com/Biggus22/OpenPhantom) is working toward fully functional Phantom simulator cockpits. Thanks to Biggus for the pilot work and X27 board designs and Des for the altimeter, VVI and common soldered board recommendation. SnapPanel’s W2 masks are independent provisional designs. The [PH-X2B installation](https://robgrady.github.io/snappanel/front/gauges/) is a separate carrier option for Des’s full-depth instruments above the intact beam. Do not fit those bodies to the new 3 mm PH-alt mask.
+
+Use PH-afcs first to test five switch signals with one SP24-A and two D8 plugs. Then try PH-vor for analog levels and dual rotary input. PH-comm needs three boards and seven signal plugs. Verify room for the cases, connectors, selector bodies, labeling and light baffles with a cardboard stack before cutting a carrier. The UHF command lamps follow seat ownership. Its two image zones clear the nominal bores. Check the complete monitor frames. PH-tacan retains a push substitute for the actual outer band ring and places the test lamp above the button.
+
+The pilot edition includes 23 rail studies and 25 forward or vertical studies. A 17-piece example leaves the throttle and stick areas free. Use auxiliary mounts for wall equipment or exchange panels. The front diagram is an exploded index. These trial boundaries, legends, detents and scale graphics still need reference photographs and measured dimensions. The WSO station, separate HOTAS assemblies, live circuits for circuit breakers, pneumatic equipment, the DCU-94A and complete ejection systems are outside this panel collection. The printed faces do not establish full cockpit coverage.
+
+The 48 kits cover 264 pilot-view features and 504 connected signal paths across 59 board copies. Among them, 23 offer alternate output schedules. The 192 F-4E slice records cover both file types in both slicers. The Phantom folder in the F-4E download contains the combined parts and wiring registers for that aircraft. Host identifiers follow the full catalog. Count each shared device once, then recalculate the installed load.
 
 ## The module standard
 
@@ -22,7 +34,7 @@ Open **Guide.pdf** in the selected module folder. Print the guide on A4. For a d
 Start with **R01 UHF 1** to exercise digital and analog inputs, or **R02 DFCS** for a dry-contact first test. The UHF uses three boards, five D8 plugs and one A6. DFCS uses two boards and three D8 plugs. No old single-bay tray or SP24-C1 carrier fit is assumed. The printed samples need a separate measured backplate, bracket, enclosure and cable clearance test.
 
 - **BOM.csv** lists all options. On an instrument, use **BOM-Screen.csv** or **BOM-Physical.csv** for a single configuration. Lighting is optional. Count each shared controller and supply once by ID. Supplier links are candidates. Verify the shaft, travel, rating, key, current budget and stock before ordering.
-- **Controls.csv** indexes the openings and simulator functions. C identifies the front features. B identifies a custom bezel or rear bracket. Five otherwise passive designs have a rear-only IDENT button for panel continuity and host identification. It has no aircraft binding. Do not drill a new face hole for it.
+- **Controls.csv** indexes the openings and simulator functions. C identifies the front features. B identifies a custom bezel or rear bracket. Twelve otherwise passive designs have a rear-only IDENT button for panel continuity and host identification. It has no aircraft binding. Do not drill a new face hole for it.
 - **Pads.csv** includes every J1 and J2 position. **Cut-list.csv** leaves actual lengths and gauge for measurement on the equipped rig. **Lighting.csv** is the optional B4 circuit. Keep the sealed P2 position unpopulated. Every lighting color uses an independently switched negative return. Never attach 12 V to any SP24-A path.
 - **Wiring-Screen.csv** and **Wiring-Physical.csv** add the chosen output harness to the common pad and lighting maps. **Outputs.csv** lists both routes with front-view origins. Screen spans are minimum image rectangles. Check the larger bezel, display board, connectors and viewing angle. The physical branch uses moving elements or individual lights where applicable. HSD, VDI and RWR graphics still need a video source. The HUD is a passive geometry study or a monitor mockup.
 - **Calibration.csv** records servo limits. The physical option uses remote linkages, sector scales, sliding digits, flags or tapes. The controller allocation is an electrical design. Movement CAD, full-rotation and rapid-wrap mechanisms, masks, link ratios, safe limits and depth need proof. A panel with no servos has no calibration rows.
@@ -38,11 +50,11 @@ For one module, reuse existing devices with sufficient free inputs. Translate th
 
 ## Evidence and boundaries
 
-The W1 generator checks 217 face features, bracket controls, trial image bounds against openings, 47 board copies, all 1,128 pad positions, 466 wired paths, 662 open paths and distinct controller endpoints. Twelve panels need no readout option. Twenty-two have two implementation schedules. The physical set includes independent indicator and servo channels. The design is deliberately modular and does not require buying the entire register.
+The W2 generator checks 474 face features, bracket controls, trial image bounds against openings, 105 board copies, all 2,520 pad positions, 954 wired paths, 1,566 open paths and distinct controller endpoints. Of the 81 designs, 44 carry both screen and physical output schedules.
 
 No fitted hardware, current or heat measurements, physical panel tests, powered mechanism tests or DCS validation are claimed. The reference links and functional targets do not establish that a simulator exports a value or exposes a particular binding. Record unsupported features explicitly. Separate custom movements, carriers, actuator parts, fully costed orders and tested host profiles are still required for construction release.
 
-Des proposed the common internal soldered board. Brian contributed the assembly, access and workshop dimension feedback. For Phantom builders, the dedicated [OpenPhantom team](https://github.com/Biggus22/OpenPhantom) works toward fully functional F-4 simulator cockpits. Credit Biggus and Des for their respective pilot panels, X27 work and gauge designs. W1 routes are independent SnapPanel proposals.
+Des proposed the common internal soldered board. Brian contributed the assembly, access and workshop dimension feedback. For Phantom builders, the dedicated [OpenPhantom team](https://github.com/Biggus22/OpenPhantom) works toward fully functional F-4 simulator cockpits. Credit Biggus and Des for their respective pilot panels, X27 work and gauge designs. W2 routes are independent SnapPanel proposals.
 
 ## Rebuild from the repository
 

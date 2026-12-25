@@ -74,7 +74,16 @@ def ch(pool):
  u,x=allocate(pool,64 if pool=='L' else 24,pool)
  return f'{u}.{x:02}'
 panels=json.loads((D/'data.json').read_text())
-assert len(panels)==len(spec)==34 and [p['key'] for p in panels]==list(spec)
+for panel in panels:
+ if not panel.get('shop'):continue
+ key=panel['key']
+ design=panel['shop']
+ spec[key]=('|'.join(a+':'+d['n'] for a,d in zip(design['types'],panel['controls'],strict=True)),panel['note'],design['check'])
+ lights[key]={int(i):v for i,v in design['lamps'].items()}
+ motion[key]={int(i):v for i,v in design['drives'].items()}
+ if design['extra']:extras[key]=design['extra']
+ notes[key]=panel['note']
+assert len(panels)==len(spec)==81 and [p['key'] for p in panels]==list(spec)
 patterns=zipfile.ZipFile(D/'SnapPanel-Patterns.zip')
 def devices(p):
  k=p['key']
@@ -174,7 +183,7 @@ def outputs(m):
   c=d['part']
   size=dim(c['hole'])
   add(d,'Screen','Mask',d['name']+' · '+size,m['number']+'A / '+d['id'])
-  if k=='caution':
+  if k in ('caution','PH-tele'):
    for j,label in enumerate(c['s'].split(','),1):
     add(d,'Physical','LED' if label else 'Blank',f'{j:02} · '+(label or 'mask'),ch('L') if label else '—')
   else:
@@ -199,11 +208,11 @@ def intersect(r,b):
 def split(m):
  m['zones']=[]
  if 'span' not in m:return
- groups={'left':[[1],[3,4,5,6]],'right':[[1],[3,4,5,6,7]],'vdi':[[1],[2],[3]],'quantity':[[1,2],[3,4,5]]}
+ groups={'PH-comm':[[5,11],[16]],'PH-oxygen':[[1],[3],[2]],'left':[[1],[3,4,5,6]],'right':[[1],[3,4,5,6,7]],'vdi':[[1],[2],[3]],'quantity':[[1,2],[3,4,5]]}
  for j,g in enumerate(groups.get(m['key'],[[i for i,d in enumerate(m['dev'],1) if d['type']=='V']]),1):
   rs=[bbox(m['dev'][i-1]['part']) for i in g]
   v=[f(b[i] for b in rs) for i,f in enumerate([min,min,max,max])]
-  assert not any(intersect(v,bbox(d['part'])) for d in m['dev'] if d['part'] and d['type']!='V')
+  assert not any(intersect(v,bbox(d['part'])) for d in m['dev'] if d['part'] and d['type']!='V'),m['key']
   assert not any(intersect(v,z['rect']) for z in m['zones'])
   ref=m['number']+f'A{j}'
   ids=[f'C{i:02}' for i in g]
@@ -232,7 +241,9 @@ def bom(m):
   add(len(names),label,', '.join(names),u)
  cams=[d['id'] for d in dev for _ in range(2 if d['type']=='H' else 1 if d['type'] in 'FKRJ' else 0)]
  add(len(cams),'Subminiature NO lever microswitch for travel limits',', '.join(cams),'Omron D2F lever')
- guards={'engine':'C01','gen':'C03','test':'C03','fuel':'C02','acm':'C01 C03'}.get(k,'')
+ if k=='PH-inboard':add(1,'Fixed insulating separator between lever locks','Between C04 and C05')
+ if k in ('PH-inboard','PH-formation','PH-iff'):add(1,'Mixed return switch in place of listed center toggle',{'PH-inboard':'C03','PH-formation':'C01','PH-iff':'C16'}[k],'SPDT (ON) OFF ON')
+ guards={'engine':'C01','gen':'C03','test':'C03','fuel':'C02','acm':'C01 C03'}.get(k,' '.join(f'C{v:02}' for v in next(q for q in panels if q['key']==k).get('shop',{}).get('guards',[])))
  add(len(guards.split()),'Hinged safety cover + pivot, positive stops',guards,'toggle switch guard')
  if k=='uhf':add(1,'Four-slot rocker guide + pivot rail','C06–C09')
  if k=='ecs':add(1,'Five-key guide and light-proof face mask','C05–C09')
@@ -477,6 +488,11 @@ def pages(m):
    '<p>'+link(sources['limits'],'Servo data')+' &nbsp; '+link(sources['drive'],'Controller pinout')+' &nbsp; '+link(sources['drv'],'Maestro 24')+'</p>','physical')
 
  lighttable=htmltable('Ref|Indicator|Driver · channel',[[o['ref'],o['load'],o['channel']] for o in core]) if core else '<p>No direct indicator is required on the core loom. Check the chosen instrument map for any additional L outputs.</p>'
+ if len(core)>6:
+  lampdata=[[o['ref'],o['load'],o['channel']] for o in core]
+  if len(lampdata)%2:lampdata.append(['','',''])
+  half=len(lampdata)//2
+  lighttable=htmltable('Ref|Indicator|Driver|Ref|Indicator|Driver',[a+b for a,b in zip(lampdata[:half],lampdata[half:])],'paired')
  countwire=Counter(a['color'] for a in active)
  add('Service loom','Connect the panel','Work with all USB and DC cables disconnected. Keep power, lighting and video outside the passive board.',
  '<div class="flow">Contact → J1 &nbsp; | &nbsp; SP24-A trace &nbsp; | &nbsp; J2 → WAGO male ⇄ female → E input</div>'+
@@ -499,10 +515,10 @@ def pages(m):
  ('Repeat independently.', 'Isolate power before removal. Inspect cable retention and solder joints, reseat and repeat the row test. Record failures, corrections and retest evidence. Keep installed fit, electrical and simulator results separate.')],11)+
  '<h3>Workshop record &nbsp; / &nbsp; '+num+'</h3><div class="record">Builder &nbsp; ___________________ &nbsp; Date &nbsp; ___________ &nbsp; Rig &nbsp; _______________ &nbsp; Revision &nbsp; _________<br>Option &nbsp; __________________ &nbsp; Host IDs &nbsp; __________________ &nbsp; Peak current &nbsp; __________ mA<br>Fit and wiring findings &nbsp; ________________________________________________________________<br>Test reference and retest &nbsp; ______________________________________________________________</div>'+
  '<p>'+link(site+'roadmap/#test=SP-03&part='+k+'&stage=Inputs','Report a result')+' &nbsp; '+link(site+'interface.html','Panel standard')+' &nbsp; '+link(sources['bu'],'Controller')+' &nbsp; '+link(sources['solder'],'Solder fume control')+'</p>'+
- '<p class="fine">Trial W1 · Home simulator only. DCS actions are functional targets. Binding files, host export software, driven mechanisms, mounted clearance and physical testing remain open. Des proposed the common soldered board.</p>')
+ '<p class="fine">Trial W2 · Home simulator only. DCS actions are functional targets. Binding files, host export software, driven mechanisms, mounted clearance and physical testing remain open. Des proposed the common soldered board.</p>')
  result=[]
  for i,(head,title,subtitle,body,tag) in enumerate(seq,1):
-  result.append(f'<section class="sheet {tag}" data-section="{head}"><div class="stripe"><b>SNAP<span>PANEL</span> &nbsp; / &nbsp; REPLICA WORKSHOP</b><b>{num} &nbsp; {m["family"]} &nbsp; / &nbsp; {head}</b></div><h2>{title}</h2><div class="sub">{subtitle}</div><div class="content">{body}</div><footer><b>{num} &nbsp; / &nbsp; {esc(m["name"])}</b><span>W1 &nbsp; · &nbsp; Bench draft &nbsp; / &nbsp; {i:02} of {len(seq):02}</span></footer></section>')
+  result.append(f'<section class="sheet {tag}" data-section="{head}"><div class="stripe"><b>SNAP<span>PANEL</span> &nbsp; / &nbsp; REPLICA WORKSHOP</b><b>{num} &nbsp; {m["family"]} &nbsp; / &nbsp; {head}</b></div><h2>{title}</h2><div class="sub">{subtitle}</div><div class="content">{body}</div><footer><b>{num} &nbsp; / &nbsp; {esc(m["name"])}</b><span>W2 &nbsp; · &nbsp; Bench draft &nbsp; / &nbsp; {i:02} of {len(seq):02}</span></footer></section>')
  return result
 def csvs(ms):
  combined=defaultdict(list)

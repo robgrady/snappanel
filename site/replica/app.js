@@ -10,7 +10,14 @@ const blank=()=>({name:'My cockpit',items:[],fit:{},checks:[],notes:''})
 const maps={L:'Left console',R:'Right console',LV:'Left vertical',RV:'Right vertical',C:'Center',LF:'Left front',RF:'Right front',LK:'Left knee',RK:'Right knee'}
 function starter(k){
  let t=blank()
- if(k==='demo'){
+ if(k==='phantom'){
+  t.name='Phantom · F-4E pilot'
+  t.notes='Fit study. Keep the remaining left wall, lighting and audio controls on measured auxiliary supports. Verify HOTAS travel and both exit paths.'
+  for(const [r,parts] of Object.entries({LO:'anti oxygen outboard fuel vor afcs ics ale',LI:'inboard',RO:'tacan comm utility iff climate lighting',RI:'compass exterior'})){
+   let s=0
+   for(const suffix of parts.split(' ')){const key='PH-'+suffix;t.items.push({id:id(),key,r,s});s+=find[key].rows}
+  }
+ }else if(k==='demo'){
   t.name='Tomcat · Pilot'
   for(const [r,list] of Object.entries({LO:['ramp','engine','uhf','tacan','ics','volume'],LI:['dfcs'],RO:['compass','ara','lights','ecs','test','env'],RI:['gen']})){
    let s=0
@@ -90,15 +97,19 @@ const icon=r=>'<svg viewBox="0 0 88 110" fill="none" stroke="#709295" stroke-wid
 // An exploded group index only. Locations are not hole coordinates.
 const cluster={hud:[476,0],acm:[470,165],vdi:[476,267],hsd:[484,428],left:[257,173],right:[688,173],eig:[106,239],utility:[0,218],quantity:[929,245],clock:[1048,267],gear:[286,429],fuel:[12,429],hook:[954,429],pdcp:[688,429],pressure:[509,599]}
 function board(){
- const frontMap=front&&chosen.region&&chosen.air==='BU'
+ const phantom=chosen.air==='PH'
+ const frontMap=front&&chosen.region&&(chosen.air==='BU'||phantom)
+ const phantomMap={bow:[456,0],index:[267,0],sight:[465,91],speed:[4,162],standby:[11,268],director:[183,143],alt:[318,143],nav:[238,385],dscg:[467,244],rwr:[665,146],los:[773,152],fire:[876,137],fuelqty:[875,216],engines:[981,212],gear:[4,395],trim:[7,579],hook:[822,478],tele:[974,478],stores:[428,457],interval:[436,596],remote:[665,251],status:[657,349],pedestal:[213,468],source:[632,470],reset:[1009,644]}
+ const layout=phantom?Object.fromEntries(Object.entries(phantomMap).map(([k,v])=>['PH-'+k,v])):cluster
+ const height=phantom?750:701
  $('consoleField').hidden=!!frontMap;$('frontStudy').hidden=!frontMap
  $('start').textContent=frontMap?'Side layout':'Load layout'
- $('boardtitle').textContent=frontMap?'Tomcat · Pilot front':'Console layout'
+ $('boardtitle').textContent=frontMap?(phantom?'Phantom · Pilot front':'Tomcat · Pilot front'):'Console layout'
  if(frontMap){
-   $('totals').textContent='15 studies · select a group'
-   $('frontStudy').innerHTML='<div><div class="cap">F-14B(U) &nbsp; / &nbsp; Reference index</div><h3>From the pilot’s seat</h3><p>Choose a face to inspect it. The groups are spread out for review. Their relative spacing and support geometry still need measurement.</p></div><div id="faceMap">'+Object.entries(cluster).map(([k,[x,y]])=>{
+   $('totals').textContent=Object.keys(layout).length+' studies · select a group'
+   $('frontStudy').innerHTML='<div><div class="cap">'+chosen.family+' &nbsp; / &nbsp; Reference index</div><h3>From the pilot’s seat</h3><p>Choose a face to inspect it. The groups are spread out for review. Their relative spacing and support geometry still need measurement.</p></div><div id="faceMap" style="aspect-ratio:1140/'+height+'">'+Object.entries(layout).map(([k,[x,y]])=>{
     const p=find[k]
-    return '<button data-related="'+k+'" aria-label="'+esc(p.name)+'" title="'+esc(p.name)+'" style="left:'+100*x/1140+'%;top:'+100*y/701+'%;width:'+100*p.w/1140+'%;height:'+100*p.h/701+'%" class="'+(chosen===p?'chosen':'')+'"><img src="'+p.url+'" alt=""></button>'
+    return '<button data-related="'+k+'" aria-label="'+esc(p.name)+'" title="'+esc(p.name)+'" style="left:'+100*x/1140+'%;top:'+100*y/height+'%;width:'+100*p.w/1140+'%;height:'+100*p.h/height+'%" class="'+(chosen===p?'chosen':'')+'"><img src="'+p.url+'" alt=""></button>'
    }).join('')+'</div><div class="dim"><div class="cap">'+maps[chosen.region]+'</div><h3>'+esc(chosen.name)+'</h3><p>Check the sight and both displays from the normal eye point. Try the gear and hook with hands on the controls. Keep knees clear at full pedal travel.</p></div>'
    $('review').textContent='Check seated fit ↗';$('hint').textContent='PDF export covers your saved side layout.';return
  }
@@ -266,7 +277,7 @@ async function setup(){
  $('name').oninput=e=>{plan.name=e.target.value;remember()}
  $('review').onclick=$('fit').onclick=fit
  $('plans').onclick=plans
- $('start').onclick=()=>!$('frontStudy').hidden?$('side').click():modal('Start a layout','<p>Choose a starting point or clear the rails. Undo restores your last layout. Existing snapshots stay available in My plans.</p><p>Tomcat is a proposed arrangement of replica studies for the R3.7 rig. The compact layouts use the original fixed bays.</p><div class="flex">'+Object.entries({demo:'Tomcat · Study',PH:'F-4E · Compact',BU:'F-14B(U) · Compact',HU:'F-100D · Compact',HG:'A-10C II · Compact',empty:'Empty rails'}).map(([k,v])=>'<button data-preset="'+k+'">'+v+'</button>').join('')+'</div>')
+ $('start').onclick=()=>!$('frontStudy').hidden?$('side').click():modal('Start a layout','<p>Choose a starting point or clear the rails. Undo restores your last layout. Existing snapshots stay available in My plans.</p><p>Tomcat and Phantom are proposed arrangements of replica studies for the R3.7 rig. The compact layouts use the original fixed bays.</p><div class="flex">'+Object.entries({demo:'Tomcat · Study',phantom:'F-4E · Study',PH:'F-4E · Compact',BU:'F-14B(U) · Compact',HU:'F-100D · Compact',HG:'A-10C II · Compact',empty:'Empty rails'}).map(([k,v])=>'<button data-preset="'+k+'">'+v+'</button>').join('')+'</div>')
  $('pdf').onclick=async()=>{
   $('pdf').disabled=true;$('pdf').textContent='Preparing…'
   try{const blob=await exportPDF(structuredClone(plan),{rails,size,find,range,dim,warnings,checkList,base});download(blob,'pdf');say('PDF ready · both consoles and seated fit checks included')}
@@ -275,6 +286,7 @@ async function setup(){
  }
  function initial(){
   const tag=location.hash.slice(1)
+  if(tag==='PH-study'){focus(find['PH-comm']);$('start').click();return}
   let p=find[tag]||find.uhf
   if(tag&&p.matches?.length)p=find[p.matches[0]]
   if(tag==='BU-81'||tag==='BU-82'||tag==='BU-19')p=find[tag]
