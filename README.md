@@ -2,7 +2,7 @@
 
 SnapPanel is an open-source panel system for home flight simulators. Plan a cockpit, print a module and connect it to a matching bay on a MONSTERTECH MTS, SimFab or desk setup.
 
-**[Open the 3D cockpit](https://robgrady.github.io/snappanel/)** · [Plan your consoles](https://robgrady.github.io/snappanel/planner/) · [Build a panel](https://robgrady.github.io/snappanel/build/) · [F-4E print bench](https://robgrady.github.io/snappanel/front/print/)
+**[Open the 3D cockpit](https://robgrady.github.io/snappanel/)** · [Plan your consoles](https://robgrady.github.io/snappanel/planner/) · [Build a panel](https://robgrady.github.io/snappanel/build/) · [Browse by aircraft](https://robgrady.github.io/snappanel/aircraft/)
 
 Choose your rig and aircraft in the cockpit. Use **Arrange** to move a panel, **Entry** to see the console lift or **More views** to inspect wiring and mounts.
 
@@ -122,7 +122,22 @@ Open a guide, select one module revision and print its test piece. Check the cho
 </details>
 
 <details>
-<summary><strong>F-4E · Pilot, WSO, component kits and earlier studies</strong></summary>
+<summary><strong>Aircraft · Panels, 3D models, print files, wiring and guides</strong></summary>
+
+Choose an aircraft, then search for a panel or filter by location. The library keeps aircraft variants and kit editions separate.
+
+| Aircraft | Available in the library |
+| --- | --- |
+| [F-4E Phantom II](https://robgrady.github.io/snappanel/aircraft/#f4e) | Pilot and WSO assemblies, P05, OpenPhantom references and compact kits |
+| [F-4N Phantom II](https://robgrady.github.io/snappanel/aircraft/#f4n) | Naval ACLS adaptation in the mixed F-4 set |
+| [F-14B Tomcat](https://robgrady.github.io/snappanel/aircraft/#f14b) | Side kit and starter layout |
+| [F-14B(U) Tomcat](https://robgrady.github.io/snappanel/aircraft/#f14bu) | Replica studies and pilot kit |
+| [F-16C Viper](https://robgrady.github.io/snappanel/aircraft/#f16c) | MISC replica, side kit, autopilot walkthrough and starter layout |
+| [F/A-18C Hornet](https://robgrady.github.io/snappanel/aircraft/#fa18c) | Starter layout only |
+| [F-100D Super Sabre](https://robgrady.github.io/snappanel/aircraft/#f100d) | TACAN replica and pilot kit |
+| [A-10C II Thunderbolt II](https://robgrady.github.io/snappanel/aircraft/#a10cii) | TACAN replica, pilot kit and TACAN walkthrough |
+
+### F-4E pilot, WSO and earlier studies
 
 **[F-4E print bench R4](https://robgrady.github.io/snappanel/front/print/#FP-30)** · [135 mount kits](https://github.com/robgrady/snappanel/releases/tag/f4e-r4) · [Mechanical and electrical interfaces](site/phantom/r4/)
 

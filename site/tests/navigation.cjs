@@ -14,14 +14,14 @@ const base=process.argv[2]||'http://127.0.0.1:18764/'
     }
     await open('?rig=mts&aircraft=f14')
     const head=p.locator('.site-head'),nav=p.locator('#site-links')
-    const expected=['planner/','stations.html','front/','entry/','build/','workshop/','pilot/','modules/','parts.html','guide.pdf','front/phantom/','front/phantom/?seat=wso','tandem/','front/print/','front/assembly/','interface.html','roadmap/','https://github.com/robgrady/snappanel']
+    const expected=['planner/','stations.html','front/','entry/','build/','workshop/','pilot/','modules/','parts.html','guide.pdf',...['f4e','f4n','f14b','f14bu','f16c','fa18c','f100d','a10cii'].map(id=>'aircraft/#'+id),'interface.html','roadmap/','https://github.com/robgrady/snappanel']
     const paths=await nav.locator('a').evaluateAll(list=>list.map(a=>{
       const u=new URL(a.href)
       if(u.hostname==='github.com')return u.href
-      return u.pathname.replace(/^\/(snappanel\/)?/,'')+(u.searchParams.has('seat')?'?seat='+u.searchParams.get('seat'):'')
+      return u.pathname.replace(/^\/(snappanel\/)?/,'')+u.hash
     }))
     assert.deepEqual(paths.sort(),expected.sort())
-    assert.deepEqual(await nav.locator('summary').allTextContents(),['Plan','Build','F-4E','Project'])
+    assert.deepEqual(await nav.locator('summary').allTextContents(),['Plan','Build','Aircraft','Project'])
     const size=async w=>{
       await p.setViewportSize({width:w,height:840})
       await p.waitForFunction(()=>innerWidth===document.documentElement.clientWidth)
@@ -60,7 +60,10 @@ const base=process.argv[2]||'http://127.0.0.1:18764/'
     assert.equal(await nav.locator('details[open]').count(),0)
     await p.click('[data-rig=simfab]')
     await nav.locator('summary').nth(2).click()
-    const wso=nav.locator('a[href*="seat=wso"]')
+    const phantom=nav.locator('a[href$="#f4e"]')
+    assert.equal(await phantom.getAttribute('href'),'./aircraft/?rig=simfab#f4e')
+    await phantom.click()
+    const wso=p.locator('#views a[href*="seat=wso"]')
     const u=new URL(await wso.evaluate(a=>a.href))
     assert.equal(u.searchParams.get('rig'),'sf')
     assert.equal(u.searchParams.get('seat'),'wso')
@@ -72,6 +75,6 @@ const base=process.argv[2]||'http://127.0.0.1:18764/'
     await open('studies.html?rig=mts#view=direct')
     assert(await p.isVisible('[data-v=direct]'))
     assert.deepEqual(errors,[])
-    console.log('PASS all 18 destinations, keyboard, mobile, view switching, feedback, SimFab WSO, station map and study links')
+    console.log('PASS all 21 destinations, keyboard, mobile, view switching, feedback, SimFab WSO, station map and study links')
   }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

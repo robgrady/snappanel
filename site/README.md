@@ -1,10 +1,16 @@
 # SnapPanel review site
 
-[Hardware B workshop](https://robgrady.github.io/snappanel/hardware/) · [Fit guide](https://robgrady.github.io/snappanel/hardware/Fit-guide.pdf) · [A-10C II wiring view](https://robgrady.github.io/snappanel/?rig=mts&aircraft=kitHG#view=wire)
+[Aircraft library](https://robgrady.github.io/snappanel/aircraft/) · [Hardware B workshop](https://robgrady.github.io/snappanel/hardware/) · [Fit guide](https://robgrady.github.io/snappanel/hardware/Fit-guide.pdf) · [A-10C II wiring view](https://robgrady.github.io/snappanel/?rig=mts&aircraft=kitHG#view=wire)
 
 Test the 6.9 mm printed wings with the new stud gauge. The SP12-Tray holds up to two digital pairs and one analog pair under a 12-row side panel. Single-pair bays retain the original tray. Confirm fit and retention on actual hardware before use.
 
 [Open the cockpit](https://robgrady.github.io/snappanel/) or [inspect the station map](https://robgrady.github.io/snappanel/stations.html). Select **Copy view link** to share a camera position and console configuration. **Give feedback** attaches a link to the reviewer's view. The draft stays in the open tab until the reviewer chooses GitHub or an email app. The reviewer finishes submission there.
+
+## Aircraft library
+
+The Aircraft menu and [aircraft library](https://robgrady.github.io/snappanel/aircraft/) use `aircraft/fleet.mjs`. Each entry has a stable link, for example [WSO clock](https://robgrady.github.io/snappanel/aircraft/#f4e/WS-09). The build indexes the released kits, replica studies, cockpit assemblies and starter layouts. It checks local file paths and reads existing schedules into per-panel CSVs. Shared panel codes have collection-specific links. Starter bays are labeled separately from printable parts.
+
+Run `node tests/aircraft-hub.cjs http://127.0.0.1:18765/` against a local build with Chrome and Playwright. Set `SWEEP=1` to check every preview.
 
 ## Pilot workshop
 

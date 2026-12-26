@@ -48,7 +48,8 @@ const head = `<meta name="description" content="Explore Rob and Brian’s modula
 <link rel="icon" href="./icon.svg">
 <link rel="stylesheet" href="./review.css">
 <script src="./review.js" defer></script>`
-const header = read('header.html')
+import {menu} from './aircraft/fleet.mjs'
+const header = insert(read('header.html'),'@@AIRCRAFT@@',menu)
 let main = src('viewer.html').replace(/<header>.*?<\/header>/s, () => header)
 main = insert(main,'Front-Panel/index.html','./front/')
 main = insert(main, '</head>',head+'\n</head>')
@@ -294,3 +295,5 @@ import {carrier} from './carrier/build.mjs'
 carrier()
 roadmap()
 bench()
+import {publishAircraft} from './aircraft/build.mjs'
+publishAircraft()

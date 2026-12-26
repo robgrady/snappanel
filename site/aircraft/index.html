@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore SnapPanel by aircraft. Inspect a panel in 3D and find its print files, wiring, parts and assembly instructions.">
+<title>Aircraft · SnapPanel</title>
+<link rel="icon" href="../icon.svg">
+<style>@@STYLE@@</style>
+</head><body>
+<header><div class="wrap bar">
+  <a href="../" class="logo"><img src="../icon.svg" width="32" height="32" alt="">SnapPanel</a>
+  <label class="choose">Aircraft <select id="plane" aria-label="Aircraft"></select></label>
+  <label class="rig">Rig <select id="rig" aria-label="Rig"><option value="mts">MTS</option><option value="simfab">SimFab</option><option value="desk">Desk</option></select></label>
+</div></header>
+<main class="wrap">
+  <div class="title"><div><small>Aircraft library</small><h1 id="title">Aircraft</h1></div>
+    <nav id="views" aria-label="Cockpit views"></nav></div>
+  <noscript>Enable JavaScript for panel search and 3D previews. The <a href="../pilot/">pilot kit library</a> is also available.</noscript>
+  <p id="scope" hidden></p>
+  <div class="work">
+    <aside id="browse">
+      <button id="change" aria-controls="picker" aria-expanded="false">Choose a panel <span></span></button>
+      <div id="picker">
+        <div class="filters">
+          <input id="search" type="search" aria-label="Find a panel" placeholder="Search by name, ID or control">
+          <div class="pair"><select id="area" aria-label="Cockpit location"></select><select id="collection" aria-label="Collection"></select></div>
+          <div class="tally"><strong id="count" role="status"></strong><button id="reset">Clear filters</button></div>
+        </div>
+        <nav id="list" aria-label="Panels and instruments"></nav>
+      </div>
+    </aside>
+    <section id="detail" aria-labelledby="name">
+      <div class="headline"><div><small id="meta"></small><h2 id="name" tabindex="-1"></h2></div>
+        <button id="copy">Copy link</button></div>
+      <div class="body">
+        <div id="stage">
+          <canvas id="model" aria-label="3D preview. Drag to rotate or scroll to zoom. Use the view buttons for preset angles."></canvas>
+          <div id="message" role="status"></div>
+          <div id="diagram" hidden></div>
+          <div id="angles" hidden>
+            <button data-mode="front">Front</button><button data-mode="angle">Angle</button><button data-mode="rear">Rear</button><button data-mode="explode">Explode</button>
+          </div>
+        </div>
+        <section id="files" aria-label="Panel resources"></section>
+      </div>
+      <div class="foot"><div id="caption"></div><p id="note"></p><div id="extra"></div></div>
+    </section>
+    <section id="empty" hidden><h2>No matching panels</h2><p>Try another name, location or collection.</p><button id="again">Show all panels</button></section>
+  </div>
+  <details id="tools" hidden><summary>Aircraft downloads and references</summary><div id="links"></div></details>
+  <footer><span>Simulator prototypes. Check fit and wiring before assembly.</span>
+    <a href="../roadmap/#test">Report a build test ↗</a></footer>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script type="module">@@APP@@</script><!-- @@LICENSE@@ -->
+</body></html>

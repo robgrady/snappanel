@@ -81,9 +81,10 @@
   byId('copyNote').onclick=()=>copy(draft().body,'Feedback and view link copied.')
   for(const a of document.querySelectorAll('.site-head a[href^="./"],#frontCatalog')){
     const raw=a.getAttribute('href')
-    const [path,query]=raw.split('?')
+    const [target,fragment]=raw.split('#')
+    const [path,query]=target.split('?')
     const flight=['./front/phantom/','./entry/','./tandem/'].includes(path)
-    if(!flight&&!['./','./stations.html','./interface.html','./front/','./parts.html'].includes(path))continue
+    if(!flight&&!['./','./aircraft/','./stations.html','./interface.html','./front/','./parts.html'].includes(path))continue
     const update=()=>{
       const current=window.reviewState?.()||{}
       const rig=current.rig||new URLSearchParams(location.search).get('rig')
@@ -92,12 +93,12 @@
         if(rig==='mts'||rig==='simfab')params.set('rig',rig==='simfab'?'sf':'mts')
       }else{
         if(['mts','desk','simfab'].includes(rig))params.set('rig',rig)
-        if(path!=='./parts.html'){
+        if(path!=='./parts.html'&&path!=='./aircraft/'){
           context(params,current)
           if(current.plan)params.set('plan',current.plan)
         }
       }
-      a.setAttribute('href',path+(params.size?'?'+params:''))
+      a.setAttribute('href',path+(params.size?'?'+params:'')+(fragment?'#'+fragment:''))
     }
     update()
     window.addEventListener('snaplayout',update)

@@ -40,7 +40,7 @@ export function mountModel(p,root,back){
  return ()=>{done=true;URL.revokeObjectURL(texUrl);obs.disconnect();tex.dispose();ctrl.dispose();obj.traverse(o=>{o.geometry?.dispose();if(o.material)for(let m of [o.material].flat())m.dispose()});renderer.dispose();renderer.forceContextLoss()}
 }
 
-export function panelModel(p,ready=[],review=false){
+export function panelModel(p,ready=[],review=false,texture=review){
  const obj=new T.Group();obj.position.set(-p.w/2,p.h/2,0);
  function add(g,m,x,y,z,par=obj){
   const o=new T.Mesh(g,m);o.position.set(x,-y,z);par.add(o);return o
@@ -163,7 +163,7 @@ export function panelModel(p,ready=[],review=false){
  }
  add(geom,[materials,backmat],0,0,0,face)
 
- if(review){
+ if(texture){
   const src=svg(p,'skin').replace(/width="[\d.]+mm" height="[\d.]+mm"/,'width="'+Math.round(p.w*7)+'" height="'+Math.round(p.h*7)+'"')
   ready.push(new Promise((ok,no)=>new T.TextureLoader().load('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src),t=>{t.colorSpace=T.SRGBColorSpace;materials.map=t;materials.needsUpdate=true;ok()},undefined,no)))
  }
