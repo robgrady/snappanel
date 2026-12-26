@@ -34,6 +34,7 @@ function url(p){
    q.set('plan',ids.map(b=>b===p.station?p.id:panels.find(t=>t.station===b&&t.active).id).join('.'))
    hash.set('pick',p.id);hash.set('bay',p.station)
  }else if(p&&!p.active)q.set('panel',id+p.code.slice(3))
+ if(p?.code==='BU-X3')hash.set('panel','kitBUcompact')
  return '../?'+q+'#'+hash
 }
 const file=(f,t)=>'<a href="'+active+'/'+f+'">'+t+'</a>'
@@ -63,7 +64,8 @@ function detail(p){
  by('ref').textContent='Compact · '+p.code+' / '+p.station+' / '+(p.active?'Installed':'Alternative')
  const title=p.rows?'Kit with wings ↓':'Front face ↓'
  const list=p.controls.map(c=>'<tr><td>'+c.ref+'</td><td>'+c.label+' '+c.sub+'</td><td>'+({E:'Encoder',S:'Three positions',T:'Two positions',K:'Micro key',B:'Pushbutton',P:'10 kΩ pot'})[c.type]+'</td><td>'+c.bore+' mm</td><td>'+c.wiring.map(v=>Array.isArray(v)?v.join(' '):v).join('<br>')+'</td></tr>').join('')
- const preview='<p class="note">'+p.width+' mm × '+p.height+' mm &nbsp; · &nbsp; '+Math.round(p.grams)+' g PLA &nbsp; · &nbsp; '+p.duration+' estimated</p>'
+ const upgrade=p.code==='BU-X3'?'<p>For the separate full-size display, open the <a href="'+url()+'&detail=vdi">D1 cockpit</a> or <a href="../vdi/VDI-D1-BOM.xlsx" download>download its BOM</a>. The D1 holes differ from this card.</p>':''
+ const preview=upgrade+'<p class="note">'+p.width+' mm × '+p.height+' mm &nbsp; · &nbsp; '+Math.round(p.grams)+' g PLA &nbsp; · &nbsp; '+p.duration+' estimated</p>'
  const link=(p.rows?'Print/':'Front/')+p.code
  by('body').innerHTML='<div class="cols">'+pic(p)+'<div><h2>'+p.kind+'</h2><a href="../planner/#'+p.code+'">Compare in planner ↗</a>'+preview+'<p>'+(p.note||'Static simulator insert. Verify the fit of the backer and housing.')+'</p>'+(p.windows?.length?'<p class="note">Windows &nbsp; '+p.windows.map(w=>w.name).join(' · ')+'</p>':'')+'<div class="actions"><a class="btn main" href="'+active+'/'+p.file+'" download>'+title+'</a><a href="'+url(p)+'">View in 3D ↗</a>'+file(link+'.stl','Face STL')+file('STEP/'+p.code+'.step','STEP blank')+file('Templates.pdf#page='+(panels.indexOf(p)+1),'Template')+(p.windows?.length?file('Inserts.pdf#page='+(panels.filter(v=>v.windows?.length).indexOf(p)+1),'Insert'):'')+'</div></div></div>'+(list?'<div class="scroll"><table><tr><th>ID</th><th>Legend</th><th>Part</th><th>Bore</th><th>Contact pairs</th></tr>'+list+'</table></div>':'')+'<div class="links">'+p.refs.map((r,i)=>'<a href="'+r+'">Source '+(i+1)+' ↗</a>').join('')+(p.code==='HG-02'?'<a href="../build/HG-02.html">Build HG-02 in 3D ↗</a> ':'')+'<a href="../roadmap/#test='+(p.rows?(p.ports.length>1?'SP-02':'SP-01'):'SP-09')+'&amp;part='+encodeURIComponent(p.code)+'">Report a test ↗</a> <a href="https://github.com/robgrady/snappanel/issues/new?title='+p.code+'+fit+feedback">Give feedback ↗</a></div>'
  if(!pt.open)pt.showModal()

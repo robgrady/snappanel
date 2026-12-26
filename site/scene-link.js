@@ -85,7 +85,8 @@ function restoreScene(){
  if(rig==='desk'&&!deskIds.includes(id)){id=deskIds[0];target=null}
  if(mode==='wago'){id='RI1';target=null}
  inspect(id)
- draw()
+ if(q.get('detail')==='vdi'&&mode==='front'&&typeof zoomVDI==='function')zoomVDI()
+ else draw()
 }
 // Allow room for the viewing tools on short screens.
 views.all[2]=2270

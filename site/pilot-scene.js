@@ -45,6 +45,8 @@ function addDash(key){
  }
 }
 function dashVisible(d){
+ if(d.vdi)return d1Active()
+ if(d.tag==='X3'&&d1Active())return false
  const chosen=pilotFronts[layout]
  if(d.dash)return chosen?.map[d.dash]?.code===d.part
  if(chosen&&d.role==='display'&&chosen.map[d.tag])return ['Display_base','Front_module'].includes(d.name)

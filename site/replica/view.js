@@ -1,3 +1,4 @@
+import archive from '../vdi/mesh.json'
 import {makeVDI} from '../vdi/model.js'
 import {instance} from '../phantom/r3/shared.js'
 import {placeDial,readout} from '../phantom/details.js'
@@ -19,7 +20,7 @@ export function mountModel(p,root,back){
  let obs=new ResizeObserver(resize);obs.observe(root)
  const useF4=p.key.startsWith('PH-')&&p.rows&&globalThis.SnapPanelF4?.some(t=>t.key===p.key)
  const ready=[]
- const {root:obj,materials}=useF4?instance(p.key,ready):panelModel(p)
+ const {root:obj,materials}=useF4?instance(p.key,ready):p.key==='vdi'?makeVDI(archive):panelModel(p)
  scene.add(obj)
  scene.add(new T.HemisphereLight(0xffffff,0xccddff,1.3))
  for(const [x,y,z,b] of [[-110,175,210,2.15],[160,80,-220,2],[160,-130,40,1.1]]){
@@ -42,7 +43,6 @@ export function mountModel(p,root,back){
 }
 
 export function panelModel(p,ready=[],review=false,texture=review){
- if(p.key==='vdi')return makeVDI()
  const obj=new T.Group();obj.position.set(-p.w/2,p.h/2,0);
  function add(g,m,x,y,z,par=obj){
   const o=new T.Mesh(g,m);o.position.set(x,-y,z);par.add(o);return o

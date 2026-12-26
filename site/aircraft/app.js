@@ -13,7 +13,7 @@ const link=(label,path)=>{
   const a=node('a',label)
   // Full-aircraft models have two rigs. The four-bay desktop cannot host a complete layout.
   a.href=path.replace('rig=RIG','rig='+(rig.value==='simfab'?'simfab':'mts')).replace('rig=HOST','rig='+(rig.value==='simfab'?'sf':'mts'))
-  if(/\.(stl|3mf|step|csv|zip)(#|$)/i.test(path))a.download=''
+  if(/\.(stl|3mf|step|csv|zip|xlsx)(#|$)/i.test(path))a.download=''
   return a
 }
 const address=p=>'#'+plane.id+'/'+p.id

@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
+import archive from './mesh.json'
 import {makeVDI,zones} from './model.js'
 const $=id=>document.getElementById(id)
 const info={
@@ -13,6 +14,7 @@ const info={
   board:'The passive SP24-A sits on 9 mm spacers. The WAGO 231 D8 tails are schematic. Keep optional outer-ring wiring separate pending allocation.'
 }
 if(location.protocol==='file:'){
+ $('bom').href='https://robgrady.github.io/snappanel/vdi/VDI-D1-BOM.xlsx'
  $('guide').href='https://robgrady.github.io/snappanel/vdi/Guide.pdf'
  $('kit').href='https://robgrady.github.io/snappanel/vdi/VDI-D1.zip'
 }
@@ -37,7 +39,7 @@ function start(){
     }
     scene.add(light)
  }
- const model=makeVDI(),s=model.state
+ const model=makeVDI(archive),s=model.state
  scene.add(model.root)
  const defaultState=JSON.stringify(s)
  const cameras={front:[0,0,1],angle:[.65,.3,1],rear:[-.32,.19,-1],explode:[1.23,.58,.65]}

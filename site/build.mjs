@@ -164,6 +164,19 @@ connected=insert(connected,"all('[data-layer]').forEach(b=>b.onclick=()=>{layer=
 const trayParts=hardwareModel.filter(([g])=>['bed','D8-A','D8-B','A6'].includes(g))
 const fitWings=Object.fromEntries(hardwareModel.filter(([g,n])=>g==='samples'&&/^SP(8|10|12)-Wing$/.test(n)).map(([,n,,v,f])=>[n,[v,f]]))
 connected=insert(connected,'const printMaterials=', 'const fitWings='+JSON.stringify(fitWings)+';\nconst trayParts='+JSON.stringify(trayParts)+';\nconst printMaterials=')
+// D1 stays in the integrated cockpit. Archived lift studies retain their own faces.
+cockpit=insert(cockpit,'<div id="equipment" hidden>',read('vdi/cockpit.html')+'<div id="equipment" hidden>')
+connected=insert(connected,'const builtDash=',read('vdi/cockpit.js')+'\nconst builtDash=')
+connected=insert(connected,'function extraVisible(d){',`function extraVisible(d){
+ if(layout==='f14classic'&&d.tag==='X3')return d.variant==='f14'||d.name==='Display_base';`)
+connected=insert(connected,"+d.detail\n}\nfunction locate()", "+d.detail\n showVDIStation()\n}\nfunction locate()")
+connected=insert(connected,'o.visible=visible(d);if(!o.visible)continue','o.visible=visible(d);if(!o.visible||d.vdi)continue')
+connected=insert(connected,'const mt=o.material',`if(d.dash==='G1'&&d1Active())o.position.z+=56
+    const mt=o.material`)
+connected=insert(connected,'function draw(){','function draw(){syncVDI();')
+connected=insert(connected,'renderer.render(scene,activeCam)','showVDIState();renderer.render(scene,activeCam)')
+connected=insert(connected,'function locate(){',`function locate(){
+ if(selection==='X3'&&d1Active()){zoomVDI();return}`)
 out('index.html',bundle(cockpit,connected))
 for(const f of ['MTS-Integrated-Entry.mp4','MTS-Integrated.png','MTS-Fit-Overlay.png'])copyFileSync('media/'+f,'dist/'+f)
 

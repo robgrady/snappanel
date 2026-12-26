@@ -1,0 +1,12 @@
+<style>
+#vdiTools a{color:var(--jade);text-underline-offset:3px;font-weight:600}
+#vdiTools button[aria-pressed=true]{background:#f9e7c7;border-color:#b47815;color:#6b4100}
+#vdiZoom{background:var(--jade);border-color:var(--jade);color:white}
+#vdiZoom:hover{background:#134640}
+</style>
+<section id="vdiTools" hidden style="border-block:1px solid var(--line);padding:11px 0;margin-bottom:12px">
+ <div class="pair" style="margin:0"><small>F-14B(U) · VDIG-R</small><a id="vdiBOM" href="./vdi/VDI-D1-BOM.xlsx" download style="font-weight:650;font-size:14px">D1 BOM ↓</a></div>
+ <p id="vdiMessage" role="status" style="font-size:13px;margin:6px 0"></p>
+ <div class="line"><button id="vdiZoom">Inspect VDI</button><button id="vdiTest" aria-pressed="false">Lamp test</button></div>
+ <p style="margin:9px 0 0;font-size:13px"><a href="./vdi/">Exploded model</a> · <a href="./vdi/Guide.pdf">Build guide</a> · <a href="./vdi/VDI-D1.zip" download>Fit kit</a></p>
+</section>

@@ -3,7 +3,19 @@
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {unzlibSync} from 'three/examples/jsm/libs/fflate.module.js'
-import archive from './mesh.json'
+// Main cockpit and Aircraft share the binary bank. Standalone viewers
+// pass the same compressed bytes inline so that file: exports still work.
+let pending
+export async function loadVDI(url){
+ if(!stock){
+   pending??=fetch(url).then(async res=>{
+     if(!res.ok)throw Error('VDI mesh HTTP '+res.status)
+     return new Uint8Array(await res.arrayBuffer())
+   })
+   try{return makeVDI(await pending)}finally{pending=null}
+ }
+ return makeVDI()
+}
 let stock
 export const zones={carrier:'Mounting plate',visor:'Visor and sill',display:'VDI repeater',rotaries:'Dual rotaries',lights:'Caution lights',keys:'Split pushbuttons',board:'SP24-A and loom'}
 const tones={plate:0x252d37,hood:0x2d3540,matte:0x1b2230,bank:0x343a47,ring:0x15191c,ivory:0xc9c6b8,graphite:0x353940,switch:0x1e232c,tray:0x414751,black:0x12151a,green:0x17634f,nickel:0x85817c}
@@ -80,8 +92,8 @@ function drawScope(c,s){
  c.restore()
 }
 
-export function makeVDI(){
- stock??=JSON.parse(new TextDecoder().decode(unzlibSync(Uint8Array.from(atob(archive),c=>c.charCodeAt(0)))))
+export function makeVDI(archive){
+ stock??=JSON.parse(new TextDecoder().decode(unzlibSync(typeof archive==='string'?Uint8Array.from(atob(archive),c=>c.charCodeAt(0)):archive)))
  const root=new T.Group(),layers=[],updates=[],parts=[],actions=[]
  root.name='VDIG-R · VDI D1'
  root.position.set(-103,78.5,0)

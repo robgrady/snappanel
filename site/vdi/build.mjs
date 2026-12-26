@@ -7,5 +7,6 @@ export function vdi(){
  mkdirSync(dst,{recursive:true})
  writeFileSync(dst+'index.html',read('vdi/index.html').replace('@@JS@@',()=>js.replaceAll('</script','<\\/script'))
  .replace('@@LIC@@',()=>read(src+'Source/Three-license.txt')+'\n'+read(src+'Front-Panel/PH-X2/fflate-LICENSE.txt')))
- for(const name of ['VDI-D1.zip','Guide.pdf','Parts.csv','Connections.csv','Template.pdf'])copyFileSync('vdi/'+name,dst+name)
+ writeFileSync(dst+'D1.bin',Buffer.from(JSON.parse(read('vdi/mesh.json')),'base64'))
+ for(const name of ['VDI-D1-BOM.xlsx','Materials.csv','VDI-D1.zip','Guide.pdf','Parts.csv','Connections.csv','Template.pdf'])copyFileSync('vdi/'+name,dst+name)
 }

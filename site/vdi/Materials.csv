@@ -1,0 +1,18 @@
+﻿Route,Item,Qty,Specification / reason,Status
+Dry fit,Printed parts,26,See Parts.csv. 16 designs.,Trial
+Dry fit,Filament,1,Generic PLA. About 189 g before waste. Allow at least 250 g.,Slicer estimate
+Dry fit,Visor and rear stack,4,M2.5 x 30 mm trial with matching nuts. Verify seated head and length.,Trial
+Dry fit,Face hardware,16,"M2 x 12 mm trial with matching nuts for 04, 05, 06, 09.",Trial
+Dry fit,Sill hardware,2,M2 x 20 mm trial with matching nuts for 03 through 02 and 01.,Trial
+Dry fit,Board hardware,2,"M3 x 18 mm insulated trial with nuts through 13, 14 and gauge. Verify head clearance.",Trial
+Dry fit,Panel bolts,4,M3 x 10 mm trial plus matching insulating bench supports. Final length follows support.,Trial
+Dry fit,Bench supports,4,55 mm M3 standoffs with foot fasteners. Use only on a supported bench plate.,Trial
+Dry fit,Board gauge,1,SP24-A-fit.stl from SnapPanel PCB package. Optional.,Separate
+Dry fit,Display gauge,1,Paper or foam card up to 121 x 122 x 8 mm. Clip 6 mm corner radii.,Optional
+Dry fit,Label film,1,One A4 sheet. Use Template.pdf page 2.,Optional
+Future controls,SP24-A,1,Passive board in place of gauge. See Pad-map.csv.,Not installed
+Future controls,WAGO panel plug,2,231-608. Keep D8-A and D8-B distinct.,Not installed
+Future controls,WAGO host mate,2,231-108/037-000. Verify keying and part identity.,Not installed
+Future controls,Dual rotary assembly,2,"Confirm measured shafts, bushing and travel. No donor selected.",Open
+Future controls,Dual face pushbutton,3,Normally open input. Separate lighting. No donor selected.,Open
+Future optics,Display,1,"Screen, housing and cable measurements pending.",Open

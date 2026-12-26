@@ -15,6 +15,10 @@ for(const [k,group] of Object.entries(pilotKits)){
   pilotFronts[id]={name:swap?group.name+' · '+swap.kind:name,code:k,map}
  }
 }
+// Keep the original combined X3 drawing available to owners of the compact kit.
+pilotFronts.kitBUcompact={...pilotFronts.kitBU,name:'F-14B(U) · compact BU-X3'}
+pilotFronts.kitBU.name='F-14B(U) · VDIG-R D1'
+printSets.kitBU.name='F-14B(U) · VDIG-R D1'
 function pilotDesc(p){
  return {title:p.kind,name:p.code,detail:p.code+' · '+p.width+' mm × '+p.height+' mm · '+p.digital+' input contacts. '+(p.note||'Static instrument mockup. Verify support and clearances.'),pilotPart:p.code,pilotPorts:p.ports,pilotCount:p.digital}
 }

@@ -45,9 +45,12 @@ function compact(a,p,group,boards,sheets,index){
    }
    url+='&pick='+p.id+'&bay='+station
  }else if(!p.active)url=url.replace('#','&panel='+type+code.slice(3)+'#')
+ if(code==='BU-X3')url+='&panel=kitBUcompact'
  const actions=[['model','In cockpit',url],
    ['print','STL',stl],['print','3MF',dir+(group?p.file:'Plates/'+code+'-Kit.3mf')],
    ['print',group?'STEP':'Blank STEP',dir+'STEP/'+code+(group?'':'-Blank')+'.step']]
+ if(code==='BU-X3')actions.push(['model','D1 upgrade',cockpit(type,'front&detail=vdi')],
+     ['extra','D1 model and BOM','../vdi/'])
  const wired=boards.get(id)?.circuits.length
  assert.equal(sheets[id].includes('Wiring'),!!wired,id)
  if(wired)actions.push(['wire','PCB map','../pcb/#'+id],['wire','Panel CSV','files/'+id+'-Wiring.csv'])
@@ -75,7 +78,7 @@ function layout(a){
    const i=bays.indexOf(code),front=i===-1
    const view=front?'front':'arrange&pick='+plan[i]+'&bay='+code
    a.items.push({id:'bay-'+code,code,name:titles.get(code),area:front?'Front panel':side(code),collection:'Starter layout',
-     note:front?spec.note:starters[layout].note,layout:true,
+     note:layout==='f14'&&code==='X3'?'The main cockpit previews the F-14B(U) display upgrade. Select the original starter for the earlier F-14B layout.':front?spec.note:starters[layout].note,layout:true,
      actions:[['model',front?'Front panel':'Arrange bay',cockpit(layout,view)],['model','Pilot view',cockpit(layout,'pilot')],
        ['extra','Station map','../stations.html?rig=RIG&aircraft='+layout+'#map=wire&station='+code]]})
  }
@@ -156,9 +159,10 @@ export function publishAircraft(){
        a.items.push({id,code:'VDI · D1',name:p.name,area:zone(p.region),seat:'Pilot',collection:'Replica workshop',
          replica:p,terms:terms(p)+' BARO SET VDI CONT contrast dual rotaries vertical display indicator',
          note:'D1 uses a new carrier and cut pattern. The rear loom is illustrative. Keep W2 hardware and files separate.',
-         actions:[['model','Interactive VDI','../vdi/'],['model','Planner','../planner/#vdi'],
+         actions:[['model','Interactive VDI','../vdi/'],['model','In cockpit',cockpit('kitBU','front&detail=vdi')],['model','Planner','../planner/#vdi'],
            ['print','D1 STL, 3MF & STEP','../vdi/VDI-D1.zip'],['print','Template','../vdi/Template.pdf'],
            ['wire','D1 connections','../vdi/Connections.csv'],['guide','D1 guide','../vdi/Guide.pdf'],
+           ['guide','D1 BOM · Excel','../vdi/VDI-D1-BOM.xlsx'],['extra','Materials CSV','../vdi/Materials.csv'],
            ['extra','D1 parts list','../vdi/Parts.csv'],['extra','Cockpit reference ↗',p.source],
            ['extra','W2 workshop','../workshop/#vdi'],['extra','W2 archive','../workshop/vdi.zip']]})
        replicas.delete(id)

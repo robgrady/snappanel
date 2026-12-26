@@ -5,6 +5,7 @@ import {gunzipSync} from 'three/examples/jsm/libs/fflate.module.js'
 import {instance} from '../phantom/r3/shared.js'
 import {placeP05} from '../phantom/p05-model.js'
 import {openPart} from '../phantom/open/model.js'
+import {loadVDI} from '../vdi/model.js'
 import {panelModel} from '../replica/view.js'
 
 const V=(...v)=>new T.Vector3(...v)
@@ -44,6 +45,7 @@ async function make(p,ready,models){
    await (assemblies??=bank(models))
    return instance(p.id,ready)
  }
+ if(p.replica?.key==='vdi')return loadVDI('../vdi/D1.bin')
  if(p.replica)return panelModel(p.replica,ready,false,true)
  if(p.op){
    const data=await (upstream??=source().catch(e=>{upstream=null;throw e}))
