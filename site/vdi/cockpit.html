@@ -1,12 +1,18 @@
 <style>
-#vdiTools a{color:var(--jade);text-underline-offset:3px;font-weight:600}
+#vdiTools a,#phLinks a{color:var(--jade);text-underline-offset:3px;font-weight:600}
 #vdiTools button[aria-pressed=true]{background:#f9e7c7;border-color:#b47815;color:#6b4100}
 #vdiZoom{background:var(--jade);border-color:var(--jade);color:white}
-#vdiZoom:hover{background:#134640}
+#vdiTools select{max-width:100%;width:100%;min-width:0;margin-block:6px}
+#vdiTools .line{flex-wrap:wrap}
+#vdiTools,#phLinks{border-block:1px solid var(--line);padding:10px 0;margin-bottom:10px;font-size:13px}
+#vdiTools p{font-size:13px;margin:6px 0}
 </style>
-<section id="vdiTools" hidden style="border-block:1px solid var(--line);padding:11px 0;margin-bottom:12px">
- <div class="pair" style="margin:0"><small>F-14B(U) · VDIG-R</small><a id="vdiBOM" href="./vdi/VDI-D1-BOM.xlsx" download style="font-weight:650;font-size:14px">D1 BOM ↓</a></div>
- <p id="vdiMessage" role="status" style="font-size:13px;margin:6px 0"></p>
- <div class="line"><button id="vdiZoom">Inspect VDI</button><button id="vdiTest" aria-pressed="false">Lamp test</button></div>
- <p style="margin:9px 0 0;font-size:13px"><a href="./vdi/">Exploded model</a> · <a href="./vdi/Guide.pdf">Build guide</a> · <a href="./vdi/VDI-D1.zip" download>Fit kit</a></p>
+<section id="phLinks" hidden><b>F-4E · Full assemblies</b><p>Open a station to select instruments, inspect the parts and get each BOM.</p><a id="fpView">Pilot</a> · <a id="wsView">WSO</a> · <a id="twoView">Tandem</a></section>
+<section id="vdiTools" hidden>
+ <div class="pair" style="margin:0"><small id="deckName">Tomcat</small><a id="vdiBOM" download>Excel BOM ↓</a></div>
+ <select id="deckStation" aria-label="Tomcat station"><option value="kitBU">F-14B(U) · Pilot</option><option value="kitBURio">F-14B(U) · RIO</option><option value="f14">F-14B · Pilot</option><option value="kitBRio">F-14B · RIO</option></select>
+ <div id="deckPick"><select id="deckModule" aria-label="Mounted instrument"></select></div>
+ <div class="line"><button id="vdiZoom">Inspect VDI</button><button id="hsdZoom">Inspect HSD</button><button id="hsdPattern" hidden>Show repeat</button><button id="vdiTest" aria-pressed="false">Lamp test</button></div>
+ <p id="deckLinks"><a id="deckOpen">Exploded model</a> · <a id="deckPdf">Build guide</a> · <a id="deckWires">Wiring</a> · <a id="deckKit">Fit kit</a></p>
+ <p id="vdiMessage" role="status"></p>
 </section>

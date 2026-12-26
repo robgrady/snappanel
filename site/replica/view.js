@@ -1,3 +1,4 @@
+import {instrument} from '../flight/model.js'
 import archive from '../vdi/mesh.json'
 import {makeVDI} from '../vdi/model.js'
 import {instance} from '../phantom/r3/shared.js'
@@ -20,6 +21,18 @@ export function mountModel(p,root,back){
  let obs=new ResizeObserver(resize);obs.observe(root)
  const useF4=p.key.startsWith('PH-')&&p.rows&&globalThis.SnapPanelF4?.some(t=>t.key===p.key)
  const ready=[]
+ if(p.air==='BU'&&p.key!=='vdi'&&location.protocol!=='file:'){
+   let alive=true,live=null
+   scene.add(new T.HemisphereLight(0xffffff,0xc4d0d7,1.85))
+   const lamp=new T.DirectionalLight(0xfff9ee,2.2);lamp.position.set(-3,5,back?-4:4);scene.add(lamp)
+   instrument(p.key,'../flight/').then(m=>{
+    if(!alive)return
+    live=m.root;scene.add(live)
+    root.dataset.model=p.key;root.dataset.build=p.key==='hsd'?'H1':'T1';resize()
+   }).catch(()=>{if(alive)root.textContent='Open the instrument link below for the model.'})
+   resize()
+   return ()=>{alive=false;obs.disconnect();ctrl.dispose();live?.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose()});renderer.dispose();renderer.forceContextLoss()}
+ }
  const {root:obj,materials}=useF4?instance(p.key,ready):p.key==='vdi'?makeVDI(archive):panelModel(p)
  scene.add(obj)
  scene.add(new T.HemisphereLight(0xffffff,0xccddff,1.3))

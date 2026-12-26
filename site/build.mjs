@@ -64,7 +64,14 @@ main = insert(main,'@@LICENSE@@',src('Three-license.txt'))
 
 // Keep the original cockpit free of the experimental lift assemblies.
 // Explicit links from those reviews still open their original geometry and poses.
+import {deflateSync} from 'node:zlib'
 function bundle(view, scene){
+ const raw=view.match(/id=inventory>(.*?)<\/script>/s)[1]
+ view=view.replace(raw,()=>deflateSync(raw,{level:9}).toString('base64'))
+ scene=`import {unzlibSync as inflateInventory} from 'three/examples/jsm/libs/fflate.module.js'
+ {const node=document.getElementById('inventory')
+ node.textContent=new TextDecoder().decode(inflateInventory(Uint8Array.from(atob(node.textContent),ch=>ch.charCodeAt(0))))}
+ `+scene
  const code = buildSync({
   stdin:{contents:scene.replaceAll('../Front-Panel/',dir+'Front-Panel/').replace('./gear_hits.json',dir+'Source/gear_hits.json').replace('./aircraft.js',dir+'Source/aircraft.js').replace('./placements.js',dir+'Source/placements.js')+'\n;\n'+read('scene-link.js'),resolveDir:process.cwd()},
   bundle:true,minify:true,write:false,target:'es2020'
@@ -170,13 +177,16 @@ connected=insert(connected,'const builtDash=',read('vdi/cockpit.js')+'\nconst bu
 connected=insert(connected,'function extraVisible(d){',`function extraVisible(d){
  if(layout==='f14classic'&&d.tag==='X3')return d.variant==='f14'||d.name==='Display_base';`)
 connected=insert(connected,"+d.detail\n}\nfunction locate()", "+d.detail\n showVDIStation()\n}\nfunction locate()")
-connected=insert(connected,'o.visible=visible(d);if(!o.visible)continue','o.visible=visible(d);if(!o.visible||d.vdi)continue')
-connected=insert(connected,'const mt=o.material',`if(d.dash==='G1'&&d1Active())o.position.z+=56
-    const mt=o.material`)
+connected=insert(connected,'let hit=ray.intersectObjects(items.filter',`if(pickPart(ray)){drag=null;return}
+ let hit=ray.intersectObjects(items.filter`)
+connected=insert(connected,'function preset(k){',`function preset(k){
+ if(deckID()&&rig!=='desk'&&k==='front')return [0,0,1370,[0,725,414],...views.front.slice(4)]
+ if(deckID()&&rig!=='desk'&&k==='pilot')return [0,-20,...views.pilot.slice(2)]`)
+connected=insert(connected,'function reset(){','function reset(){focused="";')
 connected=insert(connected,'function draw(){','function draw(){syncVDI();')
 connected=insert(connected,'renderer.render(scene,activeCam)','showVDIState();renderer.render(scene,activeCam)')
 connected=insert(connected,'function locate(){',`function locate(){
- if(selection==='X3'&&d1Active()){zoomVDI();return}`)
+ if(selection==='X3'&&d1Active()){zoomPart(modulePick.value);return}`)
 out('index.html',bundle(cockpit,connected))
 for(const f of ['MTS-Integrated-Entry.mp4','MTS-Integrated.png','MTS-Fit-Overlay.png'])copyFileSync('media/'+f,'dist/'+f)
 
@@ -310,5 +320,7 @@ roadmap()
 bench()
 import {vdi} from './vdi/build.mjs'
 vdi()
+import {publishFlight} from './flight/build.mjs'
+publishFlight()
 import {publishAircraft} from './aircraft/build.mjs'
 publishAircraft()

@@ -150,6 +150,7 @@ function detail(){
   const guides=document.createElement('div')
   guides.className='flex'
   const destinations=p.key==='vdi'?[['vdi/','Interactive VDI ↗'],['vdi/VDI-D1-BOM.xlsx','D1 BOM ↓'],['vdi/Guide.pdf','D1 build guide'],['vdi/VDI-D1.zip','D1 fit kit ↓'],['workshop/#vdi','Earlier W2 ↗']]:
+    p.air==='BU'?[['flight/#'+p.key,'3D parts, files & wiring ↗'],[p.key==='hsd'?'flight/H1-hsd.xlsx':'flight/bom/'+p.key+'.xlsx','BOM ↓'],[p.key==='hsd'?'flight/HSD-Guide.pdf':'flight/guides/'+p.key+'.pdf','Build PDF'],['workshop/#'+p.key,'Earlier W2 ↗']]:
     [['workshop/#'+p.key,'Build guide, BOM & wiring ↗'],['workshop/'+p.key+'.zip','Module kit ↓']]
   for(const [dest,title] of destinations){
    const link=document.createElement('a')
@@ -213,6 +214,14 @@ function inspect(){
   destroy?.();destroy=null;let el=$('stage');el.replaceChildren()
   v.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===mode))
   $('caption').textContent=mode==='flat'?p.note:mode==='cuts'?'White areas mark trial openings. Check the fitted hardware and PCB before drilling.':mode==='pads'?'Four pads attach behind the face. Check engagement with your studs. Drag to rotate.':'Drag to orbit. Scroll to zoom. Controls show approximate shapes and travel is untested.'
+  if(p.air==='BU'&&p.key!=='vdi'&&mode==='cuts'){
+   const a=document.createElement('a')
+   a.href=url(p.key==='hsd'?'flight/HSD-Guide.pdf':'flight/guides/'+p.key+'.pdf')
+   a.textContent='Open the 1:1 template on the last page ↗';a.target='_blank';a.rel='noopener';el.append(a)
+   $('caption').textContent='Check the 50 mm scale before marking. Face shows the earlier W2 layout.'
+   return
+  }
+  if(p.air==='BU'&&p.key!=='vdi'&&mode==='flat')$('caption').textContent='Earlier W2 planning artwork. Use 3D orbit and Openings for the current study.'
   if(p.key==='vdi'&&mode==='cuts'){
    const a=document.createElement('a')
    a.href=url('vdi/Template.pdf');a.textContent='Open D1 template at actual size ↗'

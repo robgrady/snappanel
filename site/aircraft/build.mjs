@@ -98,7 +98,7 @@ function phantom(a,replicas,sheets){
    check('../front/print/bank/'+id+'.zip')
    assert(info.parts.length&&info.ports)
    const detail='../front/assembly/#'+id
-   const actions=[['model','Assembly',detail]]
+   const actions=[['model','Assembly',detail],['guide','R4 guide PDF','../flight/guides/'+id+'.pdf'],['guide','R4 BOM · Excel','../flight/bom/'+id+'.xlsx']]
    if(!['WS-grip','WS-ahc','WS-throt'].includes(id))actions.push(['model','In cockpit',seat(rear?'wso':'pilot',id,variant)])
    actions.push(['print','Browse STLs','../front/print/#'+id],['print','R4 ZIP',release+id+'-R4.zip'],
      ['wire','Parts and wiring',detail+'~wiring'],['guide','Assembly steps',detail+'~build'],
@@ -177,6 +177,35 @@ export function publishAircraft(){
          ['model','Planner','../planner/#'+id],['print','STL & 3MF kit','../workshop/'+id+'.zip'],
          ...wiring,['guide','Step by step',guide],['guide','Guide PDF','../workshop/'+id+'.pdf'],['extra','BOM CSV','files/w2-'+id+'-BOM.csv']]})
      replicas.delete(id)
+   }
+   if(['f14b','f14bu'].includes(a.id)){
+     const v=a.id==='f14b'?'B':'BU',type=v==='B'?'f14':'kitBU'
+     a.views.splice(2,0,['RIO station',cockpit(type,'front&panel=kit'+v+'Rio')])
+     a.links.unshift(['All instrument BOMs',downloads+'flightdeck-h1/Instrument-BOMs.zip'])
+     for(const p of json('flight/data/list.json').filter(m=>m.use.includes(v))){
+       if(p.key==='vdi')continue
+       const id=p.key,prior=a.items.find(m=>m.id===id)
+       const dest='../flight/?variant='+v
+       const panel=p.station==='RIO'?'kit'+v+'Rio':type
+       const actions=[
+        ['model','Expanded model',dest+'#'+id],
+        ['model','In cockpit',cockpit(type,'front&panel='+panel+'&detail='+id)],
+        ['print','STL, 3MF & STEP',p.url],
+        ['wire','Wiring and pin map',dest+'&sheet=Wiring#'+id],
+        ['guide','Build PDF',id==='hsd'?'../flight/HSD-Guide.pdf':'../flight/guides/'+id+'.pdf'],
+        ['guide','BOM · Excel',id==='hsd'?'../flight/H1-hsd.xlsx':'../flight/bom/'+id+'.xlsx'],
+        ['extra','Cockpit reference ↗',p.source]]
+       if(prior){
+        for(const [cat,label,link] of prior.actions){
+          if(id==='hsd'&&label!=='Planner')continue
+          if(label==='Planner'||['PCB pads','Physical CSV','Screen CSV','Guide PDF'].includes(label))actions.push(['extra',label,link])
+        }
+       }
+       const m=prior||{id,name:p.name,area:zone(p.region),seat:p.station,terms:p.name}
+       Object.assign(m,{code:p.id,name:p.name,collection:'Instrument workshop',flight:true,actions,
+        note:'Unpowered fit study · '+Math.round(p.w*10)/10+' × '+Math.round(p.h*10)/10+' mm. '+(prior?'Use the current kit for the printed parts. The planner and older reference sheets use W2.':'Verify hardware, labels and wiring against the selected station.')})
+       if(!prior)a.items.push(m)
+     }
    }
    if(group){
      group.data.forEach((p,i)=>a.items.push(compact(a,p,group,boards,sheets,i)))

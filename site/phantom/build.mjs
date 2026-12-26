@@ -1,3 +1,4 @@
+import {deflateSync} from 'node:zlib'
 import {createHash} from 'node:crypto'
 import {printShop} from './r4/build.mjs'
 import {workshop} from './r2/build.mjs'
@@ -89,7 +90,7 @@ export function phantom(){
     .replace('@@APP@@',()=>rearBench.replaceAll('</script','<\\/script')))
   const js=buildSync({entryPoints:['phantom/app.js'],bundle:true,minify:true,write:false,target:'es2020'}).outputFiles[0].text
   const page=template('view').replace('@@LICENSE@@',()=>read(base+'Source/Three-license.txt')+'\n'+read(base+'Front-Panel/PH-X2/fflate-LICENSE.txt'))
-    .replace('@@DATA@@',()=>JSON.stringify(data).replaceAll('<','\\u003c'))
+    .replace('@@DATA@@',()=>deflateSync(JSON.stringify(data),{level:9}).toString('base64'))
     .replace('@@APP@@',()=>js.replaceAll('</script','<\\/script'))
   mkdirSync('dist/front/phantom',{recursive:true})
   writeFileSync('dist/front/phantom/index.html',page)
@@ -98,6 +99,6 @@ export function phantom(){
   mkdirSync('dist/tandem',{recursive:true})
   writeFileSync('dist/tandem/index.html',template('../tandem/view','../front/')
     .replace('@@LICENSE@@',()=>read(base+'Source/Three-license.txt')+'\n'+read(base+'Front-Panel/PH-X2/fflate-LICENSE.txt'))
-    .replace('@@DATA@@',()=>JSON.stringify(data).replaceAll('<','\\u003c'))
+    .replace('@@DATA@@',()=>deflateSync(JSON.stringify(data),{level:9}).toString('base64'))
     .replace('@@APP@@',()=>combined.replaceAll('</script','<\\/script')))
 }

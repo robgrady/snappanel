@@ -68,6 +68,17 @@ export function inspection({canvas,camera,orbit,scene,stations,render,selectVari
   box.hidden=false
   document.getElementById('selectionName').textContent=id+'　/　'+p.name+(obj.userData.bench?' · service bench':behindStick?' · stick hidden':'')
   document.getElementById('toPrint').href=isPanel?'https://robgrady.github.io/f4e-pilot-panel/P05-Print.zip':main+'front/print/#'+id
+  let bom=document.getElementById('selectionBom')
+  if(!bom){
+    bom=document.createElement('a')
+    bom.id='selectionBom';bom.textContent='BOM ↓';bom.style.marginInline='8px'
+    document.getElementById('toPrint').after(bom)
+  }
+  let guide=document.getElementById('selectionGuide')
+  if(!guide){guide=document.createElement('a');guide.id='selectionGuide';guide.textContent='Build PDF';guide.style.marginRight='8px';bom.after(guide)}
+  const workshop=location.protocol==='file:'?main:location.pathname.includes('/tandem/')?'../':'../../'
+  guide.href=isPanel?'https://robgrady.github.io/f4e-pilot-panel/P05/Build%20guide.pdf':workshop+'flight/guides/'+id+'.pdf'
+  bom.href=isPanel?'https://robgrady.github.io/f4e-pilot-panel/P05/P05%20BOM.csv':workshop+'flight/bom/'+id+'.xlsx'
   open.href=isPanel?'https://robgrady.github.io/f4e-pilot-panel/':main+'front/assembly/#'+id
   open.textContent=isPanel?'P05 workshop ↗':'Inspect parts ↗'
   document.body.dataset.focus=id

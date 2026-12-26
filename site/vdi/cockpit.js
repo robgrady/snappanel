@@ -1,141 +1,168 @@
-// Shares the actual D1 solids, artwork, controls and wiring with the instrument viewer.
-// Integrated R3.7 coordinates are X right, Y forward and Z up. Dimensions in mm.
-import {loadVDI} from './vdi/model.js'
-import {RoundedBoxGeometry as VDIBody} from 'three/addons/geometries/RoundedBoxGeometry.js'
-const d1Centre=v(0,712,429.5)
-let d1,loadingD1=false,failedD1=false
-const d1Layout=()=>layout==='f14'||(pilotFronts[layout]?.map.X3?.code==='BU-X3'&&layout!=='kitBUcompact')
-const d1Active=()=>!!d1&&d1Layout()
-const d1Tools=$('#vdiTools'),d1Zoom=$('#vdiZoom'),d1Test=$('#vdiTest')
-const originalB='F-14B · original starter'
+// Use the same physical solids and lettering in the mounted and expanded views.
+import {makeDeck} from './flight/deck.js'
+const deckTools=$('#vdiTools'),d1Zoom=$('#vdiZoom'),d1Test=$('#vdiTest'),modulePick=$('#deckModule')
+const deckNames={kitBU:['BU','Pilot'],f14:['B','Pilot'],kitBURio:['BU','RIO'],kitBRio:['B','RIO']}
+const deckID=()=>Object.hasOwn(deckNames,layout)?layout:null
+const sceneModes=['all','top','door','pilot','front']
+let mounted=null,desired='',focused='',fetching='',problem='',previewB=false
+const d1Active=()=>mounted?.root.visible&&mounted.id===deckID()
 instruments.f14classic=instruments.f14
-layouts.f14classic=originalB
-$('#layout').add(new Option(originalB,'f14classic'))
-layouts.f14='F-14B · B(U) VDI preview'
-$('#layout option[value="f14"]').textContent=layouts.f14
-
-function mountVDI(instrument){
- const station=new T.Group()
- const holder=new T.Group()
- holder.rotation.x=Math.PI/2
- holder.position.copy(d1Centre)
- holder.add(instrument.root)
- station.add(holder)
- // A single X3 hit in the existing picker. Keep all original nested materials,
- // transparency, transforms and action metadata out of its amber selection pass.
- station.raycast=(ray,hits)=>{
-   const hit=ray.intersectObjects(station.children,true)[0]
-   if(hit)hits.push({...hit,object:station})
- }
- function block(x,y,z,w,d,h,color,r=1){
-   const mesh=new T.Mesh(new VDIBody(w,d,h,2,r),new T.MeshStandardMaterial({color,roughness:.67}))
-   mesh.position.set(x,y,z);station.add(mesh)
- }
- // Replace the solid placeholder with open returns on the existing front beam.
- // The four D1 mounting points are at X ±97, Z 502 and 358. No cuts in the beam.
- // Leave the front 12 mm open behind the controls. Full-depth returns here
- // would run through the dummy hubs and the three pushbutton backs.
- function post(x,z,y,length){
-   const post=new T.Mesh(new T.CylinderGeometry(3.5,3.5,length,20),new T.MeshStandardMaterial({color:0x66787e,metalness:.38}))
-   post.position.set(x,y+length/2,z);station.add(post)
- }
- const sight=new T.Group()
- for(const sign of [-1,1]){
-   block(sign*97,750,381,10,44,252,0x303b40)
-   for(const z of [358,502])post(sign*97,z,716,12)
-   for(const z of [258,338])post(sign*96,z,716,12)
-   // The compact B(U) sight rises with its own pair of concept supports.
-   // Hide these when previewing the D1 on the starter without a sight.
-   for(const [x,y,z,w,d,h] of [[91,750,495,2,20,18],[87,750,555,6,20,140]]){
-     const bracket=new T.Mesh(new VDIBody(w,d,h,2,.8),new T.MeshStandardMaterial({color:0x344246}))
-     bracket.position.set(sign*x,y,z);sight.add(bracket)
-   }
-   for(const z of [522,622]){
-     const boss=new T.Mesh(new T.CylinderGeometry(2.7,2.7,25,20),new T.MeshStandardMaterial({color:0x69797e}))
-     boss.position.set(sign*87,727.5,z);sight.add(boss)
-   }
- }
- station.add(sight)
- block(0,768,337,184,8,42,0x314148)
- // Lower HSD retains the compact kit's artwork, cropped to the HSD alone.
- block(0,713,298,206,6,100,0x293238,2.5)
- block(0,707,298,126,6,91,0x141c20,2)
- const hsd=new T.TextureLoader().load('./pilot/BU/Images/BU-X3.svg',pilotRedraw)
- hsd.colorSpace=T.SRGBColorSpace;hsd.anisotropy=4
- hsd.repeat.set(116/194,82/204);hsd.offset.set(39/194,13/204)
- const screen=new T.Mesh(new T.PlaneGeometry(116,82),new T.MeshBasicMaterial({map:hsd}))
- screen.rotation.x=Math.PI/2;screen.position.set(0,703.8,298);station.add(screen)
- for(const x of [-96,96])for(const z of [258,338]){
-   const bolt=new T.Mesh(new T.CylinderGeometry(3,3,1.8,24),new T.MeshStandardMaterial({color:0x838e93,metalness:.5}))
-   bolt.position.set(x,709.1,z);station.add(bolt)
-   block(x,708,z,4,.5,.7,0x14191b,.2)
- }
- put(station,{name:'VDIG-R D1',tag:'X3',side:'C',lane:'center',role:'display',vdi:true})
- return {station,sight}
+for(const [k,name] of [['f14classic','F-14B · original starter'],['kitBURio','F-14B(U) · RIO'],['kitBRio','F-14B · RIO']]){
+ layouts[k]=name;$('#layout').add(new Option(name,k))
 }
+layouts.f14='F-14B · Pilot'
+$('#layout option[value="f14"]').textContent=layouts.f14
+pilotFronts.kitBU.name='F-14B(U) · Pilot'
 function syncVDI(){
- if(d1)d1.sight.visible=!!pilotFronts[layout]?.map.G1
- if(!d1Layout()||rig==='desk'||d1||loadingD1||failedD1)return
- loadingD1=true
- loadVDI('./vdi/D1.bin').then(instrument=>{
-   d1={instrument,...mountVDI(instrument)}
- }).catch(error=>{failedD1=true;console.error('VDI D1',error)})
- .finally(()=>{loadingD1=false;pilotRedraw()})
+ const key=deckID()
+ const enabled=key&&rig!=='desk'&&sceneModes.includes(mode)
+ if(mounted){
+  mounted.root.visible=!!enabled&&mounted.id===key
+  if(d1Active()){
+    for(const [side,input] of [['L','#left'],['R','#right']])mounted.sides[side].userData.enabled=$(input).checked
+    if(mode!=='front')focused=''
+    mounted.show(mode,mounted.modules.get(focused),+$('#L').value,+$('#R').value)
+    return
+  }
+ }
+ if(!enabled||fetching||problem===key)return
+ fetching=key
+ makeDeck(...deckNames[key],'./flight/').then(deck=>{
+   if(mounted){
+     scene.remove(mounted.root)
+     mounted.root.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose()})
+   }
+   mounted={...deck,id:key}
+   scene.add(mounted.root)
+   const choices=Array.from(mounted.modules.values()).sort((a,b)=>Number(!!a.side)-Number(!!b.side))
+   modulePick.replaceChildren(...choices.map(({p,side})=>new Option((side==='R'?'Right':side==='L'?'Left':'Front')+'  /  '+p.name,p.key)))
+   const fallback=deck.station==='RIO'?(deck.variant==='B'?'rio-tid':'rio-ptid'):deck.variant==='B'?'b-vdi':'vdi'
+   modulePick.value=deck.modules.has(desired)?desired:fallback
+   if(key===deckID()&&desired&&mode==='front')zoomPart(modulePick.value)
+   desired=''
+ }).catch(e=>{problem=key;console.error(e)}).finally(()=>{fetching='';pilotRedraw()})
 }
 function showVDIState(){
- const active=d1Active()&&d1.station.visible
- if(active)c.dataset.vdi='D1'
- else delete c.dataset.vdi
- const relevant=d1Layout()||layout==='kitBUcompact'||layout==='f14classic'
- d1Tools.hidden=!relevant||rig==='desk'||!['pilot','front','all','door','top'].includes(mode)
- if(mode==='front'&&!active&&$('#desc').dataset.d1){
-   delete $('#desc').dataset.d1
-   $('#desc').textContent=preset('front')[6]
+ const key=deckID(),active=d1Active()
+ if(active&&mode==='top'){
+   $('#topic').textContent=mounted.station+' · rail study'
+   $('#desc').textContent='Extra outboard rails carry the remaining modules. Check the wider deck, cable clearance and exit before building.'
+   $('#strap').textContent='1,633 mm · concept width'
  }
- if(d1Tools.hidden)return
- const msg=!d1Layout()?'Original combined X3. Compare with the full-size B(U) display.':
-  failedD1?'D1 could not load. Showing the original X3.':
-  !active?'Loading full-size D1 geometry…':
-  (layout==='f14'?'B(U) upgrade preview on the F-14B starter. ':'')+'206 mm × 157 mm · Unpowered fit study. The BOM covers the VDI only.'
- if($('#vdiMessage').textContent!==msg)$('#vdiMessage').textContent=msg
- d1Zoom.textContent=failedD1?'Retry D1':!d1Layout()?'Preview B(U) VDI':'Inspect VDI'
- d1Test.hidden=!active
- if(!active)return
+ if(active){
+  c.dataset.deck=key;c.dataset.count=mounted.modules.size
+  c.dataset.detail=focused
+  if(mounted.modules.has('vdi'))c.dataset.vdi='D1';else delete c.dataset.vdi
+ }else for(const a of ['deck','detail','count','vdi'])delete c.dataset[a]
+ const ph=layout.startsWith('kitPH')||aircraft==='p4e'
+ $('#phLinks').hidden=!ph||rig==='desk'
+ if(ph){
+   const r=rig==='mts'?'mts':'sf'
+   $('#fpView').href='./front/phantom/?seat=pilot&rig='+r
+   $('#wsView').href='./front/phantom/?seat=wso&rig='+r
+   $('#twoView').href='./tandem/?rig='+r
+ }
+ deckTools.hidden=(!key&&!['kitBUcompact','f14classic'].includes(layout))||rig==='desk'||!sceneModes.includes(mode)
+ if(!active&&$('#desc').dataset.d1){
+   delete $('#desc').dataset.d1
+   $('#topic').textContent=preset(mode)[5];$('#desc').textContent=preset(mode)[6]
+ }
+ if(deckTools.hidden)return
+ if($('#deckStation').value!==key)$('#deckStation').value=key||''
+ for(const node of [$('#deckPick'),$('#deckLinks'),$('#vdiBOM')])node.hidden=!active
+ const pick=active&&mounted.modules.get(modulePick.value)
+ const rio=active&&mounted.station==='RIO',classic=active&&mounted.variant==='B'
+ $('#hsdZoom').hidden=!active||rio
+ d1Test.hidden=!active||rio||classic
+ $('#hsdPattern').hidden=!active||pick?.p.key!=='hsd'
+ d1Zoom.textContent=problem===key?'Retry':!key?'Preview B(U) VDI':rio?'Inspect '+(classic?'TID':'PTID'):'Inspect VDI'
+ const message=!key?'Original compact layout.':problem===key?'Unable to load the assembly. Showing the compact layout.':!active?'Loading selected station…':
+ (previewB?'B(U) upgrade preview. ':'')+mounted.modules.size+' modules · Unpowered layout study. The extra outboard row requires new support. Arrange edits the compact layout.'
+ if($('#vdiMessage').textContent!==message)$('#vdiMessage').textContent=message
+ if(!pick)return
  if(mode==='front'){
    $('#desc').dataset.d1='yes'
-   $('#desc').textContent='The VDI sits above a separate HSD. '+(d1.sight.visible?'Check the raised sight and support clearances before building.':'The support is a fit study.')
-   $('#bayNote').textContent=layout==='f14'?'Select the original starter to see the earlier F-14B layout.':'Select compact BU-X3 for the original one-piece card.'
+   $('#topic').textContent=rio?'Radar intercept officer':'Pilot instruments'
+   $('#desc').textContent=rio?'RIO station with '+(classic?'a round TID.':'a square PTID.'):'The VDI sits above a separate HSD. Select an instrument to inspect its fit.'
+   if(selection==='X3')$('#chooser').selectedOptions[0].textContent='X3 / '+pick.p.name
+   $('#bayNote').textContent='Detailed layout study. Check the mounting holes and support clearances on your rig before building.'
+ }
+ const k=pick.p.key
+ const stamp=key+'/'+k+'/'+rig
+ if(deckTools.dataset.shown!==stamp){
+  deckTools.dataset.shown=stamp
+  const dest='./flight/?variant='+mounted.variant
+  $('#deckName').textContent=pick.p.id
+  $('#deckOpen').href=k==='vdi'?'./vdi/':dest+'#'+k
+  $('#deckPdf').href=k==='vdi'?'./vdi/Guide.pdf':k==='hsd'?'./flight/HSD-Guide.pdf':'./flight/guides/'+k+'.pdf'
+  $('#deckWires').href=dest+'&sheet=Wiring#'+k
+  $('#hsdPattern').hidden=k!=='hsd'
+  if(k==='hsd')$('#hsdPattern').textContent=pick.model.state.mode==='nav'?'Show repeat':'Show NAV'
+  $('#deckKit').href=pick.p.url
+  $('#vdiBOM').href=k==='vdi'?'./vdi/VDI-D1-BOM.xlsx':k==='hsd'?'./flight/H1-hsd.xlsx':'./flight/bom/'+k+'.xlsx'
  }
  showVDIStation()
 }
 function showVDIStation(){
- if(selection==='X3'&&d1Active()&&d1.station.visible){
-   $('#port').textContent='VDI · D1'
-   $('#details').textContent='Four M3 points on the D1 carrier. Verify the bracket, cable space and sight line before cutting. The compact X3 template does not fit.'
-   if(!$('#ioNote [data-d1]'))$('#ioNote').innerHTML='<a data-d1 href="./vdi/Template.pdf">D1 template</a> · <a href="./vdi/Connections.csv">D1 wiring</a>'
- }
+ if(selection!=='X3'||!d1Active())return
+ const s=mounted.modules.get(modulePick.value)
+ if(!s)return
+ const k=s.p.key
+ $('#port').textContent=k==='vdi'?'VDI · D1':k==='hsd'?'HSD · H1':s.p.name
+ $('#details').textContent=Math.round(s.p.w*10)/10+' × '+Math.round(s.p.h*10)/10+' mm. Verify the support, cable space and sight line. Compact templates do not fit.'
+ $('#ioNote').innerHTML=k==='vdi'?'<a data-d1 href="./vdi/Template.pdf">D1 template</a> · <a href="./vdi/Connections.csv">D1 wiring</a>':'<a href="./flight/?variant='+mounted.variant+'#'+k+'">Inspect parts and connections</a>'
 }
-function zoomVDI(){
- if(rig==='desk')return
- if(!d1Layout()){
-   if(!['kitBUcompact','f14classic'].includes(layout))return
-   $('#layout').value=layout==='f14classic'?'f14':'kitBU'
-   $('#layout').dispatchEvent(new Event('change'))
- }
- failedD1=false
- selectView('front');inspect('X3')
- focus.copy(d1Centre);az=0;el=0;zoom=1
- // Allow for the canvas toolbar above and below the instrument.
+function zoomPart(k){
+ if(rig==='desk'||!deckID())return
+ if(!d1Active()){desired=k;problem='';selectView('front');return}
+ const a=mounted.modules.get(k)
+ if(!a)return
+ selectView('front');focused=k;modulePick.value=k;inspect('X3')
+ focus.set(a.x,a.y,a.z);az=0;el=a.side?1.57065:0;zoom=1
  const aspect=c.clientWidth/Math.max(1,c.clientHeight)
- span=Math.max(243,221*Math.min(aspect,1/.49))
+ span=Math.max(a.p.w*1.22,a.p.h*1.45*Math.min(aspect,1/.49))
  draw()
 }
+function zoomVDI(){
+ if(!deckID()){
+   if(!['kitBUcompact','f14classic'].includes(layout))return
+   setLayout('kitBU')
+ }
+ zoomPart(deckID()==='f14'?'b-vdi':deckID()==='kitBRio'?'rio-tid':deckID()==='kitBURio'?'rio-ptid':'vdi')
+}
+function pickPart(ray){
+ if(!d1Active())return false
+ const candidates=Array.from(mounted.modules.values()).filter(m=>m.holder.parent.visible).map(m=>m.holder)
+ const hits=ray.intersectObjects(candidates,true).filter(h=>h.object.name!=='Carrier legends')
+ let node=hits[0]?.object
+ while(node&&!node.userData.instrument)node=node.parent
+ if(!node)return false
+ zoomPart(node.userData.instrument);return true
+}
+function restorePart(k){
+ if(!deckID())return
+ if(k==='vdi'&&layout==='f14'){previewB=true;setLayout('kitBU')}
+ zoomPart(k)
+}
+$('#deckStation').onchange=e=>{
+  focused='';desired='';previewB=false
+  $('#layout').value=e.target.value;$('#layout').dispatchEvent(new Event('change'))
+  selectView('front')
+}
+modulePick.onchange=()=>zoomPart(modulePick.value)
 d1Zoom.onclick=zoomVDI
+$('#hsdZoom').onclick=()=>zoomPart('hsd')
+$('#hsdPattern').onclick=()=>{
+ const display=mounted?.modules.get('hsd')?.model
+ if(!display)return
+ display.state.mode=display.state.mode==='nav'?'repeat':'nav'
+ display.update();deckTools.dataset.shown='';draw()
+}
 d1Test.onclick=()=>{
- if(!d1Active())return
- const model=d1.instrument,test=model.state.mode!=='test'
- model.state.mode=test?'test':'flight';model.update()
- d1Test.setAttribute('aria-pressed',String(test))
- d1Test.textContent=test?'End lamp test':'Lamp test'
+ const v=mounted?.modules.get('vdi')?.model
+ if(!v)return
+ const test=v.state.mode!=='test'
+ v.state.mode=test?'test':'flight';v.update()
+ d1Test.setAttribute('aria-pressed',String(test));d1Test.textContent=test?'End lamp test':'Lamp test'
  draw()
 }

@@ -1,6 +1,8 @@
 import * as T from 'three'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 const $=id=>document.getElementById(id)
+import {unzlibSync} from 'three/examples/jsm/libs/fflate.module.js'
+$('model').textContent=new TextDecoder().decode(unzlibSync(Uint8Array.from(atob($('model').textContent),c=>c.charCodeAt(0))))
 const data=JSON.parse($('model').textContent)
 const params=new URLSearchParams(location.search)
 const wso=params.get('part')?params.get('part').startsWith('WS-'):params.get('seat')==='wso'

@@ -3,7 +3,10 @@ import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 import {detailLink} from '../r3/shared.js'
 import {build} from './stack.js'
 const $=id=>document.getElementById(id)
-const data=JSON.parse($('data').textContent)
+import {unzlibSync} from 'three/examples/jsm/libs/fflate.module.js'
+const payload=$('data')
+payload.textContent=new TextDecoder().decode(unzlibSync(Uint8Array.from(atob(payload.textContent),c=>c.charCodeAt(0))))
+const data=JSON.parse(payload.textContent)
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
 const site='https://robgrady.github.io/snappanel/',repo='https://github.com/robgrady/snappanel/'
 const base=site+'front/assembly/',release=repo+'releases/download/f4e-r2/'
@@ -104,7 +107,7 @@ function meta(){
  const op=p.upstream.map(a=>link(site+'front/openphantom/#'+a.key,a.name+' ↗')).join(' · ')
  $('name').textContent=p.name+(clock?' · Waltham A-13A-1':'')
  $('tag').textContent=[stations[seat],p.variant==='Both'?'DSCG + DMAS':p.variant,k,size(p.w)+' × '+size(p.h)+' mm'].filter(Boolean).join('   /   ')
- $('meta').innerHTML='<div class="wrap">'+link(site+'front/print/#'+k,'Print & mount · R4','btn primary')+link(release+k+'-R2.zip','Earlier R2 kit ↓')+link(source,k==='FP-04'?'ADI lab ↗':'Build guide ↗')+link(p.source,'Source ↗')+link(detailLink(k,p),'In cockpit ↗')+link(site+'front/review/#'+k,'Mesh review ↗')+'</div>'+clock+warning()+(op?'<p>OpenPhantom references　'+op+'</p>':'')+tip(p.note||'Trial layout. Compare locations and legends with the reference for your aircraft.')+'<p>'+link(repo+'releases/tag/f4e-r2','All kits and printable review sheets ↗')+'</p>'
+ $('meta').innerHTML='<div class="wrap">'+link(site+'front/print/#'+k,'Print & mount · R4','btn primary')+link('../../flight/bom/'+k+'.xlsx','R4 BOM ↓')+link('../../flight/guides/'+k+'.pdf','R4 build PDF')+link(release+k+'-R2.zip','Earlier R2 kit ↓')+link(source,k==='FP-04'?'ADI lab ↗':'Build guide ↗')+link(p.source,'Source ↗')+link(detailLink(k,p),'In cockpit ↗')+link(site+'front/review/#'+k,'Mesh review ↗')+'</div>'+clock+warning()+(op?'<p>OpenPhantom references　'+op+'</p>':'')+tip(p.note||'Trial layout. Compare locations and legends with the reference for your aircraft.')+'<p>'+link(repo+'releases/tag/f4e-r2','All kits and printable review sheets ↗')+'</p>'
 }
 function selection(){
  const r=reference(),cad=p.cad[s.cad],layer=m.layers[s.layer]?.g
@@ -153,7 +156,7 @@ function buildpane(){
   ['Wire and check','Use '+m.loom.boards+' × SP24-A. Solder each lead and inspect both pad rows. Verify '+p.pads.length+' active paths with power disconnected. Check for shorts and verify that unused pads are open. Follow the separate output schedule.'],
   ['Test in the rig','Record the revision, donor model, measurements and photos. Confirm one function at a time on the bench, then in DCS. Check reach, viewing angle, cable slack and exit from both seats.']]
  const bill=p.bom.filter(applies)
- return '<h2>Build sequence</h2>'+choices()+'<fieldset>'+steps.map((_,i)=>button('step',i,String(i+1),step===i)).join('')+'</fieldset><h3>'+steps[step][0]+'</h3>'+note(steps[step][1])+
+ return '<h2>Build sequence</h2>'+link('../../flight/bom/'+p.key+'.xlsx','R4 BOM · Excel ↓')+choices()+'<fieldset>'+steps.map((_,i)=>button('step',i,String(i+1),step===i)).join('')+'</fieldset><h3>'+steps[step][0]+'</h3>'+note(steps[step][1])+
  '<div class="wrap">'+(step?button('step',step-1,'Back'):'')+(step<4?button('step',step+1,'Next step'):button('review',1,'Record a result'))+link(source,'Full guide ↗')+'</div>'+
  warning()+'<details '+(step<2?'open':'')+'><summary>Fit parts and materials · '+(p.trials.length+m.layers.filter(l=>l.g.userData.pointer).length)+'</summary><ol>'+trial+'</ol></details>'+
  '<details '+(step>=2?'open':'')+'><summary>'+(dual()?option:'Common')+' parts list · '+bill.length+'</summary>'+tip('Includes shared and lighting items. Count shared hardware once across the station. Check quantities in the kit before purchase.')+'<ol>'+bill.map(([group,q,n,why,url])=>'<li><b>'+esc(q+' × '+n)+'</b><div class="muted">'+esc(group+' · '+why)+'</div>'+(/^https?:/.test(url)?link(url,'Reference ↗'):'')+'</li>').join('')+'</ol></details>'+

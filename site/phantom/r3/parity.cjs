@@ -5,7 +5,8 @@ const esbuild=require(path.join(site,'node_modules/esbuild'))
 const {chromium}=require(process.env.PLAY||'playwright')
 const read=file=>fs.readFileSync(path.join(site,'dist/front',file),'utf8')
 const catalog=read('phantom/index.html').match(/models-[a-f0-9]+\.js/)[0]
-const offline=read('assembly/index.html').match(/<script[^>]*id="data"[^>]*>(.*?)<\/script>/s)[1]
+const packed=read('assembly/index.html').match(/<script[^>]*id="data"[^>]*>(.*?)<\/script>/s)[1]
+const offline=require('node:zlib').inflateSync(Buffer.from(packed,'base64')).toString().replaceAll('<','\\u003c')
 const check=async()=>{
  function measure(root){
   const point=new T.Vector3(),matrix=new T.Matrix4(),bounds=new T.Box3()

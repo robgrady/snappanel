@@ -45,8 +45,7 @@ function addDash(key){
  }
 }
 function dashVisible(d){
- if(d.vdi)return d1Active()
- if(d.tag==='X3'&&d1Active())return false
+ if(d1Active()&&(d.role==='display'||d.dash||d.name==='Lower_beam'||d.name==='Lower_ear'||d.name==='Fixed_board'||d.name==='Front_plug'||(d.lane==='outer'&&['panel','tray','wire','lamp'].includes(d.role))))return false
  const chosen=pilotFronts[layout]
  if(d.dash)return chosen?.map[d.dash]?.code===d.part
  if(chosen&&d.role==='display'&&chosen.map[d.tag])return ['Display_base','Front_module'].includes(d.name)

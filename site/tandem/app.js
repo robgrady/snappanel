@@ -1,6 +1,8 @@
 import * as T from 'three'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 const $=id=>document.getElementById(id)
+import {unzlibSync} from 'three/examples/jsm/libs/fflate.module.js'
+$('model').textContent=new TextDecoder().decode(unzlibSync(Uint8Array.from(atob($('model').textContent),c=>c.charCodeAt(0))))
 const data=JSON.parse($('model').textContent)
 import {station} from "../phantom/station.js"
 const V=(...a)=>new T.Vector3(...a),stage=$("stage"),canvas=$("scene")

@@ -5,6 +5,7 @@ import {gunzipSync} from 'three/examples/jsm/libs/fflate.module.js'
 import {instance} from '../phantom/r3/shared.js'
 import {placeP05} from '../phantom/p05-model.js'
 import {openPart} from '../phantom/open/model.js'
+import {instrument} from '../flight/model.js'
 import {loadVDI} from '../vdi/model.js'
 import {panelModel} from '../replica/view.js'
 
@@ -41,6 +42,7 @@ function cylinder(p,shape,color,point){
  return m
 }
 async function make(p,ready,models){
+ if(p.flight)return instrument(p.id,'../flight/')
  if(p.r4){
    await (assemblies??=bank(models))
    return instance(p.id,ready)

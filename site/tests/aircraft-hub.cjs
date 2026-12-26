@@ -2,7 +2,7 @@ const {chromium}=require(process.env.PLAY||'playwright')
 const assert=require('node:assert/strict')
 const root=process.argv[2]||'http://127.0.0.1:18765/'
 const base=root+'aircraft/?rig=simfab'
-const counts={f4e:214,f4n:1,f14b:31,f14bu:66,f16c:32,fa18c:26,f100d:33,a10cii:48}
+const counts={f4e:214,f4n:1,f14b:101,f14bu:106,f16c:32,fa18c:26,f100d:33,a10cii:48}
 ;(async()=>{
   const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
   try{

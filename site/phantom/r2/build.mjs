@@ -1,3 +1,4 @@
+import {deflateSync} from 'node:zlib'
 import {buildSync} from 'esbuild'
 import {readFileSync,mkdirSync,writeFileSync} from 'node:fs'
 export function workshop(modules){
@@ -16,7 +17,7 @@ export function workshop(modules){
  const js=buildSync({entryPoints:[src+'app.js'],bundle:true,minify:true,write:false,target:'es2020'}).outputFiles[0].text
  mkdirSync(out,{recursive:true})
  writeFileSync(out+'index.html',read(src+'index.html')
-  .replace('@@DATA@@',()=>JSON.stringify(data).replaceAll('<','\\u003c'))
+  .replace('@@DATA@@',()=>deflateSync(JSON.stringify(data),{level:9}).toString('base64'))
   .replace('@@JS@@',()=>js.replaceAll('</script','<\\/script'))
   .replace('@@LICENSE@@',()=>read(base+'Source/Three-license.txt')+'\n'+read(base+'Front-Panel/PH-X2/fflate-LICENSE.txt')))
 }

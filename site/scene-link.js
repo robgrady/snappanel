@@ -1,6 +1,7 @@
 // Bundled in the same scope as the cockpit. Only the review pose goes in a link.
 function sceneState(){
   const q = new URLSearchParams({view:mode})
+  if(typeof deckID==='function'&&mode==='front'&&focused)q.set('detail',focused)
   if(liftView(mode)){
     q.set('look',look38)
     if(mode==='direct'&&$('#pull39').checked)q.set('split','1')
@@ -85,7 +86,7 @@ function restoreScene(){
  if(rig==='desk'&&!deskIds.includes(id)){id=deskIds[0];target=null}
  if(mode==='wago'){id='RI1';target=null}
  inspect(id)
- if(q.get('detail')==='vdi'&&mode==='front'&&typeof zoomVDI==='function')zoomVDI()
+ if(q.has('detail')&&mode==='front'&&typeof restorePart==='function')restorePart(q.get('detail'))
  else draw()
 }
 // Allow room for the viewing tools on short screens.

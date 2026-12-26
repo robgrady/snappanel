@@ -313,6 +313,9 @@ async function load(){
  $('name').textContent=(key==='FP-30'?'Waltham A-13A-1 clock':m.name)
  document.title=key+' · '+m.name+' | SnapPanel R4'
  $('kit').href=repo+'releases/download/f4e-r4/'+key+'-R4.zip'
+ const sourceBase=location.protocol==='file:'?'https://robgrady.github.io/snappanel/':'../../'
+ $('bomSheet').href=sourceBase+'flight/bom/'+key+'.xlsx'
+ $('printGuide').href=sourceBase+'flight/guides/'+key+'.pdf'
  $('assembly').href='../assembly/#'+key
  $('trace').href='../assembly/#'+key+'~wiring'
  $('src').href=m.source

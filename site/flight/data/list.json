@@ -1,0 +1,1299 @@
+[
+ {
+  "key": "uhf",
+  "name": "AN/ARC-159 · UHF 1",
+  "w": 146,
+  "h": 132.75,
+  "region": "L",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/left_console.html#uhf-1-anarc-159-radio",
+  "id": "T1-uhf",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-uhf.zip"
+ },
+ {
+  "key": "dfcs",
+  "name": "DFCS · Autopilot",
+  "w": 146,
+  "h": 104.18,
+  "region": "L",
+  "use": [
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/left_console.html#dfcs-control-panel",
+  "id": "T1-dfcs",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-dfcs.zip"
+ },
+ {
+  "key": "tacan",
+  "name": "TACAN · Channel & mode",
+  "w": 146,
+  "h": 85.13,
+  "region": "L",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/left_console.html#tacan-control-panel",
+  "id": "T1-tacan",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-tacan.zip"
+ },
+ {
+  "key": "volume",
+  "name": "Volume & TACAN command",
+  "w": 146,
+  "h": 56.55,
+  "region": "L",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/left_console.html#volumetacan-command-panel",
+  "id": "T1-volume",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-volume.zip"
+ },
+ {
+  "key": "ics",
+  "name": "ICS · Intercom",
+  "w": 146,
+  "h": 56.55,
+  "region": "L",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/left_console.html#ics-control-panel",
+  "id": "T1-ics",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-ics.zip"
+ },
+ {
+  "key": "lights",
+  "name": "Master light",
+  "w": 146,
+  "h": 199.43,
+  "region": "R",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/right_console.html#master-light-control-panel",
+  "id": "T1-lights",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-lights.zip"
+ },
+ {
+  "key": "engine",
+  "name": "ASYM limiter & engine mode",
+  "w": 146,
+  "h": 47.02,
+  "region": "L",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/left_console.html#asym-limiterengine-mode-select",
+  "id": "T1-engine",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-engine.zip"
+ },
+ {
+  "key": "ramp",
+  "name": "Inlet ramps & throttle",
+  "w": 146,
+  "h": 189.9,
+  "region": "L",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/left_console.html#inlet-rampsthrottle-control-panel",
+  "id": "T1-ramp",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-ramp.zip"
+ },
+ {
+  "key": "ara",
+  "name": "AN/ARA-63 · ICLS",
+  "w": 146,
+  "h": 47.02,
+  "region": "R",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/right_console.html#ara-63-control-panel",
+  "id": "T1-ara",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-ara.zip"
+ },
+ {
+  "key": "gen",
+  "name": "Master generator",
+  "w": 146,
+  "h": 56.55,
+  "region": "R",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/right_console.html#master-generator-control-panel",
+  "id": "T1-gen",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-gen.zip"
+ },
+ {
+  "key": "compass",
+  "name": "Compass control",
+  "w": 146,
+  "h": 66.08,
+  "region": "R",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/right_console.html#compass-control-panel",
+  "id": "T1-compass",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-compass.zip"
+ },
+ {
+  "key": "ecs",
+  "name": "Air conditioning",
+  "w": 146,
+  "h": 113.7,
+  "region": "R",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/right_console.html#air-conditioning-control-panel",
+  "id": "T1-ecs",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-ecs.zip"
+ },
+ {
+  "key": "test",
+  "name": "Master test",
+  "w": 146,
+  "h": 75.6,
+  "region": "R",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/right_console.html#master-test-panel",
+  "id": "T1-test",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-test.zip"
+ },
+ {
+  "key": "env",
+  "name": "External environment",
+  "w": 146,
+  "h": 56.55,
+  "region": "R",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/right_console.html#external-environmental-control-panel",
+  "id": "T1-env",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-env.zip"
+ },
+ {
+  "key": "caution",
+  "name": "Caution & advisory bank",
+  "w": 146,
+  "h": 151.8,
+  "region": "R",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/right_console.html#caution---advisory-indicator",
+  "id": "T1-caution",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-caution.zip"
+ },
+ {
+  "key": "pdcp",
+  "name": "Pilot display control",
+  "w": 199,
+  "h": 181,
+  "region": "RV",
+  "use": [
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/right_vertical_console.html#pilot-display-control-panel-pdcp",
+  "id": "T1-pdcp",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-pdcp.zip"
+ },
+ {
+  "key": "hook",
+  "name": "Hook & rounds counter",
+  "w": 162,
+  "h": 112,
+  "region": "RV",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/right_vertical_console.html#arresting-hook-panel",
+  "id": "T1-hook",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-hook.zip"
+ },
+ {
+  "key": "fuel",
+  "name": "Fuel management",
+  "w": 196,
+  "h": 166,
+  "region": "LV",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/left_vertical_console.html#fuel-management-panel",
+  "id": "T1-fuel",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-fuel.zip"
+ },
+ {
+  "key": "gear",
+  "name": "Landing gear & brake",
+  "w": 167,
+  "h": 174,
+  "region": "LV",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/left_vertical_console.html#landing-gear-control-panel",
+  "id": "T1-gear",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-gear.zip"
+ },
+ {
+  "key": "left",
+  "name": "Pilot flight instruments",
+  "w": 213,
+  "h": 251,
+  "region": "LF",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/left_instrument_panel.html#left-instrument-panel",
+  "id": "T1-left",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-left.zip"
+ },
+ {
+  "key": "right",
+  "name": "Standby & navigation",
+  "w": 237,
+  "h": 251,
+  "region": "RF",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/right_instrument_panel.html#right-instrument-panel",
+  "id": "T1-right",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-right.zip"
+ },
+ {
+  "key": "vdi",
+  "name": "VDIG-R · VDI",
+  "w": 206,
+  "h": 157,
+  "region": "C",
+  "use": [
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/center_panel.html#vertical-display-indicator-vdi",
+  "id": "VDI-D1",
+  "url": "https://robgrady.github.io/snappanel/vdi/VDI-D1.zip"
+ },
+ {
+  "key": "hsd",
+  "name": "Horizontal situation display · H1",
+  "w": 189,
+  "h": 167,
+  "region": "C",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/center_panel.html#horizontal-situation-display-indicator-hsd",
+  "id": "H1-hsd",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/H1-hsd.zip"
+ },
+ {
+  "key": "acm",
+  "name": "ACM · Brow & caution",
+  "w": 218,
+  "h": 98,
+  "region": "C",
+  "use": [
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/center_panel.html#air-combat-maneuver-panel",
+  "id": "T1-acm",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-acm.zip"
+ },
+ {
+  "key": "hud",
+  "name": "HUD · Combiner outline",
+  "w": 206,
+  "h": 161,
+  "region": "C",
+  "use": [
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/center_panel.html#heads-up-display",
+  "id": "T1-hud",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-hud.zip"
+ },
+ {
+  "key": "eig",
+  "name": "Engine instrument group",
+  "w": 147,
+  "h": 185,
+  "region": "LK",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/left_knee_panel.html#engine-instrument-group",
+  "id": "T1-eig",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-eig.zip"
+ },
+ {
+  "key": "utility",
+  "name": "Hydraulics, oil & nozzles",
+  "w": 102,
+  "h": 206,
+  "region": "LK",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/left_knee_panel.html#hydraulic-pressure-indicator",
+  "id": "T1-utility",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-utility.zip"
+ },
+ {
+  "key": "quantity",
+  "name": "Fuel quantity",
+  "w": 115,
+  "h": 179,
+  "region": "RK",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/right_knee_panel.html#fuel-quantity-indicator",
+  "id": "T1-quantity",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-quantity.zip"
+ },
+ {
+  "key": "clock",
+  "name": "Accelerometer & clock",
+  "w": 90,
+  "h": 157,
+  "region": "RK",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/right_knee_panel.html#clock",
+  "id": "T1-clock",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-clock.zip"
+ },
+ {
+  "key": "pressure",
+  "name": "Cabin & brake pressure",
+  "w": 140,
+  "h": 74,
+  "region": "C",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/center_panel.html#emergency-brake-pressure-indicator",
+  "id": "T1-pressure",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-pressure.zip"
+ },
+ {
+  "key": "b-vdi",
+  "name": "VDI · analog trim and filter",
+  "w": 206,
+  "h": 143,
+  "region": "C",
+  "use": [
+   "B"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14ab/cockpit/pilot/center_panel.html#vertical-display-indicator-vdi",
+  "id": "T1-b-vdi",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-b-vdi.zip"
+ },
+ {
+  "key": "b-hud",
+  "name": "HUD · windscreen projection study",
+  "w": 209,
+  "h": 159,
+  "region": "C",
+  "use": [
+   "B"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14ab/cockpit/pilot/center_panel.html#heads-up-display",
+  "id": "T1-b-hud",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-b-hud.zip"
+ },
+ {
+  "key": "b-acm",
+  "name": "ACM · F-14B brow",
+  "w": 218,
+  "h": 105,
+  "region": "C",
+  "use": [
+   "B"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14ab/cockpit/pilot/center_panel.html#air-combat-maneuver-panel",
+  "id": "T1-b-acm",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-b-acm.zip"
+ },
+ {
+  "key": "b-afcs",
+  "name": "AFCS · stability and autopilot",
+  "w": 146,
+  "h": 104,
+  "region": "L",
+  "use": [
+   "B"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14ab/cockpit/pilot/left_console.html#afcs-control-panel",
+  "id": "T1-b-afcs",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-b-afcs.zip"
+ },
+ {
+  "key": "b-displays",
+  "name": "Displays control panel",
+  "w": 192,
+  "h": 193,
+  "region": "RV",
+  "use": [
+   "B"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14ab/cockpit/pilot/right_vertical_console.html#displays-control-panel",
+  "id": "T1-b-displays",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-b-displays.zip"
+ },
+ {
+  "key": "lox",
+  "name": "Liquid oxygen quantity",
+  "w": 110,
+  "h": 58,
+  "region": "R",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/right_console.html#liquid-oxygen-quantity-indicator",
+  "id": "T1-lox",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-lox.zip"
+ },
+ {
+  "key": "lead",
+  "name": "Elevation lead",
+  "w": 122,
+  "h": 57,
+  "region": "RV",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/right_vertical_console.html#elevation-lead-panel",
+  "id": "T1-lead",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-lead.zip"
+ },
+ {
+  "key": "launch",
+  "name": "Launch bar abort",
+  "w": 66,
+  "h": 78,
+  "region": "LV",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/left_vertical_console.html#launch-bar-abort-panel",
+  "id": "T1-launch",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-launch.zip"
+ },
+ {
+  "key": "oxy",
+  "name": "Oxygen and vent",
+  "w": 112,
+  "h": 58,
+  "region": "L",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/left_console.html#oxygen-vent-airflow-control-panel",
+  "id": "T1-oxy",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-oxy.zip"
+ },
+ {
+  "key": "b-video",
+  "name": "HUD camera",
+  "w": 74,
+  "h": 54,
+  "region": "R",
+  "use": [
+   "B"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14ab/cockpit/pilot/right_console.html#hud---video-control-panel",
+  "id": "T1-b-video",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-b-video.zip"
+ },
+ {
+  "key": "b-spoiler",
+  "name": "Spoiler override",
+  "w": 104,
+  "h": 54,
+  "region": "R",
+  "use": [
+   "B"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14ab/cockpit/pilot/right_console.html#spoiler-failure-override",
+  "id": "T1-b-spoiler",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-b-spoiler.zip"
+ },
+ {
+  "key": "pump",
+  "name": "Hydraulic transfer pump",
+  "w": 89,
+  "h": 52,
+  "region": "R",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "Pilot",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/right_console.html#hydraulic-transfer-pump-switch",
+  "id": "T1-pump",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-pump.zip"
+ },
+ {
+  "key": "rio-flight",
+  "name": "RIO flight group",
+  "w": 190,
+  "h": 192,
+  "region": "LF",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/left_instrument_panel.html#servopneumatic-altimeter",
+  "id": "T1-rio-flight",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-flight.zip"
+ },
+ {
+  "key": "rio-right",
+  "name": "RIO navigation and warnings",
+  "w": 203,
+  "h": 209,
+  "region": "RF",
+  "use": [
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/right_instrument_panel.html#bearing-distance-heading-indicator-bdhi",
+  "id": "T1-rio-right",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-right.zip"
+ },
+ {
+  "key": "rio-b-right",
+  "name": "RIO navigation and warnings",
+  "w": 203,
+  "h": 209,
+  "region": "RF",
+  "use": [
+   "B"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14ab/cockpit/rio/right_instrument_panel.html#bearing-distance-heading-indicator-bdhi",
+  "id": "T1-rio-b-right",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-b-right.zip"
+ },
+ {
+  "key": "rio-ddd",
+  "name": "Detail data display",
+  "w": 251,
+  "h": 119,
+  "region": "C",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/center_panel.html#detail-data-display-panel",
+  "id": "T1-rio-ddd",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-ddd.zip"
+ },
+ {
+  "key": "rio-tid",
+  "name": "TID · circular tactical indicator",
+  "w": 246,
+  "h": 244,
+  "region": "C",
+  "use": [
+   "B"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14ab/cockpit/rio/center_console.html#tactical-information-display-tid",
+  "id": "T1-rio-tid",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-tid.zip"
+ },
+ {
+  "key": "rio-ptid",
+  "name": "PTID · programmable tactical display",
+  "w": 253,
+  "h": 253,
+  "region": "C",
+  "use": [
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/center_console.html#programmable-tactical-information-display-ptid",
+  "id": "T1-rio-ptid",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-ptid.zip"
+ },
+ {
+  "key": "rio-ptidaux",
+  "name": "PTID auxiliary",
+  "w": 146,
+  "h": 48,
+  "region": "C",
+  "use": [
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/center_console.html#programmable-tactical-information-display-ptid",
+  "id": "T1-rio-ptidaux",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-ptidaux.zip"
+ },
+ {
+  "key": "rio-ecmd",
+  "name": "ECMD · RWR and repeat display",
+  "w": 176,
+  "h": 173,
+  "region": "RV",
+  "use": [
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/right_vertical_console.html#electronic-countermeasures-display-ecmd",
+  "id": "T1-rio-ecmd",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-ecmd.zip"
+ },
+ {
+  "key": "rio-b-ecmd",
+  "name": "ECMD · repeat display",
+  "w": 176,
+  "h": 173,
+  "region": "RV",
+  "use": [
+   "B"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14ab/cockpit/rio/right_vertical_console.html#electronic-countermeasures-display-ecmd",
+  "id": "T1-rio-b-ecmd",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-b-ecmd.zip"
+ },
+ {
+  "key": "rio-ddi",
+  "name": "Digital data indicator",
+  "w": 146,
+  "h": 110,
+  "region": "R",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/right_console.html#digital-data-indicator-ddi",
+  "id": "T1-rio-ddi",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-ddi.zip"
+ },
+ {
+  "key": "rio-caution",
+  "name": "RIO caution and advisory",
+  "w": 118,
+  "h": 148,
+  "region": "RK",
+  "use": [
+   "B"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14ab/cockpit/rio/right_knee_panel.html#caution-advisory-panel",
+  "id": "T1-rio-caution",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-caution.zip"
+ },
+ {
+  "key": "rio-bu-caution",
+  "name": "RIO caution and advisory",
+  "w": 118,
+  "h": 148,
+  "region": "RK",
+  "use": [
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/footwells.html#right-footwell",
+  "id": "T1-rio-bu-caution",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-bu-caution.zip"
+ },
+ {
+  "key": "rio-cdnu",
+  "name": "CDNU · navigation unit",
+  "w": 149,
+  "h": 194,
+  "region": "L",
+  "use": [
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/left_console.html#control-display-navigation-unit-cdnu",
+  "id": "T1-rio-cdnu",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-cdnu.zip"
+ },
+ {
+  "key": "rio-cap",
+  "name": "Computer address panel",
+  "w": 146,
+  "h": 250,
+  "region": "L",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/left_console.html#computer-address-panel-cap",
+  "id": "T1-rio-cap",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-cap.zip"
+ },
+ {
+  "key": "rio-arc",
+  "name": "V/UHF 2 · ARC-182",
+  "w": 146,
+  "h": 69,
+  "region": "L",
+  "use": [
+   "B"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14ab/cockpit/rio/left_console.html#vuhf-2-anarc-182-radio",
+  "id": "T1-rio-arc",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-arc.zip"
+ },
+ {
+  "key": "rio-bu-arc",
+  "name": "V/UHF 2 · ARC-182",
+  "w": 146,
+  "h": 69,
+  "region": "R",
+  "use": [
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/right_console.html#uhf-2-control-panel",
+  "id": "T1-rio-bu-arc",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-bu-arc.zip"
+ },
+ {
+  "key": "rio-ale47",
+  "name": "ALE-47 display unit",
+  "w": 144,
+  "h": 219,
+  "region": "R",
+  "use": [
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/right_console.html#anale-47-digital-control-display-unit-dcdu",
+  "id": "T1-rio-ale47",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-ale47.zip"
+ },
+ {
+  "key": "rio-sensor",
+  "name": "Sensor control",
+  "w": 146,
+  "h": 108,
+  "region": "L",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/left_console.html#sensor-control-panel",
+  "id": "T1-rio-sensor",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-sensor.zip"
+ },
+ {
+  "key": "rio-comm",
+  "name": "Communications",
+  "w": 146,
+  "h": 48,
+  "region": "L",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/left_console.html#communication--tacan-command-panel",
+  "id": "T1-rio-comm",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-comm.zip"
+ },
+ {
+  "key": "rio-beacon",
+  "name": "Radar beacon",
+  "w": 146,
+  "h": 48,
+  "region": "L",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/left_console.html#radar-beacon-control-panel",
+  "id": "T1-rio-beacon",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-beacon.zip"
+ },
+ {
+  "key": "rio-ky58",
+  "name": "KY-58",
+  "w": 146,
+  "h": 48,
+  "region": "L",
+  "use": [
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/left_console.html#ky-58-control-panel",
+  "id": "T1-rio-ky58",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-ky58.zip"
+ },
+ {
+  "key": "rio-ky28",
+  "name": "KY-28",
+  "w": 146,
+  "h": 48,
+  "region": "L",
+  "use": [
+   "B"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14ab/cockpit/rio/left_console.html#ky-28-control-panel",
+  "id": "T1-rio-ky28",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-ky28.zip"
+ },
+ {
+  "key": "rio-cool",
+  "name": "Liquid cooling",
+  "w": 146,
+  "h": 48,
+  "region": "L",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/left_console.html#liquid-cooling-control-panel",
+  "id": "T1-rio-cool",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-cool.zip"
+ },
+ {
+  "key": "rio-roxy",
+  "name": "Oxygen and vent",
+  "w": 146,
+  "h": 48,
+  "region": "L",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/left_console.html#oxygen-vent-airflow-control-panel",
+  "id": "T1-rio-roxy",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-roxy.zip"
+ },
+ {
+  "key": "rio-eject",
+  "name": "Eject command witness",
+  "w": 146,
+  "h": 48,
+  "region": "L",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/left_console.html#eject-command-lever",
+  "id": "T1-rio-eject",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-eject.zip"
+ },
+ {
+  "key": "rio-lcp",
+  "name": "LANTIRN controls",
+  "w": 146,
+  "h": 78,
+  "region": "L",
+  "use": [
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/left_console.html#lantirn-control-panel-lcp",
+  "id": "T1-rio-lcp",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-lcp.zip"
+ },
+ {
+  "key": "rio-ics",
+  "name": "Intercom",
+  "w": 146,
+  "h": 48,
+  "region": "R",
+  "use": [
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/right_console.html#ics-control-panel",
+  "id": "T1-rio-ics",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-ics.zip"
+ },
+ {
+  "key": "rio-b-ics",
+  "name": "Intercom",
+  "w": 146,
+  "h": 48,
+  "region": "L",
+  "use": [
+   "B"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14ab/cockpit/rio/left_console.html#ics-control-panel",
+  "id": "T1-rio-b-ics",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-b-ics.zip"
+ },
+ {
+  "key": "rio-rwr",
+  "name": "RWR control",
+  "w": 146,
+  "h": 48,
+  "region": "R",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/right_console.html#radar-warning-receiver-panel",
+  "id": "T1-rio-rwr",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-rwr.zip"
+ },
+ {
+  "key": "rio-ecm",
+  "name": "ECM display control",
+  "w": 146,
+  "h": 48,
+  "region": "R",
+  "use": [
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/right_console.html#ecm-display-control-panel",
+  "id": "T1-rio-ecm",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-ecm.zip"
+ },
+ {
+  "key": "rio-decm",
+  "name": "DECM",
+  "w": 146,
+  "h": 48,
+  "region": "R",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/right_console.html#decm-control-panel",
+  "id": "T1-rio-decm",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-decm.zip"
+ },
+ {
+  "key": "rio-link",
+  "name": "Data link",
+  "w": 146,
+  "h": 48,
+  "region": "R",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/right_console.html#data-link-control-panel",
+  "id": "T1-rio-link",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-link.zip"
+ },
+ {
+  "key": "rio-reply",
+  "name": "Reply and antenna",
+  "w": 146,
+  "h": 48,
+  "region": "R",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/right_console.html#data-link-reply-and-antenna-control-panel",
+  "id": "T1-rio-reply",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-reply.zip"
+ },
+ {
+  "key": "rio-r-light",
+  "name": "Interior lights",
+  "w": 146,
+  "h": 48,
+  "region": "R",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/right_console.html#interior-light-control-panel",
+  "id": "T1-rio-r-light",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-r-light.zip"
+ },
+ {
+  "key": "rio-aai",
+  "name": "AAI control",
+  "w": 146,
+  "h": 78,
+  "region": "R",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/right_console.html#aai-control-panel",
+  "id": "T1-rio-aai",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-aai.zip"
+ },
+ {
+  "key": "rio-iff",
+  "name": "IFF transponder",
+  "w": 146,
+  "h": 108,
+  "region": "R",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/right_console.html#iff-transponder-control-panel",
+  "id": "T1-rio-iff",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-iff.zip"
+ },
+ {
+  "key": "rio-iffant",
+  "name": "IFF antenna and test",
+  "w": 146,
+  "h": 48,
+  "region": "R",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/right_console.html#iff-antenna-control--test-panel",
+  "id": "T1-rio-iffant",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-iffant.zip"
+ },
+ {
+  "key": "rio-ale39",
+  "name": "ALE-39 control",
+  "w": 146,
+  "h": 108,
+  "region": "R",
+  "use": [
+   "B"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14ab/cockpit/rio/right_console.html#anale-39-control-panel",
+  "id": "T1-rio-ale39",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-ale39.zip"
+ },
+ {
+  "key": "rio-program",
+  "name": "ALE-39 programmer",
+  "w": 146,
+  "h": 78,
+  "region": "R",
+  "use": [
+   "B"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14ab/cockpit/rio/right_console.html#anale-39-programmer",
+  "id": "T1-rio-program",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-program.zip"
+ },
+ {
+  "key": "rio-fti",
+  "name": "FTI remote",
+  "w": 146,
+  "h": 48,
+  "region": "R",
+  "use": [
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/right_console.html#the-fast-tactical-imaging-control-panel",
+  "id": "T1-rio-fti",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-fti.zip"
+ },
+ {
+  "key": "rio-b-power",
+  "name": "Power test",
+  "w": 146,
+  "h": 48,
+  "region": "R",
+  "use": [
+   "B"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14ab/cockpit/rio/right_console.html#electrical-power-system-test-panel",
+  "id": "T1-rio-b-power",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-b-power.zip"
+ },
+ {
+  "key": "rio-power",
+  "name": "Power test",
+  "w": 146,
+  "h": 48,
+  "region": "L",
+  "use": [
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/left_console.html#power-system-test-panel",
+  "id": "T1-rio-power",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-power.zip"
+ },
+ {
+  "key": "rio-adf",
+  "name": "Data / ADF",
+  "w": 146,
+  "h": 48,
+  "region": "R",
+  "use": [
+   "B"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14ab/cockpit/rio/right_console.html#data--adf-switch",
+  "id": "T1-rio-adf",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-adf.zip"
+ },
+ {
+  "key": "rio-arm",
+  "name": "Armament selectors",
+  "w": 173,
+  "h": 168,
+  "region": "LV",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/left_vertical_console.html#armament-panel",
+  "id": "T1-rio-arm",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-arm.zip"
+ },
+ {
+  "key": "rio-chaff",
+  "name": "Dispense switches",
+  "w": 96,
+  "h": 48,
+  "region": "C",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/center_panel.html#chaffflare-dispense-switches",
+  "id": "T1-rio-chaff",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-chaff.zip"
+ },
+ {
+  "key": "rio-hcu",
+  "name": "HCU control base",
+  "w": 170,
+  "h": 78,
+  "region": "C",
+  "use": [
+   "B",
+   "BU"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14bu/cockpit/rio/center_console.html#hand-control-unit-hcu",
+  "id": "T1-rio-hcu",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-hcu.zip"
+ },
+ {
+  "key": "rio-tacan",
+  "name": "RIO TACAN",
+  "w": 146,
+  "h": 85.13,
+  "region": "L",
+  "use": [
+   "B"
+  ],
+  "station": "RIO",
+  "source": "https://f14.manuals.heatblur.se/f14ab/cockpit/rio/left_console.html#tacan-control-panel",
+  "id": "T1-rio-tacan",
+  "url": "https://github.com/robgrady/snappanel/releases/download/flightdeck-h1/T1-rio-tacan.zip"
+ }
+]
