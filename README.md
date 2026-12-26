@@ -8,7 +8,9 @@ Choose your rig and aircraft in the cockpit. Use **Arrange** to move a panel, **
 
 **These designs are prototypes.** Check fit and wiring on the bench. The lifting frame, locks and fall protection still need physical verification before occupied use. [Report a build test](https://robgrady.github.io/snappanel/roadmap/#test)
 
-## Print a complete trial set
+**[Check quality and open issues before building](https://robgrady.github.io/snappanel/quality/)** · B2 A-10C II HG-X1, HG-X5, HG-A3 and HG-A4 are on hold for control gaps. Use those files for reference only. The [review procedure](quality/) covers every publication.
+
+## Inspect a trial set
 
 [Browse the B2 kits](https://github.com/robgrady/snappanel/releases/tag/build-b2) · [B2 coverage and test procedure](site/b2/) · [Check the 20 PTID keys](https://robgrady.github.io/snappanel/bench/?trace=1#rio-ptid)
 

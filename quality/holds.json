@@ -1,0 +1,6 @@
+{
+  "pilot-HG-X1": "Left MFCD has all 20 option buttons. ADJ, CON, DSP, BRT, SYM and the three-position power selector are missing.",
+  "pilot-HG-X5": "Right MFCD has all 20 option buttons. ADJ, CON, DSP, BRT, SYM and the three-position power selector are missing.",
+  "pilot-HG-A3": "UFC omits the six radio positions COM1, COM SEC, IFF, COM2, ECCM and IDM. Some positions are inactive or depend on the radio configuration.",
+  "pilot-HG-A4": "CDU omits brightness, scroll, data and two blank positions. PG is a pushbutton here and needs a rocker. This X5 option also displaces the right MFCD."
+}

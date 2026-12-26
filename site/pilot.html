@@ -16,6 +16,7 @@ dialog{width:min(960px,94vw);border:0;border-radius:15px;background:#fff;padding
 </style></head><body>
 <header><div><a href="../"><img src="../icon.svg" alt="">SnapPanel</a><div class="actions"><a href="../aircraft/">Aircraft</a><a href="../hardware/">Wings and tray</a><a href="../modules/">First collection</a><a href="../roadmap/">Roadmap</a><a href="../interface.html">Panel standard ↗</a></div></div></header>
 <main><nav aria-label="Select aircraft" id="airframes"></nav>
+<p hidden id="heldPanels" style="background:#fff2da;padding:12px;color:#633509"><b>Reference only</b> · Hold off on printing or ordering for HG-X1, HG-X5, HG-A3 and HG-A4. The two MFCDs, UFC and CDU have control gaps. <a href="../quality/">Review evidence</a></p>
 <div class="line"><div><div class="cap">Pilot workshop &nbsp; / &nbsp; 02</div><h1 id="name">Loading pilot stations…</h1></div><div class="actions"><select aria-label="Host rig" id="rig"><option value="mts">MTS</option><option value="simfab">SimFab</option></select><a id="plan" class="btn">Open in 3D ↗</a><a class="btn main" download id="zip">Aircraft ZIP ↓</a></div></div>
 <div class="line" style="margin:12px 0;background:#def1e8;border-radius:10px;padding:14px 16px"><div><strong>Replica studies · Side and front</strong><br>Compare aircraft layouts, check seated reach and save a side plan as a PDF.</div><a id="study" class="btn main" href="../planner/">Open console planner ↗</a></div><h2>Compact simulator kit</h2><p id="story"></p><div id="deck"></div><div class="links" id="docs"></div>
 <div class="tools"><h2 id="count"></h2><div class="tabset" id="tabs"></div><input placeholder="Find a control or instrument" aria-label="Search" id="filter" type="search"></div><p id="status" class="note"></p><div class="grid" id="grid"></div>
@@ -45,13 +46,14 @@ function filter(){
  const results=panels.filter(p=>(tab==='All'||tab==='Alternatives'&&!p.active||tab==='Installed'&&p.active||tab==='Sides'&&p.rows||tab==='Front'&&!p.rows)&&[p.code,p.kind,p.station,p.face,p.footer,...p.controls.map(c=>c.label),...(p.windows||[]).map(w=>w.name)].join(' ').toLowerCase().includes(v))
  by('tabs').innerHTML=['All','Installed','Sides','Front','Alternatives'].map(t=>'<button aria-pressed="'+(t===tab)+'" data-tab="'+t+'">'+t+'</button>').join('')
  by('count').textContent=results.length+' modules'
- by('grid').innerHTML=results.map(p=>'<article class="card"><button data-mod="'+p.code+'">'+pic(p)+'</button><div><small>'+p.code+' &nbsp; / &nbsp; '+p.station+(p.active?'':' · ALT')+'</small><h3>'+p.kind+'</h3><p class="note">'+txt(p)+'</p><div class="line">'+get(p,p.rows?'Kit 3MF ↓':'Face 3MF ↓')+'<button class="thin" data-mod="'+p.code+'">Details</button></div></div></article>').join('')||'<p>Try another module name or clear the filter.</p>'
+ by('grid').innerHTML=results.map(p=>'<article class="card"><button data-mod="'+p.code+'">'+pic(p)+'</button><div><small>'+p.code+' &nbsp; / &nbsp; '+p.station+(p.active?'':' · ALT')+'</small><h3>'+p.kind+'</h3><p class="note">'+txt(p)+'</p><div class="line">'+(['HG-X1','HG-X5','HG-A3','HG-A4'].includes(p.code)?'<b>On hold</b>':get(p,p.rows?'Kit 3MF ↓':'Face 3MF ↓'))+'<button class="thin" data-mod="'+p.code+'">Details</button></div></div></article>').join('')||'<p>Try another module name or clear the filter.</p>'
 }
 function render(){
  const k=active,group=docs[k];panels=group.data
  by('study').href='../planner/#'+({BU:'uhf',PH:'PH-tacan',HG:'HG-tacan',HU:'HU-tacan'})[k]
  by('airframes').innerHTML=Object.keys(aircraft).map(n=>'<button data-air="'+n+'" aria-pressed="'+(n===k)+'">'+docs[n].name+'</button>').join('')
  by('name').textContent=aircraft[k][0];by('story').textContent=aircraft[k][1]+' The 26 installed positions use about '+(group.grams/1000).toFixed(1)+' kg of PLA. Choose a face to inspect it.'
+ by('heldPanels').hidden=k!=='HG';by('zip').textContent=k==='HG'?'Reference ZIP ↓':'Aircraft ZIP ↓'
  by('zip').href=group.zip;by('plan').href=url()
  const f=s=>panels.find(p=>p.active&&p.station===s),unit=s=>board(f(s)),row=(s,n)=>Array.from({length:n},(_,i)=>unit(s+(i+1))).join('')
  const rail=(side,name)=>'<div class="wing"><div class="meta">'+name+'<span>06 OUTER / 02 INNER</span></div>'+row(side+'O',6)+'<div class="inner">'+row(side+'I',2)+'</div></div>'
@@ -61,6 +63,12 @@ function render(){
  filter()
 }
 function detail(p){
+ if(['HG-X1','HG-X5','HG-A3','HG-A4'].includes(p.code)){
+  by('ref').textContent='On hold · '+p.code
+  by('body').innerHTML='<div class="cols">'+pic(p)+'<div><h2>'+p.kind+'</h2><p>Use this earlier layout for reference only. It omits control positions. Hold off on printing and ordering.</p><a href="../bench/#pilot-'+p.code+'">Review gaps and archived files</a></div></div>'
+  if(!pt.open)pt.showModal()
+  return
+ }
  by('ref').textContent='Compact · '+p.code+' / '+p.station+' / '+(p.active?'Installed':'Alternative')
  const title=p.rows?'Kit with wings ↓':'Front face ↓'
  const list=p.controls.map(c=>'<tr><td>'+c.ref+'</td><td>'+c.label+' '+c.sub+'</td><td>'+({E:'Encoder',S:'Three positions',T:'Two positions',K:'Micro key',B:'Pushbutton',P:'10 kΩ pot'})[c.type]+'</td><td>'+c.bore+' mm</td><td>'+c.wiring.map(v=>Array.isArray(v)?v.join(' '):v).join('<br>')+'</td></tr>').join('')

@@ -339,3 +339,12 @@ import {publishB2} from './b2/build.mjs'
 publishB2()
 import {publishAircraft} from './aircraft/build.mjs'
 publishAircraft()
+
+const reviewRoot='dist/quality'
+mkdirSync(reviewRoot,{recursive:true})
+const embed=data=>JSON.stringify(data).replaceAll('<','\\u003c')
+out('quality/index.html',read('quality.html')
+ .replace('@@ITEMS@@',()=>embed(JSON.parse(read('dist/bench/list.json')).map(({id,name,seat,air,count,plates})=>({id,name,seat,air,count,plates}))))
+ .replace('@@HOLDS@@',()=>embed(JSON.parse(read('../quality/holds.json')))))
+// Create the two public audit tables, then check the complete site including the new links.
+execFileSync(process.env.PYTHON||'python3',['-B','../tools/review.py','--reports',reviewRoot,'--site','dist'],{stdio:'inherit'})

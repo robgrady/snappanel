@@ -2,6 +2,7 @@ import * as T from 'three'
 import {STLLoader} from 'three/examples/jsm/loaders/STLLoader.js'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 import {unzipSync} from 'three/examples/jsm/libs/fflate.module.js'
+import holds from '../../quality/holds.json'
 import legacy from './data/list.json'
 import fleet from '../b2/data/list.json'
 import {assembly,filesFor} from '../b2/model.js'
@@ -136,7 +137,17 @@ async function load(){
  const v=air.value==='F-14B'?'B':'BU'
  seats(m.seat);search.value='';options(m.id)
  $('stamp').textContent=[air.value,m.seat,m.id].join('   /   ')
- $('revision').textContent=(m.b2?'B2':'B1')+' · Bench trial';document.title=m.name+' | SnapPanel';$('title').textContent=m.name
+ const warning=holds[m.id],status=$('quality')
+ const audit=document.createElement('a'),label=document.createElement('strong')
+ audit.href='../quality/#'+m.id;audit.textContent='Review evidence'
+ label.textContent=warning?'On hold · Reference only':'Passive fit study'
+ status.classList.toggle('hold',!!warning)
+ status.replaceChildren(label,(warning?warning+' Hold off on printing or ordering parts.':'Aircraft fidelity, installed fit, electrical operation and DCS behavior need independent checks.')+' ',audit)
+ $('kit').textContent=warning?'Archive ZIP ↓':'Fit kit ZIP ↓'
+ $('kit').classList.toggle('primary',!warning)
+ $('bom').textContent=warning?'Archived BOM':'BOM Excel ↓'
+ $('pdf').textContent=warning?'Archived PDF':'Build PDF'
+ $('revision').textContent=(m.b2?'B2':'B1')+(warning?' · On hold':' · Bench trial');document.title=m.name+' | SnapPanel';$('title').textContent=m.name
  $('stats').textContent=m.count+' printed pieces   ·   '+m.plates+' plates   ·   about '+m.grams+' g of PLA'
  $('aircraft').href='../aircraft/#'+(m.rev==='R4'?'f4e':'f14'+v.toLowerCase())+'/'+m.id
  $('kit').href=m.kit;$('bom').href='bom/'+m.id+'.xlsx';$('pdf').href='guides/'+m.id+'.pdf'
@@ -149,13 +160,15 @@ async function load(){
  }
  $('assembly').textContent=m.b2&&m.rev!=='PTID'?'Aircraft view ↗':'Assembly ↗'
  $('mounted').textContent=m.b2&&m.rev!=='PTID'?'Aircraft view':'Mounted view'
+ $('save').textContent=warning?'Archive STL ↓':'STL ↓'
+ $('save').classList.toggle('primary',!warning)
  $('status').textContent='Loading print files…';files=null;selected=null;$('save').removeAttribute('href')
  if(model){scene.remove(model);free(model);model=null;draw()}
  try{
   const res=await fetch(m.id+'.json'),json=await res.json()
   if(id!==revision)return
   active=json
-  $('notice').textContent=m.b2?active.note:'Print each 3MF plate once or use the STL quantities. Check hardware and service clearance on an unpowered sample.'
+  $('notice').textContent=warning?'Earlier files remain available to identify existing builds. Use this version for visual comparison only.':m.b2?active.note:'Print each 3MF plate once or use the STL quantities. Check hardware and service clearance on an unpowered sample.'
   $('tabs').replaceChildren(...Object.keys(active.sheets).map(key=>{const b=document.createElement('button');b.textContent=key;b.onclick=()=>table(key);return b}))
   const n=decodeURIComponent(part||''),option=active.sheets.Options?.some(r=>r[2]===n)
   table(option?'Options':'Print')

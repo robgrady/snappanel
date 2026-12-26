@@ -1,18 +1,18 @@
-name: Publish SnapPanel review
+name: SnapPanel quality and Pages
 on:
+  pull_request:
   push:
     branches: [main]
-    paths:
-      - 'site/**'
-      - 'prototypes/R3.7/**'
-      - 'prototypes/R3.8/**'
-      - 'prototypes/R3.9/**'
-      - '.github/workflows/pages.yml'
   workflow_dispatch:
+    inputs:
+      reviewed_sha:
+        description: Full main commit reviewed for publication
+        type: string
+        required: true
 
 permissions: {}
 concurrency:
-  group: snappanel-pages
+  group: snappanel-${{ github.event_name == 'workflow_dispatch' && 'pages' || github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -24,16 +24,32 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Build the viewer and station map
+      - name: Exercise review failures and memory checks
+        run: python3 -B -m unittest discover -s tools
+      - name: Match reviewed content on main
+        if: github.event_name == 'push'
+        run: python3 -B tools/release_gate.py
+      - name: Require reviewed main revision for Pages
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          REVIEWED_SHA: ${{ inputs.reviewed_sha }}
+        run: python3 -B tools/release_gate.py --dispatch
+      - name: Build and check the catalog and site
         working-directory: site
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           npm run build
+      - name: Compare both release indices with uploaded GitHub assets
+        if: github.event_name != 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -B tools/review.py --remote
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.event_name == 'workflow_dispatch'
         with:
           path: site/dist
   publish:
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -43,6 +59,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - name: Publish review
+      - name: Publish reviewed site
         id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

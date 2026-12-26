@@ -1,0 +1,12 @@
+{
+  "tree": "96a65a7c63cb23a5299995f495afd8a652c66d11b6b5f08fb702af50a55e5388",
+  "decision": "publish",
+  "scope": "Publish quality controls, the B1/B2 register and four A-10C II hold notices. No hardware changes or promotion of a kit.",
+  "reviewer": "Codex automated checks and browser inspection. No independent human sign-off claimed.",
+  "sources": "See quality/README.md. Eagle Dynamics figures 82, 134 and 205, radio supplement and a separate DCS-BIOS inventory at 23d07a4. Checked 145 positions across four B2 designs.",
+  "digital": "13 automated tests passed. Compared the 364 current kit ZIPs, including guides, BOMs, CSV schedules, placement counts and plate digests, with the site. GitHub release digests matched all 366 B1/B2 index entries including two superseded kits.",
+  "visual": "Inspected desktop and narrow Chrome views. Tested search, filters, reset, individual holds, the pilot workshop notice, archived resources, links, switching to unaffected designs and representative cockpit routes.",
+  "limitations": "Existing four design holds remain open and are the subject of this notice. The other 360 entries need reference review. Static file checks do not establish cockpit fidelity, hardware fit, electrical operation or DCS response.",
+  "blockers": [],
+  "rollback": "Keep Pages on the prior deployment if the dispatch fails. For a regression issue a reviewed corrective commit, preserving the hold notices, then check the live register and both affected views."
+}

@@ -8,6 +8,7 @@ import {fleet} from './fleet.mjs'
 import {aircraftControls, instruments, starters} from '../../prototypes/R3.7/Source/aircraft.js'
 import {pairs} from '../../prototypes/R3.7/Front-Panel/dials.js'
 
+const holds=JSON.parse(readFileSync('../quality/holds.json','utf8'))
 const base='../prototypes/R3.7/'
 const read=file=>readFileSync(file,'utf8')
 const json=file=>JSON.parse(read(file))
@@ -245,7 +246,13 @@ export function publishAircraft(){
     p.note='B2 · '+q.count+' pieces on '+q.plates+' plates. '+(q.rev==='Layout'?'Starter adaptation. ':q.rev==='PTID'?(id==='rio-ptid'?'20 buttons and separate selector inputs. ':'Three momentary inputs. ')+'Replaces the earlier fit pattern. ':'')+p.note.replace(/^B1 · .*?plates\. /,'')
     p.actions=p.actions.filter(([t,n])=>!n.startsWith('B1')&&!n.includes('Browse B1')&&!['STL','3MF'].includes(n))
     p.actions.unshift(['model','B2 assembly',path],['print','Browse STLs',path],['print','B2 fit kit ZIP',q.kit],['guide','B2 build PDF','../bench/guides/'+id+'.pdf'],['guide','B2 BOM · Excel','../bench/bom/'+id+'.xlsx'])
-    if(q.ports)p.actions.unshift(['wire','Trace inputs','../bench/?trace=1#'+id])
+    if(holds[id]){
+      p.hold=holds[id]
+      p.note='Archived B2 layout. Use this version for visual comparison only.'
+      p.actions=p.actions.filter(([kind])=>kind==='model')
+      p.actions.unshift(['extra','Archived files and limitations','../bench/#'+id])
+    }
+    if(q.ports&&!holds[id])p.actions.unshift(['wire','Trace inputs','../bench/?trace=1#'+id])
    }
    if(a.items.some(m=>m.b2))a.links.unshift(['B2 print sets','../bench/#'+a.items.find(m=>m.b2).b2],['B2 BOMs',downloads+'build-b2/B2-BOMs.zip'])
    assert(a.items.length&&a.items.every(p=>p.name&&p.area))

@@ -20,11 +20,11 @@ const address=p=>'#'+plane.id+'/'+p.id
 const addLinks=(el,links)=>el.replaceChildren(...links.map(pair=>link(...pair)))
 function context(){
   $('views').replaceChildren(...plane.views.map(pair=>link(...pair)))
-  const scope=[plane.note,rig.value==='desk'?'Full cockpit views use MTS. A desk holds only four side bays.':null].filter(Boolean)
+  const scope=[plane.id==='a10cii'?'B2 hold on both MFCDs, the UFC and CDU. See Quality review before using earlier files.':null,plane.note,rig.value==='desk'?'Full cockpit views use MTS. A desk holds only four side bays.':null].filter(Boolean)
   $('scope').hidden=!scope.length
   $('scope').textContent=scope.join(' ')
   $('tools').hidden=!plane.links.length
-  addLinks($('links'),plane.links)
+  addLinks($('links'),[...plane.links,['Quality review','../quality/']])
   if(plane.id==='f4e'){
     const text=node('p','Biggus (Biggus22), Des (Des-mundo) and the dedicated ')
     text.append(link('OpenPhantom team','https://github.com/Biggus22/OpenPhantom'),' are working to build fully functional Phantom simulator cockpits.')
@@ -33,6 +33,12 @@ function context(){
 }
 function resources(p){
   $('files').replaceChildren()
+  if(p.hold){
+    const alert=node('div',''),body=node('p',p.hold+' Hold off on printing or ordering parts.')
+    alert.className='qualityHold'
+    alert.append(node('strong','On hold · Reference only'),body,link('Review evidence','../quality/#'+p.b2))
+    $('files').append(alert)
+  }
   for(const key of ['model','print','wire','guide','extra']){
     const entries=p.actions.filter(([kind])=>kind===key).map(([,label,url])=>[label,url])
     if(key==='extra'){

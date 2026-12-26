@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quality review · SnapPanel</title><link rel="icon" href="../icon.svg">
+<style>
+:root{--ink:#153038;--green:#08645e;--line:#ceddd9;--rust:#8b410d;--paper:#fff}*{box-sizing:border-box}body{margin:0;background:#f5f7f5;color:var(--ink);font:16px/1.5 system-ui}main,nav{width:min(1080px,92%);margin:auto}main{padding-bottom:54px}header{background:#102f38}nav{display:flex;align-items:center;gap:24px;padding:17px 0}a{color:var(--green);text-underline-offset:3px;font-weight:600}nav a{color:white;text-decoration:none;font-size:14px}nav a:first-child{font-size:18px;margin-right:auto}h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-.045em;margin:8px 0 18px}h2{letter-spacing:-.025em;font-size:23px;line-height:1.2;margin:0 0 10px}p{max-width:82ch;margin:8px 0 14px}.overline,th,small{letter-spacing:.08em;text-transform:uppercase;font-size:12px;font-weight:700}.overline{color:var(--green);margin:38px 0 10px}.stats,.row{display:flex;gap:14px;flex-wrap:wrap}.stats{margin:25px 0}.stats div{flex:1 0 145px;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:12px 18px}.stats b{display:block;font-size:32px;line-height:1.2;font-variant-numeric:tabular-nums}.stats div:last-child,.alert{background:#fff3df;color:#70380d;border-color:#ebcba1}article{border-radius:9px;padding:22px;background:white;border:1px solid var(--line);margin:18px 0}.alert{border-left:5px solid #b76015}.alert a{color:inherit}.alert ul{padding-left:20px}.alert li{margin:8px 0}button{border:1px solid #9bb2ac;border-radius:6px;background:#e2efed;color:#114d48;font:inherit;padding:9px 14px;cursor:pointer}input,select{font:inherit;color:inherit;background:white;padding:9px 12px;border-radius:6px;border:1px solid #9bb2ac;min-width:0}input{flex:1 1 220px}select{max-width:100%}.scroll{overflow:auto;max-height:52vh;margin:8px 0 14px;border:1px solid var(--line);border-radius:7px}table{font-size:14px;border-collapse:collapse;width:100%;background:white}th{text-align:left;background:#143941;position:sticky;top:0;color:white}td,th{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}td small{display:block;white-space:nowrap;letter-spacing:.02em;color:#526862;font-size:11px}td b{color:var(--rust)}summary{font-weight:700;cursor:pointer}#tally{font-size:14px;color:#435962;margin:10px 0 0}footer{font-size:14px}#listing{scroll-margin:14px}@media(max-width:590px){nav{gap:14px}article{padding:15px}.stats{gap:7px}.stats div{padding:10px;flex-basis:110px}.stats b{font-size:25px}td,th{padding:8px 10px}.row{gap:8px}.desk{display:none}}@media print{.scroll{max-height:none;overflow:visible}header,.row{display:none}tr{break-inside:avoid}}
+</style></head>
+<body><header><nav><a href="../">SnapPanel</a><a href="../aircraft/">Aircraft</a><a href="../bench/">Print sets</a></nav></header>
+<main><div class="overline">Workshop &nbsp; / &nbsp; B1 + B2</div><h1>What’s been checked?</h1>
+<p>The current kits are for unpowered fit studies. Use this register before printing a face or ordering hardware. Each entry separates the files we checked from the evidence still needed on a real build.</p>
+<div class="stats"><div><small>Current designs</small><b id="all">—</b></div><div><small>Reference review pending</small><b id="pending">—</b></div><div><small>On hold</small><b id="held">—</b></div></div>
+<article class="alert"><h2>A-10C II &nbsp; / &nbsp; Four B2 designs on hold</h2>
+<p>Use the archived files for comparison only. Wait for a reviewed revision before printing, drilling or buying parts for these panels.</p>
+<ul><li><a href="../bench/#pilot-HG-X1">Left MFCD</a> and <a href="../bench/#pilot-HG-X5">right MFCD</a> each have 20 option buttons. Both omit five rockers and the power selector.</li>
+<li><a href="../bench/#pilot-HG-A3">UFC</a> lacks six radio key positions. Some are inactive or configuration dependent.</li>
+<li><a href="../bench/#pilot-HG-A4">CDU</a> lacks three rockers and two blank keys. PG needs a two-way rocker. This layout also shares X5 with the right MFCD.</li></ul>
+<a href="Reference.csv">Compare all 145 positions (CSV)</a> &nbsp; · &nbsp; <a href="https://github.com/robgrady/snappanel/tree/main/quality">Sources and review procedure</a></article>
+<article id="listing"><h2>Find a design</h2>
+<div class="row"><input id="q" aria-label="Search modules" type="search" placeholder="Module, seat or ID"><select id="air" aria-label="Aircraft"><option value="">All aircraft</option></select><select id="scope" aria-label="Review status"><option value="">All statuses</option><option value="hold">On hold</option><option value="pending">Review pending</option></select><button id="clear" type="button">Reset</button></div>
+<div id="tally" role="status"></div>
+<div class="scroll" tabindex="0" aria-label="Module evidence"><table><thead><tr><th>Design</th><th>Aircraft</th><th class="desk">Pieces</th><th class="desk">Plates</th><th>Reference</th></tr></thead><tbody id="grid"></tbody></table></div>
+<a href="Catalog.csv">Download register with kit checksums (CSV)</a></article>
+<article><h2>How to read the evidence</h2>
+<p><strong>Files checked</strong> covers print quantities, plate counts, listed parts, schedule structure and assigned solder paths. Unused pins, static pieces and display outputs need separate treatment. The built site is checked for broken local links and unreadable files.</p>
+<p><strong>Review pending</strong> means that a reviewer still needs to reconcile the whole design against an independent reference for the correct aircraft and crew station. <strong>On hold</strong> identifies a known discrepancy. The register covers current workshop kits. Earlier references, rig studies and supplier options do not inherit these checks.</p>
+<p><strong>Fit, electrical and simulator tests</strong> remain unverified across these entries. A physical claim needs a named build, measurements and results. A DCS claim needs a simulator version, seat, bindings and observed behavior after reconnecting.</p>
+<a href="../roadmap/#test">Report a build result</a></article>
+<details><summary>Considering a commercial A-10C CDU?</summary><p>The <a href="https://github.com/landre-cerp/WCtrlDcsBiosBridge/wiki/A-10C">community bridge</a> documents ten display lines on the WINCTRL MCDU, PFP3N, PFP7 and PFP4. For direct DCS bindings, turn off bridge key forwarding and performance pages. Check every key for a single response. For bridge forwarding, follow its unbinding instructions. Measure a separate right-console support, including cable exit and hand clearance, before buying. SnapPanel has not tested a drop-in fit.</p></details>
+</main>
+<script>
+const items=@@ITEMS@@,holds=@@HOLDS@@,$=id=>document.getElementById(id)
+$('all').textContent=items.length
+$('held').textContent=Object.keys(holds).length
+$('pending').textContent=items.length-Object.keys(holds).length
+for(const a of [...new Set(items.flatMap(m=>m.air.split(' / ')))].sort())$('air').add(new Option(a,a))
+function render(){
+ const q=$('q').value.trim().toLowerCase(),air=$('air').value,scope=$('scope').value
+ const exact=items.some(i=>i.id.toLowerCase()===q)
+ const ls=items.filter(m=>(!air||m.air.split(' / ').includes(air))&&(!scope||scope===(holds[m.id]?'hold':'pending'))&&(exact?m.id.toLowerCase()===q:[m.name,m.seat,m.id,m.air].join(' ').toLowerCase().includes(q)))
+ $('grid').replaceChildren()
+ for(const m of ls){
+  const t=$('grid').insertRow(),link=document.createElement('a'),tag=document.createElement('small')
+  link.href='../bench/#'+m.id;link.textContent=m.name;tag.textContent=m.id
+  t.insertCell().append(link,tag)
+  const crew=document.createElement('small');crew.textContent=m.seat;t.insertCell().append(m.air,crew)
+  for(const k of ['count','plates']){const cell=t.insertCell();cell.textContent=m[k];cell.className='desk'}
+  if(holds[m.id]){const b=document.createElement('b');b.textContent='On hold';t.insertCell().append(b)}
+  else t.insertCell().textContent='Pending'
+ }
+ $('tally').textContent=ls.length+' of '+items.length+' designs'
+}
+for(const id of ['q','air','scope'])$(id).oninput=render
+$('clear').onclick=()=>{for(const id of ['q','air','scope'])$(id).value='';history.replaceState(null,'',location.pathname);render()}
+function openItem(){
+ const m=items.find(i=>'#'+i.id===location.hash)
+ if(m){$('clear').disabled=false;$('air').value=$('scope').value='';$('q').value=m.id}
+ render()
+ if(m)$('listing').scrollIntoView()
+}
+window.addEventListener('hashchange',openItem)
+openItem()
+</script></body></html>

@@ -1,5 +1,7 @@
 # B2 • Print sets and input checks
 
+**On hold for reference review.** A-10C II HG-X1, HG-X5, HG-A3 and HG-A4 omit control positions. The CDU also uses the wrong PG actuator. [Check the register](https://robgrady.github.io/snappanel/quality/) before printing or ordering. This notice supersedes the archived build directions for these four kits.
+
 [Choose a module](https://robgrady.github.io/snappanel/bench/) · [Trace the PTID](https://robgrady.github.io/snappanel/bench/?trace=1#rio-ptid) · [Kit index with checksums](data/B2-index.csv) · [B2 release](https://github.com/robgrady/snappanel/releases/tag/build-b2)
 
 B2 applies the [module build standard](../b1/#module-standard) to 140 additional entries. It also replaces the two F-14B(U) RIO PTID assemblies. Use only the B2 mounting patterns, actuator references and input maps for these two assemblies. The F-14B RIO retains its round TID.
