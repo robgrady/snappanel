@@ -81,18 +81,128 @@
   byId('copyNote').onclick=()=>copy(draft().body,'Feedback and view link copied.')
   for(const a of document.querySelectorAll('.site-head a[href^="./"],#frontCatalog')){
     const raw=a.getAttribute('href')
-    if(raw.startsWith('./roadmap/')||raw.endsWith('.pdf')||raw==='./modules/'||raw==='./pilot/')continue
-    const update=()=>{const rig=window.reviewState?.().rig||new URLSearchParams(location.search).get('rig')
-      const params=new URLSearchParams()
-      if(['mts','desk'].includes(rig))params.set('rig',rig)
-      if(!raw.includes('parts.html'))context(params,window.reviewState?.()||{})
-      const custom=window.reviewState?.().plan
-      if(custom&&!raw.includes('parts.html'))params.set('plan',custom)
-      a.setAttribute('href',raw+(params.size?'?'+params:''))}
+    const [path,query]=raw.split('?')
+    const flight=['./front/phantom/','./entry/','./tandem/'].includes(path)
+    if(!flight&&!['./','./stations.html','./interface.html','./front/','./parts.html'].includes(path))continue
+    const update=()=>{
+      const current=window.reviewState?.()||{}
+      const rig=current.rig||new URLSearchParams(location.search).get('rig')
+      const params=new URLSearchParams(query)
+      if(flight){
+        if(rig==='mts'||rig==='simfab')params.set('rig',rig==='simfab'?'sf':'mts')
+      }else{
+        if(['mts','desk','simfab'].includes(rig))params.set('rig',rig)
+        if(path!=='./parts.html'){
+          context(params,current)
+          if(current.plan)params.set('plan',current.plan)
+        }
+      }
+      a.setAttribute('href',path+(params.size?'?'+params:''))
+    }
     update()
     window.addEventListener('snaplayout',update)
     document.querySelectorAll('[data-rig]').forEach(b=>b.addEventListener('click',update))
   }
   const share=byId('share')
   if(share)share.onclick=()=>copy(snapshot().link,'View link copied')
+})()
+
+// The menus reuse the original links and camera buttons, including the rig-specific hidden states.
+;(()=>{
+  const head=document.querySelector('.site-head')
+  const toggle=head.querySelector('.nav-toggle')
+  const links=document.getElementById('site-links')
+  const menus=[...links.querySelectorAll('details')]
+  const mobile=matchMedia('(max-width:800px)')
+  const compact=matchMedia('(max-width:610px)')
+  const expanded=()=>toggle.getAttribute('aria-expanded')==='true'
+  const closeExcept=keep=>{
+    for(const m of menus)if(m!==keep)m.open=false
+    if(!keep||!links.contains(keep))toggle.setAttribute('aria-expanded','false')
+  }
+  head.classList.add('ready')
+  toggle.onclick=()=>{
+    const open=!expanded()
+    closeExcept(null)
+    toggle.setAttribute('aria-expanded',String(open))
+  }
+  mobile.addEventListener('change',()=>closeExcept(null))
+  const nav=document.querySelector('main .nav')
+  if(nav&&!nav.querySelector('[data-v=direct]')){
+    const buttons=[...nav.querySelectorAll('button[data-v]')]
+    const more=document.createElement('details')
+    more.className='view-menu'
+    more.innerHTML='<summary>More views</summary><div class="view-list"></div>'
+    const label=more.querySelector('summary'),list=more.querySelector('.view-list')
+    nav.setAttribute('aria-label','Cockpit views')
+    nav.append(more)
+    menus.push(more)
+    // Keep the order stable after rotating a phone or switching between desk and rig.
+    const order=['all','equipment','arrange','front','door','mount','pilot','top','frame','rear','wire','wago']
+    buttons.sort((a,b)=>order.indexOf(a.dataset.v)-order.indexOf(b.dataset.v))
+    for(const b of buttons){
+      if(b.dataset.v==='top')b.textContent='Plan view'
+      if(b.dataset.v==='pilot')b.textContent='Pilot view'
+    }
+    let layout
+    const arrange=()=>{
+      const desk=document.querySelector('[data-rig=desk][aria-pressed=true]')
+      const next=compact.matches?'small':desk?'desk':'rig'
+      if(layout!==next){
+        layout=next
+        const primary={small:['all','arrange','door'],desk:['all','arrange','mount','pilot'],rig:['all','equipment','arrange','front','door']}[layout]
+        for(const b of buttons){
+          if(primary.includes(b.dataset.v))nav.insertBefore(b,more)
+          else list.append(b)
+        }
+      }
+      const active=list.querySelector('button[aria-pressed=true]:not([hidden])')
+      more.toggleAttribute('data-active',!!active)
+      more.hidden=!list.querySelector('button:not([hidden])')
+      label.textContent=active?.textContent||'More views'
+      label.setAttribute('aria-label',active?active.textContent+' · More views':'More views')
+    }
+    arrange()
+    const changes=new MutationObserver(arrange)
+    for(const b of buttons)changes.observe(b,{attributes:true,attributeFilter:['aria-pressed','hidden']})
+    compact.addEventListener('change',()=>{more.open=false;arrange()})
+    more.addEventListener('toggle',()=>{
+      if(!more.open)return
+      const r=label.getBoundingClientRect(),below=innerHeight-r.bottom-15,above=r.top-15
+      const up=below<Math.min(list.scrollHeight,330)&&above>below
+      list.classList.toggle('up',up)
+      list.style.maxHeight=Math.max(90,up?above:below)+'px'
+      list.style.translate='0'
+      const bounds=list.getBoundingClientRect()
+      list.style.translate=Math.min(0,innerWidth-10-bounds.right)+'px'
+    })
+    list.addEventListener('click',e=>{
+      if(e.target.closest('button')){more.open=false;label.focus({preventScroll:true})}
+    })
+  }
+  for(const m of menus){
+    m.addEventListener('toggle',()=>{if(m.open)closeExcept(m)})
+  }
+  function dismiss(e){
+    if(toggle.contains(e.target))return
+    // Let a sibling open before collapsing the current group. Moving a mobile
+    // summary between pointerdown and click would cancel its activation.
+    if(!links.contains(e.target)&&!menus.some(m=>m.contains(e.target)))closeExcept(null)
+  }
+  document.addEventListener('pointerdown',dismiss)
+  document.addEventListener('focusin',dismiss)
+  links.addEventListener('click',e=>{
+    if(e.target.closest('a'))closeExcept(null)
+  })
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape'||e.defaultPrevented)return
+    const m=menus.find(m=>m.open)
+    if(m){
+      m.open=false
+      m.querySelector('summary').focus()
+    }else if(expanded()){
+      closeExcept(null)
+      toggle.focus()
+    }
+  })
 })()

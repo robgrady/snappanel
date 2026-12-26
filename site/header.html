@@ -1,24 +1,47 @@
 <header class="site-head">
   <a class="brand" href="./"><img alt="" width="34" height="34" src="./icon.svg">SnapPanel <span>R3.7</span></a>
-  <nav aria-label="Review resources">
-    <a href="./front/print/">F-4E print bench</a>
-    <a href="./front/assembly/">F-4E parts and wiring</a>
-    <a href="./tandem/">F-4E tandem · 3D</a>
-    <a href="./entry/">Open floor · 3D</a>
-    <a href="./build/">Build along</a>
-    <a href="./roadmap/">Roadmap</a>
-    <a href="./planner/">Console planner</a>
-    <a href="./workshop/">Replica workshop</a>
-    <a href="./pilot/">Pilot kits</a>
-    <a href="./modules/">Print modules</a>
-    <a href="./interface.html">Panel standard</a>
-    <a href="./front/phantom/?seat=wso">F-4E WSO · 3D</a>
-    <a href="./front/phantom/">F-4E pilot · 3D</a>
-    <a href="./front/">Front modules</a>
-    <a href="./stations.html">Station map</a>
-    <a href="./parts.html">BOM</a>
-    <a href="./guide.pdf" target="_blank" rel="noopener">R3.7 guide</a>
-    <a href="https://github.com/robgrady/snappanel" class="repo" target="_blank" rel="noopener">GitHub ↗</a>
+  <button type="button" class="nav-toggle" aria-controls="site-links" aria-expanded="false">
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg>Menu
+  </button>
+  <nav id="site-links" aria-label="SnapPanel">
+    <details name="resources">
+      <summary>Plan</summary>
+      <div class="nav-links">
+        <a href="./planner/">Console planner</a>
+        <a href="./stations.html">Station map</a>
+        <a href="./front/">Front panel modules</a>
+        <a href="./entry/">Cockpit entry in 3D</a>
+      </div>
+    </details>
+    <details name="resources">
+      <summary>Build</summary>
+      <div class="nav-links">
+        <a href="./build/">Step-by-step guides</a>
+        <a href="./workshop/">Replica workshop</a>
+        <a href="./pilot/">Pilot kits</a>
+        <a href="./modules/">Printable modules</a>
+        <a href="./parts.html">Bill of materials</a>
+        <a href="./guide.pdf" target="_blank" rel="noopener">R3.7 guide (PDF) ↗</a>
+      </div>
+    </details>
+    <details name="resources">
+      <summary>F-4E</summary>
+      <div class="nav-links">
+        <a href="./front/phantom/">Pilot cockpit</a>
+        <a href="./front/phantom/?seat=wso">WSO cockpit</a>
+        <a href="./tandem/">Tandem cockpit</a>
+        <a href="./front/print/">Print bench</a>
+        <a href="./front/assembly/">Parts and wiring</a>
+      </div>
+    </details>
+    <details name="resources">
+      <summary>Project</summary>
+      <div class="nav-links">
+        <a href="./interface.html">Panel standard</a>
+        <a href="./roadmap/">Roadmap</a>
+        <a href="https://github.com/robgrady/snappanel" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </details>
   </nav>
   <button type="button" class="give" id="give"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2 3h16v11H9l-5 4v-4H2zM6 7h8M6 10h5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Give feedback</button>
 </header>

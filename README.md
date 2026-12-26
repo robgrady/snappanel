@@ -1,113 +1,17 @@
 # SnapPanel
 
-**[F-4E print bench R4](https://robgrady.github.io/snappanel/front/print/#FP-30)** · [135 mount kits](https://github.com/robgrady/snappanel/releases/tag/f4e-r4) · [Mechanical and electrical interfaces](site/phantom/r4/)
+SnapPanel is an open-source panel system for home flight simulators. Plan a cockpit, print a module and connect it to a matching bay on a MONSTERTECH MTS, SimFab or desk setup.
 
-Select **Print & mount** in the cockpit to inspect the face, receiver, rear support and detachable WAGO tail. Open Start-here.pdf before printing. These are unpowered fit studies. The 44 mm side shield gap needs a separate board location.
+**[Open the 3D cockpit](https://robgrady.github.io/snappanel/)** · [Plan your consoles](https://robgrady.github.io/snappanel/planner/) · [Build a panel](https://robgrady.github.io/snappanel/build/) · [F-4E print bench](https://robgrady.github.io/snappanel/front/print/)
 
-**[F-4E component workshop R3](https://robgrady.github.io/snappanel/front/assembly/)** · [Download 135 R2 fit kits](https://github.com/robgrady/snappanel/releases/tag/f4e-r2) · [R2 review register](https://github.com/robgrady/snappanel/releases/download/f4e-r2/F-4E-Review.pdf)
+Choose your rig and aircraft in the cockpit. Use **Arrange** to move a panel, **Entry** to see the console lift or **More views** to inspect wiring and mounts.
 
-[Pilot panel](https://robgrady.github.io/snappanel/front/phantom/?view=panel) · [WSO panel](https://robgrady.github.io/snappanel/front/phantom/?seat=wso&view=panel) · [Waltham clock](https://robgrady.github.io/snappanel/front/assembly/#FP-30) · [R3 files](https://github.com/robgrady/snappanel/releases/tag/f4e-r3)
+**These designs are prototypes.** Check fit and wiring on the bench. The lifting frame, locks and fall protection still need physical verification before occupied use. [Report a build test](https://robgrady.github.io/snappanel/roadmap/#test)
 
-Pick an instrument in either cockpit and use **Inspect parts**. Both views share the same 135 assemblies. P05 keeps its own workshop. [R3 checks and remaining fidelity work](site/phantom/r3/)
+## Guides and downloads
 
-Choose a control and open its layers. Trace individual leads under Wiring. Use Feedback to record the part, measurement or result. [R2 evidence and limits](site/phantom/r2/)
-
-**[Review 135 F-4E assemblies in 3D](https://robgrady.github.io/snappanel/front/review/)** · [Instrument atlas](https://robgrady.github.io/snappanel/front/instruments/) · [Download R1 studies](https://github.com/robgrady/snappanel/releases/tag/f4e-instruments-r1)
-
-Pick a station, select an assembly and choose Explode. Click a part to isolate it, then copy the link or open a feedback draft. Only the pilot ADI includes a comparison with a hardware photo. The assemblies remain simulator studies. [Review criteria](site/phantom/Review.md)
-
-**[Real ADI and 3D model](https://robgrady.github.io/snappanel/front/adi/)** · [FP-04 R1 fit trial](prototypes/R3.7/Front-Panel/PH-03/ADI/) · [F-4E rebuild register](prototypes/R3.7/Front-Panel/PH-03/ADI/Rebuild.csv)
-
-**[F-4E pilot component bench](https://robgrady.github.io/snappanel/front/components/)** · [Visual catalog](https://github.com/robgrady/snappanel/releases/download/f4e-pilot-03/Face-Review.pdf) · [All pilot downloads](https://github.com/robgrady/snappanel/releases/tag/f4e-pilot-03) · [63 fit kits and build guides](prototypes/R3.7/Front-Panel/PH-03/) · [P05 workshop](https://robgrady.github.io/f4e-pilot-panel/)
-
-**[F-4E WSO component bench](https://robgrady.github.io/snappanel/front/wso/)** · [Visual catalog](https://github.com/robgrady/snappanel/releases/download/f4e-wso-02/WSO-Review.pdf) · [Rear kits, guides and 3D files](https://github.com/robgrady/snappanel/releases/tag/f4e-wso-02)
-
-**[F-4E tandem on MTS](https://robgrady.github.io/snappanel/tandem/)** · [SimFab](https://robgrady.github.io/snappanel/tandem/?rig=sf) · [Coupling CAD](prototypes/R3.7/Front-Panel/Tandem/) · [49 WSO workshop kits](prototypes/R3.7/Front-Panel/PH-WSO/W2/)
-
-**[F-4E WSO rear station](https://robgrady.github.io/snappanel/front/phantom/?seat=wso)** · [SimFab DMAS](https://robgrady.github.io/snappanel/front/phantom/?seat=wso&rig=sf&variant=dmas) · [Rear cockpit design notes](prototypes/R3.7/Front-Panel/PH-WSO/)
-
-**[F-4E front assembly in 3D](https://robgrady.github.io/snappanel/front/phantom/)** · [DMAS comparison](https://robgrady.github.io/snappanel/front/phantom/?variant=dmas&view=nav) · [SimFab pilot](https://robgrady.github.io/snappanel/front/phantom/?rig=sf) · [Nine removable clusters and fit notes](prototypes/R3.7/Front-Panel/PH-Deck/)
-
-**[F-4E pilot edition · 48 modules](https://robgrady.github.io/snappanel/workshop/#PH-comm)** · [F-4E manual](https://robgrady.github.io/snappanel/workshop/SnapPanel-F-4E.pdf) · [F-4E kits](https://robgrady.github.io/snappanel/workshop/SnapPanel-F-4E.zip) · [Side planner](https://robgrady.github.io/snappanel/planner/#PH-study) · [Front index](https://robgrady.github.io/snappanel/planner/#PH-director)
-
-**[Replica workshop · 81 module guides](https://robgrady.github.io/snappanel/workshop/)** · [723-page PDF](https://robgrady.github.io/snappanel/workshop/SnapPanel-Workshop.pdf) · [All print and wiring kits](https://robgrady.github.io/snappanel/workshop/SnapPanel-Workshop.zip) · [Module standard](prototypes/R3.7/Pilot/Replica/Workshop/#the-module-standard)
-
-Start with [F-14B(U) UHF 1](https://robgrady.github.io/snappanel/workshop/#uhf) or [DFCS](https://robgrady.github.io/snappanel/workshop/#dfcs). W2 includes numbered drawings, point-to-point wiring, board maps, mirrored plug views, BOMs and bench procedures. Choose screen or physical readouts where applicable. The designs await measured hardware, installed fit and simulator testing.
-
-**[Plan both consoles and save a PDF](https://robgrady.github.io/snappanel/planner/)** · [Tomcat master light](https://robgrady.github.io/snappanel/planner/#lights) · [Front instruments](https://robgrady.github.io/snappanel/planner/#left) · [Aircraft design rules and fit patterns](prototypes/R3.7/Pilot/Replica/)
-
-Start with the aircraft panel and use multiple bays or a separate mount where needed. The planner includes 81 provisional reference studies and the existing compact library. It checks row allocation and compares the layout with your own seated measurements. Print the paper patterns first.
-
-**[PH-X2B in 3D](https://robgrady.github.io/snappanel/front/gauges/)** · [Full front](https://robgrady.github.io/snappanel/front/gauges/?view=full) · [Case clearance](https://robgrady.github.io/snappanel/front/gauges/?view=section) · [Remove the panel](https://robgrady.github.io/snappanel/front/gauges/?view=service) · [Bench fit kit](https://robgrady.github.io/snappanel/front/gauges/PH-X2B-Fit.zip)
-
-The new X2 face places Des’s OpenPhantom altimeter and VVI above the intact beam. The cases clear it by 11.7 mm and 24.5 mm in CAD. Physical fit and clamp loads remain unverified. [Review the design](prototypes/R3.7/Front-Panel/PH-X2/)
-
-**Front panel and RWR** &nbsp; [Phantom in 3D](https://robgrady.github.io/snappanel/front/lab/) · [Universal F3](https://robgrady.github.io/snappanel/front/lab/?mode=std) · [Exploded assembly](https://robgrady.github.io/snappanel/front/lab/?view=parts) · [Printable kit](https://robgrady.github.io/snappanel/front/lab/RW-01-Kit.zip) · [OpenPhantom comparison](https://robgrady.github.io/snappanel/front/lab/?view=op)
-
-The RW-01 bezel and back clamp through the existing PH-X4 aperture or a dedicated F3 face. Start with the coupon and a paper target. [Fit evidence and build notes](prototypes/R3.7/Front-Panel/RWR/).
-
-## OpenPhantom Cockpit Project
-
-[Explore the original hardware in 3D](https://robgrady.github.io/snappanel/front/openphantom/) · [Credits, revision and review findings](site/phantom/open/) · [Printable review](https://github.com/robgrady/snappanel/releases/tag/openphantom-review-1)
-
-The dedicated team behind the [OpenPhantom Cockpit Project](https://github.com/Biggus22/OpenPhantom) is working to build fully functional F-4 Phantom simulator cockpits for DCS World. Their goal is to make a complete cockpit practical to build at home.
-
-Thanks to [Biggus (Biggus22)](https://github.com/Biggus22) for the pilot panels and X27 stepper board files, and to [Des (Des-mundo)](https://github.com/Des-mundo) for the altimeter and vertical-speed indicator models we used to check the space behind the front panel. [See the team’s designs and our measurements](prototypes/R3.7/Front-Panel/RWR/CREDITS.md)
-
-## Cockpit and build guides
-
-**Open floor in 3D** &nbsp; [MTS](https://robgrady.github.io/snappanel/entry/?rig=mts&side=R) · [SimFab](https://robgrady.github.io/snappanel/entry/?rig=sf&side=L) · [Compare bases](https://robgrady.github.io/snappanel/entry/?view=frame&p=1) · [26-second video](https://robgrady.github.io/snappanel/entry/floor.mp4) · [Geometry and checks](site/entry/)
-
-E2 carries the structure under the seat and at the ends of the opening. Choose **Open + test** to raise both rows and the beam, park the HOTAS and slide a shoe gauge in from the side. Select **E1** to see where the earlier design blocks the gauge. Both E2 bases require custom supports and physical validation. The R3.7 release below retains its original motion.
-
-**Build your first panel in 3D** &nbsp; [VP-04 autopilot · 44 steps](https://robgrady.github.io/snappanel/build/) · [HG-02 TACAN · 83 steps](https://robgrady.github.io/snappanel/build/HG-02.html) · [Bench guide and offline files](site/bench/)
-
-[VP-04 paper guide](https://robgrady.github.io/snappanel/build/VP-04-Paper.pdf) · [VP-04 print pack](https://robgrady.github.io/snappanel/build/VP-04-Print.zip) · [HG-02 paper guide](https://robgrady.github.io/snappanel/build/HG-02-Paper.pdf) · [HG-02 print pack](https://robgrady.github.io/snappanel/build/HG-02-Print.zip)
-
-[Mount the board in 3D](https://robgrady.github.io/snappanel/pcb/carrier/) · [C1 trial kit](https://robgrady.github.io/snappanel/pcb/carrier/SP24-C1.zip)
-
-[SP24-A solder board](prototypes/R3.7/PCB/) · [Choose a module and print the pad map](https://robgrady.github.io/snappanel/pcb/) · [Full-size trial and build sheet](https://robgrady.github.io/snappanel/pcb/SP24-A.pdf)
-
-[Project memory for contributors and AI assistants](AI_MEMORY.md) · Design decisions, current kits, source files and open checks
-
-[Hardware B workshop](https://robgrady.github.io/snappanel/hardware/) · [Fit guide](https://robgrady.github.io/snappanel/hardware/Fit-guide.pdf) · [A-10C II wiring view](https://robgrady.github.io/snappanel/?rig=mts&aircraft=kitHG#view=wire)
-
-Test the 6.9 mm printed wings with the new stud gauge. The SP12-Tray holds up to two digital pairs and one analog pair under a 12-row side panel. Single-pair bays retain the original tray. Confirm fit and retention on actual hardware before use.
-
-**SnapPanel** is an open-source, modular panel system for flight simulators — built to empower creators, DIYers, and virtual pilots with customizable, snap-together components that replicate real-world avionics and control panels.
-
-## Design roadmap and build reports
-
-[Explore the roadmap](https://robgrady.github.io/snappanel/roadmap/) · [Report an actual test](https://robgrady.github.io/snappanel/roadmap/#test) · [Compare build reports](https://robgrady.github.io/snappanel/roadmap/#reports)
-
-Start with one supported bay. Check wing clearance, WAGO access and controller mapping, then record the result against the exact part, rig and revision. Keep successes and failures visible. Use a linked retest for a changed part. The [roadmap](ROADMAP.md) gives each feature a trial and a pass condition. The [review guide](FEEDBACK.md) explains how reports lead to fixes.
-
-## Pilot workshop 02
-
-[Explore all four pilot cockpits](https://robgrady.github.io/snappanel/pilot/) · [Build guide and sources](prototypes/R3.7/Pilot/)
-
-Load an F-4E, F-14B(U), F-100D or A-10C II. Each set fills 16 side stations and the nine front bays and adds a separately supported sight. Choose a module for its STL, STEP, 3MF, controls, wiring and instrument card. All instruments show static illustrations. Physical fit and simulator integration remain to be checked.
-
-## Printable side controls
-
-[Browse the aircraft panel library](https://robgrady.github.io/snappanel/modules/) · [Workshop book](https://robgrady.github.io/snappanel/modules/Workshop.pdf) · [CAD and sources](prototypes/R3.7/Modules/)
-
-Build five controls for the Phantom, Tomcat or Viper. The 16 faces cover radio, TACAN, approach, autopilot and lighting with both naval and shore options for the Phantom. Choose a rig and **Load five in 3D**, or mix aircraft in **Arrange**. Use the 12-row outer positions on either side. Start with the fit coupon and check your hardware on the bench.
-
-## One panel across different rigs
-
-[Compare mounts and plugs](https://robgrady.github.io/snappanel/interface.html) · [Read draft 0.2](prototypes/R3.7/Interface/) · [Download the workshop sheet](https://robgrady.github.io/snappanel/interface.pdf)
-
-The same panel and plug travel together between matching bays. MONSTERTECH MTS, SimFab and desk rigs can each use their own brackets and harnesses. The draft covers three side-panel sizes with separate ports for switches, 12 V power, dimmable lighting, analog controls, USB and HDMI. [Build a connector list](https://robgrady.github.io/snappanel/interface.html#ports). [Try moving the lighting panel to the right](https://robgrady.github.io/snappanel/?rig=mts#view=arrange&lights=right). Only the input board and simulator bindings change. The physical transfer test is still open.
-
-## Building with SnapPanel
-
-Whether you're building a single desktop module or a full-blown cockpit, SnapPanel is designed to be:
-
-- 🧩 **Modular** – Mix and match panels using standardized dimensions and mounting points.
-- 🛠 **DIY-Friendly** – Designed for 3D printing, laser cutting, and hand assembly.
-- 💡 **Electronics-Ready** – Compatible with controllers like Leo Bodnar boards, Raspberry Pi Pico, and DCS-BIOS.
-- ✈️ **Aircraft-Specific or Generic** – Build panels that replicate real aircraft layouts or create your own functional controls.
+<details>
+<summary><strong>Plan · Cockpit layouts, rigs and entry</strong></summary>
 
 ## Integrated cockpit · R3.7
 
@@ -155,7 +59,124 @@ Rob and Brian designed this aircraft-neutral cockpit with two independently lift
 
 [Browse the full prototype](prototypes/R3.7/) · [Download the project ZIP](https://github.com/robgrady/snappanel/archive/refs/heads/main.zip) · [STEP models](prototypes/R3.7/STEP/) · [Editable source](prototypes/R3.7/Source/) · [Check results](prototypes/R3.7/Checks/)
 
-**Prototype status** — The faces, tray and fit coupon are for bench testing. The lifting frame, locks and fall protection still require physical verification before occupied use.
+**Open floor in 3D** &nbsp; [MTS](https://robgrady.github.io/snappanel/entry/?rig=mts&side=R) · [SimFab](https://robgrady.github.io/snappanel/entry/?rig=sf&side=L) · [Compare bases](https://robgrady.github.io/snappanel/entry/?view=frame&p=1) · [26-second video](https://robgrady.github.io/snappanel/entry/floor.mp4) · [Geometry and checks](site/entry/)
+
+E2 carries the structure under the seat and at the ends of the opening. Choose **Open + test** to raise both rows and the beam, park the HOTAS and slide a shoe gauge in from the side. Select **E1** to see where the earlier design blocks the gauge. Both E2 bases require custom supports and physical validation. The R3.7 release below retains its original motion.
+
+</details>
+
+<details>
+<summary><strong>Build · Step-by-step guides, print files and wiring</strong></summary>
+
+## Cockpit and build guides
+
+**Build your first panel in 3D** &nbsp; [VP-04 autopilot · 44 steps](https://robgrady.github.io/snappanel/build/) · [HG-02 TACAN · 83 steps](https://robgrady.github.io/snappanel/build/HG-02.html) · [Bench guide and offline files](site/bench/)
+
+[VP-04 paper guide](https://robgrady.github.io/snappanel/build/VP-04-Paper.pdf) · [VP-04 print pack](https://robgrady.github.io/snappanel/build/VP-04-Print.zip) · [HG-02 paper guide](https://robgrady.github.io/snappanel/build/HG-02-Paper.pdf) · [HG-02 print pack](https://robgrady.github.io/snappanel/build/HG-02-Print.zip)
+
+[Mount the board in 3D](https://robgrady.github.io/snappanel/pcb/carrier/) · [C1 trial kit](https://robgrady.github.io/snappanel/pcb/carrier/SP24-C1.zip)
+
+[SP24-A solder board](prototypes/R3.7/PCB/) · [Choose a module and print the pad map](https://robgrady.github.io/snappanel/pcb/) · [Full-size trial and build sheet](https://robgrady.github.io/snappanel/pcb/SP24-A.pdf)
+
+[Hardware B workshop](https://robgrady.github.io/snappanel/hardware/) · [Fit guide](https://robgrady.github.io/snappanel/hardware/Fit-guide.pdf) · [A-10C II wiring view](https://robgrady.github.io/snappanel/?rig=mts&aircraft=kitHG#view=wire)
+
+Test the 6.9 mm printed wings with the new stud gauge. The SP12-Tray holds up to two digital pairs and one analog pair under a 12-row side panel. Single-pair bays retain the original tray. Confirm fit and retention on actual hardware before use.
+
+**[Replica workshop · 81 module guides](https://robgrady.github.io/snappanel/workshop/)** · [723-page PDF](https://robgrady.github.io/snappanel/workshop/SnapPanel-Workshop.pdf) · [All print and wiring kits](https://robgrady.github.io/snappanel/workshop/SnapPanel-Workshop.zip) · [Module standard](prototypes/R3.7/Pilot/Replica/Workshop/#the-module-standard)
+
+Start with [F-14B(U) UHF 1](https://robgrady.github.io/snappanel/workshop/#uhf) or [DFCS](https://robgrady.github.io/snappanel/workshop/#dfcs). W2 includes numbered drawings, point-to-point wiring, board maps, mirrored plug views, BOMs and bench procedures. Choose screen or physical readouts where applicable. The designs await measured hardware, installed fit and simulator testing.
+
+**[Plan both consoles and save a PDF](https://robgrady.github.io/snappanel/planner/)** · [Tomcat master light](https://robgrady.github.io/snappanel/planner/#lights) · [Front instruments](https://robgrady.github.io/snappanel/planner/#left) · [Aircraft design rules and fit patterns](prototypes/R3.7/Pilot/Replica/)
+
+Start with the aircraft panel and use multiple bays or a separate mount where needed. The planner includes 81 provisional reference studies and the existing compact library. It checks row allocation and compares the layout with your own seated measurements. Print the paper patterns first.
+
+## Pilot workshop 02
+
+[Explore all four pilot cockpits](https://robgrady.github.io/snappanel/pilot/) · [Build guide and sources](prototypes/R3.7/Pilot/)
+
+Load an F-4E, F-14B(U), F-100D or A-10C II. Each set fills 16 side stations and the nine front bays and adds a separately supported sight. Choose a module for its STL, STEP, 3MF, controls, wiring and instrument card. All instruments show static illustrations. Physical fit and simulator integration remain to be checked.
+
+## Printable side controls
+
+[Browse the aircraft panel library](https://robgrady.github.io/snappanel/modules/) · [Workshop book](https://robgrady.github.io/snappanel/modules/Workshop.pdf) · [CAD and sources](prototypes/R3.7/Modules/)
+
+Build five controls for the Phantom, Tomcat or Viper. The 16 faces cover radio, TACAN, approach, autopilot and lighting with both naval and shore options for the Phantom. Choose a rig and **Load five in 3D**, or mix aircraft in **Arrange**. Use the 12-row outer positions on either side. Start with the fit coupon and check your hardware on the bench.
+
+## One panel across different rigs
+
+[Compare mounts and plugs](https://robgrady.github.io/snappanel/interface.html) · [Read draft 0.2](prototypes/R3.7/Interface/) · [Download the workshop sheet](https://robgrady.github.io/snappanel/interface.pdf)
+
+The same panel and plug travel together between matching bays. MONSTERTECH MTS, SimFab and desk rigs can each use their own brackets and harnesses. The draft covers three side-panel sizes with separate ports for switches, 12 V power, dimmable lighting, analog controls, USB and HDMI. [Build a connector list](https://robgrady.github.io/snappanel/interface.html#ports). [Try moving the lighting panel to the right](https://robgrady.github.io/snappanel/?rig=mts#view=arrange&lights=right). Only the input board and simulator bindings change. The physical transfer test is still open.
+
+## 🚀 Getting Started
+
+Open a guide, select one module revision and print its test piece. Check the chosen board, connector and pin map against that kit before assembling the panel.
+
+## 🛠 Example Modules
+
+- [F-4E P05 weapons panel](https://robgrady.github.io/f4e-pilot-panel/)
+- [Radar warning receiver](https://robgrady.github.io/snappanel/front/lab/)
+- [Attitude director indicator](https://robgrady.github.io/snappanel/front/adi/)
+- [Four-button switch panel](prototypes/R3.7/Print/)
+
+</details>
+
+<details>
+<summary><strong>F-4E · Pilot, WSO, component kits and earlier studies</strong></summary>
+
+**[F-4E print bench R4](https://robgrady.github.io/snappanel/front/print/#FP-30)** · [135 mount kits](https://github.com/robgrady/snappanel/releases/tag/f4e-r4) · [Mechanical and electrical interfaces](site/phantom/r4/)
+
+Select **Print & mount** in the cockpit to inspect the face, receiver, rear support and detachable WAGO tail. Open Start-here.pdf before printing. These are unpowered fit studies. The 44 mm side shield gap needs a separate board location.
+
+**[F-4E component workshop R3](https://robgrady.github.io/snappanel/front/assembly/)** · [Download 135 R2 fit kits](https://github.com/robgrady/snappanel/releases/tag/f4e-r2) · [R2 review register](https://github.com/robgrady/snappanel/releases/download/f4e-r2/F-4E-Review.pdf)
+
+[Pilot panel](https://robgrady.github.io/snappanel/front/phantom/?view=panel) · [WSO panel](https://robgrady.github.io/snappanel/front/phantom/?seat=wso&view=panel) · [Waltham clock](https://robgrady.github.io/snappanel/front/assembly/#FP-30) · [R3 files](https://github.com/robgrady/snappanel/releases/tag/f4e-r3)
+
+Pick an instrument in either cockpit and use **Inspect parts**. Both views share the same 135 assemblies. P05 keeps its own workshop. [R3 checks and remaining fidelity work](site/phantom/r3/)
+
+Choose a control and open its layers. Trace individual leads under Wiring. Use Feedback to record the part, measurement or result. [R2 evidence and limits](site/phantom/r2/)
+
+**[F-4E tandem on MTS](https://robgrady.github.io/snappanel/tandem/)** · [SimFab](https://robgrady.github.io/snappanel/tandem/?rig=sf) · [Coupling CAD](prototypes/R3.7/Front-Panel/Tandem/) · [49 WSO workshop kits](prototypes/R3.7/Front-Panel/PH-WSO/W2/)
+
+**[F-4E WSO rear station](https://robgrady.github.io/snappanel/front/phantom/?seat=wso)** · [SimFab DMAS](https://robgrady.github.io/snappanel/front/phantom/?seat=wso&rig=sf&variant=dmas) · [Rear cockpit design notes](prototypes/R3.7/Front-Panel/PH-WSO/)
+
+**[F-4E front assembly in 3D](https://robgrady.github.io/snappanel/front/phantom/)** · [DMAS comparison](https://robgrady.github.io/snappanel/front/phantom/?variant=dmas&view=nav) · [SimFab pilot](https://robgrady.github.io/snappanel/front/phantom/?rig=sf) · [Nine removable clusters and fit notes](prototypes/R3.7/Front-Panel/PH-Deck/)
+
+**[F-4E pilot edition · 48 modules](https://robgrady.github.io/snappanel/workshop/#PH-comm)** · [F-4E manual](https://robgrady.github.io/snappanel/workshop/SnapPanel-F-4E.pdf) · [F-4E kits](https://robgrady.github.io/snappanel/workshop/SnapPanel-F-4E.zip) · [Side planner](https://robgrady.github.io/snappanel/planner/#PH-study) · [Front index](https://robgrady.github.io/snappanel/planner/#PH-director)
+
+**[Review 135 F-4E assemblies in 3D](https://robgrady.github.io/snappanel/front/review/)** · [Instrument atlas](https://robgrady.github.io/snappanel/front/instruments/) · [Download R1 studies](https://github.com/robgrady/snappanel/releases/tag/f4e-instruments-r1)
+
+Pick a station, select an assembly and choose Explode. Click a part to isolate it, then copy the link or open a feedback draft. Only the pilot ADI includes a comparison with a hardware photo. The assemblies remain simulator studies. [Review criteria](site/phantom/Review.md)
+
+**[Real ADI and 3D model](https://robgrady.github.io/snappanel/front/adi/)** · [FP-04 R1 fit trial](prototypes/R3.7/Front-Panel/PH-03/ADI/) · [F-4E rebuild register](prototypes/R3.7/Front-Panel/PH-03/ADI/Rebuild.csv)
+
+**[F-4E pilot component bench](https://robgrady.github.io/snappanel/front/components/)** · [Visual catalog](https://github.com/robgrady/snappanel/releases/download/f4e-pilot-03/Face-Review.pdf) · [All pilot downloads](https://github.com/robgrady/snappanel/releases/tag/f4e-pilot-03) · [63 fit kits and build guides](prototypes/R3.7/Front-Panel/PH-03/) · [P05 workshop](https://robgrady.github.io/f4e-pilot-panel/)
+
+**[F-4E WSO component bench](https://robgrady.github.io/snappanel/front/wso/)** · [Visual catalog](https://github.com/robgrady/snappanel/releases/download/f4e-wso-02/WSO-Review.pdf) · [Rear kits, guides and 3D files](https://github.com/robgrady/snappanel/releases/tag/f4e-wso-02)
+
+**[PH-X2B in 3D](https://robgrady.github.io/snappanel/front/gauges/)** · [Full front](https://robgrady.github.io/snappanel/front/gauges/?view=full) · [Case clearance](https://robgrady.github.io/snappanel/front/gauges/?view=section) · [Remove the panel](https://robgrady.github.io/snappanel/front/gauges/?view=service) · [Bench fit kit](https://robgrady.github.io/snappanel/front/gauges/PH-X2B-Fit.zip)
+
+The new X2 face places Des’s OpenPhantom altimeter and VVI above the intact beam. The cases clear it by 11.7 mm and 24.5 mm in CAD. Physical fit and clamp loads remain unverified. [Review the design](prototypes/R3.7/Front-Panel/PH-X2/)
+
+**Front panel and RWR** &nbsp; [Phantom in 3D](https://robgrady.github.io/snappanel/front/lab/) · [Universal F3](https://robgrady.github.io/snappanel/front/lab/?mode=std) · [Exploded assembly](https://robgrady.github.io/snappanel/front/lab/?view=parts) · [Printable kit](https://robgrady.github.io/snappanel/front/lab/RW-01-Kit.zip) · [OpenPhantom comparison](https://robgrady.github.io/snappanel/front/lab/?view=op)
+
+The RW-01 bezel and back clamp through the existing PH-X4 aperture or a dedicated F3 face. Start with the coupon and a paper target. [Fit evidence and build notes](prototypes/R3.7/Front-Panel/RWR/).
+
+</details>
+
+<details>
+<summary><strong>Project · Panel standard, source files and archived mounts</strong></summary>
+
+## Building with SnapPanel
+
+Whether you're building a single desktop module or a full-blown cockpit, SnapPanel is designed to be:
+
+- 🧩 **Modular** – Mix and match panels using standardized dimensions and mounting points.
+- 🛠 **DIY-Friendly** – Designed for 3D printing, laser cutting, and hand assembly.
+- 💡 **Electronics-Ready** – Compatible with controllers like Leo Bodnar boards, Raspberry Pi Pico, and DCS-BIOS.
+- ✈️ **Aircraft-Specific or Generic** – Build panels that replicate real aircraft layouts or create your own functional controls.
+
+[Project memory for contributors and AI assistants](AI_MEMORY.md) · Design decisions, current kits, source files and open checks
 
 ## Archived mounting studies
 
@@ -165,9 +186,6 @@ R3.8 and R3.9 moved the panel rows onto separate lift frames. The main viewer us
 - [R3.9 direct mounts](prototypes/R3.9/) · [3D study](https://robgrady.github.io/snappanel/studies.html?rig=mts&gear=11u11#view=direct) · [Printed gauge](prototypes/R3.9/Right-Bracket/)
 
 Workshop descriptions include units and use whole millimeters or one decimal when needed. Use the unrounded CAD for reference geometry.
-
-
----
 
 ## 🔧 What’s Inside
 
@@ -179,8 +197,6 @@ The SnapPanel project repository includes:
 - **📸 Assets** – Diagrams, sketches, UI concepts, and branding visuals.
 - **🖥 Electronics** – Pinouts, microcontroller configuration, and firmware concepts.
 
----
-
 ## 🧱 Modular Standards
 
 SnapPanel modules conform to a consistent spec for mechanical and electrical integration, including:
@@ -190,28 +206,18 @@ SnapPanel modules conform to a consistent spec for mechanical and electrical int
 - Unified enclosure frame sizes for single and double-height panels
 - Designed to fit T-slot extrusion rigs and desk mounts
 
-👉 Full specs: [docs/architecture.md](docs/architecture.md)
+[Mechanical and electrical specifications](prototypes/R3.7/Interface/)
 
----
+</details>
 
-## 🚀 Getting Started
+<details>
+<summary><strong>Contribute · Roadmap, build reports and feedback</strong></summary>
 
-1. Browse the `modules/` directory and pick a panel you'd like to build.
-2. Print or machine the STL files in the `/STL` subfolder.
-3. Follow the included `wiring.pdf` and `BOM.csv` to complete your module.
-4. Connect to your preferred USB controller (Leo Bodnar, Raspberry Pi Pico, etc.)
-5. Launch your sim and configure bindings.
+## Design roadmap and build reports
 
----
+[Explore the roadmap](https://robgrady.github.io/snappanel/roadmap/) · [Report an actual test](https://robgrady.github.io/snappanel/roadmap/#test) · [Compare build reports](https://robgrady.github.io/snappanel/roadmap/#reports)
 
-## 🛠 Example Modules
-
-- ✅ F-4E Weapons Panel (backlit, engraved, rotary selectors)
-- 🚧 RHAW Display (2.8" USB screen)
-- 🔜 ADI Gauge (in development)
-- 🔜 Custom Generic Switch Box
-
----
+Start with one supported bay. Check wing clearance, WAGO access and controller mapping, then record the result against the exact part, rig and revision. Keep successes and failures visible. Use a linked retest for a changed part. The [roadmap](ROADMAP.md) gives each feature a trial and a pass condition. The [review guide](FEEDBACK.md) explains how reports lead to fixes.
 
 ## 📌 Project Goals
 
@@ -219,8 +225,6 @@ SnapPanel modules conform to a consistent spec for mechanical and electrical int
 - Support high-fidelity **aircraft-specific** replicas and **general-purpose** controls
 - Keep costs low and quality high through thoughtful design and easy fabrication
 - Encourage **modularity**, **reusability**, and **customization**
-
----
 
 ## 💬 Contributing
 
@@ -230,17 +234,22 @@ We welcome input from flight simmers, hardware tinkerers, 3D designers, and elec
 - Help refine designs or create new STL files
 - Share photos of your builds to help others
 
-See: [docs/how-to-contribute.md](docs/how-to-contribute.md)
+[How to report a test or suggest a change](FEEDBACK.md)
 
----
+</details>
+
+## OpenPhantom Cockpit Project
+
+[Explore the original hardware in 3D](https://robgrady.github.io/snappanel/front/openphantom/) · [Credits, revision and review findings](site/phantom/open/) · [Printable review](https://github.com/robgrady/snappanel/releases/tag/openphantom-review-1)
+
+The dedicated team behind the [OpenPhantom Cockpit Project](https://github.com/Biggus22/OpenPhantom) is working to build fully functional F-4 Phantom simulator cockpits for DCS World. Their goal is to make a complete cockpit practical to build at home.
+
+Thanks to [Biggus (Biggus22)](https://github.com/Biggus22) for the pilot panels and X27 stepper board files, and to [Des (Des-mundo)](https://github.com/Des-mundo) for the altimeter and vertical-speed indicator models we used to check the space behind the front panel. [See the team’s designs and our measurements](prototypes/R3.7/Front-Panel/RWR/CREDITS.md)
 
 ## 📜 License
 
 This project is licensed under the [MIT License](LICENSE).
 
----
-
 ## ✉️ Contact
 
-Created by [Rob Grady](https://github.com/robgrady)  
-For questions, reach out via GitHub or email: rob@robgrady.com
+Created by [Rob Grady](https://github.com/robgrady). For questions, open a [GitHub issue](https://github.com/robgrady/snappanel/issues) or email rob@robgrady.com.

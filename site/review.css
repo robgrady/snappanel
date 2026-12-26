@@ -1,12 +1,69 @@
-.site-head{display:flex;align-items:center;gap:clamp(18px,2vw,34px);padding:12px 3vw;background:#102d32;color:#fff;font:500 15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;flex-wrap:wrap}
-.site-head a{color:#d6e8e4;text-decoration:none}
+.site-head{position:relative;z-index:10;display:flex;align-items:center;flex-wrap:nowrap;gap:clamp(14px,2vw,32px);padding:10px 3vw;background:#102d32;color:#fff;font:500 15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.site-head a{color:inherit;text-decoration:none}
 .site-head .brand{display:flex;align-items:center;gap:9px;font-size:22px;font-weight:730;letter-spacing:-.75px;color:white;margin-right:auto}
 .site-head .brand span{display:inline;padding:4px 7px;background:#23464a;font:bold 12px/1.1 ui-monospace,monospace;border-radius:4px;color:#a7ebd5;letter-spacing:.5px}
-.site-head nav{display:flex;align-items:center;gap:clamp(15px,2vw,30px);margin:0;font-size:14px}
-.site-head nav a:hover,.more a:hover{text-decoration:underline;text-underline-offset:4px}
-.site-head .give{background:#a2efd5;color:#082e2a;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;border:0;padding:11px 16px;border-radius:6px}
+#site-links{display:flex;align-items:center;flex-wrap:nowrap;gap:5px;margin:0;font-size:14px}
+.site-head details,.view-menu{position:relative}
+.site-head summary,.view-menu summary,.site-head .nav-toggle{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:10px 13px;font-size:14px;font-weight:600;line-height:20px;border-radius:6px;list-style:none;white-space:nowrap;cursor:pointer}
+.site-head summary::-webkit-details-marker,.view-menu summary::-webkit-details-marker{display:none}
+.site-head summary::after,.view-menu summary::after{content:"";width:6px;height:6px;border-right:1.6px solid;border-bottom:1.6px solid;transform:translateY(-2px) rotate(45deg);opacity:.8}
+.site-head details[open] summary::after,.view-menu[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.site-head summary:hover,.site-head details[open] summary,.site-head .nav-toggle:hover,.site-head .nav-toggle[aria-expanded=true]{color:#b7ffe4;background:#23474a}
+.site-head .nav-links,.view-menu .view-list{display:block;position:absolute;top:calc(100% + 7px);right:0;z-index:4;margin:0;padding:6px;min-width:216px;max-height:calc(100dvh - 78px);overflow:auto;overscroll-behavior:contain;background:#fffefa;color:#143436;border:1px solid #cddbd6;border-radius:10px;box-shadow:0 10px 30px #05242630,0 2px 6px #0524260c}
+.site-head .nav-links a,.nav .view-list button{display:block;min-height:40px;padding:10px 13px;font:500 14px/20px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border-radius:5px;text-align:left;white-space:nowrap}
+.site-head .nav-links a:hover,.nav .view-list button:hover:not(:disabled,[aria-pressed=true]){background:#e3f3ec;color:#055c4e}
+.site-head .nav-toggle{display:none;color:#e9f9f4;background:transparent;border:1px solid #668287}
+.site-head .give{background:#a2efd5;color:#082e2a;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;border:0;padding:11px 16px;min-height:40px;border-radius:6px;white-space:nowrap}
 .site-head .give:hover{background:#bdffe8}
-.site-head :focus-visible{outline:3px solid #ffc574;outline-offset:3px}
+.site-head :focus-visible{outline:3px solid #ffc574;outline-offset:2px}
+.site-head .nav-links a:focus-visible,.nav .view-list button:focus-visible{outline:2px solid #087060;outline-offset:-2px}
+.more a:hover{text-decoration:underline;text-underline-offset:4px}
+.nav .view-menu summary{background:#fffefa;border:1px solid #b9cbc6;min-height:35px;padding:6px 12px;min-width:122px}
+.nav .view-menu summary:hover,.view-menu[open] summary{border-color:#006552}
+.nav .view-menu[data-active] summary{background:#006552;color:white;border-color:#006552}
+.nav .view-menu .view-list{left:0;right:auto;min-width:180px;max-height:calc(100dvh - 190px)}
+.nav .view-list button{border:none;width:100%}
+.nav .view-menu .view-list.up{top:auto;bottom:calc(100% + 7px)}
+@media(max-width:980px){
+ .site-head{gap:12px}
+ .site-head summary{padding-inline:10px}
+ .site-head .brand span{display:none}
+}
+@media(max-width:800px){
+ .site-head{gap:10px;padding:8px 3vw;flex-wrap:wrap}
+ .site-head .brand{font-size:20px;gap:6px}
+ .site-head .brand img{width:28px;height:28px}
+ .site-head .give,.site-head .nav-toggle{font-size:13px;gap:6px;padding:9px 11px;min-height:42px}
+ .site-head.ready{flex-wrap:nowrap}
+ .site-head.ready .nav-toggle{display:flex}
+ #site-links{order:4;display:block;width:100%}
+ .ready #site-links{position:absolute;top:100%;left:0;max-height:calc(100dvh - 58px);overflow:auto;overscroll-behavior:contain;padding:4px 3vw 12px;background:#102d32;border-top:1px solid #315157;box-shadow:0 15px 24px #102d3229}
+ .ready .nav-toggle[aria-expanded=false] + #site-links{display:none}
+ .site-head summary{padding:13px 14px;font-size:15px}
+ .site-head .nav-links{position:static;min-width:0;max-height:none;box-shadow:none;margin:4px 0}
+ .site-head .nav-links a,.nav .view-list button{padding:12px 13px}
+ .nav .view-menu{margin-left:auto}
+ .nav .view-menu .view-list{right:0;left:auto}
+ .nav .view-menu summary,.nav>button{min-height:40px;font-size:13px}
+ .nav .view-menu summary{min-width:110px}
+}
+@media(max-width:460px){
+ .site-head{gap:7px}
+ .site-head .give svg{display:none}
+ .site-head .brand{font-size:18px}
+ .site-head .give,.site-head .nav-toggle{padding-inline:9px}
+ #airPick{min-width:0}
+ #aircraft{min-width:0}
+}
+@media(max-width:370px){
+ .site-head .brand img{width:23px;height:23px}
+ .site-head .brand{font-size:17px}
+ .site-head .nav-toggle svg{display:none}
+ .site-head .give,.site-head .nav-toggle{padding-inline:7px}
+ .nav .view-menu summary{min-width:96px;padding-inline:7px}
+ .rigbar{gap:4px}
+ .rigbar button{padding:9px 6px}
+}
 #stage{isolation:isolate}
 #poster{position:absolute;inset:0;background:#e2ebe6;z-index:2}
 #poster img{width:100%;height:100%;object-fit:cover;opacity:.74}
@@ -43,12 +100,6 @@ body:has(#feedback[open]){overflow:hidden}
 #share{background:#153e42;border-color:#153e42;color:white}
 #share:hover{background:#0b6056}
 @media(max-width:800px){
- .site-head{gap:10px 15px;padding:10px 3vw}
- .site-head .brand{font-size:20px;gap:7px}
- .brand img{width:29px;height:29px}
- .site-head .give{font-size:13px;padding:10px 12px}
- .site-head nav{order:3;width:100%;gap:23px;font-size:13px}
- .site-head .brand span{font-size:11px}
  .nav{gap:5px}
  .tool{gap:3px;left:7px}
  .tool button{font-size:12px;padding:7px 8px}
@@ -56,15 +107,14 @@ body:has(#feedback[open]){overflow:hidden}
  #chooser{font-size:16px}
  #locate{padding:10px 16px}
 }
-@media(max-width:480px){.routes{display:grid;grid-template-columns:1fr}.site-head .brand span{display:none}}
-@media(max-width:375px){.site-head .give svg{display:none}.tool button{padding:6px;font-size:11px}}
+@media(max-width:480px){.routes{display:grid;grid-template-columns:1fr}}
+@media(max-width:375px){.tool button{padding:6px;font-size:11px}}
 @media print{.site-head,.tool{display:none}}
 
-@media(max-width:800px){.site-head nav{justify-content:space-between;gap:6px}.site-head nav a{white-space:nowrap}.tool{flex-wrap:wrap}}
-@media(max-width:385px){.site-head nav{font-size:12px}.tool button{padding:6px 5px;font-size:11px}}
+@media(max-width:800px){.tool{flex-wrap:wrap}}
+@media(max-width:385px){.tool button{padding:6px 5px;font-size:11px}}
 .fallback .rigbar{display:none}
 
-@media(max-width:940px){.site-head nav{gap:10px;flex-wrap:wrap}.site-head nav .repo{display:none}}
 
 #motion{margin:10px 0;justify-content:flex-start;gap:6px}
 #motion button{font-size:13px}
@@ -74,4 +124,8 @@ body:has(#feedback[open]){overflow:hidden}
 
 #feedback .fieldLink{font-size:14px;color:#426461;padding:10px 12px;margin:0 0 14px;background:#f3f6f2;border-radius:6px;line-height:1.65}
 #feedback .fieldLink a{color:#006251;font-weight:700}
-@media(max-width:1230px){.site-head nav{flex-wrap:wrap;gap:10px 16px}.site-head{gap:12px 18px}}
+@media(max-width:365px){
+ .nav:has(.view-menu){gap:4px}
+ .nav:has(.view-menu)>button{padding-inline:6px;font-size:12px}
+ .nav .view-menu summary{padding-inline:6px;min-width:92px;font-size:12px}
+}
