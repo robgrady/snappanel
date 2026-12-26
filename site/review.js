@@ -3,6 +3,7 @@
   const dialog=byId('feedback'), note=byId('note'), hint=byId('hint')
   let state, timeout
   function context(params,state){
+    if(window.screenPlanCode)params.set('surround',window.screenPlanCode)
     if(window.planIO)params.set('io',window.planIO())
     if(state.gear)params.set('gear',state.gear)
     if(state.aircraft&&state.aircraft!=='standard')params.set('aircraft',state.aircraft)

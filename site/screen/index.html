@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2307675b'/%3E%3Cpath d='M5 6H19V15H5Z M9 18H15' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<title>Monitor planner · SnapPanel</title><style>@@CSS@@</style></head>
+<body>
+<header>
+ <a href="../" id="home" aria-label="SnapPanel home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#087767"/><path d="M7 8h16v10H7zM11 22h8" stroke="white" stroke-width="2" fill="none"/></svg>SnapPanel</a>
+ <h1>Monitor planner</h1>
+ <nav><button id="open">Open</button><input type="file" id="file" accept=".json" hidden><button id="save">Save plan</button><button id="share">Copy link</button><button class="primary" id="print">Print / PDF</button></nav>
+</header>
+<div id="message" role="status" hidden></div>
+<main>
+ <section id="display">
+  <h2><span>01</span> Monitor</h2>
+  <div id="sizes" class="tabs"></div>
+  <div class="fields"><label>Diagonal (in)<input id="diagonal" type="number" min="10" max="100" step="0.1"></label><label>Aspect ratio<select id="ratio"></select></label></div>
+  <p class="hint">Enter the actual diagonal and ratio separately. For 3440 × 1440 use 43:18. For 2560 × 1080 use 64:27.</p>
+  <div class="row"><b>Visible area</b><output id="visible"></output></div>
+  <div class="row"><b id="how">Est. case</b><output id="case"></output></div>
+  <label class="toggle"><input type="checkbox" id="actual"> Use measured case dimensions</label>
+  <div id="measures" class="fields" hidden><label>Width (mm)<input id="caseW" type="number" step="0.1"></label><label>Height (mm)<input id="caseH" type="number" step="0.1"></label></div>
+  <p class="hint" id="assume"></p>
+  <div class="fields"><label>Case depth (mm)<input id="depth" type="number" min="5" max="500" step="0.1"></label><label>Panel gap (mm)<input id="gap" type="number" min="0" max="100" step="0.1"></label></div>
+  <details id="limits"><summary>Available space</summary>
+   <div class="fields"><label>Width (mm)<input id="maxW" type="number" min="1" step="0.1" placeholder="No limit"></label><label>Height (mm)<input id="maxH" type="number" min="1" step="0.1" placeholder="No limit"></label></div>
+   <p class="hint">Checks the outside rectangle with room to move the monitor left, right, up or down.</p>
+  </details>
+  <div role="alert" id="error" hidden></div>
+ </section>
+ <section id="modules">
+  <h2><span>02</span> Surround</h2>
+  <label>Starting layout<select id="preset"></select></label>
+  <div class="tabs" id="edges"></div>
+  <div id="list"></div>
+  <div id="adder"><select id="type" aria-label="Module to add"></select><button id="add">+ Add</button></div>
+  <p class="hint">Start at the top of a column or left of a row. Changing layouts replaces all four edges.</p>
+ </section>
+ <div id="preview">
+  <section id="stage">
+   <div class="toolbar"><div class="tag">Layout study</div><div id="views" class="tabs"><button data-view="front">Front</button><button data-view="angle">3D</button><button data-view="back">Rear</button></div></div>
+   <div id="viewport"><div id="plane"></div><div id="space" hidden></div></div>
+   <div class="bar"><b id="summary"></b><span id="tip"></span></div>
+  </section>
+  <section id="fit">
+   <div class="stats" aria-live="polite"></div>
+   <div id="check"></div>
+   <div class="actions"><a id="mts" class="button" href="../?rig=mts#view=equipment">View on MTS ↗</a><button id="svg">1:1 outline SVG</button><a href="#dimensions">See dimensions ↓</a></div>
+  </section>
+ </div>
+ <section id="dimensions">
+  <div class="actions"><h2><span>03</span> Dimension plan</h2><label for="paper">Full-size mock-up</label><select id="paper"><option value="letter">US Letter</option><option value="a4">A4</option></select><button id="tile">Print tiles</button></div>
+  <p class="hint" id="tileInfo"></p>
+  <div id="schedule"></div></section>
+</main>
+<footer>27-inch layout suggested by Stewmanji <span>·</span> SnapPanel FP 0.1 <span>·</span> <a id="front" href="../front/">Front panel library</a> <span>·</span> <a href="https://github.com/robgrady/snappanel/issues/new?title=Monitor%20planner%20fit%20report">Report a fit issue</a></footer>
+<div id="sheet"></div><div id="tiles"></div><style id="tileStyle"></style>
+<script>@@APP@@</script>
+<!-- @@LICENSE@@ -->
+</body></html>

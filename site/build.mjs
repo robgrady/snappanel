@@ -198,6 +198,12 @@ connected=insert(connected,'function draw(){','function draw(){syncVDI();')
 connected=insert(connected,'renderer.render(scene,activeCam)','showVDIState();renderer.domElement.dataset.b2=new Set(items.filter(o=>o.visible&&o.userData.b2).map(o=>o.userData.b2)).size;renderer.render(scene,activeCam)')
 connected=insert(connected,'function locate(){',`function locate(){
  if(selection==='X3'&&d1Active()){zoomPart(modulePick.value);return}`)
+cockpit=insert(cockpit,'<p id="gearInfo">','<p><a href="./screen/" id="screenPlan">Plan around a monitor ↗</a></p><p id="gearInfo">')
+connected=insert(connected,"function draw(){","function draw(){syncSurround();")
+connected=insert(connected,"if(d.role==='equipment')return rig==='mts'","if(monitorPlan&&d.role==='equipment'&&d.option==='screen')return false\n if(d.role==='equipment')return rig==='mts'")
+connected=insert(connected,"' Screen is a 724 mm × 424 mm example.'","monitorDescription()")
+connected=insert(connected,"if(gearCode)u.searchParams.set('gear',gearCode)","if(window.screenPlanCode)u.searchParams.set('surround',window.screenPlanCode)\n   if(gearCode)u.searchParams.set('gear',gearCode)")
+connected=read('screen/cockpit.js')+'\n'+connected
 out('index.html',bundle(cockpit,connected))
 for(const f of ['MTS-Integrated-Entry.mp4','MTS-Integrated.png','MTS-Fit-Overlay.png'])copyFileSync('media/'+f,'dist/'+f)
 
@@ -301,7 +307,7 @@ for (const slug of modules){
  out('front/'+slug+'/index.html',page.replace('</head>','<link rel="icon" href="../../icon.svg"></head>'))
 }
 assert(modules.includes('mfd')&&modules.includes('rwr'))
-out('front/index.html',front.replace('</head>','<link rel="icon" href="../icon.svg"></head>').replace(/modules\/([a-z0-9-]+)\/index.html/g,'$1/'))
+out('front/index.html',insert(front,'<a href="reference-index.csv">','<a href="../screen/">Monitor planner</a><a href="reference-index.csv">').replace('</head>','<link rel="icon" href="../icon.svg"></head>').replace(/modules\/([a-z0-9-]+)\/index.html/g,'$1/'))
 for(const file of ['modules.csv','reference-index.csv','glass.png','hybrid.png','steam.png'])copyFileSync(dir+'Front-Panel/'+file,'dist/front/'+file)
 const parts=read(dir+'SnapPanel-R37-Parts.html').replaceAll('SnapPanel-R37-Cockpit.html','./').replaceAll('SnapPanel-R37-Guide.pdf','./guide.pdf').replaceAll('SnapPanel-R37-BOM.xlsx','./bom.xlsx').replaceAll('Print/06_WAGO_tray.3mf','./tray.3mf')
 out('parts.html',parts.replace('<main>',`<main><p><b>R3.7 prototype BOM.</b> The sheet and guide document the original mixed wiring. For the new common plug on both sides, use the <a href="./interface.html">draft interface and connector counts</a>.</p>`).replace('</head>','<link rel="icon" href="./icon.svg"></head>'))
@@ -340,6 +346,8 @@ publishB2()
 import {publishAircraft} from './aircraft/build.mjs'
 publishAircraft()
 
+import {buildScreen} from './screen/build.mjs'
+buildScreen()
 const reviewRoot='dist/quality'
 mkdirSync(reviewRoot,{recursive:true})
 const embed=data=>JSON.stringify(data).replaceAll('<','\\u003c')

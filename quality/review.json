@@ -1,12 +1,12 @@
 {
-  "tree": "96a65a7c63cb23a5299995f495afd8a652c66d11b6b5f08fb702af50a55e5388",
+  "tree": "76d9670fd3bc10b893aef389cc80142171963b9f3067cc224325de6796bd1357",
   "decision": "publish",
-  "scope": "Publish quality controls, the B1/B2 register and four A-10C II hold notices. No hardware changes or promotion of a kit.",
-  "reviewer": "Codex automated checks and browser inspection. No independent human sign-off claimed.",
-  "sources": "See quality/README.md. Eagle Dynamics figures 82, 134 and 205, radio supplement and a separate DCS-BIOS inventory at 23d07a4. Checked 145 positions across four B2 designs.",
-  "digital": "13 automated tests passed. Compared the 364 current kit ZIPs, including guides, BOMs, CSV schedules, placement counts and plate digests, with the site. GitHub release digests matched all 366 B1/B2 index entries including two superseded kits.",
-  "visual": "Inspected desktop and narrow Chrome views. Tested search, filters, reset, individual holds, the pilot workshop notice, archived resources, links, switching to unaffected designs and representative cockpit routes.",
-  "limitations": "Existing four design holds remain open and are the subject of this notice. The other 360 entries need reference review. Static file checks do not establish cockpit fidelity, hardware fit, electrical operation or DCS response.",
+  "scope": "Publish the flat monitor layout planner, dimension and 1:1 paper exports, Plan menu, front library link and optional My MTS comparison. No kit or hardware status changes.",
+  "reviewer": "Codex automated and browser review. No independent human or bench approval claimed.",
+  "sources": "See site/screen/README.md. Matched FP 0.1 bridge.py, modules.csv, mts.py and mts_gear.py. Checked the 27-inch active area with a separate trigonometric calculation and the measured-case fixture with hand dimensions. Credit to Stewmanji for the idea.",
+  "digital": "945 layouts, custom cases and validation checks passed. 13 repository tests passed. Site review covered 4421 files, 364 kit archives and 366 remote release digests. The default one-page schedule and both tile sets were rendered. The 100 mm rulers on all 18 Letter and 20 A4 pages measured within 0.1 mm in the rendered PDFs.",
+  "visual": "Inspected desktop, mobile, front, angled, rear, My MTS and printed output. Verified that the 27-inch MTS annotation replaced the stock case label, the desk height difference is shown, equipment settings round-trip, and screen toggling, saved JSON, sharing and SVG export work. Checked navigation and default equipment behavior.",
+  "limitations": "Flat case, centered picture, illustrative module bodies and rail offsets only. No bracket design, load, collision, physical print, bench, powered or DCS approval. The A-10C II holds remain unchanged.",
   "blockers": [],
-  "rollback": "Keep Pages on the prior deployment if the dispatch fails. For a regression issue a reviewed corrective commit, preserving the hold notices, then check the live register and both affected views."
+  "rollback": "Keep the last successful Pages deployment if dispatch fails. For a regression revert the monitor planner integration in a reviewed follow-up, retain the existing kit notices and rerun navigation and equipment checks."
 }
