@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F27 · Monitor surround | SnapPanel</title><link rel="icon" href="data:,"><style>@@CSS@@</style></head><body>
+<header><a href="../screen/" id="home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#087767"/><path d="M7 8h16v10H7zM11 22h8" stroke="white" stroke-width="2" fill="none"/></svg> SnapPanel</a><h1>27″ surround</h1>
+<nav><button id="link">Copy plan link</button><a class="button" href="F27-Guide.pdf" id="guide" target="_blank">Build guide</a><a class="button primary" id="get" href="F27-Kit.zip" download>Get print kit ↓</a></nav></header>
+<div id="message" role="status" hidden></div>
+<main>
+<section id="display">
+ <h2><span>01</span> Frame &amp; host</h2>
+ <div id="hosts" class="tabs"><button data-host="desk">Desk</button><button data-host="mts">MTS</button><button data-host="sf">SimFab</button></div>
+ <label>Ring profile<select id="profile"><option value="4040">4040 · 40 mm</option><option value="1515">15 series · 1515 · 38.1 mm</option><option value="3030">3030 · 30 mm</option><option value="2020">2020 · 20 mm</option><option value="custom">Other square · 20–40 mm</option></select></label>
+ <div id="section"></div>
+ <label>Three-panel row<select id="location"><option value="upper">Above screen</option><option value="lower">Below screen</option></select></label>
+ <details><summary>Case &amp; mounting dimensions</summary><div class="fields" id="caseFields"></div><p class="hint">27″ flat 16:9 image. The default case is estimated. Measure yours before printing. The rear of the ring stays 93 mm behind the screen face.</p></details>
+ <p id="notice" role="alert" hidden></p>
+</section>
+<section id="modules">
+ <h2><span>02</span> Panels &amp; displays</h2>
+ <label>Bay or combined row<select id="bay"></select></label>
+ <label>Hardware<select id="vendor"></select></label>
+ <div id="details"></div>
+ <p id="status"></p>
+ <div class="actions"><button id="export" hidden>Adapter DXF ↓</button><button id="svgPlate" hidden>1:1 SVG ↓</button></div>
+ <p class="hint">Custom adapters replace the proof carriers. Enter the dimensions over the device and its mounting bracket. Printed gauges are for unloaded trials.</p>
+</section>
+<div id="preview">
+ <section id="stage">
+  <div class="toolbar"><b class="tag">F27-A &nbsp; / &nbsp; FIT PROTOTYPE</b><div class="tabs" id="views"></div></div>
+  <div id="viewport"></div>
+  <div class="bar"><b id="sceneLabel"></b><span>Drag to orbit · Scroll to zoom · Select a panel</span></div>
+ </section>
+ <section id="fit">
+  <div id="callout"></div>
+  <div id="spread" hidden><label for="separate">Separate carrier and face</label><input type="range" min="0" max="110" value="72" id="separate"></div>
+  <div id="checks"></div>
+  <div class="actions"><button id="zoom">Inspect attachment</button><button id="listBtn">Cut list &amp; layout ↓</button><a href="#workbench">Build sequence ↓</a></div>
+ </section>
+</div>
+<section id="workbench">
+<h2><span>03</span> Set up the bench</h2>
+<div class="readout"><div><h3>Ring cuts in mm</h3><div id="cut"></div></div><div><h3 id="mountTitle"></h3><ol id="steps"></ol></div></div>
+<div class="actions"><a class="button" href="F27-BOM.csv" id="bom">Parts &amp; quantities</a><a class="button" href="F27-Guide.pdf" id="manual">Illustrated build guide</a><a class="button" href="../screen/" id="base">Monitor planner</a><a href="https://github.com/robgrady/snappanel/issues/new?title=F27-A%20fit%20report">Report actual dimensions ↗</a></div>
+<p class="hint">F27-A is a fixed 27-inch trial with its own cut list. Keep the display on a separate rated support. Check overhang, fastening, stability, cable bends and motion on your rig before installing any equipment. No powered, occupied or load test has been performed.</p></section>
+</main>
+<footer>Key contributor · <strong>Stewmanji</strong> · Modular 27-inch surround concept &nbsp; · &nbsp; SnapPanel</footer>
+<script id="stock" type="application/octet-stream">@@STOCK@@</script>
+<script>@@APP@@</script><!-- @@LICENSE@@ --></body></html>

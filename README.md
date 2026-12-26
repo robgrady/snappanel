@@ -2,7 +2,7 @@
 
 SnapPanel is an open-source panel system for home flight simulators. Plan a cockpit, print a module and connect it to a matching bay on a MONSTERTECH MTS, SimFab or desk setup.
 
-**[Open the 3D cockpit](https://robgrady.github.io/snappanel/)** · [Plan your consoles](https://robgrady.github.io/snappanel/planner/) · [Plan around a monitor](https://robgrady.github.io/snappanel/screen/) · [Build a panel](https://robgrady.github.io/snappanel/build/) · [Browse by aircraft](https://robgrady.github.io/snappanel/aircraft/)
+**[Open the 3D cockpit](https://robgrady.github.io/snappanel/)** · [Plan your consoles](https://robgrady.github.io/snappanel/planner/) · [Plan around a monitor](https://robgrady.github.io/snappanel/screen/) · [27″ prototype](https://robgrady.github.io/snappanel/frame/) · [Build a panel](https://robgrady.github.io/snappanel/build/) · [Browse by aircraft](https://robgrady.github.io/snappanel/aircraft/)
 
 Choose your rig and aircraft in the cockpit. Use **Arrange** to move a panel, **Entry** to see the console lift or **More views** to inspect wiring and mounts.
 
@@ -252,6 +252,10 @@ Start with one supported bay. Check wing clearance, WAGO access and controller m
 - Support high-fidelity **aircraft-specific** replicas and **general-purpose** controls
 - Keep costs low and quality high through thoughtful design and easy fabrication
 - Encourage **modularity**, **reusability**, and **customization**
+
+## 27-inch monitor surround
+
+**Key contributor · Stewmanji** proposed a modular setup built around a 27-inch display. [Inspect the F27-A frame](https://robgrady.github.io/snappanel/frame/) on a desk, MTS or SimFab, [open the illustrated guide](https://robgrady.github.io/snappanel/frame/F27-Guide.pdf) or [get the unpowered fit kit](https://robgrady.github.io/snappanel/frame/F27-Kit.zip). Keep the screen independently supported. The 4040 reference and alternate sections require physical checks. Commercial devices use measured patterns. See the [design notes](site/frame/).
 
 ## 💬 Contributing
 

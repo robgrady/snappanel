@@ -7,6 +7,7 @@ import {check,report} from './report.js'
 const $=id=>document.getElementById(id)
 const site=location.protocol==='file:'?'https://robgrady.github.io/snappanel/':new URL('../',location.href).href
 $('home').href=site
+$('frame27').href=site+'frame/'
 $('front').href=site+'front/'
 const gear=new URLSearchParams(location.search).get('gear')
 const rig=/^[01]{2}[nusb][01]{2}(?:\.\d{2,3}\.\d{2,3}\.\d{1,3})?$/.test(gear||'')?gear.slice(0,2)+(gear[2]==='n'?'u':gear[2])+'11'+gear.slice(5):'11u11.230.230.0'
@@ -57,6 +58,7 @@ function show(view){
  if(valid&&angle==='front')$('plane').innerHTML=drawing(g,s,{selected})
 }
 function refresh(){
+ $('frame27').href=site+'frame/'
  const actual=$('actual').checked
  $('measures').hidden=!actual
  $('assume').textContent=actual?'Measure the case without its stand. Adjust depth below.':'Estimate adds 18 mm to width and 25 mm to height. Replace with measurements before building.'
@@ -78,6 +80,7 @@ function refresh(){
   $('sheet').textContent=$('check').textContent=$('summary').textContent='Incomplete plan. '+$('error').textContent
   show('front');return
  }
+ if(s.diagonal===27&&s.ratio==='16:9'&&actual)$('frame27').href=site+'frame/?width='+s.caseW+'&height='+s.caseH+'&depth='+s.depth
  $('visible').textContent=dims(g.a.w,g.a.h)
  $('case').textContent=dims(g.w,g.h)
  $('how').textContent=actual?'Case':'Est. case'
