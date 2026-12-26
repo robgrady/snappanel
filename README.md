@@ -8,6 +8,12 @@ Choose your rig and aircraft in the cockpit. Use **Arrange** to move a panel, **
 
 **These designs are prototypes.** Check fit and wiring on the bench. The lifting frame, locks and fall protection still need physical verification before occupied use. [Report a build test](https://robgrady.github.io/snappanel/roadmap/#test)
 
+## Print a complete trial set
+
+[Choose an aircraft and crew station](https://robgrady.github.io/snappanel/bench/) · [B1 kits](https://github.com/robgrady/snappanel/releases/tag/build-b1) · [Build standard and evidence](site/b1/)
+
+Use **Print, Buy, Cut and Assemble** for every module. B1 covers 135 F-4E pilot and WSO designs and 89 F-14B and F-14B(U) pilot and RIO designs. Select an STL to inspect the actual part and report a fit result. Print the supplied 3MF plates once or use the counted STL list. Standard hardware and electronics can be bought. The dial faces and indexed grips belong in the print set. These are passive fit trials. Check the original nested references for wiring and alternative mechanisms.
+
 ## Guides and downloads
 
 <details>
@@ -139,7 +145,7 @@ Choose an aircraft, then search for a panel or filter by location. The library k
 
 ### F-4E pilot, WSO and earlier studies
 
-**[F-4E print bench R4](https://robgrady.github.io/snappanel/front/print/#FP-30)** · [135 mount kits](https://github.com/robgrady/snappanel/releases/tag/f4e-r4) · [Mechanical and electrical interfaces](site/phantom/r4/)
+**[F-4E print bench B1 on R4](https://robgrady.github.io/snappanel/front/print/#FP-30)** · [135 mount kits](https://github.com/robgrady/snappanel/releases/tag/f4e-r4) · [Mechanical and electrical interfaces](site/phantom/r4/)
 
 Select **Print & mount** in the cockpit to inspect the face, receiver, rear support and detachable WAGO tail. Open Start-here.pdf before printing. These are unpowered fit studies. The 44 mm side shield gap needs a separate board location.
 

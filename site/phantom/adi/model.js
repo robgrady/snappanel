@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {shape as printed} from '../../b1/live.js'
 import {toCreasedNormals} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import parts from '../../../prototypes/R3.7/Front-Panel/PH-03/ADI/parts.json'
 const rad=Math.PI/180
@@ -40,7 +41,8 @@ function polar(sign){
  const m=new T.CanvasTexture(cv);m.colorSpace=T.SRGBColorSpace;m.anisotropy=8;return m
 }
 function globe(sign){
- const geo=new T.SphereGeometry(42.5,160,64,0,2*Math.PI,sign>0?0:Math.PI/2,Math.PI/2)
+ const geo=printed(sign>0?'FP-04-06-Globe-N-marked':'FP-04-07-Globe-S-marked').rotateX(-sign*Math.PI/2)
+ geo.setAttribute('uv',new T.BufferAttribute(new Float32Array(geo.attributes.position.count*2),2))
  const {position:v,uv}=geo.attributes
  for(let i=0;i<v.count;i++){
   const x=v.getX(i),y=v.getY(i),z=v.getZ(i),h=Math.sqrt(x*x+z*z)

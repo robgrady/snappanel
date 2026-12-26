@@ -4,6 +4,7 @@ import {group,box,cyl,put,hoop,legend,bulb,ridges,link,black,steel,brass,brown,i
 const basalt=0x141819,coal=0x202427,edge=0x484f50,nickel=0x9d9d8e,ivory=0xeadfbb,rust=0xbc3623
 const tau=Math.PI*2
 const axis=(degrees,r)=>[Math.sin(degrees*Math.PI/180)*r,Math.cos(degrees*Math.PI/180)*r]
+import {shape as printed} from '../../b1/live.js'
 function bezel(g,profile,mat,name){
  const geo=new T.LatheGeometry(profile.map(([r,z])=>new T.Vector2(r,z)),88)
  geo.rotateX(Math.PI/2)
@@ -137,8 +138,8 @@ export function gauge(part,p,q,id,motion){
   const clamp=part('Bezel clamps',1.73)
   for(const a of [0,180]){
    const [x,y]=axis(a,r+1.45)
-   box(clamp,x,y,lip+2,5,2.2,.65,basalt,'Face clip')
-   cyl(clamp,x,y,lip+2.42,.64,.36,nickel,'Clip stud',12)
+   const clip=new T.Mesh(printed('Bezel-clip'),new T.MeshStandardMaterial({color:basalt,roughness:.64}))
+   clip.name='Bezel-clip';clip.position.set(x,y,lip+1.76);clamp.add(clip)
   }
  }
  if(t==='RADAR'){

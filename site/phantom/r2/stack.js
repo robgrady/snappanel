@@ -3,6 +3,8 @@ import {gauge,scope,combiner,indexer,command,windowFrame,panelDetail,caseDetail,
 import * as T from 'three'
 import {box,group,cyl,put,hoop,transparent,black,dark,brass,ink,brown,steel,ridges,bulb,legend,solid} from './primitives.js'
 import {placeDial,readout} from '../details.js'
+import {shape as printed} from '../../b1/live.js'
+import revisions from '../../b1/overlay.json'
 import {installedADI} from '../adi/model.js'
 import {circuit} from './loom.js'
 import rail from './PAD.json'
@@ -175,11 +177,22 @@ export function build(p,ready,schematic=true){
    const d={key:p.key,dial:q.s==='ATT'?'STBY':q.s,w:radius*2+12,name:q.n,side:i,movingMach:q.s==='KNOTS'}
    const dial=part('Dial plate',-1.9),arms=new T.Group()
    placeDial(dial,d,ready,radius,arms)
+   for(const a of revisions.mods[p.key]?.add||[]){
+    if(!a.pos||a.ref!==id||!['Bank-datum','Heading-bug','Compass-index','Arbor-cap','Threshold-hand','Thousands-hand','Course-arrow'].includes(a.file))continue
+    const [X,Y,Z,A]=a.pos
+    const train=part(a.file,a.stage*.48)
+    const o=new T.Mesh(printed(a.file),new T.MeshStandardMaterial({color:({gold:0xeeb649,light:ink,steel})[a.color]}))
+    o.name=a.file;o.position.set(X-x,Y-y,Z);o.rotation.z=A*rad;train.add(o)
+   }
    let index=0
-   for(const [j,o] of [...arms.children].entries()){
+   for(let [j,o] of [...arms.children].entries()){
     const ring=o.name==='Mach ring'
     const unit=part(ring?'Mach ring':'H'+(++index)+' · '+o.name,-1.56+j*.25)
     if(!ring)unit.userData.pointer=p.key+'-'+id+'-H'+index
+    if(!ring&&p.key==='WS-01B'&&id==='C02'&&index===1){
+     const hand=new T.Mesh(printed('WS-01B-Airspeed'),new T.MeshStandardMaterial({color:ink}))
+     hand.position.z=-2.9;hand.rotation.z=o.rotation.z;hand.name=o.name;o=hand
+    }
     unit.add(o)
     const a=o.rotation.z
     motion(id,v=>o.rotation.z=a+v*(j%2?-.26:.63),unit)
@@ -275,10 +288,14 @@ export function build(p,ready,schematic=true){
    }
    motion(id,v=>pivot.rotation.x=(r[3]==='2 positions'?(v>0?1:-1):v)*.44)
    if(t==='guard'){
-    const cover=group(part('Guard',3.28),'Hinge',0,11,3)
-    for(const s of [-1,1])box(cover,s*6,-10,6,.9,22,12,red,'Guard cheek')
-    box(cover,0,-10,12,13,22,2,red,'Cover')
-    cyl(cover,0,0,0,1.6,15,steel,'Hinge pin').rotation.y=Math.PI/2
+    const frame=part('Guard',3.28),u=q.h/2-1.45
+    const cover=group(frame,'Hinge',0,u,22.8)
+    for(const a of revisions.mods[p.key].add.filter(m=>m.ref===id&&m.pos)){
+     const [X,Y,Z,,rx=0]=a.pos,child=rx?cover:frame
+     const o=new T.Mesh(printed(a.file),new T.MeshStandardMaterial({color:red}))
+     o.name=a.file;o.position.set(X-x,Y-y-(rx?u:0),Z-(rx?22.8:0));o.rotation.x=rx*rad;child.add(o)
+    }
+    cyl(cover,0,0,0,.75,q.w+2.5,steel,'Hinge pin').rotation.y=Math.PI/2
     motion(id,v=>cover.rotation.x=-Math.max(0,v)*1.68)
    }
   }else if(rotaryTypes.includes(t)){

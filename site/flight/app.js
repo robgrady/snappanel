@@ -82,7 +82,7 @@ function isolateFeature(ref){
  const matching=type=>s[type]?.slice(1).filter(row=>row[1]===ref)||[]
  const nets=matching('Wiring'),outs=matching('Outputs')
  $('readout').textContent=ref?$('feature').selectedOptions[0].textContent+'   /   '+(nets.length?nets.map(r=>r[4]+' → '+r[6]).join('   '):outs.length?outs.map(r=>r[0]+' · '+r[4]).join('   /   '):'Inspect the print list'):'Complete module'
- table(nets.length?'Wiring':outs.length?'Outputs':'Printed')
+ table(nets.length?'Wiring':outs.length?'Outputs':'Print')
 }
 $('feature').onchange=()=>isolateFeature($('feature').value)
 $('entire').onclick=()=>isolateFeature('')
@@ -90,9 +90,9 @@ function table(name){
  let rows=schedules[current.key][name]||[]
  const ref=$('feature').value
  if(ref&&['Wiring','Outputs','Controls'].includes(name))rows=rows.filter((r,i)=>i===0||r[name==='Controls'?0:1]===ref)
- if(ref&&name==='Printed'&&current.key!=='hsd')rows=rows.filter((r,i)=>i===0||r[0]===ref)
+ if(ref&&name==='Print'&&current.key!=='hsd')rows=rows.filter((r,i)=>i===0||String(r[2]).split(', ').includes(ref))
  for(const a of $('tabs').children)a.setAttribute('aria-pressed',a.textContent===name)
- $('context').textContent=({BOM:'Choose one output route per readout. Shared equipment is counted once. Bench pieces are for fit only.',Wiring:'Solder to SP24-A inside the module. Check continuity to the numbered connector contacts with power disconnected. Proposed nets need host assignment.',Outputs:'Choose a screen or a physical mechanism per output where available. Measure the active area or sweep first.',Printed:'The file ID identifies the printable solid. Print the indicated quantity. Units are millimetres.',Tests:'Record fit, continuity and simulator results separately. Use Give feedback to share a finding.'})[name]||'Use the kit revision shown above.'
+ $('context').textContent=({Buy:'Choose one output route per readout. Shared equipment is counted once. Bench pieces are for fit only.',Wiring:'Solder to SP24-A inside the module. Check continuity to the numbered connector contacts with power disconnected. Proposed nets need host assignment.',Outputs:'Choose a screen or a physical mechanism per output where available. Measure the active area or sweep first.',Print:'The file ID identifies the printable solid. Print the indicated quantity. Units are millimetres.',Tests:'Record fit, continuity and simulator results separately. Use Give feedback to share a finding.'})[name]||'Use the kit revision shown above.'
  const t=document.createElement('table')
  for(const [i,row]of rows.entries()){
   const tr=t.insertRow()
@@ -136,9 +136,10 @@ async function show(){
  $('title').textContent=p.name;document.title=p.name+' · SnapPanel'
  $('meta').textContent=[p.station,p.id,Math.round(p.w*10)/10+' × '+Math.round(p.h*10)/10+' mm'].join('   /   ')
  $('hub').href='../aircraft/#f14'+v.toLowerCase()+'/'+k
- $('kit').href=p.url
- $('guide').href=k==='vdi'?'../vdi/Guide.pdf':k==='hsd'?'HSD-Guide.pdf':'guides/'+k+'.pdf'
- $('bom').href=k==='vdi'?'../vdi/VDI-D1-BOM.xlsx':k==='hsd'?'H1-hsd.xlsx':'bom/'+k+'.xlsx'
+ $('kit').href='https://github.com/robgrady/snappanel/releases/download/build-b1/B1-'+k+'.zip'
+ $('record').href='../bench/?variant='+v+'#'+k
+ $('guide').href='../bench/guides/'+k+'.pdf'
+ $('bom').href='../bench/bom/'+k+'.xlsx'
  $('d1').hidden=k!=='vdi';$('status').hidden=k==='vdi'
  for(const id of ['mts','simfab'])$(id).href=stationLink(p,v,id)
  $('source').href=p.source
@@ -146,15 +147,17 @@ async function show(){
  $('features').hidden=true;$('feature').replaceChildren()
  $('hsd').hidden=true;$('readout').textContent='Loading solids…'
  if(model){scene.remove(model.root);model.root.traverse(o=>{o.material?.map?.dispose();o.material?.dispose();o.geometry?.dispose()});model=null;draw()}
- schedules=await readBin('./sheets.bin')
+ const [base,b1]=await Promise.all([readBin('./sheets.bin'),fetch('../bench/'+k+'.json').then(r=>r.json())])
  if(stamp!==revision)return
+ const {Printed,BOM,Slicing,...reference}=base[k]
+ schedules={[k]:{...b1.sheets,...reference,Buy:b1.sheets.Buy,Print:b1.sheets.Print}}
  $('tabs').replaceChildren(...Object.keys(schedules[k]).filter(n=>schedules[k][n].length>1).map(n=>{
    const b=document.createElement('button');b.textContent=n;b.onclick=()=>table(n);return b
  }))
- const sheet=query.get('sheet')
- table(schedules[k][sheet]?.length>1?sheet:sheet==='Wiring'&&schedules[k].Outputs?.length>1?'Outputs':'BOM')
- $('wiring').onclick=e=>{e.preventDefault();table(schedules[k].Wiring?.length>1?'Wiring':schedules[k].Outputs?.length>1?'Outputs':'BOM');$('bench').scrollIntoView()}
- if(sheet)$('bench').scrollIntoView()
+ const sheet=query.get('sheet')||'Print'
+ table(schedules[k][sheet]?.length>1?sheet:sheet==='Wiring'&&schedules[k].Outputs?.length>1?'Outputs':'Buy')
+ $('wiring').onclick=e=>{e.preventDefault();table(schedules[k].Wiring?.length>1?'Wiring':schedules[k].Outputs?.length>1?'Outputs':'Buy');$('bench').scrollIntoView()}
+ if(query.has('sheet'))$('bench').scrollIntoView()
  const kit=await instrument(k)
  if(stamp!==revision)return
  model=kit;scene.add(model.root);position('Front')

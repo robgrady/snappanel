@@ -1,0 +1,225 @@
+﻿ID,Module,Aircraft,Crew,Pieces,Plates,Download,SHA-256
+FP-01,Radar altimeter,F-4E,Pilot,21,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-01.zip,39cda0630f956cc506b1b64acb2bd069db540aafbfddf99c3248f5471aa6e57c
+FP-02,Airspeed and Mach,F-4E,Pilot,18,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-02.zip,d6ff3b515939f02ec451e0a3faed943c0e0e14d20c695ee1aa2e65025e710ef9
+FP-03,Reference and marker,F-4E,Pilot,12,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-03.zip,03631458c6e25afe465d54169f3b1940cdb9f8bf8a2028bc0ffde1181e4b9502
+FP-04,Attitude director,F-4E,Pilot,26,4,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-04.zip,b9d37ead4ea4f00f7f83c889f6c77dea96959c6652bd7dbe5d01e24b424f0595
+FP-05,Horizontal situation,F-4E,Pilot,31,7,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-05.zip,68f7e75791425d3508ae0bb779f484e7619e53decfa924352333553e7bcc5508
+FP-06,Angle of attack,F-4E,Pilot,18,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-06.zip,80036756ddc70a472176e8f1f09aa72e78f47d584b938d9a56df15ad98832767
+FP-07,Barometric altimeter,F-4E,Pilot,30,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-07.zip,64c9fad129b0ee095e62fb4190f486d3547eca60d23a49afd092c525306618dc
+FP-08,Vertical velocity,F-4E,Pilot,18,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-08.zip,5787353b4d4cbb3a69d6b6220cc76fc4b83e5f65be791a562591d32965a21ef7
+FP-09,Standby attitude,F-4E,Pilot,19,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-09.zip,2df49e994247163e5cbdfd46945a85efd7c1c9b0192ce4dc202ef8bba6b155b9
+FP-10,DSCG navigation,F-4E,Pilot,15,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-10.zip,0bde37f4b39290aaa831010788d325e02f03d1c321f6ba3a644a398427f3c7f9
+FP-11,DMAS navigation,F-4E,Pilot,15,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-11.zip,187319eb9557db1614d7c012a31316168bc3b01eec55a3a6016cb96dd393fe50
+FP-12,Course display,F-4E,Pilot,15,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-12.zip,604354479c056299ee91667317f0e6713d3f4ff408f3ff59c2be60e9d46c0319
+FP-13,DSCG radar display,F-4E,Pilot,12,5,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-13.zip,7263214cb71d3f475f0f5ad73ffe9c15ebe440c61801d8b1fc52f1e676853ef8
+FP-14,Scan converter controls,F-4E,Pilot,29,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-14.zip,00fd7ee55d3460cc4148d74fdacc85211d80a5ad3456fd6a3a127bbfb1228410
+FP-15,Sight mode and depression,F-4E,Pilot,25,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-15.zip,6ef617aa99e9df1b25e5ce4e9b23842f7e043361c7fbe474a9f1f05f75c7d022
+FP-16,Wheels indicator,F-4E,Pilot,11,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-16.zip,e72951692a010abd48403cc4e37e4524c6c5870ee4de8d3ef4c850f290d37db4
+FP-17,RWR azimuth,F-4E,Pilot,13,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-17.zip,73b3b2a466546a4773b58ffc57f87a1179ef312883892d1bdfa1807e7ace5216
+FP-18,Azimuth and elevation,F-4E,Pilot,16,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-18.zip,7ee7127b0881133b071bddc1f0a36c0d71f7dcd8402332ddc836d7ae93efd8fb
+FP-19,RWR controls,F-4E,Pilot,19,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-19.zip,e09b934523cfad38b82654312349ffedc72043bcfc0ef34095c19792eb97538c
+FP-20,Fuel quantity,F-4E,Pilot,19,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-20.zip,c1102ba4830381531eb805ccd5adc34b6b1b29dba6258b59812d82cfb961ee3a
+FP-21,Fire and caution,F-4E,Pilot,24,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-21.zip,110b0402cd329c08e87991fce61a9885d3952ef009777431deada3ddf2962f87
+FP-22,Left fuel flow,F-4E,Pilot,18,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-22.zip,49c112f2ae76c4ce03336aef4334fa145999acbdb08dddb7aa0a950201d17db3
+FP-23,Right fuel flow,F-4E,Pilot,18,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-23.zip,e57b550d069d26b375eae9041b77b664bda7f5ad220ad999d6e460e1cf47a8da
+FP-24,Left tachometer,F-4E,Pilot,19,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-24.zip,6c2ade9fc3cbb75a67b7bba387775ff9628b363500db0a61bb4581922d70c340
+FP-25,Right tachometer,F-4E,Pilot,19,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-25.zip,36151cd043937e0284a534e079b07a31cf10eef4988fcb90e5438339766a6a8f
+FP-26,Left exhaust temperature,F-4E,Pilot,19,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-26.zip,fffee6c71cff74bed9b1415055ef4e2b0a8b4007eccc1263886d469cae45e6fd
+FP-27,Right exhaust temperature,F-4E,Pilot,19,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-27.zip,da17f3c2762cdaf94b7b1ad516133b44e85bd0f0510f827116d82c79f6acb486
+FP-28,Left nozzle position,F-4E,Pilot,18,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-28.zip,ba569161667a6438c35e849c0c96aadacc2d7e8b90df14a1aea0fe72c24431a7
+FP-29,Right nozzle position,F-4E,Pilot,18,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-29.zip,18ac4864a07a101bf420d19bd05f7118567ba57878180f82c3c1a68c371f3721
+FP-30,Eight-day clock,F-4E,Pilot,14,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-30.zip,c0907df160593f2aaad060814f9c8bfcf6c981a2ba3de59e40c99e222e720968
+FP-31,Landing gear lever,F-4E,Pilot,16,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-31.zip,e5877b667050fc3f4c2229462ef3b8d9775a7252733f0aa59ad53268b984e04e
+FP-32,Gear and surfaces,F-4E,Pilot,28,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-32.zip,2030172b0528133779ad0d93b7cb8e15dd932cc16d2fbce10eb16a0a86ccdb86
+FP-33,Stabilator trim,F-4E,Pilot,18,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-33.zip,2caa4cb04d92772033077453745a30ec8684e78f90f635bda936a28dacc7e813
+FP-34,Left boost pressure,F-4E,Pilot,18,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-34.zip,20fa8ca19fe2ae47f5fd085de6fda96d0e92a3a747546d64d477a9fba9992461
+FP-35,Right boost pressure,F-4E,Pilot,18,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-35.zip,6976788a51b30d0ce5f76233e181e3bd038007501df6d23a4dc78b54f64e07f2
+FP-36,External controls,F-4E,Pilot,16,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-36.zip,f1a5d36b9283c4df9e52c2e520c86de952c05273710474e37270a304a42eb77b
+FP-37,Generator and KY-28,F-4E,Pilot,24,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-37.zip,37f0bfc16c845e0380d4ed4d34f34cbb5015e56771084d103b17075ee9eb8714
+FP-38,Arresting hook,F-4E,Pilot,11,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-38.zip,c48414748249199e7b1e83a39705248aa88868e0bef711933f5b861fc346e481
+FP-39,Lighting breakers,F-4E,Pilot,9,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-39.zip,0648fda6a8763da690c12233789b957b96c21c812886f07f44638d8227bcd38d
+FP-40,Telelight column 1,F-4E,Pilot,46,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-40.zip,d1754b9c68a70a020d9909d070ed773ad638746fea21298d6314167976074d76
+FP-41,Telelight column 2,F-4E,Pilot,43,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-41.zip,2a4f158ece88c9a010055f4ccdbbf42369ca25de86db81798efd0fc6cf73aeb1
+FP-42,Telelight column 3,F-4E,Pilot,28,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-42.zip,ba36f9aacbbacfdc73db92f54a1150e551c77eaf7709422a38c81bc53ae94338
+FP-43,Accelerometer,F-4E,Pilot,20,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-43.zip,16dc44e246f2bffcbccdbfd24c229cb74b0e72efcb55a976582d997c2c248a9e
+FP-44,Left oil pressure,F-4E,Pilot,18,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-44.zip,edd4d7bbe0c624824076014cda8bfafb130bc1e18a32a6ded6639f9f9fa4caa9
+FP-45,Right oil pressure,F-4E,Pilot,18,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-45.zip,939200fc508e8314db66c41830e01b9c1711312709d59ccc46aababc73103828
+FP-46,PC-1 and PC-2,F-4E,Pilot,19,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-46.zip,52ecf45042ccd92cec786ca96671d39d57742d9322e7268aa9b29f451c659180
+FP-47,Utility pressure,F-4E,Pilot,18,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-47.zip,b71ec539a4fcf8ed12a230d5fa7506dfce21bec9a322dbc036ec713f586d4d15
+FP-48,Pneumatic pressure,F-4E,Pilot,18,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-48.zip,9943a9fc9456f7a13fc7f49a591813c800a43fc7eab1becb504b05a15e2dc65c
+FP-49,Source and rate,F-4E,Pilot,11,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-49.zip,2a78fe9e974e77798c8927a2e61da15d1359585121217781c67e440153b38815
+FP-50,Rounds counter,F-4E,Pilot,14,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-50.zip,19e3595e9f41c60b5bf25a273ed0cb72a96fbe697f785582262b90052ffbceba
+FP-51,Target and band,F-4E,Pilot,9,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-51.zip,b11ea7a2f515f4085a59b45b5e5cb869ea5814e4ceeb0d3329e475b90fd8353d
+FP-52,Pedal adjuster,F-4E,Pilot,10,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-52.zip,2a9a7a98d94b605541444a8d060d3e512b578ffe0a94a3d8d8471dd6c08de19b
+FP-53,Standby compass,F-4E,Pilot,15,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-53.zip,2007f5b68858c6ee6e3ea37ffd0e0516cf429bf8253640e7d10cb0bcd73deb6c
+FP-54,Refueling lights,F-4E,Pilot,23,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-54.zip,c814fd63c7a1126fb8a709641d948c1b10f1f2cb9a339963c7e2874442a1f9c1
+FP-55,Left angle indexer,F-4E,Pilot,19,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-55.zip,8bee7c82062770cf027a83964c0d2289263aa04ad0174f777b004c286cf7b049
+FP-56,Bow cue 1,F-4E,Pilot,13,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-56.zip,2adcff724de9833e8c127c16632a047dd1f9be913ae17130d11c4691ee0569d6
+FP-57,Bow cue 2,F-4E,Pilot,13,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-57.zip,3911b9d20235ad982748a997dd55bce563bf55ea8bd3b604d45544f6039d438b
+FP-58,Bow cue 3,F-4E,Pilot,13,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-58.zip,65b34c22983bb4b85bed8b269e4947c162998ea05492072e3a4678f260158047
+FP-59,Bow cue 4,F-4E,Pilot,13,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-59.zip,250a0d1a058e52c5f49bfeaa9ad7e13ffd15d87c5eddc843520ab9a75b72a840
+FP-60,Bow cue 5,F-4E,Pilot,13,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-60.zip,a187a1461a19ca5717c193102d62c8d7137cf2445f1fb42382e99ef4ca9b7c19
+FP-61,Caution and pull-up,F-4E,Pilot,14,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-61.zip,ec3a5ea1122f17780e636c813f053bcc4f561e709fbb313a7a6ca91de34852a8
+FP-62,Sight combiner,F-4E,Pilot,10,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-62.zip,130ebe8bfa717129fa8aa180e2d9f7bf63c9dbd5efe1398b5e3ea00e6eede366
+FP-63,Right angle indexer,F-4E,Pilot,19,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-FP-63.zip,316b41769ba80ae8b5117be6e3347a71684e780d5fe00d2c9a855108235830d4
+PH-tacan,TACAN · Channel & band,F-4E,Pilot,30,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-PH-tacan.zip,6c5da020c0048765916e3df58c66e765b8084f8cc226990c2881c31405d496a0
+PH-comm,UHF · Communications,F-4E,Pilot,70,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-PH-comm.zip,d460f226df9d51d163c1fe646d752a717f12660e0f794062c01438e93e8d3a91
+PH-vor,VOR / ILS receiver,F-4E,Pilot,28,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-PH-vor.zip,64d7e2120b05c19d02fbb0f1f5ac135fb012788f21d3a2e2e9167fcce5316241
+PH-afcs,AFCS · Stability and hold,F-4E,Pilot,19,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-PH-afcs.zip,f16442cc122efe200ecd0b9e423bf62e0d6ad52b835e0117d0261198ce9a1855
+PH-fuel,Fuel control and refueling,F-4E,Pilot,27,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-PH-fuel.zip,223f49d0160fb1b58891f2564a4de4a3bf00ff638ccdfeff3e45d3ae96dc761a
+PH-inboard,Inboard engine controls,F-4E,Pilot,22,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-PH-inboard.zip,c3b51bb1bb5b3e387ad24d87a77a8ee6a0313bbd341e1c9c0b78689c2708653c
+PH-outboard,Outboard engine controls,F-4E,Pilot,16,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-PH-outboard.zip,cb35791a264e634f790203a116ddf4250113a23a0dd7f73a36620caada7687f1
+PH-oxygen,Oxygen regulator and quantity,F-4E,Pilot,37,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-PH-oxygen.zip,8708c37fda86eef6688b1e93dd1e49f4fa7097ca9d293438720d396ff8e979f3
+PH-anti,Left utility · Anti-skid,F-4E,Pilot,16,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-PH-anti.zip,dfd693a64d82d5047aaf302ed77097747bded50939fbdc37e74f10d162492aac
+PH-ics,Intercom system,F-4E,Pilot,17,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-PH-ics.zip,540786359beb88850e39791ff9367a5ab335659ebe049d9e98d8f1216402c58e
+PH-ale,AN/ALE-40 programmer,F-4E,Pilot,35,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-PH-ale.zip,f6d03082cf69a859436c38fbe19c6e8f4402d5dc450fc0f9b3a5eeb494f0db87
+PH-erect,Gyro and tone controls,F-4E,Pilot,16,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-PH-erect.zip,9bdc9821280be448c912fbe3ef7c9df1e72b43a2220a3293b21f1642cca78f35
+PH-slats,Slats and flaps · Left wall,F-4E,Pilot,18,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-PH-slats.zip,6260d19ce3aecbbd0eb361841f65b604e531c2c4d1180d26d304a10d93ca242f
+PH-canopy,Canopy and camera · Left wall,F-4E,Pilot,19,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-PH-canopy.zip,a4726f4992a8089fe82a81b5d38d44a74469538f26fa6e27202ac304b2e5846b
+PH-utility,Right utility and generators,F-4E,Pilot,33,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-PH-utility.zip,e2d39e7724faafe389b237a0bc11bac3cfe2ffe8281c1dc6dd808702273a2a6b
+PH-iff,IFF transponder,F-4E,Pilot,57,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-PH-iff.zip,2e2f03eca277ee681580ca7657759462b0d455d626ee0d66cdcd957eff75764d
+PH-climate,Cockpit temperature,F-4E,Pilot,14,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-PH-climate.zip,88e1e7b45212db892b84440ed71459110b3a7cb1d436fdf9383d4d4b93950d13
+PH-lighting,Cockpit lighting,F-4E,Pilot,22,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-PH-lighting.zip,456ed41b7997eb63c8cbf3ad1933ce019ccbc649071704a9adae79dd876f8f5e
+PH-compass,Compass reference,F-4E,Pilot,25,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-PH-compass.zip,82491a16f3424aee7d19cd8bfaa88fabc0f85e1f9297aa920f4ef0c317854bce
+PH-exterior,Exterior lighting,F-4E,Pilot,17,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-PH-exterior.zip,a88f51ece52c7e1aa02b89f9188f946e0acf24a06f53b08591131a7b3a901166
+PH-formation,Formation and indexer,F-4E,Pilot,17,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-PH-formation.zip,f9a9826beef16d54e2e9be1e3021fe670cea742dfc55f9d1648fe2f5e651e0ad
+PH-intensity,Flight instrument intensity,F-4E,Pilot,28,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-PH-intensity.zip,e57f8bf898d5908261cb3e367ad6ab727218e28a8f11fd9fa3316ac990c50356
+PH-flood,Emergency floods and audio,F-4E,Pilot,21,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-PH-flood.zip,8032086e8813bef965471d8a92676bed157ba30c106d5fbbb852881dcaa555a7
+WS-01A,Vertical speed and altitude,F-4E,WSO,34,4,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-01A.zip,3c33b2e82a54518f36b1c4c7c480281f1b302a68df6f22f0abb82231efab7ef5
+WS-01B,Attitude and airspeed,F-4E,WSO,24,3,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-01B.zip,7d45b9f85eac2ee047df03c0c5a8fb2030941de1c09a013c9de19353a1571f05
+WS-02,Bearing and air data,F-4E,WSO,31,3,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-02.zip,b67f0dbb9d6f178448e8a5e1483f59bcc118a526051bcbe6c1497249fa5eda27
+WS-03A,Navigation mode,F-4E,WSO,14,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-03A.zip,b9fdef9f23218db90ed0e8411ea0ec96f1099e9f4f1ad2d659198bb5806e97a4
+WS-03B,Twin tachometers,F-4E,WSO,26,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-03B.zip,c7a71088c7c51a49183432bd4176547900f63914f0ba83b9e5943cde9a967fc0
+WS-03C,Early navigation insert,F-4E,WSO,16,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-03C.zip,51195abfe491a861c6ecba4cbcc6eba5ac5a24bf093b5e67fdd938b9975bffa3
+WS-03D,DMAS data insert,F-4E,WSO,16,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-03D.zip,cf3fcd4ef10136da9eac8ec324357d7dd2542cbd5e4ae1521d2037f564e44994
+WS-04A,Course deviation indicator,F-4E,WSO,20,7,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-04A.zip,a88b83431ac39086c372ae2626052796bcdb411f9ef0b7517bb29f8f48e771d8
+WS-04B,Turn and annunciators,F-4E,WSO,24,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-04B.zip,30be8eb3920a427dfb17915b0d4da104dde99e88d7231adc0113d1a41c4106c8
+WS-04C,Upper warning strip,F-4E,WSO,31,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-04C.zip,dcb728544ee5b59051d806b76e276fcf185095d8606322699ddb6d8563307c3b
+WS-05A,Threat azimuth display,F-4E,WSO,17,4,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-05A.zip,586c82617bd81bc55c779a3fcf5847dfe1f0024e08b7641dd1dabb4b928f06c9
+WS-05B,Range and identification,F-4E,WSO,18,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-05B.zip,d7078b3aa9a446c3f49f22b7fc701d34b4f3d50c9e63de5b510357e7272f8a72
+WS-09,Clock and accelerometer,F-4E,WSO,25,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-09.zip,8632c1745dd0d88598fdb53b958f5ebc4f4b511e1a6cc15790382b3db11d574f
+WS-bow,Standby compass,F-4E,WSO,13,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-bow.zip,a6a2f2c2f64f21013b5ce8e573c8fd0e45d1a59bd4163cc3969b2848f3cede65
+WS-index,Angle of attack indexer,F-4E,WSO,19,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-index.zip,be68da6d3124aecd5066d0ab639dad3184cd7aa23bf36cac77f9342bae165ca4
+WS-command,Command handle sensor,F-4E,WSO,10,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-command.zip,105ba42ec94f8a2518f47a2c470300f719f5b794ec170014d00a669830e58d32
+WS-06A,Gun camera and video,F-4E,WSO,24,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-06A.zip,6747c7b0fcb2e3a8bf4083111323a48eded1361aa64839cc49d47e121cb42266
+WS-06B,APX-80A identification,F-4E,WSO,31,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-06B.zip,fe85a3e36a5e1a6d7ec29878d7cd92634170fca5e592207e16ab9e53bf449dcd
+WS-06C,Emergency gear and brake,F-4E,WSO,9,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-06C.zip,5188bafd30aa53bd35a009254bc8a91955c79e7ee905ae4f0aad0b649c266fc4
+WS-06D,Oxygen supply and flow,F-4E,WSO,22,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-06D.zip,a32603ffd5bad73da40efb9103eef8cfd4a4bfc3a3ab75c4939b5377157a29ff
+WS-06E,Gear and flap indicators,F-4E,WSO,27,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-06E.zip,7d74c577324f4431d13463e3fc2ced098e8b5ffa9f3d5e630e10231a493f882a
+WS-07A,DSCG rear scope,F-4E,WSO,12,4,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-07A.zip,62bcf23d12e8a7e2a9f9c3a7072488a99b1537e24fe776159f9aec1d259cb1ff
+WS-07B,Scope controls,F-4E,WSO,35,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-07B.zip,ecc428365d8aa56be62be2d5bcc895814d5556420f9806efed5f5acdd8876bc7
+WS-07C,Target designator,F-4E,WSO,43,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-07C.zip,a43381f74904b1a587548e7fe6cf11b841a0a22ad1f8893adcbe06ed49ea4cec
+WS-07D,Pedal crank sensor,F-4E,WSO,10,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-07D.zip,7d5b5d56845729a74183a81420c0f537e374b5177d350f706cc5a07bb006cea3
+WS-08A,KY-28 and crew lamp,F-4E,WSO,16,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-08A.zip,db18677e7524655e84a0a4489df9059a87fc7b5c2139a3937c22b6638963e31c
+WS-08B,ECM controls,F-4E,WSO,32,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-08B.zip,4066afe8be88275dcd3f7d2fbf8f43c2e77a2a4f7d4388d5b14c9d4cdaff1464
+WS-08C,Release angle computer,F-4E,WSO,18,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-08C.zip,e5c35f6ff59fd35686c5c4989e7d55f099e7bac1415f47624c6c83b17e9384cf
+WS-08D,Timer bank,F-4E,WSO,22,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-08D.zip,5bc20864b61ebcd85bfa8dd8d417d8493c1600bcfa4cfea4d0c0d636c50e238c
+WS-L1,Intercom,F-4E,WSO,17,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-L1.zip,f7284b09cc3d1185aaee1d8c438ae625ba2d2d2cd26b144542835300ccd2ac3e
+WS-L2,Control monitor,F-4E,WSO,31,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-L2.zip,90ffb0a97e1aa401b65061497b649662457852a3dd6b996d9926dd00e3df5edc
+WS-L3,Radar set and scan,F-4E,WSO,44,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-L3.zip,9531c023c36de09403f62472fc060c26bd7f7a677d77e4e098af549b874dbfa0
+WS-L4,Radar mode,F-4E,WSO,14,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-L4.zip,330c8dcfda8fb679d2ddebaf0f3fbea16400536c9f46c0d68de29ff198c3f371
+WS-L5,ALE-40 cockpit control,F-4E,WSO,30,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-L5.zip,9968579154939faef3c927497b2c48d50316f97771696d6399073cab046f77c7
+WS-L6,TACAN,F-4E,WSO,28,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-L6.zip,73fe6b57b603e185a63bdeb14dbfccfb5fbe3ac8cd6f166ecfe81d0ea3278d30
+WS-L7,Communication control,F-4E,WSO,42,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-L7.zip,46844a23db4b80229248d709906ee6dbd5b475babda8748d4644be0de7b0f8d9
+WS-L8,Oxygen and navigation audio,F-4E,WSO,18,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-L8.zip,92a3cadc5f73838f8a5f5acdb706e9a6406d812e9b94b5f2db42b09291ab7b50
+WS-R1,Laser coder,F-4E,WSO,35,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-R1.zip,f0a1b403e9f0c4203c3f0261880344e24ae56db9b9849e81ee5db3f804f1a4d9
+WS-R2,Inertial navigation,F-4E,WSO,20,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-R2.zip,fb0aadee976429b90d016f0196611dcb53bcb50df3cc220c14de1e447006a995
+WS-R3,Delivery and audio,F-4E,WSO,25,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-R3.zip,1bcb81ac2ae29d0e1c86b8892dbfb9467e8f76762a68b153dd9f5e3cd7bcd5d8
+WS-R4,WRCS input and test,F-4E,WSO,43,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-R4.zip,f9085cab7afe3566ab9e20eda698231e548cd2366d3b7102ac1a7ac4b5428f57
+WS-R5,Cursor and consent,F-4E,WSO,19,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-R5.zip,6722065242a49a1ab938d0319f4dba40feb16ccc97610515273f6f736096e09a
+WS-R6,Navigation and wind,F-4E,WSO,43,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-R6.zip,a2dcba0663631c41ee152fcae52f8396da20f25e519e8b9aa6075b4a58c7fd78
+WS-R7,Position and target,F-4E,WSO,41,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-R7.zip,6f292ad28399196157dc8512b360c6697bca8a1056571569eea641fdd4a79d5a
+WS-R8,Cockpit lighting,F-4E,WSO,28,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-R8.zip,49c5a43414e88d9e53cd2e933c24953e221e7d5a822d92d0e4fc5383203e26e4
+WS-keyer,DMAS keyer,F-4E,WSO,54,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-keyer.zip,b5502be5c39d08d6c6e07d77a8aba4a3621c8fbd68ba829a0712d825b91908c4
+WS-grip,Centre stick interface,F-4E,WSO,18,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-grip.zip,eb450d37dc0e9415e586885a9f3b0aba321418ad4535872e97c44ed9ad933da6
+WS-ahc,Antenna hand control,F-4E,WSO,20,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-ahc.zip,81bdb1ca9a56ea18c6d690af27a5685f7720b4efd61f52e1e4d539eba173071f
+WS-throt,Throttle handle interface,F-4E,WSO,16,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-WS-throt.zip,d391f92d353478cc1df3261b3c1ca44a903546eeb79b059847087b5977bb6c5c
+uhf,AN/ARC-159 · UHF 1,F-14B / F-14B(U),Pilot,66,5,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-uhf.zip,05e4a8caad5432b0af19e36ad21146b88ab103546035d9c372162da04accd094
+dfcs,DFCS · Autopilot,F-14B(U),Pilot,61,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-dfcs.zip,6a6690f7791d056ded0b86f71ab4f2858ece64ece2e99b9074a90cf66a367688
+tacan,TACAN · Channel & mode,F-14B / F-14B(U),Pilot,47,4,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-tacan.zip,1d0642dc8edb682de0c3aa2f369e0d0a1f77c16daa7d1a02faffc8fb038cba4c
+volume,Volume & TACAN command,F-14B / F-14B(U),Pilot,27,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-volume.zip,0cc9c32b9d43a11c3f1bdd49565eba651c6ae6d7b9f324003f28e6c0670fab6f
+ics,ICS · Intercom,F-14B / F-14B(U),Pilot,23,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-ics.zip,5014d1cb29c29c9c2063332dc540e975767d0c9454a9c9e726c213f6d62687d3
+lights,Master light,F-14B / F-14B(U),Pilot,76,4,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-lights.zip,4cff314ca11ad2a314ead7bddfff9b5488b4099202fbe554340e01977c057efa
+engine,ASYM limiter & engine mode,F-14B / F-14B(U),Pilot,29,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-engine.zip,99dbb725546abe063936b67b66aac51a94944a0f9db6a307f78f48e5dfe1dc2b
+ramp,Inlet ramps & throttle,F-14B / F-14B(U),Pilot,48,3,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-ramp.zip,8a5ac343b358824454a4ac6bb28b0fd52684d47b166754acc99898bd7477aa58
+ara,AN/ARA-63 · ICLS,F-14B / F-14B(U),Pilot,27,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-ara.zip,cb26fa8bb3e3818c83591fa0d62a775836577a2d3fb86fdef9770667884e4c58
+gen,Master generator,F-14B / F-14B(U),Pilot,29,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-gen.zip,dc4b7d4c9bcdd25d72dd92e1607512c75f1f1da2b4e362e9da83111336aab903
+compass,Compass control,F-14B / F-14B(U),Pilot,29,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-compass.zip,918b2905cce7cbc14774c84e9ddb0f6aacf6cf1baba327a868dbdd391d439ced
+ecs,Air conditioning,F-14B / F-14B(U),Pilot,54,3,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-ecs.zip,a0a8e30de5299716d5ef9d4ebd1fb0f53c7dbcd2bf2599b6601a86cfc71b5c1c
+test,Master test,F-14B / F-14B(U),Pilot,25,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-test.zip,1b5adb4f2c69bc240e056de32ab59e76c89149b7d4f0e150ce66aa032a41a779
+env,External environment,F-14B / F-14B(U),Pilot,22,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-env.zip,9481be131283aedfcab9039cbcb6c1c99622e98addd2a9b5e2ec43c168139b0f
+caution,Caution & advisory bank,F-14B / F-14B(U),Pilot,24,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-caution.zip,8ea13a7f62be40f0d753b018827cbf94b2a9875bc1a85d06d535860f73a292c7
+pdcp,Pilot display control,F-14B(U),Pilot,99,3,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-pdcp.zip,8dfef18b9f60316235ac37ee4b59a5f0a117ed8deb835a05c75687fa98bbed64
+hook,Hook & rounds counter,F-14B / F-14B(U),Pilot,22,3,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-hook.zip,ea9c8113d7e0cee86036fcfa7d89efc4d8fc061c47549909a94f99c2bba71859
+fuel,Fuel management,F-14B / F-14B(U),Pilot,56,3,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-fuel.zip,6abcbf07d23364941d23cec4f024259cd7fbda42b20144c8008bbb39e09793e2
+gear,Landing gear & brake,F-14B / F-14B(U),Pilot,41,3,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-gear.zip,9452f0ddf74074318ebecd924a03f6d46a56202c794c76d94a169adb833a9527
+left,Pilot flight instruments,F-14B / F-14B(U),Pilot,51,7,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-left.zip,10f31d83466d48bb02e8d20a4d9e207220bd6c6429339807dda588da684aaf7a
+right,Standby & navigation,F-14B / F-14B(U),Pilot,49,7,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-right.zip,e3b2ef0e57c0212c153972d3da2b32d4190b8d7e5a44f2cb666083b0a0fa2037
+vdi,VDIG-R · VDI,F-14B(U),Pilot,26,4,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-vdi.zip,9fafee2700c38776b90ddf7f36e532a677d7e1a29de23a7e70ce8af7d0798f72
+hsd,Horizontal situation display · H1,F-14B / F-14B(U),Pilot,22,5,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-hsd.zip,e7b5f2de8b32c6390366042ab9ba409d0a312cb09309e9d46d30e8433b81389b
+acm,ACM · Brow & caution,F-14B(U),Pilot,52,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-acm.zip,cd702d155b4be60abe0ce96276b4b8410940246746a478ca40bca2aceda9409e
+hud,HUD · Combiner outline,F-14B(U),Pilot,14,3,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-hud.zip,fd3fd3fba06bad150b29fcc033192923d97b1eef4f4d9c96c7ac162e05fcd2c7
+eig,Engine instrument group,F-14B / F-14B(U),Pilot,17,4,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-eig.zip,6a2a54993bb9b64c0b59788f609999fbb2daec2476399eda55216ffc532b8923
+utility,"Hydraulics, oil & nozzles",F-14B / F-14B(U),Pilot,35,3,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-utility.zip,5c39474f2cd79a8c8f00750d6e45f661313a546c89cde269c652a9a358bddb92
+quantity,Fuel quantity,F-14B / F-14B(U),Pilot,26,4,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-quantity.zip,efc2d92470eb24413de96c5d88cfc92a255ecfd16decb8a7e4df65f8ea49d557
+clock,Accelerometer & clock,F-14B / F-14B(U),Pilot,29,3,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-clock.zip,88e616527c02a79593cfa1326044d25ae5770dcaa7298ab71a76d1a0b1956bd2
+pressure,Cabin & brake pressure,F-14B / F-14B(U),Pilot,25,3,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-pressure.zip,cc38400166426a59934f113f97179378ebf3a46a03ed751cd953f56c0b668c74
+b-vdi,VDI · analog trim and filter,F-14B,Pilot,43,4,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-b-vdi.zip,00a136cc156e31c6d0d61fe2598e784936aac86a6e902c9b053f17f7f953857c
+b-hud,HUD · windscreen projection study,F-14B,Pilot,14,4,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-b-hud.zip,eb0b872eb87d766977afd78ab7da3e544e8a676490fac69abcd8636abb7f91a2
+b-acm,ACM · F-14B brow,F-14B,Pilot,79,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-b-acm.zip,d8081471fb3e401eb9b37ebc7236858338910ad3f76668656e2cbbd725a91baf
+b-afcs,AFCS · stability and autopilot,F-14B,Pilot,43,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-b-afcs.zip,4b5d325aab7934757da479f35f28b2660619abdf7685b870732a3e2dbd9a2e80
+b-displays,Displays control panel,F-14B,Pilot,99,3,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-b-displays.zip,cfca6a67edd1fa935e32a86597d7b5f901c450e585fbfcf454599404a94db221
+lox,Liquid oxygen quantity,F-14B / F-14B(U),Pilot,16,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-lox.zip,9a04f7bf507d15f91d8159ddd0c3065b86b0b8790341f154a28bf8146dc0f7f7
+lead,Elevation lead,F-14B / F-14B(U),Pilot,14,3,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-lead.zip,4c365c6de925bb78699797d95fd511c0b95260eb6bc8f19e8defa965a2424719
+launch,Launch bar abort,F-14B / F-14B(U),Pilot,16,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-launch.zip,1d72508f05f615d900b148c4c28f99e5d58c4acd4d80594b9dc9150590f1eed1
+oxy,Oxygen and vent,F-14B / F-14B(U),Pilot,16,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-oxy.zip,566a900222269b27982da06984a93917ec8e6a3e0ab312823d7b94ca5393f1b1
+b-video,HUD camera,F-14B,Pilot,14,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-b-video.zip,395d3a46d7549f1f17533d7374e3938d9c4756647d588e12ef73af9d47f56bd5
+b-spoiler,Spoiler override,F-14B,Pilot,22,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-b-spoiler.zip,2e041feaacd039ad97ad458d871efdcaf6e8de28624e587bafbf5104bd43efdf
+pump,Hydraulic transfer pump,F-14B / F-14B(U),Pilot,14,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-pump.zip,ec82e3c55a097e4dcfd0b60469f309993cd0d04aac0990a47f74620114d907d5
+rio-flight,RIO flight group,F-14B / F-14B(U),RIO,37,7,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-flight.zip,7c8ddcef87ed1ad61313c0748fa42ae59229aa9c91e5417c87b91b453fe66cc1
+rio-right,RIO navigation and warnings,F-14B(U),RIO,52,5,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-right.zip,2751fda673b24a13e874af4e4f1b5e7b2ef20a2cf0373f0ad35523c888003120
+rio-b-right,RIO navigation and warnings,F-14B,RIO,55,5,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-b-right.zip,53f3501d0b3ee1dabf14dbdf09717eb2929e5a53e6bd4172b61e059020a858fc
+rio-ddd,Detail data display,F-14B / F-14B(U),RIO,180,5,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-ddd.zip,5420d4f5c5c347481f8fcfb6c3d334eac53d9deea5dc9e2d89c26243a91e4705
+rio-tid,TID · circular tactical indicator,F-14B,RIO,80,10,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-tid.zip,694861b46da9c717ed27023a50ce39e41fea29547c94fdcbf64c116d370170b1
+rio-ptid,PTID · programmable tactical display,F-14B(U),RIO,103,6,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-ptid.zip,1f93d8131e6e12c719e3fce866d5c93d1d5068e29de436485a0133b83a87c440
+rio-ptidaux,PTID auxiliary,F-14B(U),RIO,22,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-ptidaux.zip,5740493877f97dfcfa99272efdec72ac110bf2e54ac211e27857755d9222567d
+rio-ecmd,ECMD · RWR and repeat display,F-14B(U),RIO,18,6,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-ecmd.zip,7238b722e634ed945965eba9cb33e3f642c5a9e6537fc736d44d454637e04d02
+rio-b-ecmd,ECMD · repeat display,F-14B,RIO,18,6,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-b-ecmd.zip,46b4dc2c979caae1fc20ddaaa1f7266abfb677a5f49676f3fd450d8aec9a0eb6
+rio-ddi,Digital data indicator,F-14B / F-14B(U),RIO,27,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-ddi.zip,314f06bc9476be841bc1d85e3b55d238e6cbea6135bdca730da16212961ee814
+rio-caution,RIO caution and advisory,F-14B,RIO,14,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-caution.zip,9c54e765e50dc903b29a35417fd27d01119b670b008cf4b7f47b51b0f3a8d44d
+rio-bu-caution,RIO caution and advisory,F-14B(U),RIO,14,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-bu-caution.zip,fa4a12bdb4f97f678fb27bdf2bf5542a0f040cd21929bff2b6993b0a7ab54dbc
+rio-cdnu,CDNU · navigation unit,F-14B(U),RIO,309,4,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-cdnu.zip,f0af614404554975a63ef55a50f274d5098ba7c63492b4f6cf08c4a4024b3958
+rio-cap,Computer address panel,F-14B / F-14B(U),RIO,127,4,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-cap.zip,f37307093c12e87ad19d87edac139a49b9d94851e98649ca2eaec1bbcc21cab2
+rio-arc,V/UHF 2 · ARC-182,F-14B,RIO,60,3,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-arc.zip,39f32a32568e2fe7d72d7397a25155a72ca49ef316bc48f92aa0e2dd9e11303d
+rio-bu-arc,V/UHF 2 · ARC-182,F-14B(U),RIO,60,3,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-bu-arc.zip,ce6478f955f49117e5760287eb281fcd4c4ee58cab6ce81fc9ecc61575dbe9c8
+rio-ale47,ALE-47 display unit,F-14B(U),RIO,78,5,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-ale47.zip,ad2010313fa2d34a71ea3d8e61b3a0decb0588cb675ac05099c9261586d31bda
+rio-sensor,Sensor control,F-14B / F-14B(U),RIO,60,3,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-sensor.zip,bef251dfbfbfb321ffa4144c562efe047b7ac153e26210224d46b76f7080750e
+rio-comm,Communications,F-14B / F-14B(U),RIO,31,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-comm.zip,c2e0f4e13a6fc7d6ef07047160cc8a33c8a166db2c8f78f3321c99151e74f0ff
+rio-beacon,Radar beacon,F-14B / F-14B(U),RIO,20,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-beacon.zip,eb613902ae31d7a072cc84ecd6987bfc1aae7558ac5e9687750b5f634dff8332
+rio-ky58,KY-58,F-14B(U),RIO,23,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-ky58.zip,835e41650012c116ed94d3266cef52f886714885dc2e1edce97976141675f01c
+rio-ky28,KY-28,F-14B,RIO,23,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-ky28.zip,ec483a902b516f16acd06c8e28e0bd59a0db25f626bf4a313de20b277b2b3915
+rio-cool,Liquid cooling,F-14B / F-14B(U),RIO,18,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-cool.zip,5fe374ceff3d8013f07d76f723a737f999e2a97b524ffc128d0f004625b3c241
+rio-roxy,Oxygen and vent,F-14B / F-14B(U),RIO,16,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-roxy.zip,a5a58d656b19e4a7ce4a9796a6f255ce5341bee97193f600246d5140738c77a4
+rio-eject,Eject command witness,F-14B / F-14B(U),RIO,15,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-eject.zip,ff17beebf98d81cc0a8b5c6f9b592a83d6fc59356b38a6ff7c4ecb56a65264f4
+rio-lcp,LANTIRN controls,F-14B(U),RIO,46,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-lcp.zip,4d19207b8902b9862acfd1862b68e75b3397acdadfff28824b39f3dd5fb32d5b
+rio-ics,Intercom,F-14B(U),RIO,19,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-ics.zip,b866146219ba621f527244715a0f1e2cbf00113b0c1f3a6ea3ee3e8a99d0b4cd
+rio-b-ics,Intercom,F-14B,RIO,19,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-b-ics.zip,e4cfca11e05d5ca41d64c4bae5ee1cdbe96254d30c01b64689e312397a56ca7c
+rio-rwr,RWR control,F-14B / F-14B(U),RIO,29,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-rwr.zip,772876fbf1a34f6c06dc5553cdb1d575b91a66cfeda1f8f7fc62d25b5d60890b
+rio-ecm,ECM display control,F-14B(U),RIO,28,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-ecm.zip,60d19a8b4784bba3c5a176baeccf8d400230e5dc394ea16bc1fc673b79891cf2
+rio-decm,DECM,F-14B / F-14B(U),RIO,18,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-decm.zip,94f160470495be1783b8aea3411b74c6c5665c6808d6ce831944f745c8905543
+rio-link,Data link,F-14B / F-14B(U),RIO,26,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-link.zip,785e624d17d0a68d2cc9677eac5eb1963ca130c69d729c72c56691d99800adcb
+rio-reply,Reply and antenna,F-14B / F-14B(U),RIO,25,3,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-reply.zip,08b730b986417e0d4c676c8cafe57a57931a83ff978841076f73e901de26012c
+rio-r-light,Interior lights,F-14B / F-14B(U),RIO,26,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-r-light.zip,8d2514710aa2a2cf7a3b830e3f0f984e32aa60f062e3208093408ed6901b88a4
+rio-aai,AAI control,F-14B / F-14B(U),RIO,45,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-aai.zip,5089b01f44da8080d3fca45fe2523529adb8ca0fed9ecd27ee1802a04a9e73eb
+rio-iff,IFF transponder,F-14B / F-14B(U),RIO,73,4,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-iff.zip,f1a4a09057d4cee7f2ba3fe9c1e97ceea54001746577be71f589c78e6baf30de
+rio-iffant,IFF antenna and test,F-14B / F-14B(U),RIO,30,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-iffant.zip,5ca83d1e6a08151a5408c6bfdbc3d6e7304db5550329c6c4ebe8429f2eec862d
+rio-ale39,ALE-39 control,F-14B,RIO,44,3,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-ale39.zip,c277cc1972468c65438e1cfeb763ca569f5198c5397ac36a9abc1fa88b022b73
+rio-program,ALE-39 programmer,F-14B,RIO,36,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-program.zip,aa3b31b0ebb6d610f43813c2ada49e0715895c5612a2e6430eb425afd6c53c40
+rio-fti,FTI remote,F-14B(U),RIO,28,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-fti.zip,372f18b2359033fad322937db637d0f137bcd66b9d25fa810b17d08f8c69e26a
+rio-b-power,Power test,F-14B,RIO,20,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-b-power.zip,1dd62a7578b710d61ad45256ccfba0907b7dab7959c4122954cd1146c13ef09f
+rio-power,Power test,F-14B(U),RIO,20,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-power.zip,b35b519ea95927e0691c59cd32232f00837a021f01177813f0909ab9fdbb240e
+rio-adf,Data / ADF,F-14B,RIO,13,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-adf.zip,bfa45dafde2c6e9193009615c8752cda99bac67cce2b6a823cfac03f8e940c09
+rio-arm,Armament selectors,F-14B / F-14B(U),RIO,106,4,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-arm.zip,85238568385dc3c42a67574ee3534b6ff21f6f1d9ce6a1cc00236f0b5a7bc8ae
+rio-chaff,Dispense switches,F-14B / F-14B(U),RIO,19,1,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-chaff.zip,f7f6712b8f11492c1bbea13abe1f4e1e4c850482d689d863f7763889702fdb60
+rio-hcu,HCU control base,F-14B / F-14B(U),RIO,47,2,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-hcu.zip,bfc242bda8a2b7c61ba7a4e99132475c7398cbce4b7c83ff97eb44c26e4e3ec3
+rio-tacan,RIO TACAN,F-14B,RIO,47,4,https://github.com/robgrady/snappanel/releases/download/build-b1/B1-rio-tacan.zip,dfcab241f5b4f393f4308cfd3b3d746eac0d3ed8990bd3d0c795086496997384

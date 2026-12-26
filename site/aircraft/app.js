@@ -122,7 +122,7 @@ function select(p,reveal=false){
   $('meta').textContent=[p.code,p.collection===p.code?null:p.collection,locationOf(p)].join(' · ')
   $('name').textContent=p.name
   document.title=p.name+' · '+plane.name+' · SnapPanel'
-  $('caption').textContent=p.layout?'Starter layout · Choose a bay':p.stl?'Print preview · Face STL':p.op?'OpenPhantom · Reference model':p.r4?'Assembly preview · See Print files for R4 geometry':'3D assembly · Drag to rotate'
+  $('caption').textContent=p.layout?'Starter layout · Choose a bay':p.stl?'Print preview · Face STL':p.op?'OpenPhantom · Reference model':p.r4?'Assembly preview · Open B1 parts for print geometry':'3D assembly · Drag to rotate'
   $('note').textContent=p.note||''
   resources(p)
   preview(p)

@@ -4,7 +4,32 @@ import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 import {STLLoader} from 'three/examples/jsm/loaders/STLLoader.js'
 import {unzipSync} from 'three/examples/jsm/libs/fflate.module.js'
 import catalog from './catalog.json'
+import revision from '../../b1/overlay.json'
 const $=id=>document.getElementById(id),{modules,sizes}=catalog,repo='https://github.com/robgrady/snappanel/'
+const palette={gold:0xeab350,dark:0x23292e,red:0xbc3527,steel:0x717e89,light:0xf5f0dd,sky:0x617e91,earth:0x80543a,digit:0x141719,ivory:0xe6e1d6}
+Object.assign(sizes,revision.info)
+for(const [k,m] of Object.entries(modules)){
+ const p=revision.mods[k]
+ m.parts=m.parts.filter(r=>!p.omit.includes(r[1]))
+ for(const row of m.parts){
+  const n=p.swap[row[1]]
+  if(n){row[2]=n;row[5]=n.includes('Globe')?'B1 engraved hemisphere. Fill recessed markings.':'B1 airspeed tip clearance trial.'}
+ }
+ const fresh=new Map()
+ for(const a of p.add){
+  const row=fresh.get(a.file)
+  if(row){row[3]+=a.qty;if(!row[0].split(' ').includes(a.ref))row[0]+=' '+a.ref}
+  else fresh.set(a.file,[a.ref,a.file,a.file,a.qty,a.use==='Trial'?'Detail':a.use,a.note])
+ }
+ m.parts.push(...fresh.values())
+}
+let b1
+async function upgrades(){
+ if(window.STL_ARCHIVES?.B1)return unzipSync(Uint8Array.from(atob(window.STL_ARCHIVES.B1),c=>c.charCodeAt(0)))
+ const res=await fetch('../../bench/parts.zip')
+ if(!res.ok)throw Error('Missing B1 components')
+ return unzipSync(new Uint8Array(await res.arrayBuffer()))
+}
 const V=(...a)=>new T.Vector3(...a),rad=Math.PI/180
 const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.1,5000),canvas=$('view')
 let renderer,orbit,root,model,key,files,selected,url,token=0,side='angle',port,ready=false,shared
@@ -73,7 +98,8 @@ function stl(name,color,x=0,y=0,z=0,rx=0,ry=0,rz=0,parent=root,relief=0){
    const pos=g.attributes.position,colors=[],face=new T.Color(color),ink=new T.Color(relief)
    const threshold=g.boundingBox.max.z-.24
    for(let i=0;i<pos.count;i+=3){
-    const c=Math.min(pos.getZ(i),pos.getZ(i+1),pos.getZ(i+2))>threshold?ink:face
+    const globe=name.includes('Globe-')
+    const c=(globe?[0,1,2].every(j=>Math.hypot(pos.getX(i+j),pos.getY(i+j),pos.getZ(i+j))<42.22):Math.min(pos.getZ(i),pos.getZ(i+1),pos.getZ(i+2))>threshold)?ink:face
     for(let j=0;j<3;j++)colors.push(c.r,c.g,c.b)
    }
    g.setAttribute('color',new T.Float32BufferAttribute(colors,3))
@@ -106,7 +132,7 @@ function adi(s){
  ['06-Globe-N',0x93aab6,0,3,-51.5,-90,-3],['07-Globe-S',0x705143,0,3,-51.5,90,-3],
  ['08-TrimPlate',black,0,0,7.5,0,4],['09-TrimWheel',bone,0,0,10.5,0,5],['10-TrimStripe',black,0,0,22.6,0,5],
  ['17-Saddle-1',pale,0,0,-59.5,0,-3],['17-Saddle-1',pale,0,-94,-59.5,0,-3]
- ])stl(n,c,x,y,z+f*s,rx)
+ ])stl(n,c,x,y,z+f*s,rx,0,0,root,n.includes('Globe-')?bone:0)
  for(const x of [0,112])for(const y of [0,112])stl('12-Post-1',pale,x,y,s)
 }
 let cards=[]
@@ -158,9 +184,22 @@ function mounting(s){
  }else for(let i=0;i<m.boards;i++)board(group(0,((m.boards-1)/2-i)*26,0,0,a),0)
  if(['WS-09','FP-30'].includes(key))clock(s)
  if(key==='FP-04')adi(s)
+ const plan=revision.mods[key]
+ for(const a of plan.add){
+  if(!a.pos)continue
+  const [x,y,z,rz,rx=0]=a.pos
+  stl(a.file,palette[a.color],x,y,z+a.stage*s,rx,0,rz,root,a.ink?bone:0)
+  if(a.file.startsWith('Hinge-')&&a.file.endsWith('-body')){
+   piece(new T.CylinderGeometry(.75,.75,sizes[a.file].size[0]+3,24),pale,x,y+12.55,22.8+3*s,0,0,90)
+  }
+ }
+ for(const [name,[x,y,z,rz,col,stage]]of Object.entries(plan.placements)){
+  stl(name,palette[col],x,y,z+stage*s,0,0,rz,root,col==='digit'?bone:0)
+ }
  for(const [name,[x,y,z,rx]]of Object.entries(m.poses)){
+  if(plan.omit.includes(name)||name in plan.placements)continue
   const row=get(name)
-  if(!name.startsWith('C')||name==='C01-Static-watch'||!['Detail','Dial'].includes(row[4]))continue
+  if(!/^[BC]/.test(name)||name==='C01-Static-watch'||!['Detail','Dial'].includes(row[4]))continue
   const bright=/Readout|Relief-|Legend-lens|Index-cap|Marked-key|Selector-fin/.test(name)
   const color=bright?0x161e21:/Domed-lens/.test(name)?0xd89756:/Bat-sleeve|Shaft-spacer|T-grip|Paddle-tip/.test(name)?pale:/Striped-rotor/.test(name)?0xd59530:0x262f35
   const offset=z>=0?1+Math.min(4,z/3):z<-10?-3.3:-2.1
@@ -228,7 +267,7 @@ function pose(next,reset=true){
  $('solo').textContent=side==='single'?'Show mount':'Isolate'
  $('gap').disabled=side==='single'
  const s=+$('gap').value/10
- $('mode').textContent=side==='single'?selected[1]+' · STL':side==='plug'?port+'  /  hand mate':'R4  /  '+fmt(model.w)+' × '+fmt(model.h)+' mm  /  '+(s?'Exploded':'Seated')
+ $('mode').textContent=side==='single'?selected[1]+' · STL':side==='plug'?port+'  /  hand mate':'B1  /  '+fmt(model.w)+' × '+fmt(model.h)+' mm  /  '+(s?'Exploded':'Seated')
  $('legend').style.visibility=['plug','single'].includes(side)?'hidden':'visible'
  $('note').textContent=side==='single'?'Individual STL in print orientation. Check scale, the contact face and small features in your slicer.':side==='rear'?'Showing the '+port+' tail only. Select a port below to change it. Wire routing and connector housings are illustrative. Check real bend and service clearance.':side==='plug'?'The printed ID fastens to the panel leads. Both connector halves are purchased. This diagram shows how they mate. Use Port-map.csv for pin numbers and wire colors.':'The mount uses the downloadable STL geometry. Metalwork and PCB details are illustrative. Loose options, donor controls and wiring are omitted.'+(model.rail?' The two light strips are spacing gauges.':'')
  if(!renderer)return
@@ -256,7 +295,7 @@ function choose(row,show=true){
  $('xyz').title='OrcaSlicer PLA estimate, 0.4 mm A1 nozzle and 0.2 mm layers'
  $('desc').textContent=note
  for(const el of $('parts').children)el.setAttribute('aria-pressed',el.dataset.part===name)
- $('feedback').href=repo+'issues/new?'+new URLSearchParams({title:'[R4 fit] '+key+' / '+name,body:[key+' · '+model.name+' / '+ref+' / '+name+'.stl',location.origin+location.pathname+'#'+key+'~'+name,'','Seat and variant','Printer, material and layer height','Expected and measured dimensions in mm','Panel, fastener and plug access','What worked and what needs changing','Photos or source'].join('\n')})
+ $('feedback').href=repo+'issues/new?'+new URLSearchParams({title:'[B1 fit] '+key+' / '+name,body:[key+' · '+model.name+' / '+ref+' / '+name+'.stl',location.origin+location.pathname+'#'+key+'~'+name,'','Seat and variant','Printer, material and layer height','Expected and measured dimensions in mm','Panel, fastener and plug access','What worked and what needs changing','Photos or source'].join('\n')})
  if(url)URL.revokeObjectURL(url)
  url=URL.createObjectURL(new Blob([files[h+'.stl']],{type:'model/stl'}))
  $('save').href=url;$('save').download=name+'.stl'
@@ -311,11 +350,12 @@ async function load(){
  $('save').removeAttribute('href');$('solo').disabled=true
  $('seat').textContent='F-4E   /   '+seat+'   /   '+(m.rail?'Side rail':'Panel')+'   /   '+key+(m.variant&&m.variant!=='Both'?'   /   '+m.variant:'')
  $('name').textContent=(key==='FP-30'?'Waltham A-13A-1 clock':m.name)
- document.title=key+' · '+m.name+' | SnapPanel R4'
- $('kit').href=repo+'releases/download/f4e-r4/'+key+'-R4.zip'
+ document.title=key+' · '+m.name+' | SnapPanel B1'
+ $('kit').href=repo+'releases/download/build-b1/B1-'+key+'.zip'
+ $('bench').href=(location.protocol==='file:'?'https://robgrady.github.io/snappanel/':'../../')+'bench/#'+key
  const sourceBase=location.protocol==='file:'?'https://robgrady.github.io/snappanel/':'../../'
- $('bomSheet').href=sourceBase+'flight/bom/'+key+'.xlsx'
- $('printGuide').href=sourceBase+'flight/guides/'+key+'.pdf'
+ $('bomSheet').href=sourceBase+'bench/bom/'+key+'.xlsx'
+ $('printGuide').href=sourceBase+'bench/guides/'+key+'.pdf'
  $('assembly').href='../assembly/#'+key
  $('trace').href='../assembly/#'+key+'~wiring'
  $('src').href=m.source
@@ -331,9 +371,9 @@ async function load(){
  pickPort(m.ports[0],false)
  try{
   shared??=bank('common')
-  const [all,local]=await Promise.all([shared,bank(key)])
+  const [all,local,added]=await Promise.all([shared,bank(key),b1??=upgrades()])
   if(id!==token)return
-  files={...all,...local}
+  files={...all,...local,...added}
   for(const row of m.parts)if(!files[row[2]+'.stl'])throw Error(row[1])
   $('filter').replaceChildren(new Option('All files including options',''),new Option('Mounting parts','Mount'),new Option('Connector labels','Plug'))
   for(const r of m.refs)$('filter').add(new Option(label(r),r[0]))
@@ -351,7 +391,7 @@ async function load(){
   document.body.dataset.ready=key
  }catch(e){
   if(id!==token)return
-  console.error(e);shared=null
+  console.error(e);shared=null;b1=null
   $('status').textContent='Unable to load this model. Retry online or use Module ZIP.'
  }
 }
@@ -377,7 +417,7 @@ $('modelSave').onclick=async()=>{
  el.disabled=true;el.textContent='Preparing…'
  const snap=root.clone()
  const suffix=side==='single'?selected[1]:side==='plug'||side==='rear'?side+'-'+port:side
- const name=key+'-R4-'+suffix+(+$('gap').value&&side!=='single'?'-spread':'')
+ const name=key+'-B1-'+suffix+(+$('gap').value&&side!=='single'?'-spread':'')
  snap.name=name
  snap.scale.setScalar(.001)
  snap.traverse(o=>{

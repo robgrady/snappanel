@@ -1,10 +1,36 @@
 import * as T from 'three'
-import {unzlibSync} from 'three/examples/jsm/libs/fflate.module.js'
+import {STLLoader} from 'three/examples/jsm/loaders/STLLoader.js'
+import revisions from '../b1/overlay.json'
+import {unzlibSync,unzipSync} from 'three/examples/jsm/libs/fflate.module.js'
 import {loadVDI} from '../vdi/model.js'
 import {brush,legends,dial,scope,inset} from './paint.js'
 import roster from './data/list.json'
 export {roster}
-const color={plate:0x303841,hood:0x242c33,ring:0x171e25,steel:0x747d87,black:0x0c1012,ivory:0xdedbcc,white:0xf4f3dc,silver:0xa9adb0,tray:0x3a4349,green:0x175c4b,brass:0x928775,graphite:0x272e35,cream:0xf3eed5,red:0xad201a,amber:0xe59835}
+let upgrades
+function loadB1(base){
+ return upgrades??=fetch(base+'../bench/parts.zip').then(async r=>{
+  if(!r.ok)throw Error('B1 shapes '+r.status)
+  return unzipSync(new Uint8Array(await r.arrayBuffer()))
+ }).catch(e=>{upgrades=null;throw e})
+}
+function physical(files,a){
+ return stock('printed/'+a.file,()=>{
+  const g=new STLLoader().parse(files[a.file+'.stl'].slice().buffer)
+  g.computeBoundingBox()
+  g.translate(0,0,-g.boundingBox.min.z)
+  if(a.ink){
+   const p=g.attributes.position,c=[],high=g.boundingBox.max.z-.22
+   const ink=new T.Color(0xfff7dc),dark=new T.Color(0x172025)
+   for(let i=0;i<p.count;i+=3){
+    const t=Math.min(p.getZ(i),p.getZ(i+1),p.getZ(i+2))>high?ink:dark
+    for(let j=0;j<3;j++)c.push(t.r,t.g,t.b)
+   }
+   g.setAttribute('color',new T.Float32BufferAttribute(c,3))
+  }
+  return g
+ })
+}
+const color={mint:0x449c90,dark:0x232a30,light:0xe4e2d7,gold:0xe6b459,plate:0x303841,hood:0x242c33,ring:0x171e25,steel:0x747d87,black:0x0c1012,ivory:0xdedbcc,white:0xf4f3dc,silver:0xa9adb0,tray:0x3a4349,green:0x175c4b,brass:0x928775,graphite:0x272e35,cream:0xf3eed5,red:0xad201a,amber:0xe59835}
 const cache=new Map(),geo=new Map()
 export function readBin(path){
  if(!cache.has(path))cache.set(path,fetch(path).then(async r=>{
@@ -96,11 +122,21 @@ export async function instrument(k,base='./',density=7){
     screen();flag()
    }
  }else{
-   for(const a of p.pieces)place(profile(a.shape,solids[a.shape]),a.color,a.x,a.y,a.z,a.stage*16,a.code,a.angle)
+   const plan=revisions.mods[k],files=await loadB1(base),replaced=new Set()
+   for(const a of plan.add){
+    if(!a.pos)continue
+    const [x,y,z,rz,rx=0]=a.pos
+    const mat=a.ink?new T.MeshStandardMaterial({vertexColors:true,roughness:.66}):a.color
+    const o=place(physical(files,a),mat,x,y,z,a.stage*16,a.ref+'-'+a.file,rz)
+    o.rotation.x=rx*Math.PI/180;o.userData.ref=a.ref
+    if(a.ink||a.file.startsWith('Hinge-'))replaced.add(a.ref)
+   }
+   for(const a of p.pieces)if(!plan.omit.includes(a.code))place(profile(a.shape,solids[a.shape]),a.color,a.x,a.y,a.z,a.stage*16,a.code,a.angle)
    for(const [x,y] of p.fix)screw(x,y,0,2.95,19)
    if(p.art.length)artwork(p.w/2,p.h/2,.09,p.w,p.h,0,'Carrier legends',c=>legends(c,p))
    p.controls.forEach((a,i)=>{
     const {t,x,y,w,h,s,n,hole}=a,id='C'+String(i+1).padStart(2,'0')+' · '+n
+    if(replaced.has(id.split(' ')[0]))return
     if(t==='dial'){
      const d=hole[0]-4.95
      artwork(x,y,.08,d,d,16,id,c=>dial(c,s,d),Math.max(6,density),true)

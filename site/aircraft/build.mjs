@@ -143,6 +143,7 @@ export function publishAircraft(){
  const groups=json('dist/pilot/library.json'),first=json('dist/modules/panels.json')
  const boards=new Map(json('dist/pcb/allocations.json').map(b=>[b.key,b]))
  const replicas=new Map(json(base+'Pilot/Replica/data.json').map(p=>[p.key,p]))
+ const releases=new Map(json('b1/data/list.json').map(m=>[m.id,m]))
  const planes=fleet.map(config=>{
    const a={...config,items:[],views:[],links:[]}
    const group=groups[a.kit]
@@ -219,6 +220,21 @@ export function publishAircraft(){
      a.links.push([f4?'Mixed F-4 side kit ZIP':'Side kit ZIP','../modules/SnapPanel-'+(f4?'F-4':small[0].family)+'.zip'])
    }
    if(a.layout)layout(a)
+   if(['f14b','f14bu','f4e'].includes(a.id)){
+     const variant=a.id==='f14b'?'B':a.id==='f14bu'?'BU':''
+     const path='../bench/'+(variant?'?variant='+variant:'')+'#'
+     a.links=a.links.filter(([title])=>title!=='All instrument BOMs')
+     a.links.unshift(['B1 print sets',path+(variant?'hsd':'FP-04')],['B1 BOMs',downloads+'build-b1/B1-BOMs.zip'])
+     for(const m of a.items){
+       if(!m.r4&&!m.flight&&m.id!=='vdi')continue
+       const row=releases.get(m.id)
+       assert(row,'Missing B1 '+m.id)
+       m.actions=m.actions.filter(([type,title])=>!(type==='guide'&&/BOM|R4 guide|Build PDF|D1 guide/.test(title)||type==='print'&&/ZIP|3MF/.test(title)))
+       m.actions.unshift(['print','Browse B1 parts',path+m.id],['print','B1 fit kit ZIP',row.kit],
+        ['guide','B1 build PDF','../bench/guides/'+m.id+'.pdf'],['guide','B1 BOM · Excel','../bench/bom/'+m.id+'.xlsx'])
+       m.note='B1 · '+row.count+' pieces on '+row.plates+' plates. '+m.note.replace(/^\d+ print entries · /,'')
+     }
+   }
    assert(a.items.length&&a.items.every(p=>p.name&&p.area))
    assert.equal(new Set(a.items.map(p=>p.id)).size,a.items.length)
    if(a.featured)assert(a.items.some(p=>p.id===a.featured))

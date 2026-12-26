@@ -322,5 +322,7 @@ import {vdi} from './vdi/build.mjs'
 vdi()
 import {publishFlight} from './flight/build.mjs'
 publishFlight()
+import {publishB1} from './b1/build.mjs'
+publishB1()
 import {publishAircraft} from './aircraft/build.mjs'
 publishAircraft()

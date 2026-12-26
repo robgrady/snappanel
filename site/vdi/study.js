@@ -14,9 +14,9 @@ const info={
   board:'The passive SP24-A sits on 9 mm spacers. The WAGO 231 D8 tails are schematic. Keep optional outer-ring wiring separate pending allocation.'
 }
 if(location.protocol==='file:'){
- $('bom').href='https://robgrady.github.io/snappanel/vdi/VDI-D1-BOM.xlsx'
- $('guide').href='https://robgrady.github.io/snappanel/vdi/Guide.pdf'
- $('kit').href='https://robgrady.github.io/snappanel/vdi/VDI-D1.zip'
+ $('bom').href='https://robgrady.github.io/snappanel/bench/bom/vdi.xlsx'
+ $('guide').href='https://robgrady.github.io/snappanel/bench/guides/vdi.pdf'
+ $('kit').href='https://github.com/robgrady/snappanel/releases/download/build-b1/B1-vdi.zip'
 }
 function start(){
  const canvas=$('view'),scene=new T.Scene()
