@@ -21,7 +21,7 @@ Rob and Brian are designing an open standard that lets a simulator builder move 
 - Hardware — Printed wing trials use a 6.9 mm bore. Keep the original tray for D8-A alone. One SP12-Tray can hold D8-A, D8-B and A6 in a 12-row side bay.
 - Module PCB — Use the same passive SP24-A solder board inside wired panels. Secure the control leads and plug tails separately. Keep keyed WAGO 231 service plugs and the existing rig controller. Repeat the board for large panels. Check fit and fatigue before release.
 - PCB carrier — SP24-C1 uses the forward wing screws on VP-04 and HG-02. The seated CAD and four slices support a dummy board trial. Check the 1 mm head gap, wire bends and service access on real hardware.
-- Verification — Review all content before pushing. Use independent sources, compare actual files, record evidence and publish Pages only for a reviewed main revision. The 450 pilot and 44 Hardware B slice checks leave bench fit, latch motion, retention, electrical operation, rig loads and DCS behavior open.
+- Verification — Review all content before pushing. Use independent sources, compare actual files, record evidence and publish Pages only for a reviewed main revision. Of 364 current B1 and B2 kits, four A-10C II designs are on hold and 360 await independent reference review. The 450 pilot and 44 Hardware B slice checks leave bench fit, latch motion, retention, electrical operation, rig loads and DCS behavior open.
 - Next test — Measure one stud and printed wing pair, then compare VP-04 with HG-02 TACAN at RO5. Check all three connector pairs, latch access and wiring clearance before power.
 - Roadmap — Prove panel fit, WAGO service access, input transfer and equipped MTS clearances first. Collect hands-on results separately by host, revision and stage. Link fixes to retests before changing compatibility claims.
 - Build guides — Start with the 44-step VP-04 autopilot or the 83-step HG-02 TACAN. Both cover unpowered bench assembly and service. Use Print for the paper guide, individual steps and separate STL and 3MF packs. Link test reports to steps.
@@ -72,7 +72,9 @@ Each pilot starter occupies 26 positions, with 16 side panels, five upper instru
 | [F-100D](https://robgrady.github.io/snappanel/pilot/#HU) | `kitHU` | 32 | 26 | 6 |
 | [A-10C II](https://robgrady.github.io/snappanel/pilot/#HG) | `kitHG` | 47 | 26 | 21 |
 
-**A-10C II example.** [HG-A3 UFC](https://robgrady.github.io/snappanel/pilot/#HG-A3) takes X3 from the flight reference. [HG-A4 CDU](https://robgrady.github.io/snappanel/pilot/#HG-A4) takes X5 from the right MFCD. Keeping all four faces visible requires extra supports. The [starter manifest](https://robgrady.github.io/snappanel/pilot/HG/Manifest.csv) is the inventory to check before quoting a count.
+**A-10C II hold · 26 December 2026.** Use HG-X1, HG-X5, HG-A3 and HG-A4 for comparison only. The [145-position reference check](https://robgrady.github.io/snappanel/quality/Reference.csv) found 23 missing positions and one incorrect actuator. Each MFCD lacks five rockers and a selector. The UFC lacks six radio positions. The CDU lacks three rockers and two blanks, and PG needs a two-way rocker. Verify inactive positions and simulator functions separately. The [commercial CDU option](quality/#current-control-holds) still needs mounting, wiring and key mapping checks.
+
+**Archived A-10C II layout.** [HG-A3 UFC](https://robgrady.github.io/snappanel/pilot/#HG-A3) takes X3 from the flight reference. [HG-A4 CDU](https://robgrady.github.io/snappanel/pilot/#HG-A4) takes X5 from the right MFCD. Keeping all four faces visible requires extra supports. The [starter manifest](https://robgrady.github.io/snappanel/pilot/HG/Manifest.csv) is the inventory to check before quoting a count.
 
 [Plan the rails](https://robgrady.github.io/snappanel/planner/) · [Review aircraft evidence](prototypes/R3.7/Pilot/Replica/) · [Front study](https://robgrady.github.io/snappanel/planner/#pdcp)
 
@@ -163,6 +165,10 @@ The proposed priorities use stable SP identifiers. Look for a matching hardware 
 4. **Controls.** Reconcile controller capacity and actual inputs with the chosen layout. Record the aircraft variant, module IDs, bindings, expected indications and observed results for a simulator test.
 
 ## Keeping this useful
+
+**Publication review · 26 December 2026.** The [QA release](https://github.com/robgrady/snappanel/actions/runs/51966552833) added the [quality register](https://robgrady.github.io/snappanel/quality/) and hold notices without changing the hardware. The [review record](quality/review.json) reports 13 automated tests, browser checks and comparisons of 364 current kit archives. The 366 matching GitHub asset digests include two superseded B1 kits. These checks leave independent reference review, bench measurements, electrical tests and DCS verification open.
+
+The [Pages workflow](.github/workflows/pages.yml) checks pushes to main and pull requests. Deployment requires a manual run with the exact reviewed main commit. Follow the [release procedure](quality/#release-procedure) and verify the live pages and downloads separately.
 
 For a design change, follow the relevant generator instructions above. Regenerate affected print files, BOMs, guides, wiring and archives together, then rebuild the site. From `site/`, run `npm ci --ignore-scripts`, `npm run build` and `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist`. Run the relevant tests with Playwright and Chrome, for example `node tests/trays.cjs http://127.0.0.1:8000/`. Use a scratch directory for screenshot output. Compare published downloads with the validated archives before claiming a live release.
 
