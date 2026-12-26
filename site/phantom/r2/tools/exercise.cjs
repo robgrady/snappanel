@@ -21,7 +21,7 @@ const check=async()=>{
   for(const row of entry.refs){
    set({ref:row[0],test:-.5});visible('feature '+row[0]);stats.features++
   }
-  stats.points+=bundle.layers.filter(l=>l.g.userData.pointer).length
+  stats.points+=bundle.layers.filter(l=>l.g.userData.pointer||l.g.userData.clockHand).length
   stats.outputs+=entry.outputs.length
   stats.pcb+=bundle.loom.boards
   for(const row of entry.pads){
@@ -52,6 +52,6 @@ const code=esbuild.buildSync({stdin:{contents:"import {build} from './stack.js';
  await p.addScriptTag({content:code})
  const result=await p.evaluate(()=>window.exercise())
  console.log(JSON.stringify(result).slice(0,850))
- if(result.issues.length||result.assemblies!==135||result.features!==621||result.solids!==697||result.leads!==1074||result.points!==58||result.outputs!==458||result.pcb!==158)throw Error('R2 validation failed')
+ if(result.issues.length||result.assemblies!==135||result.features!==621||result.solids!==697||result.leads!==1074||result.points!==58||result.outputs!==458||result.pcb!==158)throw Error('Assembly validation failed')
  }finally{await b.close()}
 })()

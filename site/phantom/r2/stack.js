@@ -1,3 +1,5 @@
+import {waltham} from '../r3/clock.js'
+import {gauge,scope,combiner,indexer,command,windowFrame,panelDetail,caseDetail,knobTop} from '../r3/work.js'
 import * as T from 'three'
 import {box,group,cyl,put,hoop,transparent,black,dark,brass,ink,brown,steel,ridges,bulb,legend,solid} from './primitives.js'
 import {placeDial,readout} from '../details.js'
@@ -60,10 +62,13 @@ function hardware(g,t,r,leads,x,y,terminals,base){
   terminals.set(row,[x+u,y+v,z-5])
  })
 }
-export function build(p,ready){
+export function build(p,ready,schematic=true){
  const root=new T.Group(),layers=[],terms=new Map(),motions=[],lights=[],adi=p.key==='FP-04'?installedADI():null
+ root.name=p.key;root.userData.module=p.key
+ const clock=p.key==='FP-30'||p.key==='WS-09'
  const half=p.w/2,top=p.h/2,side=p.key.startsWith('PH-'),ws=p.key.startsWith('WS-')
  const motion=(id,f,unit)=>motions.push({id,f,unit})
+ const timer=clock?waltham(p,ready,layer,motion):null
  function layer(name,f,id='',x=0,y=0,stage=2){
   const g=group(root,name,x,y)
   g.userData.ref=id
@@ -92,7 +97,8 @@ export function build(p,ready){
   if(name==='Fit-Pull-stem')f=1.1
   const g=layer(name,f,id,0,0,cap?2:1)
   g.userData.cad=j
-  const col=!j?0x24292a:pane?transparent:/GearWheel|HookGrip|handle/.test(name)?red:/Lever|Crank/.test(name)?steel:cap?0x171b1d:trim?0x15191b:/Shell|Case|Barrel|Cell/.test(name)?0x41494b:0x303739
+  if(clock&&id==='C01'||p.key==='WS-command'&&/Fit-(Pull|handle)/.test(name))g.userData.trial=true
+  const col=!j?0x272c2f:pane?transparent:/GearWheel|HookGrip|handle/.test(name)?red:/Lever|Crank/.test(name)?steel:cap?0x171b1d:trim?0x15191b:/Shell|Case|Barrel|Cell/.test(name)?0x41494b:0x303739
   const x=q?q.x-half:0,y=q?top-q.y:0,z=swing?-22:0
   const pivot=group(g,name+' datum',x,y,z)
   put(pivot,solid(row),col,side?-half:-x,side?top:-y,side?-3:-z,name)
@@ -103,9 +109,11 @@ export function build(p,ready){
    const [r,a,b]=name==='Fit-Outer'?[11.5,3,12]:name==='Fit-Inner'?[7,12,24]:[8.5,3,18]
    ridges(pivot,r,(a+b)/2,b-a-.7,Math.floor(3.7*r))
    box(pivot,0,r*.63,b+.12,1.5,r*.65,.3,ink,'Witness mark')
+   knobTop(pivot,q,p,r,b+.55)
    motion(id,v=>pivot.rotation.z=-(q.a||0)*rad+(name==='Fit-Outer'?-1:1)*v*1.3)
   }
  }
+ caseDetail(layer,p)
  if(!adi){
   const plate=layer('Legends',0,'',0,0,1)
   for(const [type,X,Y,s,f,w,col,a] of p.art||[]){
@@ -132,15 +140,26 @@ export function build(p,ready){
  }
  for(const [i,r] of p.refs.entries()){
   const id=r[0],q=p.controls[i],leads=p.pads.filter(a=>a[1]===id)
-  const [x,y,t]=q?[q.x-half,top-q.y,q.t]:bracket(p,r,i-p.controls.length)
+  let [x,y,t]=q?[q.x-half,top-q.y,q.t]:bracket(p,r,i-p.controls.length)
+  const watch=clock&&['C01',p.key==='FP-30'?'B01':'B03','B02'].includes(id)
+  if(watch&&!q){
+   const side=r[3]==='Push NO'?1:-1
+   x=(p.key==='FP-30'?0:-38)+side*21.2
+   y=(p.key==='FP-30'?0:1)+side*21.2
+  }
   const fitted=name=>p.cad.some(a=>a[3]===id&&a[0]===name)
   const service=r[6]==='Rear',bezel=r[6]==='Bezel'
   const part=(what,f,stage=2)=>layer(id+' · '+what,f,id,x,y,stage)
   if(leads.length){
    const back=part(r[3]+' · terminals',-2.55,3)
-   hardware(back,t,r,leads,x,y,terms,service?-18:bezel?-25:t==='gear'||t==='handle'?-29:t==='brake'?-21:-4)
+   hardware(back,t,r,leads,x,y,terms,service?-18:watch?-36:bezel?-25:t==='gear'||t==='handle'?-29:t==='brake'?-21:-4)
   }
-  if(adi)continue
+  if(watch&&leads.length){
+   const shaft=part('Simulator linkage',-1.77,3)
+   cyl(shaft,0,0,-15.1,1.22,35.7,brass,'Control extension')
+   cyl(shaft,0,0,-29.7,2.34,5.8,steel,'Coupler')
+  }
+  if(adi||watch)continue
   if(service){
    const g=part('Rear IDENT · diagram',-1.35,3)
    box(g,0,0,-16.5,15,24,3,dark,'Service bracket example')
@@ -151,6 +170,7 @@ export function build(p,ready){
   }
   if(t==='cam')continue
   if(t==='dial'){
+   gauge(part,p,q,id,motion)
    const radius=q.hole[0]/2
    const d={key:p.key,dial:q.s==='ATT'?'STBY':q.s,w:radius*2+12,name:q.n,side:i,movingMach:q.s==='KNOTS'}
    const dial=part('Dial plate',-1.9),arms=new T.Group()
@@ -174,9 +194,10 @@ export function build(p,ready){
   if(windowTypes.includes(t)){
    const [w,h]=q.hole,g=part('Mask and window',-.68)
    if(p.key==='FP-62'){
-    box(g,0,0,6,w,h,2,transparent,'Combiner envelope').rotation.x=-.4
-    for(const sign of [-1,1])box(g,sign*(w/2+2),0,0,3,h,9,dark,'Side bracket')
+    combiner(part)
    }else{
+    if(t==='screen')scope(part,motion,id)
+    else windowFrame(part,q,p)
     const d=part('Indication',-1.56)
     box(g,0,0,-3.8,w,h,1,transparent,'Filter')
     box(d,0,0,-9,w+2,h+2,2,black,'Rear mask')
@@ -200,8 +221,10 @@ export function build(p,ready){
    motion(id,v=>txt.position.z=12.15-Math.max(0,v)*1.7)
    continue
   }
+  if(q&&!['FP-55','FP-63','WS-index'].includes(p.key))panelDetail(part,p,q,t,id,motion)
   if(t==='gear'||t==='handle')continue
   if(t==='brake'){
+   if(p.key==='WS-command'){command(part,id,motion);continue}
    if(!fitted('Fit-handle')){
     const g=part('Pull',2)
     box(g,0,0,12,q.w,10,7,red,'T grip')
@@ -212,6 +235,7 @@ export function build(p,ready){
    continue
   }
 
+  if(t==='lamp'&&['FP-55','FP-63','WS-index'].includes(p.key)){indexer(part,q,lights);continue}
   if(t==='lamp'||t==='light'){
    const g=part('Light guide',-.85),cap=part('Lens',1.7)
    const [w,h]=q.hole,s=q.s||q.n
@@ -227,9 +251,8 @@ export function build(p,ready){
     box(g,0,0,-5,w-.45,h-.45,6,ivory,'Diffuser')
     const lens=group(cap,'Legend insert')
     light(lens,0,0,z+.54,w,h,col,'Filter')
-    const index=['FP-55','FP-63','WS-index'].includes(p.key)
-    const lines=index?[{HIGH:'∨',ON:'○',LOW:'∧'}[s]||s]:s.split('|')
-    lines.forEach((line,j)=>legend(lens,line,0,((lines.length-1)/2-j)*h/lines.length,z+1.15,w-.5,Math.min(index?13:5.7,h/lines.length*1.12),'#fff5cf'))
+    const lines=s.split('|')
+    lines.forEach((line,j)=>legend(lens,line,0,((lines.length-1)/2-j)*h/lines.length,z+1.15,w-.5,Math.min(5.7,h/lines.length*1.12),'#fff5cf'))
     if(key)motion(id,v=>lens.position.z=-Math.max(0,v)*1.7)
    }
    continue
@@ -270,6 +293,7 @@ export function build(p,ready){
      hoop(k,0,0,h*.5,r*.9,.34,black,'Rim')
      box(k,0,r*.62,h*.5+.39,r*.2,r*.73,.26,ink,'Index')
      cyl(k,r,0,-h*.22,1,.45,steel,'Set screw').rotation.y=Math.PI/2
+     if(!bezel)knobTop(k,q,p,r,h*.5+.5)
      if(p.dial==='HSI')legend(k,i===1?'HDG':'CRS',0,-.9,h*.5+.5,7.8,3.4)
      motion(id,v=>k.rotation.z=-(q?.a||0)*rad+(j?-1:1)*v*1.48)
     }
@@ -283,15 +307,16 @@ export function build(p,ready){
  }
  layers.forEach(({g},i)=>g.userData.layer=i)
  const marker=new T.Box3Helper(new T.Box3(),0x19a88d)
- marker.material.depthTest=false;marker.material.transparent=true;marker.material.opacity=.85;marker.renderOrder=20;root.add(marker)
- const loom=circuit(p,terms)
- root.add(loom.g)
+ marker.material.depthTest=false;marker.material.transparent=true;marker.material.opacity=.85;marker.renderOrder=20;if(schematic)root.add(marker)
+ const loom=schematic?circuit(p,terms):{g:new T.Group(),focus(){}}
+ if(schematic)root.add(loom.g)
  function update({spread,ref,line,wiring,test,isolated,cad,stage,lit,layer:pick}){
   const amount=wiring?0:spread
   if(adi)adi.update({route:'mechanical',mount:true,bank:25*test,tilt:10*test,heading:35*test,command:test*3,director:test*4,slip:test*6,turn:test*5,spread:amount})
   for(const l of layers){
    if(!l.adi)l.g.position.z=amount*l.f*Math.max(14,Math.min(34,p.w*.19))
    l.g.visible=(!l.adi||l.g.visible)&&(!isolated||(pick>=0?l===layers[pick]:cad>=0?l.g.userData.cad===cad:l.id===ref))&&l.stage<=stage&&(!wiring||!/^Fit-(Case|Shell)/.test(l.g.name))
+   if(l.g.userData.trial)l.g.visible&&=cad===l.g.userData.cad
    if(l.g.name.includes('Rear IDENT')||l.id&&p.refs.some(r=>r[0]===l.id&&r[6]==='Rear'))l.g.visible&&=wiring||amount>0||ref===l.id
   }
   for(const {id,f,unit} of motions)f((!ref||id===ref)&&(!unit||pick<0||unit===layers[pick].g)?test:0)
@@ -303,8 +328,8 @@ export function build(p,ready){
    }
    if(!marker.box.isEmpty()){marker.box.expandByScalar(1);marker.visible=true}
   }
-  for(const m of lights){m.emissiveIntensity=lit?.63:0;m.color.setScalar(lit?1:.07).multiply(m.emissive)}
+  for(const m of lights){m.emissiveIntensity=lit?.39:0;m.color.setScalar(lit?.86:.07).multiply(m.emissive)}
   loom.g.visible=wiring;loom.focus(ref,line)
  }
- return {root,layers,loom,update}
+ return {root,layers,loom,update,timer}
 }

@@ -1,4 +1,5 @@
-import {component,slab,bore} from './components.js'
+import {fittings} from './r3/fit.js'
+import {slab,bore} from './components.js'
 import {pilot} from './pilot.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
@@ -92,7 +93,7 @@ function buildGeometry(){
   const batches=new Map()
   for(const d of data.items){
     if(d.g==='front'&&d.t)continue
-    if(wso&&((d.g==='lift'&&d.t&&!['Wing','M3','Stud','Face'].includes(d.n))||(d.t==='RI3'&&(/^(Grip|Boot)/.test(d.n)))))continue
+    if(d.g==='lift'&&d.t||wso&&d.t==='RI3'&&/^(Grip|Boot)/.test(d.n))continue
     const screenPart=['Display','Glass','VESA','VESA_lip'].includes(d.n)
     const key=(screenPart?'screen':d.r)+(d.ed||d.lower?'~'+(d.ed||'all')+'~'+(d.lower?'base':'body'):'')+'|'+(d.g==='hot'||d.g==='lift'?d.g+d.s:'fixed')
     if(!batches.has(key))batches.set(key,[])
@@ -138,75 +139,8 @@ function bolt(p,x,y,z){
  box(p,x,y,z+1.6,5,.8,.3,black).rotation.z=Math.sin(x+y)
 }
 const promises=[]
-function plate(p,id,x,y,crop=0){
- const f=data.faces[id],{w,controls}=f,h=f.h-crop,cx=x+w/2,cy=y-h/2
- const map=new T.TextureLoader().load('data:image/svg+xml;base64,'+f.img)
- promises.push(map.image?map.image.decode():new Promise((resolve,reject)=>{
-   const check=()=>map.image?resolve():requestAnimationFrame(check);check()
- }))
- map.colorSpace=T.SRGBColorSpace;map.anisotropy=8;map.repeat.y=h/f.h
- box(p,cx,cy,3,w,h,6,gun,2)
- flat(p,cx,cy,6.2,w,h,map)
- for(const c of controls){
-  if(c.y<crop)continue
-  const a=x+c.x,b=y-c.y+crop,r=c.w/2
-  if(c.t==='dial'){
-   ring(p,a,b,8,r*.94,2.1,black);ring(p,a,b,10,r*.89,.7,steel)
-   const t=new T.MeshPhongMaterial({color:0xbedde6,transparent:true,opacity:.055,shininess:80})
-   disc(p,a,b,9,r*.87,1,t)
-  }else if(c.t==='screen'&&id==='WS-07A'){
-   const hood=new T.BoxGeometry(158,133,39)
-   const vertices=hood.attributes.position
-   for(let j=0;j<vertices.count;j++)if(vertices.getZ(j)>0){
-    vertices.setX(j,vertices.getX(j)*165/158)
-    vertices.setY(j,vertices.getY(j)*141/133+28)
-   }
-   hood.setDrawRange(0,24);hood.computeVertexNormals()
-   put(p,hood,new T.MeshStandardMaterial({color:black,side:T.DoubleSide}),a,b,26)
-   for(const s of [-1,1]){
-    box(p,a+s*80.5,b+28,46,4,141,4,black,1)
-    box(p,a,b+28+s*68.5,46,157,4,4,black,1)
-   }
-   flat(p,a,b,7,141,118,texture(512,512,scope))
-  }else if(c.t==='screen'){
-   for(const k of [-1,1]){
-    box(p,a+k*(r+2),b,13,6,c.h+8,16,black,2)
-    box(p,a,b+k*(c.h/2+2),13,c.w+8,6,16,black,2)
-   }
-   box(p,a,b+c.h/2+3,25,c.w+15,9,42,rubber,3)
-   flat(p,a,b,7,c.w-6,c.h-6,texture(512,512,scope))
-  }else if(c.t==='brake'){
-    bar(p,[a,b,6],[a,b,34],3,steel)
-    box(p,a,b,35,41,13,12,0xaf3b24,4)
-  }else if(['selector','dual','dark','redcap','light','bat','knob'].includes(c.t)){
-   const bat=c.t==='bat',light=c.t==='light'
-   disc(p,a,b,8,r,3,bat?metal:black)
-   if(light){disc(p,a,b,11,r*.8,4,new T.MeshBasicMaterial({color:({green:0x78edbb,red:0xe55f36,amber:0xffc258})[c.s]}));continue}
-   if(bat){bar(p,[a,b,9],[a,b+7,26],2,metal);disc(p,a,b+7,26,3,4,steel);continue}
-   disc(p,a,b,15,r*.9,14,c.t==='redcap'?0xba321f:black)
-   if(c.t!=='redcap'){
-    disc(p,a,b,22,r*.78,3,gun)
-    box(p,a,b+r*.48,24,1.6,r*.72,1,0xf7f4db)
-    for(let i=0;i<12;i++)disc(p,a+r*.86*Math.sin(i*Math.PI/6),b+r*.86*Math.cos(i*Math.PI/6),16,.8,10,gun)
-   }
-  }else if(['gear','handle'].includes(c.t)){
-   bar(p,[a,b,8],[a,b-14,54],6,steel)
-   if(c.t==='gear'){disc(p,a,b-14,55,18,14,metal);ring(p,a,b-14,61,14,5,black)}
-   else box(p,a,b-14,54,48,16,19,0xebad36,5)
-  }
- }
-}
-function scope(c,w,h){
- const g=c.createRadialGradient(255,254,8,254,254,315)
- g.addColorStop(0,'#1b543c');g.addColorStop(1,'#03120f')
- c.fillStyle=g;c.fillRect(0,0,w,h)
- c.strokeStyle='#64df93';c.fillStyle='#a2ffb8';c.lineWidth=2;c.shadowColor='#51f491';c.shadowBlur=7
- c.beginPath();c.moveTo(68,56);c.lineTo(68,456);c.lineTo(444,456);c.lineTo(444,56)
- for(let i=0;i<21;i++){c.moveTo(68,56+i*20);c.lineTo(i%5?74:88,56+i*20);c.moveTo(444,56+i*20);c.lineTo(i%5?438:424,56+i*20)}
- c.moveTo(128,252);c.lineTo(228,252);c.lineTo(256,274);c.lineTo(284,252);c.lineTo(384,252);c.stroke()
- c.font='18px monospace';c.fillText('40',26,62);c.fillText('20',26,262)
- for(let i=0;i<60;i++)c.fillRect(92+Math.sin(i*141)*30+147+117*Math.cos(i*23),358+42*Math.sin(i*13)+18*Math.cos(i),12,1)
-}
+const fit=fittings(wso,promises)
+fit.sides(parent,box)
 const packs=data.deck.map(([name,l,t,w,h,z,plates],i)=>{
  const p=new T.Group();deck.add(p);p.position.z=z
  if(!wso)return p
@@ -228,14 +162,10 @@ const packs=data.deck.map(([name,l,t,w,h,z,plates],i)=>{
  return p
 })
 let rear
-if(wso)rear=rearStation({T,data,promises,deck,packs,box,bar,disc,ring,flat,texture,bolt,dial,scope,black,gun,steel,rubber,metal,$})
-const late=wso?null:pilot({T,deck,packs,box,bar,disc,ring,flat,texture,bolt,dial,black,gun,steel,rubber,metal,$,data,promises})
-function dial(p,x,y,a){
- disc(p,x,y,9,13,5,black);disc(p,x,y,15,10,10,gun)
- const k=new T.Group();p.add(k);k.position.set(x,y,21);k.rotation.z=a
- box(k,0,0,0,6,25,6,rubber,2);box(k,0,8,3,1.6,8,.5,0xf1eddc)
-}
+if(wso)rear=rearStation({fit,T,data,promises,deck,packs,box,bar,disc,ring,flat,texture,bolt,black,gun,steel,rubber,metal,$})
+const late=wso?null:pilot({fit,T,deck,packs,box,bar,disc,ring,flat,texture,bolt,black,gun,steel,rubber,metal,$,data,promises})
 function variant(){
+ fit.select(dmas)
  $('variant').value=dmas?'dmas':'dscg'
  if(wso){rear.change(dmas);return}
  late.visible=dmas;late.early.visible=!dmas
@@ -259,21 +189,13 @@ box(head,0,213,-26,168,22,120,gun,8)
 box(head,0,224,-26,136,6,91,black,3)
 const lens=disc(head,0,228,-26,37,3,0x285554);lens.rotation.x=Math.PI/2
 const optic=new T.Group();head.add(optic);optic.position.set(0,227,17);optic.rotation.x=-.35
-const glass=new T.MeshPhongMaterial({color:0x6fc3be,transparent:true,opacity:.23,side:T.DoubleSide,depthWrite:false})
-const combiner=component(data.fp.find(p=>p.key==='FP-62'),promises).root
-optic.add(combiner);combiner.position.y=54
+fit.add(optic,'FP-62',0,54,0)
 for(const s of [-1,1]){
  box(optic,71*s,53,0,6,109,11,gun,2)
  bar(head,[s*74,217,-76],[s*74,293,-9],6,black)
  disc(head,s*72,291,-5,8,9,steel)
  bolt(head,s*72,291,0)
 }
-flat(optic,0,52,4,87,87,texture(512,512,c=>{
- c.translate(256,256);c.strokeStyle='#ffbd5b';c.shadowBlur=12;c.shadowColor='#ff5b04';c.lineWidth=5
- c.beginPath();c.arc(0,0,126,0,Math.PI*2);c.stroke()
- for(let i=0;i<12;i++){c.fillStyle='#ffd977';c.fillRect(-3,133,6,i%3?17:44);c.rotate(Math.PI/6)}
- c.fillRect(-5,-5,10,10)
-}))
 }
 const extension=new T.Group();scene.add(extension)
 for(const s of [-1,1]){
@@ -292,5 +214,6 @@ for(const s of [-1,1]){
  }
 
  }
- return {parts,deck,packs,rear,head,extension,promises,configure,plate,select(v){dmas=v;variant()}}
+ fit.exchange(false)
+ return {fit,parts,deck,packs,rear,head,extension,promises,configure,select(v){dmas=v;variant()}}
 }

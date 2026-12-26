@@ -1,7 +1,5 @@
-import {installedADI} from './adi/model.js'
-import {component} from './components.js'
 import {pilotPanel} from './p05.js'
-export function pilot({T,deck,packs,box,bar,disc,ring,flat,texture,bolt,dial,black,gun,steel,rubber,metal,$,data,promises}){
+export function pilot({fit,T,deck,packs,box,bar,disc,ring,flat,texture,bolt,dial,black,gun,steel,rubber,metal,$,data,promises}){
 
  const group=p=>{const g=new T.Group();p.add(g);return g}
  const [,,,,w,,n]=packs
@@ -20,8 +18,13 @@ export function pilot({T,deck,packs,box,bar,disc,ring,flat,texture,bolt,dial,bla
  for(const [x,y,w,h] of [[-52,-193,904,384],[0,75,802,146],[451,-192,118,385]])box(frame,x,y,-100,w,h,6,0x333c40,2)
  for(const x of [-281,-12,206,377])box(frame,x,-192,-91,10,362,12,gun)
  for(const x of [-147,147])box(frame,x,-412,88,12,99,10,steel)
+ // Close the spaces behind the instruments and support the brow.
+ for(const [x,y,z,w,h] of [[-133,-142,-33,114,76],[-29,-142,-30,55,76],[-135,-368,-34,238,48],[43,-86,-53,152,156],[169,-182,-56,100,365],[-365,-189,-58,193,379],[299,-188,-54,164,384],[434,-192,-48,118,380]]){
+  box(frame,x,y,z,w,h,4,0x373e40,1.7)
+ }
  // Full-size P05. Its shell extends into the open left bay.
  const stores=group(w);stores.position.set(-143,-2,0);pilotPanel(stores,{disc,bar})
+ stores.userData.module='P05';stores.name='P05'
  const early=group(n),late=group(n)
  late.early=early
  const bow=group(deck);bow.position.set(0,54,-62)
@@ -50,8 +53,7 @@ export function pilot({T,deck,packs,box,bar,disc,ring,flat,texture,bolt,dial,bla
   const parent=item.variant==='DSCG'?early:item.variant==='DMAS'?late:
    item.group===6?frame:packs[i===17||i===18||i===19?8:[0,1,2,3,5,7][item.group]]
   const [x,y,z]=item.place
-  const {root}=i===4?installedADI():component(item,promises)
-  parent.add(root);root.position.set(x,-y,z+(i===4?12.5:0)-(parent===frame?0:parent.position.z))
+  fit.add(parent,item.key,x,-y,z+(i===4?12.5:0)-(parent===frame?0:parent.position.z))
  }
  return late
 }

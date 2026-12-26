@@ -1,8 +1,8 @@
+import {instance,detailLink} from './r3/shared.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 import kit from '../../prototypes/R3.7/Front-Panel/PH-WSO/W2/catalog.json'
 const panels=kit.panels
-import {rearPart as component} from './wso-parts.js'
 const $=id=>document.getElementById(id)
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(30,1,.5,4000)
 const renderer=new T.WebGLRenderer({canvas:$('scene'),alpha:true,antialias:true,preserveDrawingBuffer:true})
@@ -32,7 +32,7 @@ function size(){
 }
 function spread(v,id){
  $('slide').value=v;current.spread(v/100);view(id)
- $('layer').textContent=v?current.layers.filter(a=>a.g.children.length).map(a=>a.g.name).join('  /  '):'Assembled · '+m.key+' · '+m.name
+ $('layer').textContent=v?[...new Set(current.layers.filter(a=>a.g.visible&&a.g.children.length).map(a=>a.g.name.replace(/^[CB]\d+ · /,'')))].join('  /  '):'Assembled · '+m.key+' · '+m.name
 }
 function show(key){
  const n=++version
@@ -44,17 +44,31 @@ function show(key){
  m=panels.find(p=>p.key===key)||panels.find(p=>p.key==='WS-07A');$('pick').value=m.key
  history.replaceState(null,'','#'+m.key)
  const ready=[]
- current=component(m,ready,true);scene.add(current.root)
+ current=instance(m.key,ready)
+ $('installed').href=detailLink(m.key)
+ $('currentKit').href='https://github.com/robgrady/snappanel/releases/download/f4e-r2/'+m.key+'-R2.zip'
+ $('currentKit').textContent='Get '+m.key+' fit kit · R2'
+ $('revised').textContent=['FP-30','WS-09'].includes(m.key)?'Waltham A-13A-1 study. R2 clock parts use the earlier face and hands. Confirm the revised dimensions before fabrication.':m.key==='WS-command'?'R3 depicts the rotating handle. R2 includes a pull sensor adaptation.':'R3 displays the shared cockpit model. Only the parts listed in the R2 kit have fabrication files.'
+ document.body.dataset.build='R3'
+ document.body.dataset.model=current.root.name;scene.add(current.root)
  $('r2').hash=m.key
  $('review').hash=m.key
- $('name').textContent=m.name
+ const watch=['FP-30','WS-09'].includes(m.key)
+ $('name').textContent=m.name+(watch?' · Waltham A-13A-1':'')
+ if(watch){
+  const add=document.createElement('a')
+  add.textContent=' Get the R3 clock study ↓'
+  add.href='https://github.com/robgrady/snappanel/releases/download/f4e-r3/Waltham-R3.zip'
+  $('revised').append(add)
+ }
  $('info').textContent=m.w+' × '+m.h+' mm · 3 mm thick · '+m.depth+' mm rear shell'
  $('badge').textContent=m.key+'　/　'+(m.variant==='Both'?'DSCG + DMAS':m.variant)
  $('source').href=m.source
- $('path').textContent='Open modules / '+m.key+' / Guide.pdf in the kit. '+(m.dial?'Earlier artwork in Face. Use the instrument atlas for the revised study.':'Use the template in Face at actual size.')
+ $('path').textContent='R3 visual model · R2 trial kit. See Review-R2.pdf and use the current CSV schedules for changes. '+(m.dial?'Earlier artwork in Face. Use the instrument atlas for the revised study.':'Use the template in Face at actual size.')
  const seq=['Print the 100 mm check line at actual size. '+m.note,'Use Fit-parts.csv with Fit.step. Fit the '+m.depth+' mm shell with the cable notch up.',m.mounts.length?'Align the rail pads and check both stud rows.':'Check the cradle and retainers with the loom unplugged.']
+ if(watch)seq.splice(0,seq.length,'Use the R3 dial at 47.6 mm. Check the scale at actual size.','Dry-fit the trial adapter on a spare face. Check the 50.8 mm sleeve.','Compare both controls and the 60.3 mm flange with your reference. Report any interference before modifying a panel.')
  $('order').replaceChildren(...seq.map((s,i)=>row('0'+(i+1),s)))
- $('map').replaceChildren(...m.controls.map((q,i)=>row('C'+String(i+1).padStart(2,'0'),q.n+' · '+(q.hole.length===1?'Ø ':'')+q.hole.map(a=>+a.toFixed(1)).join(' × ')+' mm')),...m.shop.extra.map((s,i)=>row('B0'+(i+1),s.slice(2)+' · bracket pending')))
+ $('map').replaceChildren(...current.p.refs.map(r=>row(r[0],r[2]+' · '+r[6]+' · '+r[3])))
  $('check').textContent=m.shop.check
  spread(+$('slide').value,mode)
  Promise.all(ready).then(()=>{if(version===n){draw();document.body.dataset.ready=m.key}})

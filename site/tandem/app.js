@@ -120,7 +120,7 @@ function cameraView(v){
  $('lift').disabled=['join','detail'].includes(view)
  $('cap').innerHTML='<small>PH–03 &nbsp; / &nbsp; '+(isM?'MTS':'SIMFAB')+' &nbsp; / &nbsp; '+$('variant').value.toUpperCase()+'</small><br>'+(iso?(isM?'Twin end plates':'Split tube saddles'):(detached?'Separated for review':pitch.toLocaleString('en-US')+' mm seat pitch'))
  $('note').textContent=({
-  p05:'P05 · One-piece carrier and no-solder controls. Check stick clearance below the relocated pressure panel.',bench:'Rear W2 inserts · L8 and R7 are optional exchanges. Switch DSCG / DMAS to compare panel 03 and the keyer.',
+  p05:'P05 · One-piece carrier and no-solder controls. Check stick clearance below the relocated pressure panel.',bench:'Rear R3 models · L8 and R7 are optional exchanges. Switch DSCG / DMAS to compare panel 03 and the keyer.',
   both:'Pilot forward · WSO aft. Drag to orbit and scroll to zoom. Choose Coupling to reveal the gold links.',
   side:'Model length '+length.toLocaleString('en-US')+' mm · both frames stand independently. Verify your own pedal and display clearances.',
   top:'Both side lanes remain outside the couplers. Check each entry sweep on the physical rigs.',
@@ -158,4 +158,8 @@ function size(){
 }
 window.addEventListener('resize',size);orbit.addEventListener('change',draw)
 size();cameraView(query.get('view'))
+import {inspection} from '../phantom/r3/inspect.js'
+inspection({canvas,camera,orbit,scene,stations:frames,render:draw,rig:()=>rig,
+ reset:unit=>cameraView(unit.seat),restore:()=>cameraView(view),
+ selectVariant:late=>{$('variant').value=late?'dmas':'dscg';state()}})
 Promise.all(frames.flatMap(f=>f.promises)).then(()=>{draw();document.body.dataset.ready='yes'})

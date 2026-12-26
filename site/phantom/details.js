@@ -2,7 +2,8 @@ import * as T from 'three'
 import {dialStudy} from './instruments.mjs'
 export function placeDial(body,d,ready,r,arms){
  const {pic,hands}=dialStudy(d,true)
- let src=pic.replace(/width="[^"]+mm" height="[^"]+mm"/,'width="1024" height="1024"')
+ const pixels=r>49?960:r>=33?704:512
+ let src=pic.replace(/width="[^"]+mm" height="[^"]+mm"/,'width="'+pixels+'" height="'+pixels+'"')
  if(d.movingMach){
   const xml=new DOMParser().parseFromString(src,'image/svg+xml')
   const ring=xml.getElementById('mach-ring')
@@ -45,7 +46,7 @@ export function readout(g,p,q,x,y,z,ready){
  const {pic}=windowStudy(p,q)
  let load,fail
  ready.push(new Promise((ok,no)=>{load=ok;fail=no}))
- const src=pic.replace(/width="[^"]+mm" height="[^"]+mm"/,'width="1024" height="'+Math.round(1024*h/w)+'"')
+ const src=pic.replace(/width="[^"]+mm" height="[^"]+mm"/,'width="768" height="'+Math.round(768*h/w)+'"')
  const map=new T.TextureLoader().load('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src),load,undefined,fail)
  map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
  const plate=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map}))

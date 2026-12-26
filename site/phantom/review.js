@@ -1,10 +1,7 @@
 import {openPart} from './open/model.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
-import {installedADI} from './adi/model.js'
-import {component} from './components.js'
-import {rearPart} from './wso-parts.js'
-import {panelModel} from '../replica/view.js'
+import {instance,detailLink} from './r3/shared.js'
 const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent)
 const home='https://robgrady.github.io/snappanel/',issues='https://github.com/robgrady/snappanel/issues'
 const upstream=data[0].key.startsWith('OP-'),folder=upstream?'front/openphantom/':'front/review/'
@@ -84,7 +81,10 @@ function index(){
  m.root.traverseVisible(o=>{if(o.isMesh)parts.push(o)})
  const under=(o,g)=>{for(;o;o=o.parent)if(o===g)return true;return false}
  const within=g=>parts.filter(o=>under(o,g))
- if(!p.dial)for(const [i,q] of p.controls.entries()){
+ if(!upstream)for(const [id,,label,type,,,opening] of m.p.refs){
+  add(id,label,m.layers.filter(l=>l.id===id).flatMap(l=>within(l.g)),type+' · '+opening)
+ }
+ else if(!p.dial)for(const [i,q] of p.controls.entries()){
   const id='C'+num(i)
   const list=parts.filter(o=>{
    for(let a=o;a;a=a.parent)if(a.name.startsWith(id+' '))return true
@@ -112,10 +112,15 @@ function show(key,part='',view='front',spread=0,alone=false){
  $('r2').href=home+'front/assembly/#'+(upstream?p.related[0].split('-C')[0]:p.key)
  $('pick').value=p.key
  const adi=p.key==='FP-04',side=p.key.startsWith('PH-'),rear=p.key.startsWith('WS-'),ready=[]
- m=upstream?openPart(p,ready):adi?installedADI():side?panelModel(p,ready,true):rear?rearPart(p,ready,true):component(p,ready,true)
+ m=upstream?openPart(p,ready):instance(p.key,ready)
+ $('installed').hidden=upstream
+ if(!upstream){
+  $('installed').href=detailLink(p.key)
+  document.body.dataset.build='R3';document.body.dataset.model=m.root.name
+ }
  scene.add(m.root)
- $('tag').textContent=(rear?'WSO':side?'Pilot console':'Pilot front')+' / '+p.key+' / '+(p.variant||'Check variant')+' / R1'
- $('name').textContent=p.name
+ $('tag').textContent=(rear?'WSO':side?'Pilot console':'Pilot front')+' / '+p.key+' / '+(p.variant||'Check variant')+' / R3'
+ $('name').textContent=p.name+(['FP-30','WS-09'].includes(p.key)?' · Waltham A-13A-1':'')
  $('state').textContent=(adi?'Photo and CAD study':'Visual fit study')+' · Bench and DCS pending'
  if(!upstream)$('summary').textContent=(adi?'127 mm proposed face on a 146 mm carrier':(+p.w.toFixed(1))+' × '+(+p.h.toFixed(1))+' mm trial face')+'. '+(p.note||'')+' '+(adi?'Open the comparison for both build routes.':'Linked kits are earlier fit studies. Verify the artwork, shaft, clearances and wiring before building.')
  $('guide').href=home+(adi?'front/adi/':side?'workshop/#'+key:rear?'front/wso/#'+key:'front/components/#'+key)
@@ -149,7 +154,7 @@ function show(key,part='',view='front',spread=0,alone=false){
  Promise.all(ready).then(()=>{if(token===frame){render();document.body.dataset.ready=p.key}})
 }
 function menu(change){
- const entries=data.filter(q=>(upstream?q.variant.startsWith($('seat').value):q.key.startsWith($('seat').value))&&(q.key+' '+q.name+' '+q.controls.map(c=>c.n).join(' ')).toLowerCase().includes($('query').value.toLowerCase().trim()))
+ const entries=data.filter(q=>(upstream?q.variant.startsWith($('seat').value):q.key.startsWith($('seat').value))&&(q.key+' '+q.name+(['FP-30','WS-09'].includes(q.key)?' Waltham A-13A-1 ':' ')+q.controls.map(c=>c.n).join(' ')).toLowerCase().includes($('query').value.toLowerCase().trim()))
  $('pick').replaceChildren(...entries.map(q=>new Option(q.key+' · '+q.name,q.key)))
  if(!entries.length){$('pick').add(new Option('No matches',''));return}
  if(change)show(entries[0].key)

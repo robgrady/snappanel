@@ -24,8 +24,9 @@ hr{border:0;border-top:1px solid var(--rule);margin:12px 0}.links a{margin-right
 body.big article{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;border:0;border-radius:0}body.big{overflow:hidden}body.big #stage{flex:1}body.big #meta{display:none}
 @media(max-width:885px){section{display:block}aside{margin-top:14px;position:static}#pane{max-height:none}header{gap:10px}#count{display:none}#pick{flex-basis:82%;order:3}nav button{order:4}#find{flex:1}#stage{height:48vh;min-height:285px}.head,.bar,#meta,#pane{padding:12px}.bar button{padding:7px 9px}header .spacer{display:none}header small{flex-basis:50%}header a{font-size:12px}#badge{bottom:6px;left:6px}.bar label{min-width:125px}}
 @media print{header,nav,.bar,#expand,#tabs,#badge,.btn{display:none}main{width:100%}section{display:block}#pane{max-height:none}aside{position:static}#stage{height:350px}.item{break-inside:avoid}}
+#chrono[hidden]{display:none}#chrono output{font:600 14px monospace;color:var(--ink);min-width:70px}#chrono small{color:var(--muted)}
 </style></head><body>
-<header><strong>SnapPanel</strong><small>F-4E　/　Workshop R2</small><span class="spacer"></span>
+<header><strong>SnapPanel</strong><small>F-4E　/　Workshop R3</small><span class="spacer"></span>
 <a href="https://robgrady.github.io/snappanel/tandem/">Tandem</a><a href="https://robgrady.github.io/snappanel/front/instruments/">Readouts</a><a href="https://robgrady.github.io/snappanel/front/openphantom/">OpenPhantom</a><a href="https://robgrady.github.io/f4e-pilot-panel/">P05 ↗</a></header>
 <main><nav>
 <select id="seat" aria-label="Station"><option value="">All stations</option><option value="FP">Pilot front</option><option value="PH">Pilot consoles</option><option value="WS">WSO</option></select>
@@ -38,12 +39,13 @@ body.big article{position:fixed;inset:0;z-index:10;display:flex;flex-direction:c
 <div id="stage"><canvas id="canvas" aria-label="Orbit the component with a drag. Scroll to zoom. Choose a part in Inspect for keyboard access."></canvas><button id="expand">Expand ↗</button><span id="badge">Loading assembly…</span></div>
 <div class="bar" id="views"><button data-view="front">Front</button><button data-view="angle">Angle</button><button data-view="rear">Rear</button><button data-view="explode">Explode</button><button id="fit">Fit</button><span class="spacer"></span><button id="copy">Copy link</button></div>
 <div class="bar"><label>Separate<input type="range" id="spread" min="0" max="100" value="0"></label><label>Motion<input type="range" id="test" min="-100" max="100" value="0"></label><button id="neutral">Reset</button><button id="light">Lamps on</button></div>
+<div class="bar" id="chrono" hidden><button data-run>Start timer</button><button data-zero>Flyback</button><output>Sample</output><small>Local time · 60-minute stopwatch demo</small></div>
 <div id="meta"></div>
 </article>
 <aside><div id="tabs"><button data-tab="inspect">Inspect</button><button data-tab="wiring">Wiring</button><button data-tab="build">Build</button><button data-tab="feedback">Feedback</button></div>
 <div id="pane"></div></aside>
 </section>
-<footer><b>F-4E simulator fit studies.</b> CAD dimensions describe prototypes. Switch bodies, lug placement, motion, illumination and cable routing illustrate the proposed build. Confirm real parts, sight lines, travel, electrical limits and DCS behavior before use.
+<footer><b>R3 visual study · R2 fabrication files.</b> Added rims, indicators, controls and housings are illustrative. Only identified kit parts have print geometry. CAD dimensions describe prototypes. Switch bodies, lug placement, motion, illumination and cable routing illustrate the proposed build. Confirm real parts, sight lines, travel, electrical limits and DCS behavior before use.
 <p>Thanks to <a href="https://github.com/Biggus22/OpenPhantom">Biggus, Des and the OpenPhantom team</a> for their work toward fully functional Phantom simulator cockpits. Biggus contributed pilot panels and the X27 board. Des contributed the altimeter and VVI. See the <a href="https://robgrady.github.io/snappanel/front/openphantom/">original designs and license</a>. SnapPanel adapters and these review models are separate studies.</p></footer></main>
 <script id="data" type="application/json">@@DATA@@</script>
 <script>@@JS@@</script><!--

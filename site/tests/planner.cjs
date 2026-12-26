@@ -47,8 +47,11 @@ for(const preset of ['PH','HG','HU','BU']){
 }
 await exportFile('#pdf','compact.pdf')
 await sel('#air','');await sel('#type','both');let n1=await len('.tile')
-await click('#front');let n2=await len('.tile');check(n1+n2===204,'all records '+n1+' / '+n2)
+await click('#front');let n2=await len('.tile');check(n1===158&&n2===93,'all records '+n1+' / '+n2)
 await click('#side')
+await click('[data-p="PH-comm"]');await click('#inspect')
+await page.waitForSelector('#stage[data-build="R3"][data-model="PH-comm"] canvas')
+await close()
 await click('#start');await click('[data-preset=demo]')
 await page.setViewportSize({width:390,height:844});await page.waitForTimeout(300);await page.screenshot({path:'mobile.png',fullPage:true})
 for(let w of [360,390,690,820,970,1240,1460]){

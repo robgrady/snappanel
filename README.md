@@ -1,8 +1,12 @@
 # SnapPanel
 
-**[F-4E component workshop R2](https://robgrady.github.io/snappanel/front/assembly/)** · [Download 135 individual kits](https://github.com/robgrady/snappanel/releases/tag/f4e-r2) · [Printable review register](https://github.com/robgrady/snappanel/releases/download/f4e-r2/F-4E-Review.pdf)
+**[F-4E component workshop R3](https://robgrady.github.io/snappanel/front/assembly/)** · [Download 135 R2 fit kits](https://github.com/robgrady/snappanel/releases/tag/f4e-r2) · [R2 review register](https://github.com/robgrady/snappanel/releases/download/f4e-r2/F-4E-Review.pdf)
 
-Choose the pilot or WSO station, select a control and open its layers. Trace individual leads under Wiring. Use Feedback to record the part, measurement or result. [R2 evidence and limits](site/phantom/r2/)
+[Pilot panel](https://robgrady.github.io/snappanel/front/phantom/?view=panel) · [WSO panel](https://robgrady.github.io/snappanel/front/phantom/?seat=wso&view=panel) · [Waltham clock](https://robgrady.github.io/snappanel/front/assembly/#FP-30) · [R3 files](https://github.com/robgrady/snappanel/releases/tag/f4e-r3)
+
+Pick an instrument in either cockpit and use **Inspect parts**. Both views share the same 135 assemblies. P05 keeps its own workshop. [R3 checks and remaining fidelity work](site/phantom/r3/)
+
+Choose a control and open its layers. Trace individual leads under Wiring. Use Feedback to record the part, measurement or result. [R2 evidence and limits](site/phantom/r2/)
 
 **[Review 135 F-4E assemblies in 3D](https://robgrady.github.io/snappanel/front/review/)** · [Instrument atlas](https://robgrady.github.io/snappanel/front/instruments/) · [Download R1 studies](https://github.com/robgrady/snappanel/releases/tag/f4e-instruments-r1)
 

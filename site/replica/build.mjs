@@ -36,7 +36,8 @@ export function planner(){
  const data={entries,studies}
  const compressed=gzipSync(Buffer.from(JSON.stringify(data)),{level:9}).toString('base64')
  const js=buildSync({entryPoints:['replica/app.js'],bundle:true,minify:true,target:'es2020',write:false}).outputFiles[0].text
- const html=read('replica/index.html').replace('@@LIC@@',()=>read(root+'../../Source/Three-license.txt')).replace('@@DATA@@',()=>compressed).replace('@@JS@@',()=>js.replaceAll('</script','<\\/script'))
+ const side=load('phantom/r2/assemblies.json').filter(p=>p.key.startsWith('PH-'))
+ const html=read('replica/index.html').replace('<script',()=>'<script>globalThis.SnapPanelF4='+JSON.stringify(side).replaceAll('<','\\u003c')+'</script><script').replace('@@LIC@@',()=>read(root+'../../Source/Three-license.txt')+'\n'+read(root+'../../Front-Panel/PH-X2/fflate-LICENSE.txt')).replace('@@DATA@@',()=>compressed).replace('@@JS@@',()=>js.replaceAll('</script','<\\/script'))
  fs.writeFileSync(dist+'index.html',html)
  for(const f of ['SnapPanel-Patterns.zip','SnapPanel-Templates.pdf'])if(fs.existsSync(root+f))fs.copyFileSync(root+f,dist+f)
 }

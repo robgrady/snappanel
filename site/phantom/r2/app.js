@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
+import {detailLink} from '../r3/shared.js'
 import {build} from './stack.js'
 const $=id=>document.getElementById(id)
 const data=JSON.parse($('data').textContent)
@@ -18,6 +19,8 @@ const camera=new T.OrthographicCamera(-1,1,1,-1,.1,10000),scene=new T.Scene()
 camera.position.z=900
 const orbit=new OrbitControls(camera,$('canvas'))
 const draw=()=>renderer.render(scene,camera)
+import {chronograph} from '../r3/chronograph.js'
+const clockDemo=chronograph($('chrono'),draw)
 orbit.addEventListener('change',draw)
 scene.add(new T.HemisphereLight(0xfffdf3,0xb5c3d2,1.95))
 for(const [x,y,z,n] of [[4,7,5,2],[-4,3,-5,2],[0,-4,2,.55]]){
@@ -67,6 +70,7 @@ function address(){
 function sync(framing=true){
  s.wiring=tab==='wiring'||tab==='build'&&step===3
  s.stage=tab==='build'?[1,1,2,3,3][step]:3
+ clockDemo(m.timer,tab==='inspect'&&!s.isolated&&s.cad<0&&!s.test&&!s.spread)
  m.update(s)
  if(framing)fit(framing!=='keep');else draw()
  const u=address()
@@ -83,11 +87,12 @@ function warning(){
  const special={
  'FP-02':'S01.03 moves the Mach ring around one airspeed hand. R2 replaces the second pointer from the earlier schedule. Verify ring clearance.',
  'WS-01B':'S01.08 moves the Mach ring around one speed hand. Confirm the scale geometry against a WSO photograph.',
- 'FP-30':'S03.22 tracks elapsed seconds and S03.23 tracks elapsed minutes. Check pusher travel and hand spacing.',
- 'WS-09':'R2 adds stopwatch minutes on S05.21 and the B03 pusher on E02 B26. S02.21 drives elapsed seconds. Use the updated kit schedules and verify the provisional assignments.',
+ 'FP-30':'Waltham A-13A-1 study · 47.6 mm dial on the pilot carrier. Use the R3 clock study for the revised face. The R2 lip and hands are earlier trials. S03.22 tracks elapsed seconds and S03.23 tracks elapsed minutes. Check pusher travel and hand spacing.',
+ 'WS-09':'Waltham A-13A-1 study · 47.6 mm dial. Use the R3 fit study for the revised face. The R2 clock parts are earlier trials. R2 adds stopwatch minutes on S05.21 and the B03 pusher on E02 B26. S02.21 drives elapsed seconds. Use the updated kit schedules and verify the provisional assignments.',
  'FP-20':'Four drums show internal fuel in 10 lb increments. R2 leaves S03.09 unused. Check the separate fuselage tape against the scale.',
  'FP-04':'The 3D model shows the mechanical trial. Compare the screen route and the photographed instrument in the ADI lab.',
  'FP-62':'Check the combiner angle, sight line and head clearance before cutting optical material.',
+ 'WS-command':'The R3 selector rotates. The earlier R2 pull sensor remains a simulator adaptation. Inspect the original Fit parts separately.',
  'PH-vor':'B01 shares the NAV control. Confirm its power cam and physical stops on the chosen potentiometer.'
  }[p.key]
  return special?'<div class="warn">'+esc(special)+'</div>':''
@@ -95,10 +100,11 @@ function warning(){
 function meta(){
  const k=p.key,seat=k.slice(0,2)
  source=site+(k==='FP-04'?'front/adi/':seat==='FP'?'front/components/#'+k:seat==='PH'?'workshop/#'+k:'front/wso/#'+k)
+ const clock=['WS-09','FP-30'].includes(k)?'<p>'+link('https://www.walthamclocks.com/a-13a-1.html','Waltham specifications ↗')+'　'+link('https://aeroantique.com/products/clock-aircraft-8-day-type-a-13a-1','A-13A-1 photograph ↗')+'　'+link(repo+'releases/download/f4e-r3/Waltham-R3.zip','Clock fit study ↓')+'</p>':''
  const op=p.upstream.map(a=>link(site+'front/openphantom/#'+a.key,a.name+' ↗')).join(' · ')
- $('name').textContent=p.name
+ $('name').textContent=p.name+(clock?' · Waltham A-13A-1':'')
  $('tag').textContent=[stations[seat],p.variant==='Both'?'DSCG + DMAS':p.variant,k,size(p.w)+' × '+size(p.h)+' mm'].filter(Boolean).join('   /   ')
- $('meta').innerHTML='<div class="wrap">'+link(release+k+'-R2.zip','Download '+k+' kit ↓','btn primary')+link(source,k==='FP-04'?'ADI lab ↗':'Build guide ↗')+link(p.source,'Source ↗')+link(site+'front/review/#'+k,'R1 ↗')+'</div>'+warning()+(op?'<p>OpenPhantom references　'+op+'</p>':'')+tip(p.note||'Trial layout. Compare locations and legends with the reference for your aircraft.')+'<p>'+link(repo+'releases/tag/f4e-r2','All kits and printable review sheets ↗')+'</p>'
+ $('meta').innerHTML='<div class="wrap">'+link(release+k+'-R2.zip','Download '+k+' R2 kit ↓','btn primary')+link(source,k==='FP-04'?'ADI lab ↗':'Build guide ↗')+link(p.source,'Source ↗')+link(detailLink(k,p),'In cockpit ↗')+link(site+'front/review/#'+k,'Mesh review ↗')+'</div>'+clock+warning()+(op?'<p>OpenPhantom references　'+op+'</p>':'')+tip(p.note||'Trial layout. Compare locations and legends with the reference for your aircraft.')+'<p>'+link(repo+'releases/tag/f4e-r2','All kits and printable review sheets ↗')+'</p>'
 }
 function selection(){
  const r=reference(),cad=p.cad[s.cad],layer=m.layers[s.layer]?.g
@@ -110,7 +116,7 @@ function selection(){
 }
 function inspect(){
  const list=p.refs.map(r=>item('ref',r[0],label(r),[r[3],r[6],r[1]==='Bracket'?'':r[2]===r[1]?'':r[2]].filter(Boolean).join(' · '),s.ref===r[0])).join('')
- const details=m.layers.map(({id,g},i)=>id&&id===s.ref&&g.children.length?item('layer',i,g.name,g.userData.pointer?'Printable pointer trial':g.userData.cad!=null?'Fit CAD':'Review layer',s.layer===i):'').join('')
+ const details=m.layers.map(({id,g},i)=>id&&id===s.ref&&g.children.length?item('layer',i,g.name,g.userData.clockHand?'Waltham hand · R3 visual study':g.userData.pointer?'Printable pointer trial':g.userData.cad!=null?'Fit CAD':'Review layer',s.layer===i):'').join('')
  const solids=p.cad.map(([n,,,id,d],j)=>item('cad',j,n,(id==='Face'?'':id+' · ')+d.join(' × ')+' mm',s.cad===j)).join('')
  return '<h2>Parts and controls</h2>'+tip(p.refs.length+' features · '+(p.cad.length?p.cad.length+' fit solids':'ADI R1 assembly')+' · '+p.pads.length+' wired terminals')+selection()+
  '<div class="wrap">'+button('explode',1,'Explode layers')+button('review',1,'Review selection')+'</div>'+
@@ -151,7 +157,7 @@ function buildpane(){
  '<div class="wrap">'+(step?button('step',step-1,'Back'):'')+(step<4?button('step',step+1,'Next step'):button('review',1,'Record a result'))+link(source,'Full guide ↗')+'</div>'+
  warning()+'<details '+(step<2?'open':'')+'><summary>Fit parts and materials · '+(p.trials.length+m.layers.filter(l=>l.g.userData.pointer).length)+'</summary><ol>'+trial+'</ol></details>'+
  '<details '+(step>=2?'open':'')+'><summary>'+(dual()?option:'Common')+' parts list · '+bill.length+'</summary>'+tip('Includes shared and lighting items. Count shared hardware once across the station. Check quantities in the kit before purchase.')+'<ol>'+bill.map(([group,q,n,why,url])=>'<li><b>'+esc(q+' × '+n)+'</b><div class="muted">'+esc(group+' · '+why)+'</div>'+(/^https?:/.test(url)?link(url,'Reference ↗'):'')+'</li>').join('')+'</ol></details>'+
- tip('The kit combines the R2 review with earlier fabrication files. Only the listed trial parts have print geometry.')
+ tip('This list describes the R2 archive. Use the separate R3 clock study for the revised face and hand samples. Additional visual detail may have no print file.')
 }
 
 function target(){
@@ -159,7 +165,7 @@ function target(){
 }
 let draftId=''
 function feedback(){
- draftId='snap-r2/'+target()
+ draftId='snap-r3/'+target()
  return '<h2>Review this part</h2>'+note(target())+
  '<label class="item">Evidence<select id="result" class="wide">'+['Appearance','Fit and measurements','Print result','Wiring and PCB','Motion and reach','Bench test','DCS test'].map(a=>'<option>'+a+'</option>').join('')+'</select></label>'+
  '<textarea id="message" aria-label="Review note" rows="6" maxlength="900" placeholder="What worked? What changed? Include the variant, hardware, dimensions in mm and a reference."></textarea>'+
@@ -170,7 +176,7 @@ function feedback(){
 function ticket(){
  const text=$('message').value,kind=$('result').value
  const dest=base+address().replace('~feedback~','~'+(s.line?'wiring':'inspect')+'~')
- const title='[F-4E R2] '+p.key+' '+(s.ref||'')+' · '+kind
+ const title='[F-4E R3] '+p.key+' '+(s.ref||'')+' · '+kind
  const body=[target(),stations[p.key.slice(0,2)]+' · '+p.name+' · '+(dual()?option:'Common'),dest,'',text].join('\n')
  $('send').href=repo+'issues/new?'+new URLSearchParams({title,body})
  try{localStorage.setItem(draftId,JSON.stringify([kind,text]));$('saved').textContent='Draft saved on this device.'}catch{$('saved').textContent='Local storage unavailable. Save a text copy.'}
@@ -273,12 +279,14 @@ function mount(key,settings=[]){
   scene.remove(m.root)
   m.root.traverse(o=>{o.geometry?.dispose();if(o.isInstancedMesh)o.dispose();for(const z of [o.material].flat()){z?.map?.dispose();z?.dispose()}})
  }
+ document.body.dataset.build='R3'
  p=data.find(d=>d.key===key)||data.find(d=>d.key==='WS-01A')
+ document.body.dataset.model=p.key
  $('pick').value=p.key
- document.title=p.key+' · '+p.name+' | SnapPanel R2'
+ document.title=p.key+' · '+p.name+' | SnapPanel R3'
  const [t,v,r,c,w,opt,spread,solo,n,test,lit,layer]=settings
  tab=['inspect','wiring','build','feedback'].includes(t)?t:'inspect'
- view=['angle','rear','front','explode'].includes(v)?v:'angle'
+ view=['angle','rear','front','explode'].includes(v)?v:['FP-30','WS-09'].includes(p.key)?'front':'angle'
  step=[0,1,2,3,4].includes(+n)?+n:0;option=opt==='Screen'?opt:'Physical'
  const line=p.pads[parseInt(w)]||null,cad=p.cad[parseInt(c)]?parseInt(c):-1,ref=p.refs.some(a=>a[0]===r)?r:''
  const value=(x,a=0)=>Math.max(a,Math.min(1,+x/100||0))
@@ -291,7 +299,7 @@ function mount(key,settings=[]){
 }
 function filter(change=true){
  const key=$('find').value.trim().toLowerCase()
- entries=data.filter(d=>d.key.startsWith($('seat').value)&&[d.key,d.name,d.variant,...d.refs.flat()].join(' ').toLowerCase().includes(key))
+ entries=data.filter(d=>d.key.startsWith($('seat').value)&&[d.key,d.name,d.variant,...(['FP-30','WS-09'].includes(d.key)?['Waltham A-13A-1 8 day clock']:[]),...d.refs.flat()].join(' ').toLowerCase().includes(key))
  $('pick').replaceChildren(...entries.map(d=>new Option(d.key+'  ·  '+d.name,d.key)))
  $('count').textContent=entries.length+' of '+data.length
  $('pick').disabled=$('prev').disabled=$('next').disabled=!entries.length

@@ -27,6 +27,7 @@ export function book(data){
     labels=['Rectangular hood','Grid and strobe pair','Illustrative pattern']
     pic='<svg xmlns="http://www.w3.org/2000/svg" width="141mm" height="118mm" viewBox="0 0 141 118"><rect width="141" height="118" fill="#102822"/><g transform="translate(70.5 59)">'+Array.from({length:7},(_,j)=>'<path stroke="#538b68" stroke-width=".5" d="M-67 '+((j-3)*15)+'h134 M'+((j-3)*18)+' -56v112"/>').join('')+'<path stroke="#9bea8b" d="M-12 -17v22 M12 -17v22"/></g></svg>'
    }else {
+    if(dial==='CLOCK')dimension='47.6 mm dial · Waltham A-13A-1 study'
     ;({pic,labels,hands}=dialStudy(item))
     if(hands.length){const blank=dialStudy(item,true).pic;write(id+'-base.svg',blank);fixed='data:image/svg+xml;base64,'+Buffer.from(blank).toString('base64')}
    }

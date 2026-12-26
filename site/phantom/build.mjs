@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto'
 import {workshop} from './r2/build.mjs'
 import {book} from './book.mjs'
 import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs'
@@ -12,7 +13,7 @@ export function phantom(){
   const adi=buildSync({entryPoints:['phantom/adi/app.js'],bundle:true,minify:true,write:false,target:'es2020'}).outputFiles[0].text
   mkdirSync('dist/front/adi',{recursive:true})
   writeFileSync('dist/front/adi/index.html',read('phantom/adi/index.html')
-    .replace('@@LICENSE@@',()=>read(base+'Source/Three-license.txt'))
+    .replace('@@LICENSE@@',()=>read(base+'Source/Three-license.txt')+'\n'+read(base+'Front-Panel/PH-X2/fflate-LICENSE.txt'))
     .replace('@@JS@@',()=>adi.replaceAll('</script','<\\/script')))
   const inventory=JSON.parse(read(base+'SnapPanel-R37-Cockpit.html').match(/id=inventory>(.*?)<\/script>/s)[1])
   const data=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-B','entry/floor.py'],{encoding:'utf8'}))
@@ -25,6 +26,12 @@ export function phantom(){
   const op=JSON.parse(read('phantom/open/catalog.json'))
   for(const p of modules)p.upstream=op.filter(q=>q.related.some(t=>t===p.key||t.startsWith(p.key+'-C'))).map(({key,name})=>({key,name}))
   workshop(modules)
+  const source=read('phantom/r2/assemblies.json')
+  const token=createHash('sha256').update(source).digest('hex').slice(0,12)
+  const file='models-'+token+'.js'
+  writeFileSync('dist/front/'+file,'globalThis.SnapPanelF4='+source.trim()+';')
+  const template=(name,prefix='../')=>read('phantom/'+name+'.html')
+    .replace('<script','<script src="'+prefix+file+'"></script><script')
   const documents=JSON.parse(read('phantom/open/files.json')).filter(x=>/\.pdf$/i.test(x.path))
   for(const p of modules){
     const chosen=p.dial==='FLOW'?'6599C':p.dial==='RPM'||p.key==='WS-03B'?'25623B':p.key.startsWith('PH-')?'25212C':p.dial?'33585B':null
@@ -33,7 +40,7 @@ export function phantom(){
   if(op.map(q=>q.rows?.length||q.board.length).join(',')!=='24,11,177,212,877,2,2,2,2')throw Error('Incomplete OpenPhantom review')
   const review=buildSync({entryPoints:['phantom/review.js'],bundle:true,minify:true,write:false,target:'es2020'}).outputFiles[0].text
   mkdirSync('dist/front/review',{recursive:true})
-  writeFileSync('dist/front/review/index.html',read('phantom/review.html')
+  writeFileSync('dist/front/review/index.html',template('review')
     .replace('@@DATA@@',()=>JSON.stringify(modules).replaceAll('<','\\u003c'))
     .replace('@@JS@@',()=>review.replaceAll('</script','<\\/script'))
     .replace('@@LICENSE@@',()=>read(base+'Source/Three-license.txt')+'\n'+read(base+'Front-Panel/PH-X2/fflate-LICENSE.txt')))
@@ -70,16 +77,16 @@ export function phantom(){
   }
   const bench=buildSync({entryPoints:['phantom/bench.js'],bundle:true,minify:true,write:false,target:'es2020'}).outputFiles[0].text
   mkdirSync('dist/front/components',{recursive:true})
-  writeFileSync('dist/front/components/index.html',read('phantom/bench.html')
-    .replace('@@LICENSE@@',()=>read(base+'Source/Three-license.txt'))
+  writeFileSync('dist/front/components/index.html',template('bench')
+    .replace('@@LICENSE@@',()=>read(base+'Source/Three-license.txt')+'\n'+read(base+'Front-Panel/PH-X2/fflate-LICENSE.txt'))
     .replace('@@APP@@',()=>bench.replaceAll('</script','<\\/script')))
   const rearBench=buildSync({entryPoints:['phantom/rearBench.js'],bundle:true,minify:true,write:false,target:'es2020'}).outputFiles[0].text
   mkdirSync('dist/front/wso',{recursive:true})
-  writeFileSync('dist/front/wso/index.html',read('phantom/rearBench.html')
-    .replace('@@LICENSE@@',()=>read(base+'Source/Three-license.txt'))
+  writeFileSync('dist/front/wso/index.html',template('rearBench')
+    .replace('@@LICENSE@@',()=>read(base+'Source/Three-license.txt')+'\n'+read(base+'Front-Panel/PH-X2/fflate-LICENSE.txt'))
     .replace('@@APP@@',()=>rearBench.replaceAll('</script','<\\/script')))
   const js=buildSync({entryPoints:['phantom/app.js'],bundle:true,minify:true,write:false,target:'es2020'}).outputFiles[0].text
-  const page=read('phantom/view.html').replace('@@LICENSE@@',()=>read(base+'Source/Three-license.txt')+'\n')
+  const page=template('view').replace('@@LICENSE@@',()=>read(base+'Source/Three-license.txt')+'\n'+read(base+'Front-Panel/PH-X2/fflate-LICENSE.txt'))
     .replace('@@DATA@@',()=>JSON.stringify(data).replaceAll('<','\\u003c'))
     .replace('@@APP@@',()=>js.replaceAll('</script','<\\/script'))
   mkdirSync('dist/front/phantom',{recursive:true})
@@ -87,8 +94,8 @@ export function phantom(){
   data.docks=JSON.parse(read(base+'Front-Panel/Tandem/dock.json'))
   const combined=buildSync({entryPoints:['tandem/app.js'],bundle:true,minify:true,write:false,target:'es2020'}).outputFiles[0].text
   mkdirSync('dist/tandem',{recursive:true})
-  writeFileSync('dist/tandem/index.html',read('tandem/view.html')
-    .replace('@@LICENSE@@',()=>read(base+'Source/Three-license.txt'))
+  writeFileSync('dist/tandem/index.html',template('../tandem/view','../front/')
+    .replace('@@LICENSE@@',()=>read(base+'Source/Three-license.txt')+'\n'+read(base+'Front-Panel/PH-X2/fflate-LICENSE.txt'))
     .replace('@@DATA@@',()=>JSON.stringify(data).replaceAll('<','\\u003c'))
     .replace('@@APP@@',()=>combined.replaceAll('</script','<\\/script')))
 }

@@ -1,14 +1,12 @@
-import {rearPart} from './wso-parts.js'
 // SnapPanel rear station. All lengths in mm. Graphics are static review artwork.
-export function rearStation({T,data,promises,deck,packs,box,bar,disc,ring,flat,texture,bolt,dial,scope,black,gun,steel,rubber,metal,$}){
+export function rearStation({fit,T,data,promises,deck,packs,box,bar,disc,ring,flat,texture,bolt,dial,scope,black,gun,steel,rubber,metal,$}){
  const group=p=>{const g=new T.Group();p.add(g);return g}
 
  const inserts=new Map(data.rearKit.panels.map(p=>[p.key,p]))
  const swaps=[]
  function install(parent,key,x,y,z){
   const p=inserts.get('WS-'+key)
-  const {root}=rearPart(p,promises)
-  parent.add(root);root.position.set(x+p.w/2,y-p.h/2,z)
+  const root=fit.add(parent,p.key,x+p.w/2,y-p.h/2,z)
   if(['DSCG','DMAS'].includes(p.variant))swaps.push([root,p.variant==='DMAS'])
  }
  for(const [i,id,x,y] of data.rearKit.layout){
@@ -51,7 +49,7 @@ export function rearStation({T,data,promises,deck,packs,box,bar,disc,ring,flat,t
  }
  box(deck,0,193,-68,68,289,22,gun)
  box(deck,0,390,-48,25,164,23,gun)
- box(deck,0,394,0,117,70,94,black,8)
+ box(deck,0,394,-14,117,70,66,black,8)
 
  install(deck,'bow',-57.5,429,50)
  install(deck,'index',-367.5,206,14)
@@ -69,21 +67,7 @@ export function rearStation({T,data,promises,deck,packs,box,bar,disc,ring,flat,t
  disc(stick,-13,-318,238,10,9,0xa63822);disc(stick,12,-325,238,9,8,steel)
  // Convert world side rail positions to the local vertical deck frame.
  const sides=group(deck);sides.rotation.x=-Math.PI/2;sides.position.set(0,-432,630)
- const leftDeck=group(sides),rightDeck=group(sides),hand=group(sides)
-
- function rail(parent,x,ids,capacity){
-  let y=541
-  for(const id of ids){
-   install(parent,id,x-73,y,124)
-   if(id==='R4')install(parent,'keyer',x-73,y,124)
-   y-=inserts.get('WS-'+id).rows*9.525
-  }
-  if(541-y>capacity*9.525+.01)throw Error('Check WSO rail capacity')
- }
- rail(leftDeck,-550,['L2','L3','L5','L6','L7'],72)
- rail(leftDeck,-368,['L1','L4'],16)
- rail(rightDeck,550,['R3','R4','R5','R6','R8'],72)
- rail(rightDeck,368,['R1','R2'],20)
+ const hand=group(sides)
  const ahc=group(hand);ahc.position.set(368,160,121)
  disc(ahc,0,0,7,42,14,black);disc(ahc,0,0,18,29,11,gun)
  bar(ahc,[0,0,20],[0,-16,102],15,black)
@@ -110,7 +94,7 @@ export function rearStation({T,data,promises,deck,packs,box,bar,disc,ring,flat,t
  function update(v,host,d){
   $('adjust').hidden=v!=='pilot';$('reading').textContent=''
   $('caption').innerHTML='<small>F-4E   /   WSO   /   '+(host==='mts'?'MTS':'SIMFAB')+'</small><br>'+(d?'DMAS':'DSCG')+' · '+$(v).textContent
-  $('note').textContent=({pilot:'Rear seat · Check the lower scope over the centre stick. '+(host==='sf'?'SimFab shown without display.':'Small desk assumed. Compare monitor heights.'),left:'Left · Radar controls, throttle, communications and countermeasures.',right:'Right · Antenna hand control and '+(d?'proposed ARN-101 keyer.':'navigation, cursor and WRCS controls.'),sight:'Lean-in view · Check the lower display through the hood. The centre stick needs a full travel check.',nav:d?'ARN-101 keyer study · Key order and location need confirmation.':'WRCS and cursor panel · Select DMAS to compare the proposed keyer.',wide:'One rear station on the shared frame. Side decks use simulator spacing.',rear:'The continuous beam supports the rear instrument frame. Check post offsets on your host.',service:'Choose a cassette to preview the withdrawal direction. Verify hand, stick and cable clearance.'})[v]
+  $('note').textContent=({panel:'Select an installed part to open its matching R3 workshop view. Grip, antenna and throttle interface boards are on the service bench.',pilot:'Rear seat · Check the lower scope over the centre stick. '+(host==='sf'?'SimFab shown without display.':'Small desk assumed. Compare monitor heights.'),left:'Left · Radar controls, throttle, communications and countermeasures.',right:'Right · Antenna hand control and '+(d?'proposed ARN-101 keyer.':'navigation, cursor and WRCS controls.'),sight:'Lean-in view · Check the lower display through the hood. The centre stick needs a full travel check.',nav:d?'ARN-101 keyer study · Key order and location need confirmation.':'WRCS and cursor panel · Select DMAS to compare the proposed keyer.',wide:'One rear station on the shared frame. Side decks use simulator spacing.',rear:'The continuous beam supports the rear instrument frame. Check post offsets on your host.',service:'Choose a cassette to preview the withdrawal direction. Verify hand, stick and cable clearance.'})[v]
  }
- return {cams,change,update,stick,moving:{liftL:leftDeck,liftR:rightDeck,hotR:hand}}
+ return {cams,change,update,stick,moving:{hotR:hand}}
 }

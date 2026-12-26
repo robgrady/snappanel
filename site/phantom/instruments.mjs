@@ -1,6 +1,8 @@
+import {clockStudy} from './r3/waltham.mjs'
 // Visual comparisons using the grouped pilot and WSO manual figures.
 // Artwork coordinates are normalized to the visible aperture. Angles clockwise from top.
 export function dialStudy(p,blank=false){
+ if(p.dial==='CLOCK')return clockStudy(blank)
  const k=p.dial,key=p.key,ws=key.startsWith('WS-'),right=/Right/i.test(p.name)||p.side===1
  const ivory='#eeeade',bg='#101216',shadow='#070809',gold='#e8bb5a',red='#c83431',metal='#8c9090',green='#5bc966',blue='#3887ac'
  const hands=[],labels=[]
@@ -182,16 +184,6 @@ export function dialStudy(p,blank=false){
   scale([6,4,2,0,2,4,6,8],seq(-163,-18,8),2,94,75,10,4,0)
   text('NOSE UP',26,-47,10);text('TRIM',31,-23,12);text('NOSE DN',27,48,10)
   hand(-119,88,14,0,11);labels.push('Trim-unit arc','Nose up and down sectors')
- }else if(k==='CLOCK'){
-  for(let i=0;i<60;i++){
-   const a=i*6;tick(a,96,i%5===0?88:91,i%5===0?2:1)
-   if(i%5===0){
-    text(i/5||12,...point(64,a),17)
-    g(a);text(i||60,0,-80,7);end()
-   }
-  }
-  hand(36,57,0,0,9);hand(-28,80,0,0,5);hand(144,74,0,0,3,'#bdbdaf',10,4,'fork');hand(71,94,0,0,1.5,ivory,19,4,'bar')
-  labels.push('Hour and minute hands','Elapsed minute and second hands','Setting and timer controls')
  }else if(k==='COMPASS'){
   rect(-74,-47,148,94,'#393a39',12);rect(-69,-42,138,84,shadow,8)
   for(let i=-6;i<=6;i++){line(i*10,-3,i*10,i%3?6:13,1.4);if(i%3===0)text(['30','W','24','21','S'][i/3+2],i*10,-16,12)}
