@@ -2,7 +2,7 @@
 
 **25 December 2026** · [Design baseline c3afb54](https://github.com/robgrady/snappanel/commit/c3afb54b80afb4d36fa8a85df98ccce2bc7f9cef) · Integrated R3.7 · Interface draft 0.2 · Hardware B
 
-[Open the cockpit](https://robgrady.github.io/snappanel/) · [Compare panels](https://robgrady.github.io/snappanel/pilot/) · [Inspect the wings and tray](https://robgrady.github.io/snappanel/hardware/) · [Read the interface](https://robgrady.github.io/snappanel/interface.html)
+[Open the cockpit](https://robgrady.github.io/snappanel/) · [Browse by aircraft](https://robgrady.github.io/snappanel/aircraft/) · [Compare pilot kits](https://robgrady.github.io/snappanel/pilot/) · [Inspect the wings and tray](https://robgrady.github.io/snappanel/hardware/) · [Read the interface](https://robgrady.github.io/snappanel/interface.html)
 
 Rob and Brian are designing an open standard that lets a simulator builder move a panel, its controls and its plugs between matching bays on different rigs without rebuilding it.
 
@@ -11,7 +11,7 @@ Rob and Brian are designing an open standard that lets a simulator builder move 
 - Active design — Use integrated R3.7 with interface draft 0.2 and Hardware B. R3.8 and R3.9 are separate lift studies. Keep each side continuous and the front bridge fixed.
 - Entry study — E2 moves the base rails under the seat and keeps the E1 deck lift and HOTAS swing. The floor test clears the modeled approach on both sides. Both rigs require replacement supports. Check stability, interlocks, seat height and personal fit.
 - Interchange — The panel, wings and keyed plug travel together. MTS, SimFab and desk rigs supply their own mounts and harnesses. The user chooses the side and can save a personal layout.
-- Aircraft fidelity — Preserve each variant and crew position on every side and front panel. Keep real groupings, allow multiple bays and adapt the support. Check reach, sight lines, HOTAS travel and entry. Compact kits remain distinct from replica studies.
+- Aircraft fidelity — Preserve each variant and crew position on every side and front panel. Keep real groupings, allow multiple bays and adapt the support. Check reach, sight lines, HOTAS travel and entry. Use the Aircraft menu to find a panel by variant, seat and collection. Keep compact kits, replica studies and layout bays distinct. Repeated panel IDs can have different wiring.
 - Console planner — Plan either side and save a PDF with the rail map, inventory and seated fit checks. The 81 face patterns and shared pad are provisional. The 328 slices do not establish installed fit.
 - Replica workshop — Require printable parts, soldered PCB maps, wiring, BOMs, illustrated build steps and recorded tests for every module. W2 covers 81 replica drafts with separate screen and physical schedules for 44 readout designs. Fit, electronics and simulator tests remain open.
 - Phantom deck — PH-01 pilot and PH-02 WSO support DSCG and provisional DMAS. PH-03 joins two E2 frames at 1850 mm MTS or 1400 mm SimFab pitch. Check the 115 mm MTS screen rise, 5 mm reticle margin and egress. Keep P05 separate. R4 adds print kits, four M3 fixings and WAGO tails to the 135 R3 assemblies. Use the Waltham study for FP-30 and WS-09. The 44 mm side shield gap needs a remote board. All 1189 distinct STLs sliced. Fit, authenticity, electrical and DCS checks remain open.
@@ -52,6 +52,12 @@ In a checkout, start with `git status -sb`, `git log -5 --oneline` and `git diff
 | Which files belong to one pilot station? | [Pilot packs and generators](prototypes/R3.7/Pilot/). Inside each ZIP, use `Manifest.csv` for fitted versus alternate parts, `Shopping.csv` for the starter, `Wiring.csv`, `Front-Wiring.csv` and `Channels.csv` for connections. |
 | Where are the original five-panel sets? | [Modules](prototypes/R3.7/Modules/) contains 16 designs across the Phantom, Tomcat and Viper. Some identifiers recur in Pilot. Identify a part by collection, aircraft, ID and revision. |
 | What generates the shared 3D view? | [Site build](site/build.mjs), [site guide](site/README.md), [tests](site/tests/) and [Pages workflow](.github/workflows/pages.yml). The standalone R3.7 viewer, guide and BOM retain older mixed Phoenix/WAGO wiring. Use the current interface and kit files for new panels. |
+
+### Aircraft library · 25 December 2026
+
+The [Aircraft menu](site/header.html) uses the [same eight variants](site/aircraft/fleet.mjs) as the [library](https://robgrady.github.io/snappanel/aircraft/). The [catalog](site/aircraft/build.mjs) lists 373 model and reference entries plus 78 starter bays across the F-14B, F-16C and F/A-18C. The Hornet has a layout only. The single F-4N entry is the naval ACLS adaptation. Keep F-14B(U) replicas separate from the F-14B starter.
+
+Use the collection-specific link, for example [pilot PH-01](https://robgrady.github.io/snappanel/aircraft/#f4e/pilot-PH-01) or [side kit PH-01](https://robgrady.github.io/snappanel/aircraft/#f4e/modules-PH-01). The [schedule exporter](site/aircraft/schedules.py) separates parts and wiring by collection and preserves the W2 physical and screen options. The [library checks](site/tests/aircraft-hub.cjs) cover 451 entries. The [Pages deployment](https://github.com/robgrady/snappanel/actions/runs/51878799761) changed navigation and file access. Existing hardware and DCS verification limits still apply.
 
 ### Aircraft coverage at this baseline
 
