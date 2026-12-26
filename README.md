@@ -1,5 +1,9 @@
 # SnapPanel
 
+**[F-4E print bench R4](https://robgrady.github.io/snappanel/front/print/#FP-30)** · [135 mount kits](https://github.com/robgrady/snappanel/releases/tag/f4e-r4) · [Mechanical and electrical interfaces](site/phantom/r4/)
+
+Select **Print & mount** in the cockpit to inspect the face, receiver, rear support and detachable WAGO tail. Open Start-here.pdf before printing. These are unpowered fit studies. The 44 mm side shield gap needs a separate board location.
+
 **[F-4E component workshop R3](https://robgrady.github.io/snappanel/front/assembly/)** · [Download 135 R2 fit kits](https://github.com/robgrady/snappanel/releases/tag/f4e-r2) · [R2 review register](https://github.com/robgrady/snappanel/releases/download/f4e-r2/F-4E-Review.pdf)
 
 [Pilot panel](https://robgrady.github.io/snappanel/front/phantom/?view=panel) · [WSO panel](https://robgrady.github.io/snappanel/front/phantom/?seat=wso&view=panel) · [Waltham clock](https://robgrady.github.io/snappanel/front/assembly/#FP-30) · [R3 files](https://github.com/robgrady/snappanel/releases/tag/f4e-r3)

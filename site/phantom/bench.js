@@ -47,8 +47,8 @@ function show(key){
  $('adi').hidden=!r1;$('archive').hidden=r1;document.querySelector('.files').hidden=r1
  current=instance(m.key,ready)
  $('installed').href=detailLink(m.key)
- $('currentKit').href='https://github.com/robgrady/snappanel/releases/download/f4e-r2/'+m.key+'-R2.zip'
- $('currentKit').textContent='Get '+m.key+' fit kit · R2'
+ $('currentKit').href='https://robgrady.github.io/snappanel/front/print/#'+m.key
+ $('currentKit').textContent='Print & mount '+m.key+' · R4'
  $('revised').textContent=['FP-30','WS-09'].includes(m.key)?'Waltham A-13A-1 study. R2 clock parts use the earlier face and hands. Confirm the revised dimensions before fabrication.':m.key==='WS-command'?'R3 depicts the rotating handle. R2 includes a pull sensor adaptation.':'R3 displays the shared cockpit model. Only the parts listed in the R2 kit have fabrication files.'
  document.body.dataset.build='R3'
  document.body.dataset.model=current.root.name;scene.add(current.root)

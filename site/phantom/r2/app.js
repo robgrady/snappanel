@@ -104,12 +104,12 @@ function meta(){
  const op=p.upstream.map(a=>link(site+'front/openphantom/#'+a.key,a.name+' ↗')).join(' · ')
  $('name').textContent=p.name+(clock?' · Waltham A-13A-1':'')
  $('tag').textContent=[stations[seat],p.variant==='Both'?'DSCG + DMAS':p.variant,k,size(p.w)+' × '+size(p.h)+' mm'].filter(Boolean).join('   /   ')
- $('meta').innerHTML='<div class="wrap">'+link(release+k+'-R2.zip','Download '+k+' R2 kit ↓','btn primary')+link(source,k==='FP-04'?'ADI lab ↗':'Build guide ↗')+link(p.source,'Source ↗')+link(detailLink(k,p),'In cockpit ↗')+link(site+'front/review/#'+k,'Mesh review ↗')+'</div>'+clock+warning()+(op?'<p>OpenPhantom references　'+op+'</p>':'')+tip(p.note||'Trial layout. Compare locations and legends with the reference for your aircraft.')+'<p>'+link(repo+'releases/tag/f4e-r2','All kits and printable review sheets ↗')+'</p>'
+ $('meta').innerHTML='<div class="wrap">'+link(site+'front/print/#'+k,'Print & mount · R4','btn primary')+link(release+k+'-R2.zip','Earlier R2 kit ↓')+link(source,k==='FP-04'?'ADI lab ↗':'Build guide ↗')+link(p.source,'Source ↗')+link(detailLink(k,p),'In cockpit ↗')+link(site+'front/review/#'+k,'Mesh review ↗')+'</div>'+clock+warning()+(op?'<p>OpenPhantom references　'+op+'</p>':'')+tip(p.note||'Trial layout. Compare locations and legends with the reference for your aircraft.')+'<p>'+link(repo+'releases/tag/f4e-r2','All kits and printable review sheets ↗')+'</p>'
 }
 function selection(){
  const r=reference(),cad=p.cad[s.cad],layer=m.layers[s.layer]?.g
  const pointer=layer?.userData.pointer
- return '<div class="wrap">'+button('all',1,'Whole assembly',!s.ref&&!cad)+(s.ref||cad?button('solo',1,s.isolated?'Restore':'Isolate',s.isolated):'')+(s.ref?button('route',1,'Trace '+s.ref):'')+'</div>'+
+ return '<div class="wrap">'+(s.ref?link(site+'front/print/#'+p.key+'~'+s.ref,'STLs for '+s.ref+' ↗'):'')+button('all',1,'Whole assembly',!s.ref&&!cad)+(s.ref||cad?button('solo',1,s.isolated?'Restore':'Isolate',s.isolated):'')+(s.ref?button('route',1,'Trace '+s.ref):'')+'</div>'+
  (layer&&!cad?note(layer.name+(pointer?' · '+pointer+' · optional 0.8 mm thick pointer trial with a 2.2 mm gauge hole. Use the Pointers folder.':'')):'')+
  (cad?note(cad[0]+' · STEP solid '+(s.cad+1)+' · '+cad[4].join(' × ')+' mm bounding size'):'')+
  (r?'<h3>'+esc(label(r))+'</h3>'+note([r[2],r[3],r[4],r[6]==='Bezel'?'Provisional bezel location':r[6]==='Rear'?'Service button shown beside the case':r[6]+' opening · '+size(+r[7])+' mm right, '+size(+r[8])+' mm down from upper left'].join(' · ')):'')

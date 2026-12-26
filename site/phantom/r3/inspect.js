@@ -67,6 +67,7 @@ export function inspection({canvas,camera,orbit,scene,stations,render,selectVari
   orbit.target.copy(aim);orbit.update()
   box.hidden=false
   document.getElementById('selectionName').textContent=id+'　/　'+p.name+(obj.userData.bench?' · service bench':behindStick?' · stick hidden':'')
+  document.getElementById('toPrint').href=isPanel?'https://robgrady.github.io/f4e-pilot-panel/P05-Print.zip':main+'front/print/#'+id
   open.href=isPanel?'https://robgrady.github.io/f4e-pilot-panel/':main+'front/assembly/#'+id
   open.textContent=isPanel?'P05 workshop ↗':'Inspect parts ↗'
   document.body.dataset.focus=id

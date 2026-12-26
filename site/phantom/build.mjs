@@ -1,4 +1,5 @@
 import {createHash} from 'node:crypto'
+import {printShop} from './r4/build.mjs'
 import {workshop} from './r2/build.mjs'
 import {book} from './book.mjs'
 import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs'
@@ -26,6 +27,7 @@ export function phantom(){
   const op=JSON.parse(read('phantom/open/catalog.json'))
   for(const p of modules)p.upstream=op.filter(q=>q.related.some(t=>t===p.key||t.startsWith(p.key+'-C'))).map(({key,name})=>({key,name}))
   workshop(modules)
+  printShop(modules)
   const source=read('phantom/r2/assemblies.json')
   const token=createHash('sha256').update(source).digest('hex').slice(0,12)
   const file='models-'+token+'.js'
