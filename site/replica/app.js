@@ -149,9 +149,11 @@ function detail(){
  if(p.region){
   const guides=document.createElement('div')
   guides.className='flex'
-  for(const [dest,title] of [['#'+p.key,'Build guide, BOM & wiring ↗'],[p.key+'.zip','Module kit ↓']]){
+  const destinations=p.key==='vdi'?[['vdi/','Interactive VDI ↗'],['vdi/Guide.pdf','D1 build guide'],['vdi/VDI-D1.zip','D1 fit kit ↓'],['workshop/#vdi','Earlier W2 ↗']]:
+    [['workshop/#'+p.key,'Build guide, BOM & wiring ↗'],['workshop/'+p.key+'.zip','Module kit ↓']]
+  for(const [dest,title] of destinations){
    const link=document.createElement('a')
-   link.href=url('workshop/'+dest)
+   link.href=url(dest)
    link.target='_blank'
    link.rel='noopener'
    link.textContent=title
@@ -211,6 +213,13 @@ function inspect(){
   destroy?.();destroy=null;let el=$('stage');el.replaceChildren()
   v.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===mode))
   $('caption').textContent=mode==='flat'?p.note:mode==='cuts'?'White areas mark trial openings. Check the fitted hardware and PCB before drilling.':mode==='pads'?'Four pads attach behind the face. Check engagement with your studs. Drag to rotate.':'Drag to orbit. Scroll to zoom. Controls show approximate shapes and travel is untested.'
+  if(p.key==='vdi'&&mode==='cuts'){
+   const a=document.createElement('a')
+   a.href=url('vdi/Template.pdf');a.textContent='Open D1 template at actual size ↗'
+   a.target='_blank';a.rel='noopener';el.append(a)
+   $('caption').textContent='D1 uses a new opening pattern. Check the 100 mm scale bar before marking the support.'
+   return
+  }
   const flat=()=>{let im=new Image;im.src=mode==='cuts'?URL.createObjectURL(new Blob([svg(p,'print')],{type:'image/svg+xml'})):p.url;im.alt=p.name;el.append(im);if(mode==='cuts')destroy=()=>URL.revokeObjectURL(im.src)}
   if(mode==='flat'||mode==='cuts')flat()
   else try{destroy=mountModel(p,el,mode==='pads')}catch{el.replaceChildren();flat();$('caption').textContent='3D needs WebGL. Showing the elevation.'}

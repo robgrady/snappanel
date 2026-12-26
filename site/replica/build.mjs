@@ -22,7 +22,10 @@ export function planner(){
   assert(p.source.startsWith('https://')&&p.note&&p.controls.length&&p.region&&p.codes.length&&p.web>=1.49)
   for(const c of p.codes)assert(entries.some(z=>z.code===c&&z.family===p.family))
   assert(p.rows?p.mounts.length===4&&p.h<=72*9.525:p.mounts.length===0)
-  p.artwork=svg(p)
+  if(p.key==='vdi'){
+    p.artwork='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 206 157"><image width="206" height="157" href="data:image/webp;base64,'+fs.readFileSync('vdi/Front.webp').toString('base64')+'"/></svg>'
+    p.note='VDI D1 · Two concentric rotary pairs and three split-window keys. Print the D1 carrier and template together. The compact BU-X3 is a separate combined layout.'
+  }else p.artwork=svg(p)
  }
  const rows=[['Collection','ID','Variant','Crew','Location','Module','Class','Reference','Studies to compare','Outstanding work']]
  for(const p of entries){

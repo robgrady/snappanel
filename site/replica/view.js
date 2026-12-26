@@ -1,3 +1,4 @@
+import {makeVDI} from '../vdi/model.js'
 import {instance} from '../phantom/r3/shared.js'
 import {placeDial,readout} from '../phantom/details.js'
 import * as T from 'three'
@@ -24,9 +25,9 @@ export function mountModel(p,root,back){
  for(const [x,y,z,b] of [[-110,175,210,2.15],[160,80,-220,2],[160,-130,40,1.1]]){
   let l=new T.DirectionalLight(0xfffbef,b);l.position.set(x,y,z);scene.add(l)
  }
- if(useF4){
+ if(useF4||p.key==='vdi'){
   let alive=true
-  root.dataset.model=obj.name;root.dataset.build='R3'
+  root.dataset.model=obj.name;root.dataset.build=useF4?'R3':'D1'
   resize();Promise.all(ready).then(()=>{if(alive)draw()})
   return ()=>{alive=false;obs.disconnect();ctrl.dispose();obj.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose()});renderer.dispose();renderer.forceContextLoss()}
  }
@@ -41,6 +42,7 @@ export function mountModel(p,root,back){
 }
 
 export function panelModel(p,ready=[],review=false,texture=review){
+ if(p.key==='vdi')return makeVDI()
  const obj=new T.Group();obj.position.set(-p.w/2,p.h/2,0);
  function add(g,m,x,y,z,par=obj){
   const o=new T.Mesh(g,m);o.position.set(x,-y,z);par.add(o);return o

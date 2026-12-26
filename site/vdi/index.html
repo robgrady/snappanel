@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>VDIG-R · Vertical display indicator | F-14B(U) · SnapPanel</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.45 -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;color:#153336;background:#eef1eb;--ink:#103235;--teal:#006452;--line:#d1dcd5}
+body,h1,h2,p{margin:0}
+button,select,input{font:inherit;cursor:pointer;accent-color:var(--teal)}
+button,a,select{color:inherit}
+a{color:var(--teal);text-underline-offset:3px}
+button,select,.download{font-size:14px;padding:9px 12px;border:1px solid #bdcdc8;border-radius:7px;background:white;font-weight:550}
+button:hover,button[aria-pressed=true],.download{background:var(--teal);color:white;border-color:var(--teal)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ee8031;outline-offset:2px}
+header,header div,.title,.controls,.camera,.row,.links,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,.title,.row,footer{justify-content:space-between}
+header{background:#102d32;color:#e1efec;padding:13px 3vw}
+header a{color:white;text-decoration:none;font-size:14px;font-weight:600}
+header span{color:#a3c3bb}
+.brand{font-size:21px;letter-spacing:-.7px;margin-right:8px}
+main{width:min(94%,1550px);margin:auto}
+.title{padding:24px 0 18px}
+h1{font-size:clamp(24px,2.4vw,37px);letter-spacing:-.045em;font-weight:680;line-height:1.14}
+small,.eyebrow{font:650 12px/1.6 ui-monospace,monospace;color:var(--teal);text-transform:uppercase;letter-spacing:1px}
+.download{text-decoration:none}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 335px;gap:16px}
+.studio{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 37%,#50646a,#253b43 63%,#172930);border-radius:13px;min-height:clamp(610px,74vh,970px);color:white}
+canvas{display:block;position:absolute;top:45px;left:0;width:100%;height:calc(100% - 113px);touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.hud{display:flex;align-items:center;gap:10px;position:absolute;top:15px;left:18px;right:18px;justify-content:space-between;font:12px/1.3 ui-monospace,monospace;color:#d8e7e7}
+.hud span:first-child{letter-spacing:.8px}
+.camera{position:absolute;bottom:17px;left:0;width:100%;justify-content:center;gap:6px}
+.camera button{border:1px solid #91acaf70;background:#21343a;font-size:14px;color:#d4e5e4}
+.camera button:hover,.camera button[aria-pressed=true]{background:#d9f3e5;color:#133e36}
+aside{background:#fffefa;border:1px solid var(--line);border-radius:13px;padding:18px 19px}
+h2{font-size:19px;letter-spacing:-.4px;margin:3px 0 12px}
+section+section{border-top:1px solid var(--line);margin-top:17px;padding-top:15px}
+select{width:100%;margin:4px 0 10px}
+.controls{gap:5px}
+.controls button{flex:1;padding:8px;white-space:nowrap}
+label{display:grid;grid-template-columns:83px 1fr 34px;align-items:center;gap:6px;font-size:13px;margin:10px 0}
+input{width:100%;min-width:0}
+output{font:12px ui-monospace,monospace;text-align:right}
+p{font-size:14px;line-height:1.45;color:#4a6364}
+#buttons button{font-size:12px;letter-spacing:.25px}
+.note{color:#d6e5df;position:absolute;top:40%;left:10%;width:80%;text-align:center}
+footer{padding:17px 0 26px;color:#496463;font-size:13px}
+#clear{font-size:12px;padding:5px 9px}
+@media(max-width:980px){
+.layout{grid-template-columns:1fr}.studio{min-height:clamp(425px,82vw,670px)}
+aside{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}section+section{margin-top:0;border:none;padding-top:0}
+section:last-child{grid-column:1/-1;border-top:1px solid var(--line);margin-top:14px;padding-top:14px}}
+@media(max-width:610px){
+.title{padding:14px 0 13px}.studio{min-height:clamp(350px,109vw,570px)}
+main{width:95%}.hud{font-size:10px;left:10px;right:10px;top:12px}.hud span:last-child{display:none}
+canvas{top:28px;height:calc(100% - 84px)}
+.camera{bottom:10px;gap:4px}.camera button{font-size:12px;padding:8px}
+aside{display:block;padding:15px}section+section{margin-top:15px;padding-top:12px;border-top:1px solid var(--line)}
+header{padding:10px 3vw}.brand{font-size:18px}header a{font-size:12px}.links a{font-size:13px}.links{gap:12px}
+h1{margin-bottom:3px}label{font-size:14px;grid-template-columns:92px 1fr 44px;min-height:30px}}
+</style></head><body>
+<header><div><a class="brand" href="https://robgrady.github.io/snappanel/">SnapPanel</a><span>/</span><a href="https://robgrady.github.io/snappanel/aircraft/#f14bu/vdi">F-14B(U)</a></div><a href="https://f14.manuals.heatblur.se/f14bu/cockpit/pilot/center_panel.html#vertical-display-indicator-vdi" target="_blank" rel="noopener">Cockpit reference ↗</a></header>
+<main>
+<div class="title"><div><div class="eyebrow">Tomcat &nbsp; / &nbsp; Pilot · Center panel &nbsp; / &nbsp; D1</div><h1>VDIG-R · Vertical display indicator</h1></div>
+<div class="links"><a href="Guide.pdf" id="guide">Build guide</a><a href="VDI-D1.zip" id="kit" class="download" download>Download fit kit ↓</a></div></div>
+<div class="layout">
+<div class="studio"><div class="hud"><span id="status">FRONT &nbsp; / &nbsp; 206 × 157 mm</span><span>Drag to orbit · Scroll to zoom</span></div>
+<canvas id="view" aria-label="Interactive VDI model. Use view buttons and the controls beside the model."></canvas>
+<div class="note" id="load" role="status">Loading instrument…</div>
+<div class="camera" id="camera"><button data-camera="front">Front</button><button data-camera="angle">Angle</button><button data-camera="rear">Rear</button><button data-camera="explode">Explode</button><button id="fit">Fit</button></div></div>
+<aside>
+<section><div class="row"><small>01 &nbsp; / &nbsp; Display</small><button id="clear">Reset</button></div>
+<h2>Lighting and controls</h2>
+<div class="controls" id="modes"><button data-mode="flight">Flight</button><button data-mode="test">Lamp test</button><button data-mode="off">Off</button></div>
+<div id="dials"></div>
+<div class="controls" id="buttons"><button data-key="0">COOL</button><button data-key="1">PREP</button><button data-key="2">MSL</button></div>
+</section>
+<section><small>02 &nbsp; / &nbsp; Inspect</small>
+<select id="focus" aria-label="Isolate a subassembly"><option value="">Complete assembly</option></select>
+<p id="desc"></p>
+<label>Separation<input id="spread" type="range" min="0" max="100" value="0"><output id="amount">0%</output></label>
+</section>
+<section><small>03 &nbsp; / &nbsp; Fit study</small><p style="margin-top:6px">26 printed pieces · 16 designs. D1 replaces the W2 cut pattern. The display, switch travel and wire routes are illustrative. Test unpowered.</p></section>
+</aside></div>
+<footer><span>Original simulator model based on the Heatblur F-14B(U) manual. Sample indications only.</span><a id="feedback" href="https://github.com/robgrady/snappanel/issues/new?title=F-14B%28U%29%20VDI%20D1%20review">Give feedback ↗</a></footer>
+</main><script>@@JS@@</script><!-- @@LIC@@ --></body></html>

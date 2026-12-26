@@ -131,7 +131,7 @@ Choose an aircraft, then search for a panel or filter by location. The library k
 | [F-4E Phantom II](https://robgrady.github.io/snappanel/aircraft/#f4e) | Pilot and WSO assemblies, P05, OpenPhantom references and compact kits |
 | [F-4N Phantom II](https://robgrady.github.io/snappanel/aircraft/#f4n) | Naval ACLS adaptation in the mixed F-4 set |
 | [F-14B Tomcat](https://robgrady.github.io/snappanel/aircraft/#f14b) | Side kit and starter layout |
-| [F-14B(U) Tomcat](https://robgrady.github.io/snappanel/aircraft/#f14bu) | Replica studies and pilot kit |
+| [F-14B(U) Tomcat](https://robgrady.github.io/snappanel/aircraft/#f14bu) | [VDIG-R interactive model and D1 fit kit](https://robgrady.github.io/snappanel/vdi/), replica studies and pilot kit |
 | [F-16C Viper](https://robgrady.github.io/snappanel/aircraft/#f16c) | MISC replica, side kit, autopilot walkthrough and starter layout |
 | [F/A-18C Hornet](https://robgrady.github.io/snappanel/aircraft/#fa18c) | Starter layout only |
 | [F-100D Super Sabre](https://robgrady.github.io/snappanel/aircraft/#f100d) | TACAN replica and pilot kit |

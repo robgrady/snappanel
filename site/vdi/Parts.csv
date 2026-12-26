@@ -1,0 +1,17 @@
+ID,Print qty,X mm,Y mm,Z mm,Triangles,Volume cm3,Role
+01-Carrier,1,206.0,157.0,4.0,12260,56.41,4 mm face. Four panel bolts. Replaces the W2 cutout.
+02-Visor,1,132.0,157.0,13.0,5022,71.79,Recessed display opening. Four M2.5 screws through the stack.
+03-Sill,1,44.0,14.0,8.0,1732,3.26,Stationary filter catch with two M2 screws.
+04-Approach,1,34.0,75.0,5.0,5960,7.36,11 isolated annunciator apertures including blanks.
+05-Warnings,1,34.0,38.0,5.0,3824,3.95,5 isolated annunciator apertures including blanks.
+06-Dimmer-plate,1,31.0,66.0,3.0,2856,5.6,Two provisional 9.5 mm shaft clearances.
+07-Outer-dial,2,19.0,19.0,7.0,5120,1.46,"8.4 mm bore, trial sleeve."
+08-Inner-dial,2,12.9,13.0,10.0,3294,1.08,5.2 mm blind bore. Fill the witness groove.
+09-Key-frame,1,31.5,78.0,5.0,3112,7.07,Three separate pushbutton stations.
+10-Key-rim,3,20.6,20.6,4.4,1040,0.49,Bond to key frame only after fit check.
+11-Twin-lens,3,16.8,16.8,5.0,1396,0.47,Dry-fit cap. Fit paired diffusers for an illuminated sample.
+12-Display-spacer,1,132.0,145.0,10.0,2076,33.53,"10 mm spacer, cable exit at bottom. Display gauge only."
+13-Back,1,132.0,145.0,3.0,6844,46.59,Vented back. Two M3 holes for insulating supports.
+14-Isolator,2,7.0,7.0,9.0,672,0.26,9 mm unpowered board support gauge.
+15-Dummy-hub,2,13.0,13.0,24.2,1004,1.13,Static concentric core. Replace with measured dual rotary for live version.
+16-Dummy-key,3,20.0,20.0,11.7,700,3.43,Static lens support. Remove for working switches.

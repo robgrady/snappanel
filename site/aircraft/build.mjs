@@ -152,6 +152,18 @@ export function publishAircraft(){
    }
    for(const [id,p] of replicas){
      if(p.air!==(a.id==='f16c'?'VP':a.kit))continue
+     if(id==='vdi'){
+       a.items.push({id,code:'VDI · D1',name:p.name,area:zone(p.region),seat:'Pilot',collection:'Replica workshop',
+         replica:p,terms:terms(p)+' BARO SET VDI CONT contrast dual rotaries vertical display indicator',
+         note:'D1 uses a new carrier and cut pattern. The rear loom is illustrative. Keep W2 hardware and files separate.',
+         actions:[['model','Interactive VDI','../vdi/'],['model','Planner','../planner/#vdi'],
+           ['print','D1 STL, 3MF & STEP','../vdi/VDI-D1.zip'],['print','Template','../vdi/Template.pdf'],
+           ['wire','D1 connections','../vdi/Connections.csv'],['guide','D1 guide','../vdi/Guide.pdf'],
+           ['extra','D1 parts list','../vdi/Parts.csv'],['extra','Cockpit reference ↗',p.source],
+           ['extra','W2 workshop','../workshop/#vdi'],['extra','W2 archive','../workshop/vdi.zip']]})
+       replicas.delete(id)
+       continue
+     }
      const retired=['PH-stores','PH-interval'].includes(id)
      const note=retired?'Earlier layout. Use P05 for the current pilot weapons panel.':p.note
      const guide='../workshop/#'+id

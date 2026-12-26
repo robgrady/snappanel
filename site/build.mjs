@@ -295,5 +295,7 @@ import {carrier} from './carrier/build.mjs'
 carrier()
 roadmap()
 bench()
+import {vdi} from './vdi/build.mjs'
+vdi()
 import {publishAircraft} from './aircraft/build.mjs'
 publishAircraft()

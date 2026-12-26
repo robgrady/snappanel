@@ -1,0 +1,47 @@
+﻿D1 function,Control side,Solder input,Solder output,Panel to rig (logical),Reference allocation,Status
+C04a HUD BRT,A / White,J1.X1,J2.X1,D8-A · 1,E07 B21,W2 reference / verify
+C04a HUD BRT,C / Black,J1.X2,J2.X2,D8-A · 2,E07 B21 GND,W2 reference / verify
+C04a HUD BRT,B / Blue,J1.X3,J2.X3,D8-A · 3,E07 B22,W2 reference / verify
+—,OPEN / —,J1.X4,J2.X4,D8-A · 4,—,Leave open
+C05a VDI BRT,A / White,J1.X5,J2.X5,D8-A · 5,E07 B23,W2 reference / verify
+C05a VDI BRT,C / Black,J1.X6,J2.X6,D8-A · 6,E07 B23 GND,W2 reference / verify
+C05a VDI BRT,B / Blue,J1.X7,J2.X7,D8-A · 7,E07 B24,W2 reference / verify
+—,OPEN / —,J1.X8,J2.X8,D8-A · 8,—,Leave open
+C06 COOL,NO / White,J1.Y1,J2.Y1,D8-B · 1,E07 B25,W2 reference / verify
+C06 COOL,NO COM / Black,J1.Y2,J2.Y2,D8-B · 2,E07 B25 GND,W2 reference / verify
+C07 PREP,NO / White,J1.Y3,J2.Y3,D8-B · 3,E07 B26,W2 reference / verify
+C07 PREP,NO COM / Black,J1.Y4,J2.Y4,D8-B · 4,E07 B26 GND,W2 reference / verify
+C08 MSL,NO / White,J1.Y5,J2.Y5,D8-B · 5,E07 B27,W2 reference / verify
+C08 MSL,NO COM / Black,J1.Y6,J2.Y6,D8-B · 6,E07 B27 GND,W2 reference / verify
+—,OPEN / —,J1.Y7,J2.Y7,D8-B · 7,—,Leave open
+—,OPEN / —,J1.Y8,J2.Y8,D8-B · 8,—,Leave open
+—,OPEN / —,J1.Z1,J2.Z1,—,—,Leave open
+—,OPEN / —,J1.Z2,J2.Z2,—,—,Leave open
+—,OPEN / —,J1.Z3,J2.Z3,—,—,Leave open
+—,OPEN / —,J1.Z4,J2.Z4,—,—,Leave open
+—,OPEN / —,J1.Z5,J2.Z5,—,—,Leave open
+—,OPEN / —,J1.Z6,J2.Z6,—,—,Leave open
+—,OPEN / —,J1.Z7,J2.Z7,—,—,Leave open
+—,OPEN / —,J1.Z8,J2.Z8,—,—,Leave open
+C04b BARO SET,Outer ring,No assignment,Open,No assignment,No host,D1 static only
+C05b VDI CONT,Outer ring,No assignment,Open,No assignment,No host,D1 static only
+C02.01 ADJ A/C,Optics only,None,None,Separate output interface,L02.06,Prior W2 function only
+C02.02 LANDING CHK,Optics only,None,None,Separate output interface,L02.07,Prior W2 function only
+C02.03 ACL READY,Optics only,None,None,Separate output interface,L02.08,Prior W2 function only
+C02.04 A/P CPLR,Optics only,None,None,Separate output interface,L02.09,Prior W2 function only
+C02.05 CMD CONTROL,Optics only,None,None,Separate output interface,L02.10,Prior W2 function only
+C02.06 10 SECONDS,Optics only,None,None,Separate output interface,L02.11,Prior W2 function only
+C02.07 TILT,Optics only,None,None,Separate output interface,L02.12,Prior W2 function only
+C02.08 VOICE,Optics only,None,None,Separate output interface,L02.13,Prior W2 function only
+C02.09 Blank,Optics only,None,None,Separate output interface,Open,No allocation
+C02.10 AUTO THRO,Optics only,None,None,Separate output interface,Open,No allocation
+C02.11 A/P REF,Optics only,None,None,Separate output interface,L02.14,Prior W2 function only
+C03.01 WAVE OFF,Optics only,None,None,Separate output interface,L02.15,Prior W2 function only
+C03.02 WING SWEEP,Optics only,None,None,Separate output interface,L02.16,Prior W2 function only
+C03.03 REDUCE SPD,Optics only,None,None,Separate output interface,L02.17,Prior W2 function only
+C03.04 ALT LOW,Optics only,None,None,Separate output interface,Open,No allocation
+C03.05 Blank,Optics only,None,None,Separate output interface,Open,No allocation
+C06 COOL ON / OFF,Optics only,None,None,Separate output interface,L02.18,W2 has one indicator. Second window unassigned.
+C07 PREP ON / OFF,Optics only,None,None,Separate output interface,L02.19,W2 has one indicator. Second window unassigned.
+C08 MSL NORM / BRST,Optics only,None,None,Separate output interface,L02.20,W2 has one indicator. Second window unassigned.
+C01 VDI,Display gauge,None,None,Separate video / native supply,Unassigned,No display selected
