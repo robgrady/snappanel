@@ -4,7 +4,7 @@ from collections import defaultdict,Counter
 from xml.sax.saxutils import escape
 from functools import lru_cache
 W=Path.cwd();D=W/'plates';D.mkdir(exist_ok=True)
-data=json.load(open('kits.json'));changes=json.load(open('changes.json'))
+data=json.load(open('kits.json')) if Path('kits.json').exists() else [];changes=json.load(open('changes.json')) if Path('changes.json').exists() else []
 def table(rows):
  b=io.StringIO();csv.writer(b).writerows(rows);return b.getvalue().encode('utf-8-sig')
 def pack(spec):
@@ -51,7 +51,7 @@ def save(dst,chunks):
  assert min(reloaded.bounds[0][:2])>.999 and max(reloaded.bounds[1][:2])<255.001
 
 site=Path(os.environ['SITE'])
-plans={**json.load(open('t-record.json')),**json.load(open('p-record.json'))}
+plans={**json.load(open('t-record.json')),**json.load(open('p-record.json'))} if Path('t-record.json').exists() else {}
 def original(m):
  name=m['download'].split('/')[-1]
  f=site/'vdi'/name if m['rev']=='D1' else Path('phantom'if m['rev']=='R4'else'tomcat',name)
@@ -102,8 +102,8 @@ def mesh(raw):
  t=trimesh.load_mesh(io.BytesIO(raw),file_type='stl')
  assert t.is_volume and t.is_watertight and t.body_count==1
  return t
-def make(m):
- parts,files=choose(m);k=m['id']
+def make(m, supplied=None, revision='B1'):
+ parts,files=supplied or choose(m);k=m['id']
  dest=D/k;dest.mkdir(exist_ok=True)
  jobs=defaultdict(list);plates=[];placed=[]
  for n,p in parts.items():
@@ -116,7 +116,7 @@ def make(m):
    jobs[layer].append((p['refs'][min(j,len(p['refs'])-1)],n,w,h,t))
  for g,spec in jobs.items():
   for i,chunks in enumerate(pack(spec),1):
-   file='B1-'+k+'-'+g+'-'+str(i)
+   file=revision+'-'+k+'-'+g+'-'+str(i)
    save(dest/(file+'.3mf'),chunks)
    plates.append([file,len(chunks),round(max(max(q[2],q[3])for q in chunks),1)])
    for ref,n,w,h,t,x,y in chunks:placed.append([file,n,ref,round(x,1),round(y,1)])

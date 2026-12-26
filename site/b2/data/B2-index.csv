@@ -1,0 +1,143 @@
+﻿Aircraft,Seat,Id,Panel,Pieces,Plates,PLA g,ZIP,SHA-256
+A-10C II,Pilot,HG-tacan,TACAN · Navigation,17,4,52,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-HG-tacan.zip,d6e92860ca6c54b3ee1930562579af5aa6c5ae80dc00f31307d514c8e34eadae
+F-100D,Pilot,HU-tacan,AN/ARN-72 · TACAN,14,3,51,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-HU-tacan.zip,09e9b9bfb089230014de68024758c3423b3a8bd495b39cada294dd624a202c4e
+F-16C,Pilot,VP-misc,MISC · Forward left,13,2,84,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-VP-misc.zip,e82b42276427b7c65652f390f1d7897e8960004e9e2e883c3c6f48b5b12bffd7
+F-16C,Pilot,f16c-bay-F1,Landing gear handle,5,2,54,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-f16c-bay-F1.zip,a9efc62194f03bb98eec6e8e8bb90bf68a25d502706499e1ad882d456e9dd197
+F-16C,Pilot,f16c-bay-F2,Jettison control,6,3,56,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-f16c-bay-F2.zip,a99d6c335ae65d1561c823d8a817ffe9a033ec94e4412378782562b31a2b45a6
+F-16C,Pilot,f16c-bay-F3,RWR,3,2,47,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-f16c-bay-F3.zip,7b11c8a9de7466e2c92bb2cfd6fda1cf32633c5f433ddf4af1c09fc361fe36b1
+F-16C,Pilot,f16c-bay-F4,Tail hook panel,5,2,54,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-f16c-bay-F4.zip,0def0c11a6e8bf1ce021a9285b759f0a48fa8ce0f98bc56ed5af9c0408b6c032
+F-16C,Pilot,f16c-bay-F5,Ejection handle and arming switch,7,2,40,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-f16c-bay-F5.zip,2246861c6b51f1532ecac35c01d0dd343aeb0e9a9afab5b586748069197023a5
+F-16C,Pilot,f16c-bay-LI1,Fuel panel,11,3,57,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-f16c-bay-LI1.zip,dceebb0309a921247306da648d74a3fdaca703420d15224f22578b0dbe279b72
+F-16C,Pilot,f16c-bay-LI2,Refueling panel,10,2,55,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-f16c-bay-LI2.zip,1d939541ab85e23d020d81768922c944cf084f29e44e8fcc4615b837bbe03ebe
+F-16C,Pilot,f16c-bay-LO1,IFF panel,11,3,72,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-f16c-bay-LO1.zip,41ed2b4aa02c924976c3793c3b79073d4f4471e1af99d2121b755c20be91a770
+F-16C,Pilot,f16c-bay-LO2,Radio 1,12,5,73,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-f16c-bay-LO2.zip,c55ccfd79b293da73788c3683e736ebd8fb738bd2d5ce83d8d0292f0a9eb5f3d
+F-16C,Pilot,f16c-bay-LO3,Exterior lights,10,2,70,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-f16c-bay-LO3.zip,368fa52e502f3372dadeff34856879d50255efe472541d6b34a207783163e8ca
+F-16C,Pilot,f16c-bay-LO4,ECM,10,2,70,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-f16c-bay-LO4.zip,02615ae4caa0a9c80af6b72b1ec56b04c32a92574944e51e768b64f6aa502c04
+F-16C,Pilot,f16c-bay-LO5,Trim controls,11,3,70,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-f16c-bay-LO5.zip,69590552f0c20a0d62eb2fb32e68f488fb20a20014c635ebc024fc29339ba381
+F-16C,Pilot,f16c-bay-LO6,Engine controls,10,2,70,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-f16c-bay-LO6.zip,9c065b30bbd53412791f65b56e3c5131a5af26e987b85d8e4f5f7fc670b8ad2b
+F-16C,Pilot,f16c-bay-RI1,Sensor power,10,2,62,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-f16c-bay-RI1.zip,3f8cf446733f33cadfb0445c2101153c7841d50d1186469a55b49d81dffe8e1d
+F-16C,Pilot,f16c-bay-RI2,Avionics power,10,2,62,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-f16c-bay-RI2.zip,d5f6c1e557c2de6f18a54d76bf4234d1c07555865f01c71637724a54dac7f9f0
+F-16C,Pilot,f16c-bay-RO1,Environmental controls,11,3,72,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-f16c-bay-RO1.zip,630cf4f3b1ffb53692e0d60718af491e72f8d3aa75c09e57f333537d850fa45b
+F-16C,Pilot,f16c-bay-RO2,Oxygen controls,11,3,72,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-f16c-bay-RO2.zip,0a4ae3d413ed57c16ebb56c8210d3dad96745e7d3c5033a5c7790d99fc05fc09
+F-16C,Pilot,f16c-bay-RO3,Anti-ice,10,2,70,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-f16c-bay-RO3.zip,d9bb0378a7a57b8f7a26395b643c2891c74f9e5f8fdf42d911db214daac72da4
+F-16C,Pilot,f16c-bay-RO4,Interior lighting,11,3,72,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-f16c-bay-RO4.zip,4b8a1fbb5d5103c9fdc878e9841877f7b9226239dbc06166ca088245ec6590cf
+F-16C,Pilot,f16c-bay-RO5,Voice message test,10,3,70,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-f16c-bay-RO5.zip,11720e784fe91f0fcb7fa52f827a15e6145ff4cfb1dd91236d7ba50c7d5108ff
+F-16C,Pilot,f16c-bay-RO6,Lighting test,10,3,70,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-f16c-bay-RO6.zip,61355d98f67f47c9c864aca901541194ba1bff481f6832adb9218a8f360dffb4
+F-16C,Pilot,f16c-bay-X1,Standby instruments,7,3,100,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-f16c-bay-X1.zip,b2eb8bc7d3fd43d6b63e601ae5088ebc5e5fdc7c061a0d62cc3046031576d671
+F-16C,Pilot,f16c-bay-X2,L MFD,29,4,135,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-f16c-bay-X2.zip,a7fc6466c0e4dc91094e3bb0ca6293f58d4ff490a84f1f379d7998ba0337106f
+F-16C,Pilot,f16c-bay-X3,ICP,29,4,129,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-f16c-bay-X3.zip,c60723bfb6dfee645a38c280b6734b060cced5efab9674b5a50b84677a4ba0af
+F-16C,Pilot,f16c-bay-X4,R MFD,29,4,135,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-f16c-bay-X4.zip,d3a2f32bcce66f4f1a1787ce6e289450c42d021667121bd82fda95c0aefc5716
+F-16C,Pilot,f16c-bay-X5,DED,3,3,100,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-f16c-bay-X5.zip,7fe4700bbcf6ee5a09c16dca7ad7d298c9b57a7919bd0610fd97e2589015adc0
+F/A-18C,Pilot,fa18c-bay-F1,Landing gear handle,5,2,54,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-fa18c-bay-F1.zip,fe889619e8a02ed89d2004b177854e29bc9dbe41cf52bffcfb8f4192c4a143bb
+F/A-18C,Pilot,fa18c-bay-F2,Jettison control,6,3,56,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-fa18c-bay-F2.zip,5b93416ab51f2dfb12adf4ac8e6f4d3a1f46fad67e28178ede0ce75c257bdc4f
+F/A-18C,Pilot,fa18c-bay-F3,RWR,3,2,47,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-fa18c-bay-F3.zip,53a2a2c58f35ad960564720b8c69d7a7cb062adbb64d00a1576b9979114a1b77
+F/A-18C,Pilot,fa18c-bay-F4,Tail hook panel,5,2,54,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-fa18c-bay-F4.zip,64ca700521f3a79bdbec1116953f4b82559fc26c9710adb188422c3a8fa0577c
+F/A-18C,Pilot,fa18c-bay-F5,Ejection handle and arming switch,7,2,40,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-fa18c-bay-F5.zip,ce83ba54cb8c48bf911a11ecbf21ed1e5578cecb6a600f0ebb149b384225e4b5
+F/A-18C,Pilot,fa18c-bay-LI1,Flap controls,10,2,55,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-fa18c-bay-LI1.zip,5f58cb78f972067315b6e08f15d07559a65bfd4b1a2387e1690befc42dc6ac37
+F/A-18C,Pilot,fa18c-bay-LI2,Flight control reset,10,3,55,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-fa18c-bay-LI2.zip,624d2d24904618afe8eb5ecd0593916e943bad93b621bc3047ac8bb11d352553
+F/A-18C,Pilot,fa18c-bay-LO1,Auxiliary power,10,2,70,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-fa18c-bay-LO1.zip,8f7eacc800750f56b9d531b39f9af2cd751988ce96abcc637f193cab6574e54a
+F/A-18C,Pilot,fa18c-bay-LO2,Engine controls,10,2,70,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-fa18c-bay-LO2.zip,f17b8ad3ce6ebb3bfb73977fb6e16ea4dec02a9d9cdf28c397e0f2d3000d26e3
+F/A-18C,Pilot,fa18c-bay-LO3,Fuel panel,11,3,72,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-fa18c-bay-LO3.zip,fd5052c29c3252a50347f4c1d3249731fe17471dea6b7278fdaa998b8dabb485
+F/A-18C,Pilot,fa18c-bay-LO4,Exterior lights,10,2,70,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-fa18c-bay-LO4.zip,d49459689859bee0c0abbe7bdd8790fdc49607a7325df10c5dae6851ffb0915f
+F/A-18C,Pilot,fa18c-bay-LO5,Trim controls,11,3,70,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-fa18c-bay-LO5.zip,86c2c7713f2d12f28ce283cce63a21b160e6c3790fb5cecd198f0a1f1550f205
+F/A-18C,Pilot,fa18c-bay-LO6,Intercom / volume,11,3,72,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-fa18c-bay-LO6.zip,27675c49febb6aa8ba04ae4fa34a80c3c79a788d7978c0fff4574ac9a5ffd598
+F/A-18C,Pilot,fa18c-bay-RI1,Electrical power,10,2,62,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-fa18c-bay-RI1.zip,1186a3b555d4c522346edfd30fda42f5f258fb1ff8e68bcf3ff8b2629fc8d939
+F/A-18C,Pilot,fa18c-bay-RI2,Environmental controls,11,3,64,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-fa18c-bay-RI2.zip,29c12672187e9e85c1d98d3e27747177de4daf5f66ee01b813e059c7607af0c9
+F/A-18C,Pilot,fa18c-bay-RO1,Sensor power,10,2,70,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-fa18c-bay-RO1.zip,e8e63fba8453484a7c26adaca24bbd0b287637d2879605837f15282c0f96d8ba
+F/A-18C,Pilot,fa18c-bay-RO2,Anti-ice,10,2,70,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-fa18c-bay-RO2.zip,3925d7e6c11349d7b3ffe82141cc013d5e1f02c961ee4463611caf725e0ae080
+F/A-18C,Pilot,fa18c-bay-RO3,Interior lighting,11,3,72,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-fa18c-bay-RO3.zip,786e83439cee595c855880b1225e039da747765c6fb7e1704cfadf404424af6a
+F/A-18C,Pilot,fa18c-bay-RO4,Radar controls,11,3,72,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-fa18c-bay-RO4.zip,322e6de89bc854e7c32df07dc7c80e75d7d6635471a32b110a6599471f1053ea
+F/A-18C,Pilot,fa18c-bay-RO5,Data link,10,2,70,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-fa18c-bay-RO5.zip,1a7f7b433f27e8e20ed0d20e7763b5db14349b03930dbeb0190fc97b4c6f20aa
+F/A-18C,Pilot,fa18c-bay-RO6,Oxygen controls,11,3,72,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-fa18c-bay-RO6.zip,3f426e33d1b08c18f83f1638f6afe43f47dc2f3103f65972f415d2ce68e484e2
+F/A-18C,Pilot,fa18c-bay-X1,Standby instruments,7,3,100,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-fa18c-bay-X1.zip,efdf4348e7b6f2fa44562c908ae5e94ee0eb0a2af73525189e396d8b6ad8e7ba
+F/A-18C,Pilot,fa18c-bay-X2,L DDI,29,4,135,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-fa18c-bay-X2.zip,0be8d653600877cf4d1446178fdc74b3409f87c3b620df457bc7c76affe32900
+F/A-18C,Pilot,fa18c-bay-X3,UFC,29,4,129,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-fa18c-bay-X3.zip,d112a822807ee1833626f53908bf1b1052fe6e152dea18674b99dc2ec70fa926
+F/A-18C,Pilot,fa18c-bay-X4,R DDI,29,4,135,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-fa18c-bay-X4.zip,f2b83eebfbe2bc40292ce3fd193ab1dbcbacae86e33b66977bd374093fdffd97
+F/A-18C,Pilot,fa18c-bay-X5,AMPCD,29,4,135,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-fa18c-bay-X5.zip,6281fd9bf31ac76337c0e96f037d9c1008cc6f2755dd977147f70019e581580e
+F-4N,Pilot,modules-PH-03,ACLS,11,3,72,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-modules-PH-03.zip,7512deca54615d0f20c366dc1c66f53092337fb1063416b59dd9a077056e47f6
+F-16C,Pilot,modules-VP-01,Radio,14,4,99,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-modules-VP-01.zip,b388a3e3c68472845d09639125c3a759b4c92c0d065a559a43010f5ea6664d4d
+F-16C,Pilot,modules-VP-02,TACAN,14,4,99,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-modules-VP-02.zip,22978a0aa21eb0ce5a813087d4b757aa877bdb659e15ac1b4e1ff2571adaa016
+F-16C,Pilot,modules-VP-03,ILS approach,14,4,100,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-modules-VP-03.zip,8460d000b2c892409fcd1c349e0fd5711a156586dd0d0ee850d73a44e9166f5a
+F-16C,Pilot,modules-VP-04,Autopilot,9,2,69,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-modules-VP-04.zip,5393e6f10da2a793681a67e29c8f6e2e8d21499ce88cdf168c3701acf3fbbbed
+F-16C,Pilot,modules-VP-05,Lighting,18,3,105,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-modules-VP-05.zip,b8e239ddf2dc63e1568d14abca564e8e269c1bcd002c9081185762a4fd98bff7
+A-10C II,Pilot,pilot-HG-01,Radio,15,4,101,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-01.zip,63d3191c96aa7263df6979df8e4f9c72bb67cefea30292827c7da419741797e9
+A-10C II,Pilot,pilot-HG-02,TACAN,17,4,103,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-02.zip,4622b14b2627ae6857e0ec7b1082faaa27f16e7e416d5403a5b81bd67a61d125
+A-10C II,Pilot,pilot-HG-03,ILS approach,14,3,100,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-03.zip,8626aee3a65fa3db2aa6d57a456c5850b37f524080eb9b9a0c0466ab89237e88
+A-10C II,Pilot,pilot-HG-04,Autopilot,11,3,96,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-04.zip,3625dfb613c5d9f6e893ef188e1628e3239d45b5869b5513d84113ed6fffe84e
+A-10C II,Pilot,pilot-HG-05,Lighting,18,3,105,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-05.zip,af28932efcdac5f9de7c5c6aa3698b57d1c28d43723b426fb863f7b41d622480
+A-10C II,Pilot,pilot-HG-06,Fuel pumps,13,2,97,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-06.zip,8db3fc98d240d32de5bec92505619b35b5c6fa19d0b59f4c9582b7b9d6135c8c
+A-10C II,Pilot,pilot-HG-07,Engine controls,13,3,97,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-07.zip,5045d79b6650b75157dc63a14e4f936dfd986dc3d6c65b1c6126452634e9503e
+A-10C II,Pilot,pilot-HG-08,UHF radio,17,4,104,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-08.zip,7988c1899c2aebb0f6f135fd0fe8df591ad6b89eef128f82383be9d536402633
+A-10C II,Pilot,pilot-HG-09,Stability and trim,14,4,99,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-09.zip,3746cada4d776ac347a38c79d781bbfa5cba06c39155d196be2153821020a05d
+A-10C II,Pilot,pilot-HG-10,Electrical power,13,2,97,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-10.zip,5c557df6980ccea2d820219cf0859f534cb1ec4216f0e33cb53fe8252f6b8561
+A-10C II,Pilot,pilot-HG-11,Canopy and heat,12,3,97,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-11.zip,84e749a20b4dc5f4ca7c72434a647a49bfc8da8a6998971e1521802fdc3529e0
+A-10C II,Pilot,pilot-HG-12,Auxiliary avionics,15,4,101,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-12.zip,dccecdc0bec26882127d15fb9a6622fe5c87f9593bed449ed497b820b8de889b
+A-10C II,Pilot,pilot-HG-13,VHF FM radio,17,4,103,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-13.zip,efbc0b980ed4c1435d4a61c669f00fa2472ef52c3ee94cbe67df570c93095276
+A-10C II,Pilot,pilot-HG-14,Intercom,14,3,100,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-14.zip,34aa839975538219eecb55d3b4fed300a30567534e7281a140edf2f18a9ba568
+A-10C II,Pilot,pilot-HG-15,Receiver monitors,12,2,97,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-15.zip,56e372f34c301488248f03ac8bd2dfb3ff220ca8020011f8df44a40c2d01a873
+A-10C II,Pilot,pilot-HG-16,Refueling,12,3,98,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-16.zip,0b215bfb46e5639b8ce09a8eb373e2eef664dd95cf8496c24ca78b9538789622
+A-10C II,Pilot,pilot-HG-17,Exterior lights,13,3,98,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-17.zip,c0906ea502386330531d877273e1c3b29d6734ccd9de36b57bebdef230cc3165
+A-10C II,Pilot,pilot-HG-18,Auxiliary lights,12,4,98,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-18.zip,a3cb27b4ce3f84c30c2deef580bd5df74a6679d12b5a0eb1267f4a569ac6cdd6
+A-10C II,Pilot,pilot-HG-19,Warnings and brake,12,3,98,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-19.zip,df31e20234fc261fe677674d2537420403786640da08bd6a1e776113200f3e82
+A-10C II,Pilot,pilot-HG-20,Emergency flight,13,2,97,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-20.zip,c4b98c1195d00598e45869b0d44948b21786011d894ed7a9d9e1f90de7ad9d98
+A-10C II,Pilot,pilot-HG-21,Environment,13,3,99,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-21.zip,3394f5e6e2f0fec10f5fc8148800175b23aa204d16f966f942a140f0b0b0fdbc
+A-10C II,Pilot,pilot-HG-22,Oxygen,10,3,70,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-22.zip,a9c8632e2ab6735ec0331167d5b702d665b54a19b5f8b24e72e983cc757d2a63
+A-10C II,Pilot,pilot-HG-23,Helmet and heading,15,4,100,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-23.zip,59565c5c79574fd92e0aa25feda65496717434a0540eb3091c0d82240a1e1280
+A-10C II,Pilot,pilot-HG-24,CDU function keys,13,3,98,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-24.zip,8a0a01e7a0c735bd40b571626559c32e53be672f202995b71af30930700fdeac
+A-10C II,Pilot,pilot-HG-25,CMSP systems,11,2,96,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-25.zip,13484dabbec361fcb1f5a9c3969e7270c385c3d468f76b30cee321d8a37b963b
+A-10C II,Pilot,pilot-HG-26,CMSP controls,14,4,99,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-26.zip,323ab2db30ce286c826d4079be96f5dd2ba8ec481bb1411b7360af269194838f
+A-10C II,Pilot,pilot-HG-27,IFF reference,14,3,99,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-27.zip,2419d251f750bdfe5985db2a5f533bf6a546fc10f256343997aa456a2e81f452
+A-10C II,Pilot,pilot-HG-28,Voice reference,14,3,100,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-28.zip,eaf2b241d63a0de65ff60c55087361bf2367277f0234ab9c7f4dd76acfb7845a
+A-10C II,Pilot,pilot-HG-81,Flight surfaces,9,2,54,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-81.zip,d462d5cb7c8cca314e6ce195d2f05074f644163b6b08d9313a1c25336a34420b
+A-10C II,Pilot,pilot-HG-82,Emergency trim,9,2,54,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-82.zip,9991316b22045c6aaef16d77199d7a92d871aac94f714930d7043c7095d96c22
+A-10C II,Pilot,pilot-HG-83,Data entry,10,3,63,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-83.zip,9b5fc490caa604d6cf8dcb5198f5665bc8330493f88ad08894498bcdd6c1ecf6
+A-10C II,Pilot,pilot-HG-84,Warning audio,11,3,65,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-84.zip,3ac847be3cd9163b84ca93b22cdfa8b37c32ebcd93bce4fe50b0bb7ab774731f
+A-10C II,Pilot,pilot-HG-A1,Engine instruments,26,3,113,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-A1.zip,ac721fd7987c1d2265bbd00550d7f06b6a7ca82de4a36cc44ab876615d01e87d
+A-10C II,Pilot,pilot-HG-A2,Oil / APU,26,3,113,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-A2.zip,3509ab06ff26b8fb67db9fd277f70c051519406bb54f31859862dfc49b808956
+A-10C II,Pilot,pilot-HG-A3,UFC,34,3,134,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-A3.zip,f535147566ddfe6adfeabb3f30cd6c6c30a246a2548bd3648b5e109f7a3858a2
+A-10C II,Pilot,pilot-HG-A4,CDU,76,4,179,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-A4.zip,332ffde469bb5a12d47d7d8a75a6da07f85893ea70bcfbf252697fe42362efd9
+A-10C II,Pilot,pilot-HG-A5,Caution bank,8,2,113,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-A5.zip,18061bd969e8c16b8d77e867d58a3915d89083da5cfe2e5979a2d642bd3d258b
+A-10C II,Pilot,pilot-HG-F1,Landing / flaps,10,3,57,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-F1.zip,d3b193b64748e087cfcca369d2cc885bc89fe3e456a3602b7d845bf39caa5ec9
+A-10C II,Pilot,pilot-HG-F2,AHCP,10,2,57,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-F2.zip,eaa801c1ccf0776b9f331234bfb0849145e60122d58b9d22a302e6188542b5a3
+A-10C II,Pilot,pilot-HG-F3,NMSP,12,3,59,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-F3.zip,9f2b8e5bd1f64f63bfb67af639089877ba61184a78b9b19536e585a3e82670b5
+A-10C II,Pilot,pilot-HG-F4,Fire / CMSC,12,3,59,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-F4.zip,352295a6851bd5f00fe789955feec65960259496e71e231b9a476f90aa85a668
+A-10C II,Pilot,pilot-HG-G1,HUD / indexer,7,3,65,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-G1.zip,e08bacea190addf32464c979db7678b1654d0e0c359fc52cce4672596262eb36
+A-10C II,Pilot,pilot-HG-X1,L MFCD,29,4,134,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-X1.zip,5650d026560fae413a272531202bc0db875ae74fbc99966648f0f23a32ea21c5
+A-10C II,Pilot,pilot-HG-X2,Left instruments,23,3,113,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-X2.zip,13e132406da521ab82f01acb187c482a8f731990460075df9848f2f3de332772
+A-10C II,Pilot,pilot-HG-X3,Flight reference,6,3,103,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-X3.zip,3de5b5faadf4f2b50508108013034925de83280f6f4296335c04013fb0e54ea1
+A-10C II,Pilot,pilot-HG-X4,Right instruments,27,3,113,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-X4.zip,2da67c9f8c066c173967760bdeb3f12a2db6aec44f5c418cb947fe259a9656b1
+A-10C II,Pilot,pilot-HG-X5,R MFCD,29,4,134,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HG-X5.zip,c052e04d6a840b1a878c118a66c74996e900de41e48876f5102597d80e40b6d1
+F-100D,Pilot,pilot-HU-01,Command radio,15,4,101,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-01.zip,1dceefd4ddf986a458f5764f52ffd75a3a6f2af50a501ec0b4cac0dd71053c9f
+F-100D,Pilot,pilot-HU-02,TACAN,15,3,102,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-02.zip,977d8ebf3a909479fd99d21b0b992cd49edfb24b06deac54c7218a3b13742258
+F-100D,Pilot,pilot-HU-03,Radio compass,16,3,103,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-03.zip,1ac413fc49f06f2709fdb6ec4a956ae36408b0924ceeb552025f75b1cc1b4e71
+F-100D,Pilot,pilot-HU-04,Damping and trim,13,3,98,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-04.zip,d6e3a8bc9350c26b8361a5d158dcb556845cac02747a3205e04a8d7a1556b882
+F-100D,Pilot,pilot-HU-05,Instrument lighting,13,4,99,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-05.zip,0365d0649154337622c033298dc1adb526cc68674013ce31a9ce62d787588791
+F-100D,Pilot,pilot-HU-06,Engine controls,11,3,71,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-06.zip,fe53d1a94163530036e3a09425fc345ce1c0643544e88947515edd37f1807deb
+F-100D,Pilot,pilot-HU-07,Fuel and hydraulics,13,4,98,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-07.zip,0712156d6ed15e9df05f8c3f5aa3985ff53799e37dc5f27174f931841545b9d4
+F-100D,Pilot,pilot-HU-08,Seek Silence,12,4,98,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-08.zip,cc515dce11dd9bf89c7e77ac7368fe3f82bad9b2239df0c0efcf180a7b286697
+F-100D,Pilot,pilot-HU-09,Stores switches,13,3,97,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-09.zip,48a824d90c5fc56771c86eb3549b0a6bd5ff39ad16bcc6bc1ac61912d030da05
+F-100D,Pilot,pilot-HU-10,Electrical controls,11,2,71,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-10.zip,9aab6e4ca5c190817bb16833a560d2922b9e37c29ef2fc7e5828ba9ac3c1ad38
+F-100D,Pilot,pilot-HU-11,J-4 compass,13,3,100,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-11.zip,aae1f143d9d58e218974567f5cf4296310d5f749dd4255ca39216c9ecd715f5f
+F-100D,Pilot,pilot-HU-12,Cockpit air,15,3,102,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-12.zip,6b80476d119a19492ea2e7f37c1bb5f06d139eb683328c9b197b0fadaa2d6a4f
+F-100D,Pilot,pilot-HU-13,Exterior lighting,14,3,99,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-13.zip,40b52e391790fa0037ff955749598558a6bdb044944c776f47c67d8e3f9c6eae
+F-100D,Pilot,pilot-HU-14,Identification,14,4,99,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-14.zip,c1d291c73983c059d064bf6ce7c4d1594c29146687b05b1f56f7efcb8cb5bff1
+F-100D,Pilot,pilot-HU-15,Oxygen controls,10,2,70,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-15.zip,730b55014109e968886b76467ef655d81e458fc7ae6541ad1e24d19bf51663ca
+F-100D,Pilot,pilot-HU-16,Camera control,11,4,72,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-16.zip,4a997fe94a88cf18f46627647f0d25aa88ad705068b510282ff7b2c96c3edbf5
+F-100D,Pilot,pilot-HU-81,Flaps,9,2,54,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-81.zip,8c6f12996c5dbff20aff6445f78c533e024f89f0f98a542818c48c94dfd27b46
+F-100D,Pilot,pilot-HU-82,Canopy and hook,9,3,55,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-82.zip,8887a7bbeca6b322cf550840f19deeb44a53d8025c20c31fc9a0e7179dc8b7b4
+F-100D,Pilot,pilot-HU-83,Oxygen regulator,10,2,62,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-83.zip,818eca7e5226008f67d694709dbdf6e84820cac73f586b66791c6c0b9376a1d7
+F-100D,Pilot,pilot-HU-84,Anti-collision lights,10,2,62,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-84.zip,806802f7ba1d958d1615aca9b35eb3fcbea4e7b7a8b41b658764ee1904acbdca
+F-100D,Pilot,pilot-HU-A1,Service indicators,16,3,111,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-A1.zip,13b362a7f9cf4d20a502137c219e51c8cac7edfa777570d1fd4e90374e9034f5
+F-100D,Pilot,pilot-HU-A2,Caution panel,8,2,113,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-A2.zip,37b31fffca1c433f3d542354db384b872d03a4fdccc2c29bc5f7cca9bc18b8d8
+F-100D,Pilot,pilot-HU-F1,Landing gear,10,3,57,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-F1.zip,c7efaa12e4afb0af84dc071448cac06f29087bcada59a4537e584ccc2eca3694
+F-100D,Pilot,pilot-HU-F2,Sight selectors,12,4,60,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-F2.zip,5819fd821e1f9b19ee626d4f543c394effb75ae7c529e1a662a911b4440043dc
+F-100D,Pilot,pilot-HU-F3,Radio navigation,13,4,62,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-F3.zip,ccb3e8e36386b1b2bf7e700540db41f4b9bcf23c5c727abe4917f6ddb0bd0411
+F-100D,Pilot,pilot-HU-F4,Pressure / test,11,4,59,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-F4.zip,d7f991fec680abffeb309aea6b442867195b3a93dfdee238c6c97ef7ffa3eeb4
+F-100D,Pilot,pilot-HU-G1,A-4 sight,7,3,65,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-G1.zip,36ad0a2d443f9995da37c1160999a87972b68ad777959a53a840318fe949942e
+F-100D,Pilot,pilot-HU-X1,Left indicators,23,3,112,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-X1.zip,a8e609d28801dfc9c6b5c4975c6dd8628ec456cb17cdf746f8ca2973d4691d7c
+F-100D,Pilot,pilot-HU-X2,Flight instruments,16,3,111,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-X2.zip,c08c861b04f97a8fa0bffcc68784ffb28c18aa0b8b42d3b9064ee8b42d20151b
+F-100D,Pilot,pilot-HU-X3,Flight reference,6,3,103,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-X3.zip,1847890f76e2ca4e9a57fa5e7e0324b7d2cfb9ed16174772cc1a564a49a5dbd2
+F-100D,Pilot,pilot-HU-X4,Course / systems,24,3,113,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-X4.zip,c82ecb624d1ab980670fbbe448780574282096e981a8470e1858e36530f92e28
+F-100D,Pilot,pilot-HU-X5,Engine / fuel,26,3,112,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-pilot-HU-X5.zip,10345856b06c3170b42442fdf92ead549b3c3f75c2412c5852b10dcfe17c91ea
+F-14B(U),RIO,rio-ptid,PTID · programmable tactical display,41,6,218,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-rio-ptid.zip,8ba7eebbaea397e0550ceb6402a5bfdd46a756ecc2d74b4bab4f9eca012fc497
+F-14B(U),RIO,rio-ptidaux,PTID auxiliary,8,4,26,https://github.com/robgrady/snappanel/releases/download/build-b2/B2-rio-ptidaux.zip,72fead20a2b4cddab977b695be94b070783930c1ea342e686acaed10b6f29ce7

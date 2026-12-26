@@ -34,6 +34,8 @@ orbit.addEventListener('change',draw)
 new ResizeObserver(fit).observe(canvas)
 function position(label){
  pose=label
+ model.showWires?.(label==='Rear')
+ if(model.showWires)model.highlight($('feature').value)
  $('spread').value=label==='Explode'?100:0
  model.spread(+$('spread').value/100)
  for(const e of $('poses').querySelectorAll('button'))e.setAttribute('aria-pressed',e.textContent===pose)
@@ -71,6 +73,7 @@ canvas.addEventListener('pointerup',e=>{
    const control=({'06-HDG':'hdg','08-CRS':'crs','07-BRT':'bright'})[label]
    if(control){model.state[control]=(model.state[control]+5)%(control==='bright'?101:360);switches();return}
  }
+ if(current.key.startsWith('rio-ptid')&&m.userData.ref?.startsWith('C')){isolateFeature(m.userData.ref);return}
  const ref=model.p?.pieces.find(a=>a.code===label)
  $('readout').textContent=label+(ref?'  /  '+ref.role:'')
 })
@@ -81,7 +84,7 @@ function isolateFeature(ref){
  const s=schedules[current.key]
  const matching=type=>s[type]?.slice(1).filter(row=>row[1]===ref)||[]
  const nets=matching('Wiring'),outs=matching('Outputs')
- $('readout').textContent=ref?$('feature').selectedOptions[0].textContent+'   /   '+(nets.length?nets.map(r=>r[4]+' → '+r[6]).join('   '):outs.length?outs.map(r=>r[0]+' · '+r[4]).join('   /   '):'Inspect the print list'):'Complete module'
+ $('readout').textContent=ref?$('feature').selectedOptions[0].textContent+'   /   '+(nets.length?nets.filter(r=>r[2]!=='OPEN').map(r=>current.key.startsWith('rio-ptid')?r[2]+' · PCB '+r[0]+' '+r[3]+' → '+r[5]+' → '+r[6]:r[4]+' → '+r[6]).join('   '):outs.length?outs.map(r=>r[0]+' · '+r[4]).join('   /   '):'Inspect the print list'):'Complete module'
  table(nets.length?'Wiring':outs.length?'Outputs':'Print')
 }
 $('feature').onchange=()=>isolateFeature($('feature').value)
@@ -136,8 +139,11 @@ async function show(){
  $('title').textContent=p.name;document.title=p.name+' · SnapPanel'
  $('meta').textContent=[p.station,p.id,Math.round(p.w*10)/10+' × '+Math.round(p.h*10)/10+' mm'].join('   /   ')
  $('hub').href='../aircraft/#f14'+v.toLowerCase()+'/'+k
- $('kit').href='https://github.com/robgrady/snappanel/releases/download/build-b1/B1-'+k+'.zip'
- $('record').href='../bench/?variant='+v+'#'+k
+ const upgraded=k==='rio-ptid'||k==='rio-ptidaux'
+ $('record').textContent=upgraded?'B2 · Trace & test keys':'Print parts · B1'
+ $('kit').textContent=upgraded?'B2 kit ZIP':'B1 kit ZIP'
+ $('kit').href=upgraded?'https://github.com/robgrady/snappanel/releases/download/build-b2/B2-'+k+'.zip':'https://github.com/robgrady/snappanel/releases/download/build-b1/B1-'+k+'.zip'
+ $('record').href=upgraded?'../bench/?trace=1#'+k:'../bench/?variant='+v+'#'+k
  $('guide').href='../bench/guides/'+k+'.pdf'
  $('bom').href='../bench/bom/'+k+'.xlsx'
  $('d1').hidden=k!=='vdi';$('status').hidden=k==='vdi'
@@ -150,7 +156,7 @@ async function show(){
  const [base,b1]=await Promise.all([readBin('./sheets.bin'),fetch('../bench/'+k+'.json').then(r=>r.json())])
  if(stamp!==revision)return
  const {Printed,BOM,Slicing,...reference}=base[k]
- schedules={[k]:{...b1.sheets,...reference,Buy:b1.sheets.Buy,Print:b1.sheets.Print}}
+ schedules={[k]:upgraded?b1.sheets:{...b1.sheets,...reference,Buy:b1.sheets.Buy,Print:b1.sheets.Print}}
  $('tabs').replaceChildren(...Object.keys(schedules[k]).filter(n=>schedules[k][n].length>1).map(n=>{
    const b=document.createElement('button');b.textContent=n;b.onclick=()=>table(n);return b
  }))
@@ -162,7 +168,7 @@ async function show(){
  if(stamp!==revision)return
  model=kit;scene.add(model.root);position('Front')
  $('readout').textContent='Drag to orbit   /   Scroll to zoom   /   Click to identify a part'
- $('note').textContent=(model.p?.note||'Use the D1 live controls to test brightness and warning lamps.')+' Hardware and loom positions are illustrative. Only the first local PCB is shown where space allows.'
+ $('note').textContent=upgraded?b1.note+' Select a key to trace its contacts. Open Trace & test keys for the rear wiring view.':(model.p?.note||'Use the D1 live controls to test brightness and warning lamps.')+' Hardware and loom positions are illustrative. Only the first local PCB is shown where space allows.'
  $('features').hidden=!model.isolate
  if(model.isolate)$('feature').replaceChildren(new Option('All parts',''),...schedules[k].Controls.slice(1).map(r=>new Option(r[0]+' · '+r[1],r[0])))
  $('hsd').hidden=k!=='hsd'

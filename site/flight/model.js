@@ -5,7 +5,12 @@ import {unzlibSync,unzipSync} from 'three/examples/jsm/libs/fflate.module.js'
 import {loadVDI} from '../vdi/model.js'
 import {brush,legends,dial,scope,inset} from './paint.js'
 import roster from './data/list.json'
+import {assembled} from '../b2/model.js'
 export {roster}
+for(const a of roster)if(a.key.startsWith('rio-ptid')){
+ a.id='B2-'+a.key;a.url='https://github.com/robgrady/snappanel/releases/download/build-b2/'+a.id+'.zip'
+ if(a.key==='rio-ptidaux')Object.assign(a,{w:126,h:46})
+}
 let upgrades
 function loadB1(base){
  return upgrades??=fetch(base+'../bench/parts.zip').then(async r=>{
@@ -63,6 +68,7 @@ export function stationLink(p,variant,rig='mts'){
  return '../?rig='+rig+'&aircraft='+(b?'f14':'kitBU')+'#view=front&panel='+panel+'&detail='+p.key
 }
 export async function instrument(k,base='./',density=7){
+ if(k==='rio-ptid'||k==='rio-ptidaux')return assembled(k,base+'../bench/')
  if(k==='vdi')return loadVDI(base+'../vdi/D1.bin')
  const [[records,solids],sheets,h1]=await Promise.all([readBin(base+'bank.bin'),readBin(base+'sheets.bin'),k==='hsd'?readBin(base+'H1.bin'):null])
  const p=records[k],root=new T.Group(),materials=new Map(),layers=new Map(),state={hdg:0,bright:86,crs:0,mode:'nav',fault:true}

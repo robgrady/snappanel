@@ -51,7 +51,7 @@ function resources(p){
     group.append(node('h3',labels[key]),...entries.map(pair=>link(...pair)))
     $('files').append(group)
   }
-  if(p.layout)$('files').append(node('p','This bay shows the starter layout. It has no dedicated kit or wiring schedule.'))
+  if(p.layout&&!p.b2)$('files').append(node('p','This bay shows the starter layout. It has no dedicated kit or wiring schedule.'))
   else if(p.op){
     const credit=['OP-ALT','OP-VVI'].includes(p.id)?'Des (Des-mundo)':'Biggus (Biggus22)'
     $('files').append(node('p',credit+' · OpenPhantom. Check the original project for license terms and build notes.'))
@@ -84,8 +84,8 @@ async function preview(p){
   $('model').style.visibility='hidden'
   $('angles').hidden=true
   $('message').textContent=''
-  $('diagram').hidden=!p.layout
-  if(p.layout){diagram(p);return}
+  $('diagram').hidden=!p.layout||!!p.b2
+  if(p.layout&&!p.b2){diagram(p);return}
   $('message').textContent='Loading 3D preview…'
   try{
     const {viewer}=await import('./preview.js')
@@ -122,7 +122,7 @@ function select(p,reveal=false){
   $('meta').textContent=[p.code,p.collection===p.code?null:p.collection,locationOf(p)].join(' · ')
   $('name').textContent=p.name
   document.title=p.name+' · '+plane.name+' · SnapPanel'
-  $('caption').textContent=p.layout?'Starter layout · Choose a bay':p.stl?'Print preview · Face STL':p.op?'OpenPhantom · Reference model':p.r4?'Assembly preview · Open B1 parts for print geometry':'3D assembly · Drag to rotate'
+  $('caption').textContent=p.b2?'B2 assembly · Actual print geometry':p.layout?'Starter layout · Choose a bay':p.stl?'Print preview · Face STL':p.op?'OpenPhantom · Reference model':p.r4?'Assembly preview · Open B1 parts for print geometry':'3D assembly · Drag to rotate'
   $('note').textContent=p.note||''
   resources(p)
   preview(p)

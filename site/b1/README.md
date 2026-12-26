@@ -2,6 +2,8 @@
 
 [Choose a module](https://robgrady.github.io/snappanel/bench/) · [Check the index](data/B1-index.csv) · [Download the kits](https://github.com/robgrady/snappanel/releases/tag/build-b1)
 
+The [B2 extension](../b2/) supersedes the B1 PTID and auxiliary controls. Use the B2 mounting patterns and wiring for both.
+
 ## Module standard
 
 The [replica fidelity rules](../../prototypes/R3.7/Pilot/Replica/) and [workshop checklist](../../prototypes/R3.7/Pilot/Replica/Workshop/#the-module-standard) apply to every aircraft, seat, front instrument and console. B1 adds four required lists to a new or revised module. A shared part is counted at every installation, even when a single STL supplies multiple controls. Keep geometry full-size and use multiple bays when necessary.

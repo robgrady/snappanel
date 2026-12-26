@@ -2,16 +2,19 @@ import * as T from 'three'
 import {STLLoader} from 'three/examples/jsm/loaders/STLLoader.js'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 import {unzipSync} from 'three/examples/jsm/libs/fflate.module.js'
-import list from './data/list.json'
+import legacy from './data/list.json'
+import fleet from '../b2/data/list.json'
+import {assembly,filesFor} from '../b2/model.js'
+const list=[...legacy.filter(m=>!fleet.some(n=>n.id===m.id)),...fleet]
 const $=id=>document.getElementById(id),air=$('air'),seat=$('seat'),pick=$('pick'),search=$('search')
 const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.1,4000),canvas=document.querySelector('canvas')
 let renderer,orbit,model,active,files,revision=0,blob,selected,sheet
 const draw=()=>renderer?.render(scene,camera)
 function reset(){
  if(!model)return
- const a=canvas.clientWidth/canvas.clientHeight,d=model.geometry.boundingSphere.radius*1.16
+ const a=canvas.clientWidth/canvas.clientHeight,d=model.isGroup?model.userData.radius:model.geometry.boundingSphere.radius*1.16
  camera.top=Math.max(d,d/a);camera.bottom=-camera.top;camera.right=camera.top*a;camera.left=-camera.right
- camera.zoom=1;camera.position.set(70,-172,490);camera.updateProjectionMatrix()
+ camera.zoom=1;camera.position.set(...(model.userData.camera||[70,-172,490]));camera.updateProjectionMatrix()
  orbit.target.set(0,0,0);orbit.update();draw()
 }
 try{
@@ -53,7 +56,7 @@ function options(wanted){
 function seats(wanted){
  assign(seat,Array.from(new Set(list.filter(fits).map(m=>m.seat))).map(v=>[v,v]),wanted)
 }
-const path=(k,n='')=>'./'+(air.value==='F-4E'?'':'?variant='+(air.value==='F-14B'?'B':'BU'))+'#'+k+(n?'~'+encodeURIComponent(n):'')
+const path=(k,n='')=>'./'+(!air.value.startsWith('F-14')?'':'?variant='+(air.value==='F-14B'?'B':'BU'))+'#'+k+(n?'~'+encodeURIComponent(n):'')
 function go(){
  if(!pick.value)return
  history.pushState(null,'',path(pick.value));load()
@@ -70,6 +73,7 @@ function highlight(){
  }
 }
 function inspect(n,scroll=false){
+ $('save').hidden=false
  const row=active.sheets.Print.slice(1).find(x=>x[1]===n),alt=active.sheets.Options?.slice(1).find(x=>x[2]===n)
  if(!row&&!alt)return
  const [qty,name,refs,size,note]=row||[alt[1],alt[2],alt[3],null,alt[4]]
@@ -78,19 +82,19 @@ function inspect(n,scroll=false){
  $('part').textContent=name
  $('ref').textContent=(row?'Print':alt[0])+' × '+qty+'   /   '+refs
  $('note').textContent=note;$('size').textContent=size||''
- $('report').href='https://github.com/robgrady/snappanel/issues/new?'+new URLSearchParams({title:'[B1 fit] '+active.id+' / '+name,body:[air.value+' • '+seat.value+' • '+refs,location.href,'','Print profile and material','Hardware and rig','Expected fit','Measured result in mm','Photo','Retest'].join('\n')})
+ $('report').href='https://github.com/robgrady/snappanel/issues/new?'+new URLSearchParams({title:(active.b2?'[B2 fit] ':'[B1 fit] ')+active.id+' / '+name,body:[air.value+' • '+seat.value+' • '+refs,location.href,'','Print profile and material','Hardware and rig','Expected fit','Measured result in mm','Photo','Retest'].join('\n')})
  if(scroll&&innerWidth<851)$('preview').scrollIntoView({block:'start'})
  if(!files)return
  const data=files[name+'.stl']
  if(blob)URL.revokeObjectURL(blob)
  $('save').href=blob=URL.createObjectURL(new Blob([data],{type:'model/stl'}));$('save').download=name+'.stl'
  if(!renderer){$('status').textContent='WebGL unavailable. The STL is ready to download.';return}
- if(model){scene.remove(model);model.geometry.dispose();model.material.dispose()}
+ if(model){scene.remove(model);free(model)}
  const g=new STLLoader().parse(data.slice().buffer);g.computeBoundingBox()
  const bounds=g.boundingBox.getSize(new T.Vector3())
  if(!size)$('size').textContent=bounds.toArray().map(n=>Math.round(n*10)/10).join(' × ')+' mm'
  g.center();g.computeBoundingSphere()
- const detail=/Globe-|^T1-|Dial-|Relief-|Knob-|Wheel-|Flag-|Static-watch|Strip-|Counter-|Index-cap|Readout/.test(name)
+ const detail=(active.b2&&active.poses.find(r=>r[0]===name)?.[7]!=='')||/Globe-|^T1-|Dial-|Relief-|Knob-|Wheel-|Flag-|Static-watch|Strip-|Counter-|Index-cap|Readout/.test(name)
  const dark=new T.Color(0x24363d),light=new T.Color(0xfce8b9)
  if(detail){
   const a=g.attributes.position,c=[]
@@ -106,7 +110,7 @@ function inspect(n,scroll=false){
 }
 function table(tab){
  sheet=tab
- const hints={Print:'Select a filename to rotate the part or download its STL. Quantities cover one passive assembly.',Buy:'Select one mounting route. Screen and Physical are alternative donor plans. Verify sizes before ordering.',Cut:'Measure on the bench. Stock dimensions and lead lengths use millimetres.',Assemble:'Use this order with the current B1 quantities. Keep power disconnected.',Plates:'3MF files in the kit. One run per plate. A1 estimate with a 0.4 mm nozzle, 0.2 mm layers and generic PLA.',Positions:'Selected part origins in mm. Z points toward the user. '+(active.rev==='R4'?'Center origin. Y up. Positive angles counterclockwise.':'Top left origin. Y down. Positive angles clockwise.'),Options:'Select an optional STL to inspect it. These pieces are outside the default count.'}
+ const hints={Print:'Select a filename to rotate the part or download its STL. Quantities cover one passive assembly.',Buy:'Select one mounting route. Screen and Physical are alternative donor plans. Verify sizes before ordering.',Cut:'Measure on the bench. Stock dimensions and lead lengths use millimetres.',Assemble:'Use this order with the current print quantities. Keep power disconnected.',Plates:'3MF files in the kit. One run per plate. A1 estimate with a 0.4 mm nozzle, 0.2 mm layers and generic PLA.',Positions:'Selected part origins in mm. Z points toward the user. '+(active.rev==='R4'||active.b2?'Center origin. Y up. Positive angles counterclockwise.':'Top left origin. Y down. Positive angles clockwise.'),Options:'Select an optional STL to inspect it. These pieces are outside the default count.'}
  $('hint').textContent=hints[tab]||'Reference for a working version. Verify exact components and unpowered continuity before use.'
  for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.textContent===tab)
  const t=document.createElement('table'),h=t.createTHead(),body=t.createTBody()
@@ -123,6 +127,8 @@ function table(tab){
  $('grid').replaceChildren(t);$('grid').scrollTop=0;$('grid').scrollLeft=0;highlight()
 }
 async function load(){
+ stop();$('trace').hidden=$('assemblybar').hidden=true
+ const requestedTrace=new URLSearchParams(location.search).has('trace')
  const id=++revision,[key,part]=location.hash.slice(1).split('~')
  const m=list.find(v=>v.id===key)||list.find(v=>v.id==='FP-04')
  const variant=new URLSearchParams(location.search).get('variant')==='BU'?'F-14B(U)':'F-14B'
@@ -130,18 +136,26 @@ async function load(){
  const v=air.value==='F-14B'?'B':'BU'
  seats(m.seat);search.value='';options(m.id)
  $('stamp').textContent=[air.value,m.seat,m.id].join('   /   ')
- document.title=m.name+' · B1 | SnapPanel';$('title').textContent=m.name
+ $('revision').textContent=(m.b2?'B2':'B1')+' · Bench trial';document.title=m.name+' | SnapPanel';$('title').textContent=m.name
  $('stats').textContent=m.count+' printed pieces   ·   '+m.plates+' plates   ·   about '+m.grams+' g of PLA'
  $('aircraft').href='../aircraft/#'+(m.rev==='R4'?'f4e':'f14'+v.toLowerCase())+'/'+m.id
  $('kit').href=m.kit;$('bom').href='bom/'+m.id+'.xlsx';$('pdf').href='guides/'+m.id+'.pdf'
  $('assembly').href=m.rev==='R4'?'../front/assembly/#'+m.id:'../flight/?variant='+v+'#'+m.id
  $('mounted').href=m.rev==='R4'?'../front/print/#'+m.id:'../?rig=mts&aircraft='+(v==='B'?'f14':'kitBU')+'#view=front&panel='+(m.seat==='RIO'?'kit'+v+'Rio':v==='B'?'f14':'kitBU')+'&detail='+m.id
+ if(m.b2){
+   const link={'F-14B(U)':'f14bu','F-4N':'f4n','F/A-18C':'fa18c','F-16C':'f16c','A-10C II':'a10cii','F-100D':'f100d'}[m.air]
+   $('aircraft').href='../aircraft/#'+link+'/'+m.id.replace(link+'-','')
+   if(m.rev!=='PTID')$('mounted').href=$('assembly').href=$('aircraft').href
+ }
+ $('assembly').textContent=m.b2&&m.rev!=='PTID'?'Aircraft view ↗':'Assembly ↗'
+ $('mounted').textContent=m.b2&&m.rev!=='PTID'?'Aircraft view':'Mounted view'
  $('status').textContent='Loading print files…';files=null;selected=null;$('save').removeAttribute('href')
- if(model){scene.remove(model);model.geometry.dispose();model.material.dispose();model=null;draw()}
+ if(model){scene.remove(model);free(model);model=null;draw()}
  try{
   const res=await fetch(m.id+'.json'),json=await res.json()
   if(id!==revision)return
   active=json
+  $('notice').textContent=m.b2?active.note:'Print each 3MF plate once or use the STL quantities. Check hardware and service clearance on an unpowered sample.'
   $('tabs').replaceChildren(...Object.keys(active.sheets).map(key=>{const b=document.createElement('button');b.textContent=key;b.onclick=()=>table(key);return b}))
   const n=decodeURIComponent(part||''),option=active.sheets.Options?.some(r=>r[2]===n)
   table(option?'Options':'Print')
@@ -149,13 +163,146 @@ async function load(){
   const start=option||choices.some(r=>r[1]===n)?n:choices.find(r=>/Globe-N|^T1-.*-C[0-9]+-(?!Tape)|^Dial-[a-z0-9]{4,}|Static-watch|^07-Outer|^06-HDG|Relief-/.test(r[1]))?.[1]||choices.find(r=>/^Knob-/.test(r[1]))?.[1]||choices[0][1]
   inspect(start)
   if(!part)history.replaceState(null,'',path(m.id))
-  const library=await getfiles(m)
+  const library=await (m.b2?filesFor(m.id,'./'):getfiles(m))
   if(id!==revision)return
   files=library
+  if(m.b2){
+   prepare()
+   if(!part&&selected===start){
+    const trace=m.ports&&requestedTrace
+    showAssembly(trace?'loom':'face')
+    if(trace)table('Wiring')
+    return
+   }
+  }
   const chosen=selected
   inspect(chosen)
   if(!part&&chosen===start)history.replaceState(null,'',path(m.id))
  }catch(e){if(id===revision){$('status').textContent='Preview unavailable. Try the fit kit ZIP.';console.error(e)}}
 }
+
+let currentAssembly,testing=0,seen=new Set(),was=[],blocked=[],held=new Set()
+function free(object){
+ currentAssembly=null
+ object.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose()})
+}
+function showAssembly(mode){
+ if(!files||!active?.b2||!renderer)return
+ if(model){scene.remove(model);free(model)}
+ selected='';highlight()
+ currentAssembly=assembly(active,files,mode)
+ model=currentAssembly.root
+ if(mode==='explode')currentAssembly.spread(1)
+ const box=new T.Box3().setFromObject(model),size=box.getSize(new T.Vector3())
+ model.position.sub(box.getCenter(new T.Vector3()))
+ model.userData.radius=Math.max(size.x,size.y,size.z)*.58
+ model.userData.camera=mode==='loom'?[0,-35,-610]:mode==='explode'?[400,-205,280]:[0,-3,540]
+ scene.add(model);reset()
+ $('part').textContent=({face:'Face assembly',explode:'Exploded assembly',service:'Board mounts',loom:'Rear wiring diagram'})[mode]
+ $('size').textContent=mode==='loom'?'Signal colors follow the board rows. Light wires show returns.':''
+ $('ref').textContent=active.id+' / '+(mode==='loom'?'Proposed routes':'Print geometry')
+ $('note').textContent=mode==='loom'?'Routing is schematic. Boards are spread out for tracing. Use the wiring schedule for pin numbers and measure actual wire lengths on your rig.':mode==='service'?'Independent bench layout. Check rear clearance on the rig.':'Select an STL from Print to download a single part.'
+ $('save').hidden=true;$('status').textContent=''
+ $('report').href='https://github.com/robgrady/snappanel/issues/new?'+new URLSearchParams({title:'[B2] '+active.id+' • '+mode,body:active.url+'\n\nSetup and revision\nExpected result\nObserved result\nMeasurements and photos\n'})
+ history.replaceState(null,'','./'+(mode==='loom'?'?trace=1':'')+'#'+active.id)
+ if(mode==='loom'){table('Wiring');trace($('contact').value)}
+}
+function trace(ref){
+ if(!active?.b2)return
+ $('contact').value=ref
+ currentAssembly?.highlight(ref)
+ $('nets').replaceChildren()
+ if(!ref)$('nets').textContent='Showing all inputs. Choose a control to isolate its signal and return paths.'
+ const label=active.sheets.Controls.find(r=>r[0]===ref)?.[1]
+ for(const [b,id,t,p,q,plug,host]of active.sheets.Wiring.slice(1)){
+  if(!ref||id!==ref||t==='OPEN')continue
+  const div=document.createElement('div')
+  div.textContent=label+' '+t+' → PCB '+b+' · '+p+' → '+q+' → '+plug+' → '+host
+  $('nets').append(div)
+ }
+ for(const button of $('probe').children)button.setAttribute('aria-pressed',button.value===ref)
+ draw()
+}
+function prepare(){
+ $('assemblybar').hidden=false;$('service').hidden=!active.ports
+ $('trace').hidden=!active.ports
+ if(!active.ports)return
+ const rows=active.sheets.Controls.slice(1).filter(c=>active.sheets.Wiring.some(a=>a[1]===c[0]&&a[2]!=='OPEN'))
+ assign($('contact'),[['','All inputs'],...rows.map(([r,t])=>[r,r+' · '+t])])
+ $('probe').replaceChildren()
+ for(const [ref,t,kind]of rows)if(kind==='Key'){
+  const b=document.createElement('button');b.value=ref;b.textContent=t
+  b.onclick=()=>{if(!currentAssembly)showAssembly('face');trace(ref)}
+  $('probe').append(b)
+ }
+ $('padtest').hidden=active.rev!=='PTID'
+ trace('')
+}
+$('contact').onchange=()=>{if(!currentAssembly)showAssembly('face');trace($('contact').value)}
+$('whole').onclick=()=>showAssembly('face')
+$('explode').onclick=()=>showAssembly('explode')
+$('service').onclick=()=>showAssembly('service')
+$('rear').onclick=()=>showAssembly('loom')
+let down
+canvas.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY])
+canvas.addEventListener('pointerup',e=>{
+ if(!currentAssembly||!active.ports||!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return
+ const ray=new T.Raycaster(),r=canvas.getBoundingClientRect()
+ ray.setFromCamera({x:2*(e.clientX-r.left)/r.width-1,y:1-2*(e.clientY-r.top)/r.height},camera)
+ const ref=ray.intersectObject(model,true)[0]?.object.userData.ref
+ if([...$('contact').options].some(o=>o.value===ref))trace(ref)
+})
+function stop(){
+ cancelAnimationFrame(testing);testing=0
+ $('game').hidden=true;seen.clear();was=[];blocked=[];held.clear()
+ for(const b of $('probe').children){delete b.dataset.seen;delete b.dataset.down}
+}
+function pads(){try{return Array.from(navigator.getGamepads?.()||[]).filter(Boolean)}catch{return []}}
+function start(){
+ const prev=$('devices').value
+ stop();$('game').hidden=false
+ assign($('devices'),pads().map(p=>[String(p.index),p.id+' • '+p.buttons.length+' buttons']),prev)
+ const buttons=[...$('probe').children],n=buttons.length
+ const tick=()=>{
+  const g=pads().find(a=>String(a.index)===$('devices').value)
+  if(g){
+   const input=g.buttons.map(b=>b.pressed),total=input.filter(Boolean).length
+   if(!was.length)blocked=input.slice()
+   for(let i=0;i<n;i++){
+    const b=buttons[i]
+    if(input[i]){
+     b.dataset.down=''
+     if(total>1)blocked[i]=true
+     if(!was[i]&&!blocked[i]){held.add(i);if(!currentAssembly)showAssembly('face');trace(b.value)}
+    }else{
+     delete b.dataset.down
+     if(was[i]&&held.has(i)&&!blocked[i]&&!total){seen.add(i);b.dataset.seen=''}
+     held.delete(i);blocked[i]=false
+    }
+   }
+   was=input
+   $('response').textContent=seen.size+' / '+n+' single press and release cycles observed. '+(input.length<n?'This device reports only '+input.length+' buttons. ':'')+(total>1?'Multiple inputs. Release all buttons and retry. ':total?'Down • '+input.flatMap((v,i)=>v?[buttons[i]?.textContent||'Other #'+(i+1)]:[]).join(', '):'Use controller buttons 1–'+n+' in the order above. Check the displayed label against each physical key. ')+'Browser inputs only. DCS bindings require a separate test.'
+  }else{
+   was=[];blocked=[];held.clear()
+   for(const b of buttons)delete b.dataset.down
+   $('response').textContent='No controller input. Activate a gamepad button, release it and select Rescan. A keyboard-only controller will not appear here.'
+  }
+  testing=requestAnimationFrame(tick)
+ }
+ tick()
+}
+$('devices').onchange=$('scan').onclick=$('padtest').onclick=start
+$('recordtest').onclick=()=>{
+ const rows=[['Kit','Control','Ref','Button','PCB','NO pad','COM pad','NO contact','Return','Proposed host','Browser cycle','Meter','DCS','UTC']]
+ const now=new Date().toISOString()
+ for(const [i,b]of [...$('probe').children].entries()){
+  const [no,com]=active.sheets.Wiring.filter(row=>row[1]===b.value)
+  rows.push([active.id,b.textContent,b.value,i+1,no[0],no[3],com[3],no[5],com[5],no[6],seen.has(i)?'Observed':'Pending','Pending','Pending',now])
+ }
+ const a=document.createElement('a')
+ const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}))
+ a.href=url;a.download='B2-'+active.id+'-input-check.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+$('stoptest').onclick=stop
 window.addEventListener('popstate',load)
 load()

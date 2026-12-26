@@ -41,7 +41,9 @@ function cylinder(p,shape,color,point){
  p.add(m)
  return m
 }
+import {assembled} from '../b2/model.js'
 async function make(p,ready,models){
+ if(p.b2)return assembled(p.b2)
  if(p.flight)return instrument(p.id,'../flight/')
  if(p.r4){
    await (assemblies??=bank(models))

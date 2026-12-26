@@ -173,7 +173,18 @@ const fitWings=Object.fromEntries(hardwareModel.filter(([g,n])=>g==='samples'&&/
 connected=insert(connected,'const printMaterials=', 'const fitWings='+JSON.stringify(fitWings)+';\nconst trayParts='+JSON.stringify(trayParts)+';\nconst printMaterials=')
 // D1 stays in the integrated cockpit. Archived lift studies retain their own faces.
 cockpit=insert(cockpit,'<div id="equipment" hidden>',read('vdi/cockpit.html')+'<div id="equipment" hidden>')
-connected=insert(connected,'const builtDash=',read('vdi/cockpit.js')+'\nconst builtDash=')
+connected=insert(connected,'const builtDash=',read('vdi/cockpit.js')+'\n'+read('b2/cockpit.js')+'\nconst builtDash=')
+connected=insert(connected,'function refreshPlan(){','function refreshPlan(){b2revision++;')
+connected=insert(connected,'if(k===b.id)continue','if(b2side(b,k)||k===b.id)continue')
+connected=insert(connected,'function addDash(key){','function addDash(key){b2dash(key);')
+connected=insert(connected,'function mesh(shape,m,n){',`if(b2ids.has(b2face(p.code))){b2mount(b2face(p.code),x,y,z,dd,true);continue}
+   function mesh(shape,m,n){`)
+connected=insert(connected,' const chosen=pilotFronts[layout]',` if(d.starter)return layout===d.starter
+ const pre=layout==='f16'?'f16c':layout==='fa18'?'fa18c':''
+ if(pre&&!d.dash&&['display','front'].includes(d.role)&&b2loaded.has(pre+'-bay-'+d.tag))return d.name==='Display_base'||d.name==='Front_module'
+ const chosen=pilotFronts[layout]`)
+connected=connected.replace('Static instrument cards.','Printed fit models and instrument cards.')
+
 connected=insert(connected,'function extraVisible(d){',`function extraVisible(d){
  if(layout==='f14classic'&&d.tag==='X3')return d.variant==='f14'||d.name==='Display_base';`)
 connected=insert(connected,"+d.detail\n}\nfunction locate()", "+d.detail\n showVDIStation()\n}\nfunction locate()")
@@ -184,7 +195,7 @@ connected=insert(connected,'function preset(k){',`function preset(k){
  if(deckID()&&rig!=='desk'&&k==='pilot')return [0,-20,...views.pilot.slice(2)]`)
 connected=insert(connected,'function reset(){','function reset(){focused="";')
 connected=insert(connected,'function draw(){','function draw(){syncVDI();')
-connected=insert(connected,'renderer.render(scene,activeCam)','showVDIState();renderer.render(scene,activeCam)')
+connected=insert(connected,'renderer.render(scene,activeCam)','showVDIState();renderer.domElement.dataset.b2=new Set(items.filter(o=>o.visible&&o.userData.b2).map(o=>o.userData.b2)).size;renderer.render(scene,activeCam)')
 connected=insert(connected,'function locate(){',`function locate(){
  if(selection==='X3'&&d1Active()){zoomPart(modulePick.value);return}`)
 out('index.html',bundle(cockpit,connected))
@@ -324,5 +335,7 @@ import {publishFlight} from './flight/build.mjs'
 publishFlight()
 import {publishB1} from './b1/build.mjs'
 publishB1()
+import {publishB2} from './b2/build.mjs'
+publishB2()
 import {publishAircraft} from './aircraft/build.mjs'
 publishAircraft()

@@ -10,6 +10,10 @@ Choose your rig and aircraft in the cockpit. Use **Arrange** to move a panel, **
 
 ## Print a complete trial set
 
+[Browse the B2 kits](https://github.com/robgrady/snappanel/releases/tag/build-b2) · [B2 coverage and test procedure](site/b2/) · [Check the 20 PTID keys](https://robgrady.github.io/snappanel/bench/?trace=1#rio-ptid)
+
+B2 adds the A-10C II, F-100D, F-16C, F/A-18C and the F-4N ACLS. Counts include alternative fits and 52 shared starter adaptations. Use B2 for the F-14B(U) RIO PTID and auxiliary keypad. Their previous carrier, wiring and drilling patterns are superseded.
+
 [Choose an aircraft and crew station](https://robgrady.github.io/snappanel/bench/) · [B1 kits](https://github.com/robgrady/snappanel/releases/tag/build-b1) · [Build standard and evidence](site/b1/)
 
 Use **Print, Buy, Cut and Assemble** for every module. B1 covers 135 F-4E pilot and WSO designs and 89 F-14B and F-14B(U) pilot and RIO designs. Select an STL to inspect the actual part and report a fit result. Print the supplied 3MF plates once or use the counted STL list. Standard hardware and electronics can be bought. The dial faces and indexed grips belong in the print set. These are passive fit trials. Check the original nested references for wiring and alternative mechanisms.

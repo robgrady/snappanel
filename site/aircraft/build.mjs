@@ -144,6 +144,8 @@ export function publishAircraft(){
  const boards=new Map(json('dist/pcb/allocations.json').map(b=>[b.key,b]))
  const replicas=new Map(json(base+'Pilot/Replica/data.json').map(p=>[p.key,p]))
  const releases=new Map(json('b1/data/list.json').map(m=>[m.id,m]))
+ const b2=new Map(json('b2/data/list.json').map(m=>[m.id,m]))
+ const used=new Set()
  const planes=fleet.map(config=>{
    const a={...config,items:[],views:[],links:[]}
    const group=groups[a.kit]
@@ -210,7 +212,7 @@ export function publishAircraft(){
    }
    if(group){
      group.data.forEach((p,i)=>a.items.push(compact(a,p,group,boards,sheets,i)))
-     a.links.push(['Pilot kit ZIP','../pilot/'+group.zip],['Kit parts list','../pilot/'+a.kit+'/Shopping.csv'],
+     a.links.push(['Pilot kit ZIP',downloads+'build-b2/'+group.zip],['Kit parts list','../pilot/'+a.kit+'/Shopping.csv'],
        ['Kit wiring view',cockpit('kit'+a.kit,'wire')])
    }
    const small=first.filter(p=>a.name.startsWith(p.family+' '))
@@ -235,6 +237,17 @@ export function publishAircraft(){
        m.note='B1 · '+row.count+' pieces on '+row.plates+' plates. '+m.note.replace(/^\d+ print entries · /,'')
      }
    }
+   for(const p of a.items){
+    const id=(p.layout?a.id+'-':'')+p.id,q=b2.get(id)
+    if(!q)continue
+    used.add(id);p.b2=id
+    const path='../bench/#'+id
+    p.note='B2 · '+q.count+' pieces on '+q.plates+' plates. '+(q.rev==='Layout'?'Starter adaptation. ':q.rev==='PTID'?(id==='rio-ptid'?'20 buttons and separate selector inputs. ':'Three momentary inputs. ')+'Replaces the earlier fit pattern. ':'')+p.note.replace(/^B1 · .*?plates\. /,'')
+    p.actions=p.actions.filter(([t,n])=>!n.startsWith('B1')&&!n.includes('Browse B1')&&!['STL','3MF'].includes(n))
+    p.actions.unshift(['model','B2 assembly',path],['print','Browse STLs',path],['print','B2 fit kit ZIP',q.kit],['guide','B2 build PDF','../bench/guides/'+id+'.pdf'],['guide','B2 BOM · Excel','../bench/bom/'+id+'.xlsx'])
+    if(q.ports)p.actions.unshift(['wire','Trace inputs','../bench/?trace=1#'+id])
+   }
+   if(a.items.some(m=>m.b2))a.links.unshift(['B2 print sets','../bench/#'+a.items.find(m=>m.b2).b2],['B2 BOMs',downloads+'build-b2/B2-BOMs.zip'])
    assert(a.items.length&&a.items.every(p=>p.name&&p.area))
    assert.equal(new Set(a.items.map(p=>p.id)).size,a.items.length)
    if(a.featured)assert(a.items.some(p=>p.id===a.featured))
@@ -243,6 +256,7 @@ export function publishAircraft(){
    return a
  })
  assert.equal(replicas.size,0)
+ assert.deepEqual([...b2.keys()].filter(k=>!used.has(k)),[])
  assert.equal(planes.flatMap(a=>a.items).filter(p=>p.stl).length,boards.size)
  const models=readdirSync('dist/front').find(f=>/^models-[a-f0-9]+\.js$/.test(f))
  assert(models)

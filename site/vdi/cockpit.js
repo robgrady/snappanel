@@ -98,11 +98,13 @@ function showVDIState(){
   $('#deckWires').href=dest+'&sheet=Wiring#'+k
   $('#hsdPattern').hidden=k!=='hsd'
   if(k==='hsd')$('#hsdPattern').textContent=pick.model.state.mode==='nav'?'Show repeat':'Show NAV'
-  $('#deckKit').href='https://github.com/robgrady/snappanel/releases/download/build-b1/B1-'+k+'.zip'
-  $('#deckKit').textContent='B1 ZIP'
+  const b2=k==='rio-ptid'||k==='rio-ptidaux'
+  $('#deckKit').href=b2?'https://github.com/robgrady/snappanel/releases/download/build-b2/B2-'+k+'.zip':'https://github.com/robgrady/snappanel/releases/download/build-b1/B1-'+k+'.zip'
+  $('#deckKit').textContent=b2?'B2 ZIP':'B1 ZIP'
   let bench=$('#deckBench')
   if(!bench){bench=document.createElement('a');bench.id='deckBench';bench.className=$('#deckKit').className;bench.textContent='Build B1';$('#deckKit').after(bench)}
-  bench.href='./bench/?variant='+mounted.variant+'#'+k
+  bench.textContent=b2?'Trace & test keys':'Build B1';bench.style.marginLeft='0.6em'
+  bench.href=b2?'./bench/?trace=1#'+k:'./bench/?variant='+mounted.variant+'#'+k
   $('#vdiBOM').href='./bench/bom/'+k+'.xlsx'
  }
  showVDIStation()
