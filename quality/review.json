@@ -1,12 +1,12 @@
 {
-  "tree": "c599a6a5bf23cc6c776d26cfa646033007d81d693c0eae6636c2c2b3d93b635f",
+  "tree": "63160d5daf5221cdcd9616acb00b524a577d5089d77c081e907e085b162e8abf",
   "decision": "publish",
-  "scope": "Build picker, 14 editable scenarios, six scopes, aircraft and navigation entry points, planner transfer with explicit confirmation, documentation, browser checks and public project handoff. No manufacturing files changed.",
-  "reviewer": "Codex integration review with Sim Team journey, replica source and independent browser reviews. Automated checks only. No human build acceptance.",
-  "sources": "Compared the aircraft library, pilot manifests, active quality catalog, bench sheets and planner records. Checked release assets and the OpenHornet v0.3.0 warnings, getting-started guidance and OpenPhantom 1e88154 scope. See site/picker/README.md for project credits and links.",
-  "digital": "Site build and review passed. 14 unit tests, 4429 generated files, 366 release digests, 364 active kits, 5701 print rows and 976 optional rows checked. Matched four design holds and ten restrictions. Chrome passed picker, navigation, planner and aircraft library suites. Checked 14 scenarios, 53 internal routes, 7 pilot starters, part selection, named save and reload, planner confirmation, printed restrictions and all 561 library entries.",
-  "visual": "Inspected the illustrated choices, aircraft handoff, plan cards and printed replica plan. Sim Team checked 28 responsive combinations. Retested placement on scope change, part deep link reload, short tray suppression, seat-specific references and usable bed changes after correction.",
-  "limitations": "Browser and document checks only. F-4N has one panel. Study views and unverified equipment need physical review. Keep the four A-10C II holds and LI1, LI2, W2 TACAN, F27 and entry restrictions. External replica references have independent release conditions. No new fit, wiring or simulator approval.",
+  "scope": "Correct compact side-panel CSV exports and the two disconnected bench guides. Flag centered 06 tray ties, surface assembly restrictions on all 49 affected entries and distinguish archived packages. No replacement hardware is released.",
+  "reviewer": "Codex integration review with separate mechanical, kit and browser QA agents. No human bench acceptance.",
+  "sources": "Compared SP24-A nets and pad schedules to controls and the installed bay addresses. Compared Hardware B connector envelopes and strap positions in the VP-04 model. All 47 affected B2 archives have identical 06 tray geometry. Eight already have a short-bay restriction. No physical failure count is implied.",
+  "digital": "14 unit tests passed. Local build passed 118 side designs, 1256 matching placements and 20968 terminal comparisons. Checked 364 current ZIPs, 366 release digests and 4429 site files. Retested 12 downloaded CSVs on MTS and SimFab including swapped positions, 66 OPEN contacts and 78 named returns. Verified both bench ZIPs, the 49 notices and all 561 aircraft library entries.",
+  "visual": "Reviewed supported face and tray instructions, loom removal and the 4 mm rise before the 12 mm inward shift. Chrome review covered all 127 bench steps and both print editions for each panel, desktop, mobile, swaps, quality, archive labels and the picker.",
+  "limitations": "Corrective guidance only. Earlier downloads and W2 references can show superseded attachment instructions. The 06 tray mounting route, W2 TACAN mounting purchase, four A-10C II controls and entry restrictions remain open. The unpowered service path uses simplified housings and a movable loom. No physical installation, powered or simulator acceptance.",
   "blockers": [],
-  "rollback": "Withhold Pages or revert this picker revision through a reviewed correction if navigation, plan transfer or restriction display regresses. Preserve browser plans and the prior kits."
+  "rollback": "Pause the Pages dispatch on a regression. Keep the tray notices and publish a reviewed correction. Preserve the source packages and saved layouts. Recheck terminal exports before restoring previous code."
 }

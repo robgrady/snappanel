@@ -145,8 +145,8 @@ def draw_template(n,face):
             ('Face screws','The inner four circles show 3.5 mm clearance holes. The matching wing pilots are 2.5 mm before tapping M3. Keep the reliefs underneath.'),
             ('Controls','Measure the real bushings and check SP-Fit. Allow room below the face for the bodies and cable bends.')] if face else
            [('Bar ties','Dashed rectangles show two 150 × 10 × 3 mm support bars. Each gray slot pair takes one wrap around the underlying bar.'),
-            ('Other ties',('The other 18 slots take nine ties. Use a band and two lead ties per connector pair. Leave latches accessible.' if multi else 'Pass one lead tie through each end pair. Check independent housing support and allow slack before closing the face.')),
-            ('Service',('Fit D8-A and D8-B first. Reverse A6 and install it last. Remove A6 first and operate latches off the tray.' if multi else 'Lift the mated pair off the tray before releasing the latches. Separate the housings without pulling on the wires.'))])
+            ('Other ties',('The other 18 slots take nine ties. Use a band and two lead ties per connector pair. Leave latches accessible.' if multi else 'The proposed end slots place both straps across pin 1 leads. These positions need revision.')),
+            ('Service',('Move the loose loom clear. Remove A6 first. Lift each D8 by 4 mm, shift 12 mm inward and lift clear.' if multi else 'HOLD this tray. Straps overlap the latch and leads. Compare the drawing only. Skip tray printing and installation.'))])
     y=221
     for k,v in notes:
         text(L,y,k,10,'B')

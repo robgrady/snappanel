@@ -3,6 +3,9 @@ import {STLLoader} from 'three/examples/jsm/loaders/STLLoader.js'
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js'
 import {unzipSync} from 'three/examples/jsm/libs/fflate.module.js'
 import holds from '../../quality/holds.json'
+import assemblyLimits from '../../quality/assembly-limits.json'
+const restricted=new Set(assemblyLimits.flatMap(g=>g.ids))
+const hold06=new Set(assemblyLimits.filter(g=>g.message.startsWith('Hold 06 tray')).flatMap(g=>g.ids))
 import legacy from './data/list.json'
 import fleet from '../b2/data/list.json'
 import {assembly,filesFor} from '../b2/model.js'
@@ -161,6 +164,16 @@ async function load(){
  $('stats').textContent=m.count+' printed pieces   ·   '+m.plates+' plates   ·   about '+m.grams+' g of PLA'
  $('aircraft').href='../aircraft/#'+(m.rev==='R4'?'f4e':'f14'+v.toLowerCase())+'/'+m.id
  $('kit').href=m.kit;$('bom').href='bom/'+m.id+'.xlsx';$('pdf').href='guides/'+m.id+'.pdf'
+ if(restricted.has(m.id)){
+  $('kit').textContent='Archive ZIP ↓'
+  $('kit').classList.remove('primary')
+  $('pdf').textContent='Assembly restriction'
+  $('pdf').href='../quality/#'+m.id
+ }
+ if(m.id==='modules-VP-04'||m.id==='pilot-HG-02'){
+  $('pdf').href='../build/'+m.id.slice(-5)+'-Build.pdf'
+  $('pdf').textContent=m.id==='modules-VP-04'?'Face review PDF':'Bench guide PDF'
+ }
  $('assembly').href=m.rev==='R4'?'../front/assembly/#'+m.id:'../flight/?variant='+v+'#'+m.id
  $('mounted').href=m.rev==='R4'?'../front/print/#'+m.id:'../?rig=mts&aircraft='+(v==='B'?'f14':'kitBU')+'#view=front&panel='+(m.seat==='RIO'?'kit'+v+'Rio':v==='B'?'f14':'kitBU')+'&detail='+m.id
  if(m.b2){
@@ -173,6 +186,7 @@ async function load(){
  $('save').textContent=warning?'Archive STL ↓':'STL ↓'
  $('save').classList.toggle('primary',!warning)
  const short=['LI1','LI2'].includes(m.region),tacan=['HG-tacan','HU-tacan'].includes(m.id)
+ $('trayHold').hidden=!hold06.has(m.id)
  $('short').hidden=!short
  $('tacan').hidden=!tacan
  $('channels').hidden=!(m.rev==='Compact'&&m.ports)
@@ -185,6 +199,7 @@ async function load(){
   if(!res.ok||json.id!==m.id)throw Error('Kit identity mismatch')
   active=json
   $('notice').textContent=warning?'Earlier files remain available to identify existing builds. Use this version for visual comparison only.':m.b2?active.note:'Print each 3MF plate once or use the STL quantities. Check hardware and service clearance on an unpowered sample.'
+  if(hold06.has(m.id))$('notice').textContent='Hold the 06 tray. Review other parts separately. Skip any grouped plate containing the tray.'
   if(active.region==='LI1'||active.region==='LI2')$('notice').textContent='Stop at the tray step. The supplied 06 tray blocks the ties in these short bays. Check the SP8-A trial under Hardware.'
   $('tabs').replaceChildren(...Object.keys(active.sheets).map(key=>{const b=document.createElement('button');b.textContent=key;b.onclick=()=>table(key);return b}))
   const n=decodeURIComponent(part||''),option=active.sheets.Options?.some(r=>r[2]===n)

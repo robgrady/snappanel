@@ -81,12 +81,12 @@ The files contain geometry. Select and verify your own printer profile.
 
 2. For the 6.9 mm trial bore print {code}-Kit.3mf once. It contains one face and two wings. Do not add loose wings. For a 6.7 mm or 7.1 mm bore, skip the standard plate. Use the loose {code} face once and the matching loose wing twice. Keep both wing reliefs down. Use the 6.5 mm gauge hole only as a reference.
 
-3. Print one {tray} flat with guides up. This is a separate part. The transverse bars, matching receptacles and host supports are outside this print set.
+3. {"Print SP12-Tray flat with guides up. Clear the movable loom before service. Lift A6 first. Lift each D8 by 4 mm, shift 12 mm toward the center, then lift clear." if hog else "HOLD 06_WAGO_tray. Retained for comparison only. The modeled ties overlap the latch and pin 1 leads. Skip tray printing and installation in both formats."}
 
 {extra}
 
 STL alternative
-Use this folder instead of the 3MF prints. Print the two checks once each, one face, two copies of a single wing size and one tray. The unsuffixed SP12-Wing is 6.9 mm. The same knob choice applies.
+Use this folder instead of the 3MF prints. Print the two checks once each, one face, two copies of a single wing size and one tray only if cleared in step 3. The unsuffixed SP12-Wing is 6.9 mm. The same knob choice applies.
 
 For the C1 option, print one carrier in either format and one dummy board. Read C1 Carrier/SP24-C1.pdf before changing any screws. Use the longer forward screws only with C1 in place. Count the insulating posts as part of C1.
 

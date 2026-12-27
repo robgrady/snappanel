@@ -9,6 +9,7 @@ import {fleet} from './fleet.mjs'
 import {aircraftControls, instruments, starters} from '../../prototypes/R3.7/Source/aircraft.js'
 import {pairs} from '../../prototypes/R3.7/Front-Panel/dials.js'
 
+const assemblyLimits=new Map(JSON.parse(readFileSync('../quality/assembly-limits.json','utf8')).flatMap(g=>g.ids.map(id=>[id,g.message])))
 const holds=JSON.parse(readFileSync('../quality/holds.json','utf8'))
 const base='../prototypes/R3.7/'
 const read=file=>readFileSync(file,'utf8')
@@ -248,7 +249,15 @@ export function publishAircraft(){
     p.note='B2 · '+q.count+' pieces on '+q.plates+' plates. '+(q.rev==='Layout'?'Starter adaptation. ':q.rev==='PTID'?(id==='rio-ptid'?'20 buttons and separate selector inputs. ':'Three momentary inputs. ')+'Replaces the earlier fit pattern. ':'')+p.note.replace(/^B1 · .*?plates\. /,'')
     p.actions=p.actions.filter(([t,n])=>!n.startsWith('B1')&&!n.includes('Browse B1')&&!['STL','3MF'].includes(n))
     p.actions.unshift(['model','B2 assembly',path],['print','Browse STLs',path],['print','B2 fit kit ZIP',q.kit],['guide','B2 build PDF','../bench/guides/'+id+'.pdf'],['guide','B2 BOM · Excel','../bench/bom/'+id+'.xlsx'])
-    if(['HG-tacan','HU-tacan'].includes(id))p.note='Pause mounting purchases. The W2 pad and wing schedules conflict. '+p.note
+    if(assemblyLimits.has(id)){
+      p.note=assemblyLimits.get(id)+(assemblyLimits.get(id).startsWith('Hold 06 tray')?' Skip older tray steps and any plate containing the tray. ':' ')+p.note
+      p.actions=p.actions.filter(([,label])=>!['B2 build PDF','B2 fit kit ZIP'].includes(label))
+      p.actions.unshift(['guide','Assembly restriction','../quality/#'+id])
+    }
+    if(id==='pilot-HG-02'||id==='modules-VP-04'){
+      p.actions=p.actions.filter(([,label])=>label!=='B2 build PDF')
+      p.actions.push(['guide',id==='modules-VP-04'?'Face review PDF':'Bench guide PDF','../build/'+id.slice(-5)+'-Build.pdf'])
+    }
     if(holds[id]){
       p.hold=holds[id]
       p.note='Archived B2 layout. Use this version for visual comparison only.'

@@ -186,10 +186,10 @@ export function makePlan(s,plane,kits){
   }
   if(p.k==='rio-ptid')steps.push('Use the B2 PTID with 20 main keys. The 253 × 253 mm face needs a bed check. The three auxiliary buttons belong to rio-ptidaux.')
   if(p.k==='FP-30')steps.push('Check the Waltham pilot clock. WS-09 combines the WSO clock and accelerometer.')
-  if(s.scope==='part'||k.limit)continue
+  if(s.scope==='part'||(k.limit&&p.k!=='modules-VP-04'))continue
   if(p.k==='modules-VP-04'||p.k==='pilot-HG-02'){
    const vp=p.k==='modules-VP-04'
-   steps.push(vp?'VP-04 · LO4, 12 rows. Trial one D8-A pair in the 06_WAGO_tray. The printed toggle is a static substitute.':'HG-02 · RO5, 12 rows. Trial D8-A, D8-B and A6 in one SP12-Tray. Check the three latches and cable bends.')
+   steps.push(vp?'VP-04 · LO4, 12 rows. Test the supported face only. Skip 06 tray installation. The printed toggle is a static substitute.':'HG-02 · RO5, 12 rows. Trial D8-A, D8-B and A6 in one SP12-Tray. Check the three latches and cable bends.')
    links.push([vp?'VP-04 · 44 steps':'HG-02 · 83 steps',vp?'../build/':'../build/HG-02.html'])
   }
  }

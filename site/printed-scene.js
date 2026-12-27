@@ -92,5 +92,5 @@ function previewPrint(k){
  el.hidden=!p
  if(!p)return
  const patch=plan.at(k)?printPatch(info(plan.at(k))):''
- el.innerHTML='<a href="'+printPage(p)+'"><img style="display:block;width:min(100%,240px);margin:0 auto 10px" src="'+printImage(p)+'" alt="'+p.family+' '+p.kind+' face"></a><b>'+p.family+' · '+p.kind+' · '+p.rows+' rows</b><br>'+p.ports.join(' + ')+'<br>'+(patch?patch+'<br>':'')+'<a href="'+printPage(p)+'">Download and wire '+p.code+' ↗</a>'
+ el.innerHTML='<a href="'+printPage(p)+'"><img style="display:block;width:min(100%,240px);margin:0 auto 10px" src="'+printImage(p)+'" alt="'+p.family+' '+p.kind+' face"></a><b>'+p.family+' · '+p.kind+' · '+p.rows+' rows</b><br>'+p.ports.join(' + ')+'<br>'+(patch?patch+'<br>'+trayWarning(info(plan.at(k))):'')+'<a href="'+printPage(p)+'">Download and wire '+p.code+' ↗</a>'
 }

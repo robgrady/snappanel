@@ -6,7 +6,7 @@ This process covers the website, cockpit and standalone models, rig studies, kit
 
 ## Builder workflow
 
-Use the [builder standard and shared parts list](BUILD-STANDARD.md) before review. The [first short-bay trial](https://robgrady.github.io/snappanel/hardware/#short) uses a gauge, one strap and one bar. Preserve the four A-10C II design holds below. Separate installation restrictions apply to LI1/LI2, E1/E2 and F27. Hold the mounting purchase for W2 HG-tacan and HU-tacan until the two wings and legacy pads are reconciled. See the [current restrictions](https://robgrady.github.io/snappanel/quality/).
+Use the [builder standard and shared parts list](BUILD-STANDARD.md) before review. The [first short-bay trial](https://robgrady.github.io/snappanel/hardware/#short) uses a gauge, one strap and one bar. Preserve the four A-10C II design holds below. Separate installation restrictions apply to the 06 tray in 39 kits (modeled ties cross the VP-04 latch and pin 1 leads), LI1/LI2, E1/E2 and F27. Hold the mounting purchase for W2 HG-tacan and HU-tacan until the two wings and legacy pads are reconciled. See the [current restrictions](https://robgrady.github.io/snappanel/quality/).
 
 ## What a builder can rely on
 

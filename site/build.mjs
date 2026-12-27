@@ -93,6 +93,18 @@ const pairKit=readTray(readFileSync('dist/hardware/SP8-A.zip'))
 out('hardware/SP8-A.pdf',pairKit['SP8-A.pdf'])
 out('hardware/SP8-Q.stl',pairKit['Print/SP8-Q.stl'])
 const {defs,meshes:facePrints,pilots}=publishPanels(dir,read,insert)
+execFileSync(process.env.PYTHON||'python3',['-B','../prototypes/R3.7/PCB/release.py','dist'],{stdio:'inherit'})
+// Side exports must use the same occupied and OPEN terminals as the solder board.
+const routing=new Map(JSON.parse(read('dist/pcb/allocations.json')).filter(p=>!p.front).map(p=>[p.key,p]))
+for(const [collection,panels] of [['modules',defs],['pilot',Object.values(pilots).flatMap(k=>k.data.filter(p=>p.rows))]]){
+ for(const p of panels){
+  const record=routing.get(collection+'-'+p.code)
+  assert.deepEqual(record.ports,p.ports)
+  p.terminals=record.circuits.filter(t=>t.pin).map(t=>[t.port,Number(t.pin),t.ref,t.label,t.role])
+  assert.equal(p.terminals.length,p.ports.reduce((n,k)=>n+(k==='A6'?6:8),0))
+  assert.equal(p.terminals.filter(t=>t[4]!=='OPEN').length,record.wired)
+ }
+}
 const library=read('library.html').replace('@@PANELS@@',()=>JSON.stringify(defs)).replace('@@STATS@@',()=>read(dir+'Modules/slices.json'))
 out('modules/index.html',library)
 const rules='const printedDefs='+JSON.stringify(defs)+';\n'+read('printed.js')+'\nconst pilotKits='+JSON.stringify(pilots)+';\n'+read('pilot-layouts.js')+'\nconst panelProfile='+profileText+';\n'+read(dir+'Interface/io.js')+'\n'+read(dir+'Interface/rules.js')+'\n'
@@ -146,7 +158,7 @@ connected=connected.slice(0,startPreview)+`+(plan.stock[k]?panelProfile.electric
  const warn=[previewTransfer(plan,k,dest)]
  if(!same&&(!plan.stock[k]||plan.stock[k].rows!==d.rows||src&&plan.stock[plan.occupant(dest)]?.rows!==info(src).rows))$('#assign').textContent='Preview layout'
 `+connected.slice(endPreview)
-connected=insert(connected,"'Connector','Fit review'","'Connector','Fit review','Module ID','Panel rows','Size check','Panel plug','Harness plug','Logical contact pairs','Draft','Planned ports','Additional panel and rig connectors','Additional pin order or cable','Design limits'")
+connected=insert(connected,"'Connector','Fit review'","'Connector','Fit review','Module ID','Panel rows','Size check','Panel plug','Harness plug','Primary connector terminals','Draft','Planned ports','Additional panel and rig connectors','Additional pin order or cable','Design limits'")
 const rowStart=connected.indexOf('rows.push([b.id,b.title,b.rows')
 const rowEnd=connected.indexOf('\n',rowStart)
 assert(rowStart>0)
@@ -335,7 +347,6 @@ import {phantom} from './phantom/build.mjs'
 phantom()
 import {roadmap} from './roadmap-build.mjs'
 import {bench} from './bench/build.mjs'
-execFileSync(process.env.PYTHON||'python3',['-B','../prototypes/R3.7/PCB/release.py','dist'],{stdio:'inherit'})
 import {carrier} from './carrier/build.mjs'
 carrier()
 roadmap()
@@ -350,13 +361,6 @@ import {publishB2} from './b2/build.mjs'
 publishB2()
 import {publishAircraft} from './aircraft/build.mjs'
 import {buildPicker} from './picker/build.mjs'
-buildPicker(publishAircraft())
-
-import {buildScreen} from './screen/build.mjs'
-buildScreen()
-import {buildFrame} from './frame/build.mjs'
-buildFrame('dist/frame',inventory)
-execFileSync(process.env.PYTHON||'python3',['-B','frame/audit.py','dist/frame/F27-Kit.zip'],{stdio:'inherit'})
 const reviewRoot='dist/quality'
 mkdirSync(reviewRoot,{recursive:true})
 const embed=data=>JSON.stringify(data).replaceAll('<','\\u003c')
@@ -364,5 +368,13 @@ out('quality/index.html',read('quality.html')
  .replace('@@ITEMS@@',()=>embed(JSON.parse(read('dist/bench/list.json')).map(({id,name,seat,air,count,plates})=>({id,name,seat,air,count,plates}))))
  .replace('@@LIMITS@@',()=>embed(JSON.parse(read('../quality/assembly-limits.json'))))
  .replace('@@HOLDS@@',()=>embed(JSON.parse(read('../quality/holds.json')))))
+buildPicker(publishAircraft())
+
+import {buildScreen} from './screen/build.mjs'
+buildScreen()
+import {buildFrame} from './frame/build.mjs'
+buildFrame('dist/frame',inventory)
+execFileSync(process.env.PYTHON||'python3',['-B','frame/audit.py','dist/frame/F27-Kit.zip'],{stdio:'inherit'})
+execFileSync(process.execPath,['tests/terminal-map.mjs'],{stdio:'inherit'})
 // Create the two public audit tables, then check the complete site including the new links.
 execFileSync(process.env.PYTHON||'python3',['-B','../tools/review.py','--reports',reviewRoot,'--site','dist'],{stdio:'inherit'})

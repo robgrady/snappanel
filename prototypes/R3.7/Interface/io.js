@@ -40,8 +40,8 @@ function exportExtras(b){
    const p=printCatalog[b.unit],e=panelProfile.ports
    const add=p.ports.slice(1)
    return [p.ports.join(' + '),add.map(k=>{const a=k==='A6'?e.A6:e.D8;return k+' '+a.panel+' / '+a.harness}).join(' | '),
-    add.map(k=>k+' '+(k==='A6'?e.A6:e.D8).pins.join(' / ')).join(' | '),
-    (p.blocks>1?'Separate D8-B at an expansion board. ':'')+(p.analog?'A6 uses 5 V axes. ':'')+'Verify actual hardware and bindings.']
+    printTerminals(p,b,add),
+    (p.blocks>1?'Separate D8-B at an expansion board. ':'')+(p.analog?'A6 uses 5 V axes. ':'')+trayWarning(b)+'Verify actual hardware and bindings.']
  }
  const extras=panelPorts(b).filter(code=>code!=='D8')
  const port=code=>panelProfile.ports[code]

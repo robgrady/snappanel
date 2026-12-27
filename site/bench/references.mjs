@@ -8,7 +8,7 @@ export function shopping(code){
  return [
  ['Print first','1 × SP-Stud-Check. Record the actual bore before printing the complete kit.'],
  ['Panel','1 × '+code+' grouped plate with two 6.9 mm SP12 wings. For another bore, print the loose face and two loose wings instead.'],
- ['Tray','1 × '+(h?'SP12-Tray. Check all 26 slots.':'06_WAGO_tray. Keep the single-pair support.')],
+ ['Tray','1 × '+(h?'SP12-Tray. Check all 26 slots.':'06_WAGO_tray on hold. Ties overlap latch and pin 1 leads.')],
  ['Tools','Calipers, M3 tap and holder, padded clamp, matching drivers, WAGO operating tool, stripper, flush cutters, meter and labels.'],
  ['Fasteners','4 × low-head M3 × 6 mm for the first fit. See the C1 sheet for longer screws. Four matched studs and rail receptacles.'],
  ['Controls',h?'3 × encoders without push, 1 × 10 kΩ linear pot, four matching knobs, 1 × maintained toggle and 1 × normally open pushbutton.':'2 × maintained ON–OFF–ON center-off toggles. Each uses two inputs.'],

@@ -61,7 +61,8 @@ const counts={f4e:214,f4n:1,f14b:101,f14bu:106,f16c:32,fa18c:26,f100d:33,a10cii:
     assert((await href('In cockpit')).includes('simfab&aircraft=kitHG'))
     await page.selectOption('#plane','fa18c')
     await ready('bay-LI1')
-    assert((await href('B2 fit kit ZIP')).includes('fa18c-bay-LI1.zip'))
+    assert.equal(await href('Assembly restriction'),'../quality/#fa18c-bay-LI1')
+    assert.equal(await page.getByText('B2 fit kit ZIP',{exact:true}).count(),0)
     await page.click('#list a[href="#fa18c/bay-X2"]')
     await ready('bay-X2')
     assert.equal(await page.innerText('#name'),'Left DDI')
@@ -80,6 +81,8 @@ const counts={f4e:214,f4n:1,f14b:101,f14bu:106,f16c:32,fa18c:26,f100d:33,a10cii:
     await ready('modules-VP-04')
     assert(await page.isHidden('#list'))
     assert.equal(await href('Step by step'),'../build/')
+    assert.equal(await href('Assembly restriction'),'../quality/#modules-VP-04')
+    assert.equal(await href('Face review PDF'),'../build/VP-04-Build.pdf')
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     await page.setViewportSize({width:1220,height:820})
     let total=0

@@ -26,7 +26,7 @@ Make a panel serviceable without trapping wires or blocking a latch.
 
 **Electrical** · Modeled · Follows SP-01
 
-- **Trial** — Trial C1 with the dummy board. Check the inner screw heads under the face. Compare VP-04 on the original D8-A tray with HG-02 at RO5 on SP12-Tray. With USB and DC disconnected, check D8-A, D8-B and reversed A6. Record actual overhead, side gap and cable bends in mm.
+- **Trial** — Trial C1 with the dummy board. Check the inner screw heads under the face. Hold the VP-04 tray because ties cross the latch and leads. Check HG-02 at RO5 on SP12-Tray. Clear the loose loom and lift A6 out first. Raise each D8 by 4 mm before shifting it 12 mm inward. With USB and DC disconnected, check D8-A, D8-B and reversed A6. Record actual overhead, side gap and cable bends in mm.
 - **Pass condition** — All required pairs fit. The secured loom clears controls and tie heads. A builder can remove the center pair first and release the plugs off the tray without pulling on wires.
 - [Reference](https://robgrady.github.io/snappanel/hardware/) · [Report a result](https://robgrady.github.io/snappanel/roadmap/#test=SP-02)
 

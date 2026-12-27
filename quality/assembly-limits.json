@@ -1,13 +1,66 @@
 [
   {
+    "message": "Hold 06 tray installation. Centered ties cross the modeled latch and pin 1 leads. Check the face separately.",
+    "ids": [
+      "f16c-bay-LO1",
+      "f16c-bay-LO2",
+      "f16c-bay-LO3",
+      "f16c-bay-LO4",
+      "f16c-bay-LO5",
+      "f16c-bay-LO6",
+      "f16c-bay-RI1",
+      "f16c-bay-RI2",
+      "f16c-bay-RO1",
+      "f16c-bay-RO2",
+      "f16c-bay-RO3",
+      "f16c-bay-RO4",
+      "f16c-bay-RO5",
+      "f16c-bay-RO6",
+      "fa18c-bay-LO1",
+      "fa18c-bay-LO2",
+      "fa18c-bay-LO3",
+      "fa18c-bay-LO4",
+      "fa18c-bay-LO5",
+      "fa18c-bay-LO6",
+      "fa18c-bay-RI1",
+      "fa18c-bay-RI2",
+      "fa18c-bay-RO1",
+      "fa18c-bay-RO2",
+      "fa18c-bay-RO3",
+      "fa18c-bay-RO4",
+      "fa18c-bay-RO5",
+      "fa18c-bay-RO6",
+      "modules-PH-03",
+      "modules-VP-04",
+      "pilot-HG-22",
+      "pilot-HG-83",
+      "pilot-HG-84",
+      "pilot-HU-06",
+      "pilot-HU-10",
+      "pilot-HU-15",
+      "pilot-HU-16",
+      "pilot-HU-83",
+      "pilot-HU-84"
+    ]
+  },
+  {
     "message": "Hold mount purchase. Wing and pad schedules conflict.",
-    "ids": ["HU-tacan", "HG-tacan"]
+    "ids": [
+      "HU-tacan",
+      "HG-tacan"
+    ]
   },
   {
     "message": "Hold tray installation. Review SP8-A for LI1 and LI2.",
     "ids": [
-      "pilot-HG-81", "pilot-HG-82", "pilot-HU-81", "pilot-HU-82",
-      "f16c-bay-LI1", "f16c-bay-LI2", "fa18c-bay-LI1", "fa18c-bay-LI2"
+      "pilot-HG-81",
+      "pilot-HG-82",
+      "pilot-HU-81",
+      "pilot-HU-82",
+      "f16c-bay-LI1",
+      "f16c-bay-LI2",
+      "fa18c-bay-LI1",
+      "fa18c-bay-LI2"
     ]
   }
 ]

@@ -32,8 +32,21 @@ function printPatch(b){
     p.blocks>1?'D8-B on '+extra+' D'+b.start+'–D'+(b.start+3):'',
     p.analog?'A6 on '+board+' AX'+pair+(p.analog===2?'–AX'+(pair+1):''):''].filter(Boolean).join(' · ')
 }
-function printPins(p){
- return p.controls.map(c=>c.ref+' '+c.label+' '+c.sub+' = '+c.wiring.join(' + ')).join(' | ')
+function printTerminals(p,b,ports){
+ const mapped=b.status==='Matching size'&&/^[LR](O[1-6]|I[12])$/.test(b.id)
+ const slot=Number(b.id[2]),axis=slot<=4?2*slot-1:slot===5?5:7
+ return p.terminals.filter(([port])=>ports.includes(port)).map(([port,pin,ref,legend,role])=>{
+  const key=port+' '+pin+' '
+  if(role==='OPEN')return key+'OPEN'
+  const task=key+ref+' '+legend+' '+role
+  if(!mapped)return task+' (unassigned)'
+  if(port==='A6')return task+' → '+b.board+(slot<=4?'-EXT':'')+' AX'+(axis+Math.floor((pin-1)/3))+' '+role
+  const board=b.board+(port==='D8-B'?'-EXT':'')
+  return task+' → '+board+' D'+(b.start+Math.floor((pin-1)/2))+(pin%2?'':' return')
+ }).join(' | ')
+}
+function printPins(p,b){
+ return printTerminals(p,b,p.ports)
 }
 function sideTray(b){
  const p=printCatalog[b.unit]
@@ -41,9 +54,12 @@ function sideTray(b){
  if(p.rows===8)return 'SP8-A (trial)'
  return p.rows===12&&p.ports.length>1?'SP12-Tray':'06_WAGO_tray'
 }
+function trayWarning(b){
+ return sideTray(b)==='06_WAGO_tray'?'Hold 06 tray installation. Centered ties overlap the modeled latch and leads. ':''
+}
 function printSummary(b){
  const p=printCatalog[b.unit];if(!p)return ''
  const patch=printPatch(b)
  return '<b>'+p.code+' · '+p.ports.join(' + ')+'</b><br>'+(patch?patch+'. Verify spare channels and cable space.':'Layout only. Choose a matching '+p.rows+'-row bay.')+
- '<br><a href="'+printPage(p)+'">Print files and wiring ↗</a>'+(sideTray(b)?'<br><a href="./hardware/">'+sideTray(b)+' · fit guide ↗</a>':'')
+ '<br>'+trayWarning(b)+'<a href="'+printPage(p)+'">Print files and wiring ↗</a>'+(sideTray(b)?'<br><a href="./hardware/">'+sideTray(b)+' · fit guide ↗</a>':'')
 }

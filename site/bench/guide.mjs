@@ -107,17 +107,25 @@ export function guide(kit){
   add('Check the '+pos+' stud','Matched stud and receptacle  ·  '+(i+1)+' of 4','With the face supported, try the outer hole at the '+pos+'. Follow the actual fastener instructions for the matching metal rail. Check insertion, turning and release.','No bow, scraping or forced turn. This only tests clearance. Do not load the printed wing.',[...full,...studs.slice(0,i+1)],'t'+i,[x,y,124],55,above,[0,0,21],{at:[x,y,118]})
  })
  chapter='Service and report';feature='SP-02';part=tray
- add('Lift the face for service','Release all four studs','Verify USB and DC are unplugged. Support the panel, release the four fasteners and lift only as far as the service loop allows. Rest the face on a separate support.','Leave the host tray attached. The adjoining panel must stay accessible.',full,panel,[0,0,108],201,front,[0,0,39],{out:true})
- const left=[...bed]
+ add('Lift the face for service','Release all four studs','Verify USB and DC are unplugged. Support the panel, release the four fasteners and lift only as far as the service loop allows. Rest the face on a separate support.'+(hg?' Move the loose loom clear. Stop if fixed.':''),'Leave the host tray attached. The adjoining panel must stay accessible.',full,panel,[0,0,108],201,front,[0,0,39],{out:true})
+ const left=bed.filter(k=>k!=='trunk')
  for(const [k,p] of [...sites].reverse()){
   const {x,y,d}=p
   for(const t of ties(k))left.splice(left.indexOf(t),1)
   const group=halves(k,p)
-  add('Release '+k+(k==='A6'?' first':''),'Remove '+ties(k).length+' ties  ·  keep bar ties','Remove this pair’s ties without nicking insulation. '+(hg&&k!=='A6'?'Move the pair slightly inward, then lift it clear.':'Lift the pair clear of the tray by its housings.'),'Do not operate the latches between neighboring plugs. Stop if the leads pull tight.',left,group,[x,y,88],128,above,[hg?-x*.23:0,0,29],{out:true,slide:true})
+  add('Release '+k+(k==='A6'?' first':''),'Remove '+ties(k).length+' ties  ·  keep bar ties','Remove this pair’s ties without nicking insulation. '+(hg&&k!=='A6'?'With the loom clear, lift 4 mm, shift 12 mm inward, then lift clear.':'Lift the pair clear of the tray by its housings.'),'Do not operate the latches between neighboring plugs. Stop if the leads pull tight.',left,group,[x,y,88],128,above,[hg?-Math.sign(x)*12:0,0,hg?52:29],{out:true,slide:hg&&x!==0})
   add('Unplug '+k+' off the tray','Grasp both housings','Release the latches away from the tray. Draw the housings straight apart. Keep the male with the panel and support the host socket.','Check latch travel, insulation and labels. Photograph any rubbing or difficulty.',group,[k+'host',k+'out'],[x,y,76],92,above,[0,-20*d,0],{out:true,off:true})
   for(const t of group)left.splice(left.indexOf(t),1)
  }
  part=code;feature='SP-03';stage='Inputs'
  add('Verify and record the result',bay+'  ·  Hardware B','Check the isolated harness against the pin chart. Record your file revision, measured gaps and any failed check. Use separate reports for fit, tray service and inputs.','Before powered testing, verify the board, voltage and returns independently. Repeat the seating steps with fresh ties. Use a new wiring export if you move bays.',full,panel,[0,0,110],210,front,[0,0,43],{overview:true})
+ if(!hg){
+  steps.at(-1).check='Keep the 06 tray on hold. Verify control contacts with the host detached. Recheck the mapping after a move.'
+  steps[0].check='Hold the 06 tray. Bar ties overlap the latch model. Review the face and isolated harness only.'
+  for(const s of steps.slice(steps.findIndex(q=>q.title==='Print the host tray'),-1)){
+   s.check='HOLD · Legacy view only. Bar ties overlap the latch and lead ties cross pin 1. Skip physical assembly.'
+   s.action='Review only. '+s.action
+  }
+ }
  return steps
 }

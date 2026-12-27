@@ -162,7 +162,11 @@ export function workshop(canvas,kit,data,onPoint){
    const f=step.out?t:1-t
    const p=parts[k]
    p.position.copy(v(step.delta)).multiplyScalar(f)
-   if(step.slide){p.position.x=step.delta[0]*Math.min(1,f*4);p.position.z=step.delta[2]*Math.max(0,(f-.25)/.75)}
+   if(step.slide){
+    // Clear the ribs first. The A6 and the movable trunk have left this lane.
+    p.position.x=step.delta[0]*Math.min(1,Math.max(0,(f-.2)/.3))
+    p.position.z=4*Math.min(1,f/.2)+(step.delta[2]-4)*Math.max(0,(f-.5)/.5)
+   }
    if(step.spread)p.position.x=k==='wingL'?-14:14
   }
   draw()

@@ -167,9 +167,9 @@ function kitSection(item){
  const links=[['Aircraft view',airLink(s,item.id)]]
  const short=/^LI[12]$/.test(station(item))
  if(short)links.push(['Tray correction','../hardware/#short'])
- if(k&&!k.hold&&!(short&&r?.[1]==='06_WAGO_tray')){
+ if(k&&!k.hold&&!((short||k.limit)&&r?.[1]==='06_WAGO_tray')){
   links.push([r?'Selected STL':'Parts & wiring',kitLink(s,item,k)])
-  if(!k.limit&&!/^LI[12]$/.test(station(item)))links.push(['Build PDF','../bench/guides/'+item.k+'.pdf'],['BOM','../bench/bom/'+item.k+'.xlsx'])
+  if(!k.limit&&!/^LI[12]$/.test(station(item)))links.push(['Build PDF',item.k==='pilot-HG-02'?'../build/HG-02-Build.pdf':'../bench/guides/'+item.k+'.pdf'],['BOM','../bench/bom/'+item.k+'.xlsx'])
   if(item.wire)links.push(['PCB map',item.wire])
  }
  if(k?.hold||k?.limit)links.push(['Restriction','../quality/#'+item.k])

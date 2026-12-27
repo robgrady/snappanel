@@ -17,7 +17,7 @@ A builder should be able to test one difficult fit, reuse parts between aircraft
 | --- | --- | --- |
 | [SP-Stud-Check](https://robgrady.github.io/snappanel/hardware/) | Wing hardware | Measure the actual stud and trial bore. Stop on binding, damage or uncertain retention. |
 | [SP8-Q and SP8-A](https://robgrady.github.io/snappanel/hardware/#short) | LI1 and LI2 on a disconnected R3.7 bench | Try the coupon, strap and bar first. Check both trays at 76.2 mm pitch. Stop on blocked slots or disturbed neighbors. |
-| 06_WAGO_tray | One D8-A pair in 10 or 12 rows | Reuse or print once. Exclude paired eight-row bays. |
+| 06_WAGO_tray | One D8-A pair in 10 or 12 rows | Hold this tray installation. Centered ties cross the modeled latch and leads on VP-04. Check the supported face separately. |
 | [SP12-Tray](https://robgrady.github.io/snappanel/hardware/) | Several ports in 12 rows | Trial the extra digital pair and A6 routing. Stop if releases, bends or tool paths conflict. |
 | [SP24-A](https://robgrady.github.io/snappanel/pcb/) and WAGO 231 | Passive DIY controls | Solder leads to the internal board. Keep the removable keyed connector. Verify the actual host terminal and isolated return for every role before power. A channel name is insufficient. |
 | [P6 and one P1 assembly](https://robgrady.github.io/snappanel/frame/) | F27-A revision 2 | Start with a screw coupon and dummy carrier. Recheck the whole support, both rail directions and desk travel. Keep the monitor independently supported. |

@@ -131,13 +131,13 @@ function open(type){
   html='<div class="tag">Paper guide · US Letter · '+pages+' pages</div><h3>Print the whole build</h3><p>Print single-sided at actual size (100%). The panel and tray layouts on pages '+(pages-2)+' and '+(pages-1)+' each have a 100 mm scale check. The last page is a reusable test record.</p>'+
    '<div class="resources"><a href="'+paperURL+'" target="_blank" rel="noopener">Open paper guide ↗</a><a href="'+paperURL+'#page='+(pages-2)+'" target="_blank" rel="noopener">Full-size layouts ↗</a></div>'+
    '<button id="oneSheet" class="solid">Print step '+s.id+' only</button><h3>Download files</h3>'+printFiles+
-   '<p>Print the stud gauge first. The 6.9 mm grouped 3MF includes the face and two wings. Print the '+(code==='HG-02'?'SP12-Tray':'06_WAGO_tray')+' separately. Use the STL files as an alternative.</p><p>'+limits+'</p>'
+   '<p>Print the stud gauge first. The 6.9 mm grouped 3MF includes the face and two wings. '+(code==='HG-02'?'Print SP12-Tray separately.':'Hold the 06 tray. Ties foul the modeled latch and leads.')+' Use the STL files as an alternative.</p><p>'+limits+'</p>'
  }else if(type==='list'){
   label=code+' · All '+last+' steps'
   html=steps.map((a,i)=>(steps[i-1]?.chapter!==a.chapter?'<div class="tag">'+a.chapter+'</div>':'')+'<button class="jump '+(s===a?'focus':'')+'" data-go="'+a.id+'"><span>'+pad(a.id)+'</span>'+a.title+'</button>').join('')
  }else if(type==='parts'){
   label='Parts & files  /  '+code
-  html=printFiles+'<div class="tag">Hardware B · '+kit.station+' · 12 rows</div><h3>Print in this order</h3>Gauge first, then the standard 6.9 mm kit and one tray.'+resource(['gauge','plate','tray'])+
+  html=printFiles+'<div class="tag">Hardware B · '+kit.station+' · 12 rows</div><h3>Print in this order</h3>Gauge first, then the standard 6.9 mm kit. '+(code==='HG-02'?'Add one SP12-Tray.':'Hold the 06 tray. Ties foul the modeled latch and leads.')+resource(code==='HG-02'?['gauge','plate','tray']:['gauge','plate'])+
   '<details><summary>Use loose pieces for a different bore</summary><p>Print one loose face and two of the same wing. Skip the grouped plate.</p>'+resource(['face','6.7','6.9','7.1'])+'</details>'+
   '<h3>Test the controls</h3>Check the bushings with the SP-Fit coupon.'+(files.knob?' Test one SP-D6 on a matching 6 mm D shaft before printing four total. The grouped plate excludes knobs.':'')+resource(files.knob?['coupon','knob']:['coupon'])+
   '<h3>Workshop files</h3>'+resource(['Parts','Wiring'])+'<div class="resources">' +carrierLink+pcbLink+'<a href="'+manual+'" target="_blank">Printable guide ↗</a>'+(offline?'':'<a download href="'+code+'-Build.html">Offline 3D guide ↓</a>')+'<a href="'+base+'roadmap/test-card.pdf" target="_blank">Test card ↗</a></div>'+
