@@ -84,9 +84,13 @@ def export(root,out):
     assert lookup['pilot-HG-02']['wired']==16
     assert len(lookup['pilot-HG-A4']['maps'])==5
     assert all(len(d['maps'])==1 for d in records if not d['front'])
+    holds=json.loads((Path(__file__).resolve().parents[3]/'quality/holds.json').read_text())
     def write(name,header,rows):
         with (out/name).open('w',encoding='utf-8-sig',newline='') as f:
-            w=csv.writer(f);w.writerow(header);w.writerows(rows)
+            w=csv.writer(f);w.writerow(header+['Review'])
+            for row in rows:
+                key=row[0]+'-'+row[1]
+                w.writerow(row+['HOLD - comparison only. '+holds[key] if key in holds else 'Unverified - check host pinout'])
     write('Modules.csv',['Collection','Module','Aircraft','Function','Bay','Position','PCB count','Used paths','Wire joints at PCB','Board allocation','Forward offset mm','Control gap in plan mm','Mechanical review'],
         ([d['source'],d['code'],d['aircraft'],d['function'],d['bay'],'front' if d['front'] else 'side',len(d['maps']),d['wired'],2*d['wired'],
           ' | '.join(str(i)+' '+', '.join(bank+'='+port for bank,port in zip('XYZ',ps) if port) for i,ps in enumerate(d['maps'],1)),

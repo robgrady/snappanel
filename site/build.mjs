@@ -87,7 +87,11 @@ copyFileSync(dir+'Interface/Panel-Interface.pdf','dist/interface.pdf')
 const hardwareFile=dir+'Hardware/SnapPanel-Hardware-B.zip'
 execFileSync(process.env.PYTHON||'python3',['-m','zipfile','-e',hardwareFile,'dist/hardware'])
 copyFileSync(hardwareFile,'dist/hardware/SnapPanel-Hardware-B.zip')
-const hardwareModel=hardwarePage('dist/hardware')
+copyFileSync(dir+'Hardware/SP8-A.zip','dist/hardware/SP8-A.zip')
+import {unzipSync as readTray} from 'three/examples/jsm/libs/fflate.module.js'
+const pairKit=readTray(readFileSync('dist/hardware/SP8-A.zip'))
+out('hardware/SP8-A.pdf',pairKit['SP8-A.pdf'])
+out('hardware/SP8-Q.stl',pairKit['Print/SP8-Q.stl'])
 const {defs,meshes:facePrints,pilots}=publishPanels(dir,read,insert)
 const library=read('library.html').replace('@@PANELS@@',()=>JSON.stringify(defs)).replace('@@STATS@@',()=>read(dir+'Modules/slices.json'))
 out('modules/index.html',library)
@@ -95,10 +99,11 @@ const rules='const printedDefs='+JSON.stringify(defs)+';\n'+read('printed.js')+'
 const {meshes:desktop,...deskSpec}=JSON.parse(read(dir+'Desk/geometry.json'))
 const items=commonInputs(JSON.parse(inventory).filter(([m])=>m.role!=='desktop'),stations,profile).concat(desktop)
 for(const side of ['Left','Right','Pair'])copyFileSync(dir+'Desk/Desk-'+side+'.step','dist/desk-'+side.toLowerCase()+'.step')
+const hardwareModel=hardwarePage('dist/hardware',items)
 const activeStations=stations.map(b=>b.start?{...b,detail:b.detail.replace(/^Phoenix IMC \/ MC/,'WAGO 231')}:b)
 let cockpit=insert(main,'@@DATA@@',JSON.stringify(items))
 cockpit=insert(cockpit,JSON.stringify(stations),JSON.stringify(activeStations))
-cockpit=insert(cockpit,'<div id=wagoPanel hidden>',`<div id=wagoPanel hidden><p><a href="./interface.html">Common panel interface · draft 0.2 ↗</a> · <a href="./hardware/">Inspect the three-pair tray ↗</a></p>`)
+cockpit=insert(cockpit,'<div id=wagoPanel hidden>',`<div id=wagoPanel hidden><p><a href="./interface.html">Common panel interface · draft 0.2 ↗</a> · <a href="./hardware/">Inspect the three-pair tray ↗</a> · <a href="./hardware/#short">LI1 / LI2 tray correction ↗</a></p>`)
 cockpit=insert(cockpit,'<div id=arranger hidden>','<div id=arranger hidden><p><a href="./interface.html">Panel sizes and connectors ↗</a></p>')
 cockpit=insert(cockpit,'<head>',`<head><script>
 function routeStudy(){
@@ -356,6 +361,7 @@ mkdirSync(reviewRoot,{recursive:true})
 const embed=data=>JSON.stringify(data).replaceAll('<','\\u003c')
 out('quality/index.html',read('quality.html')
  .replace('@@ITEMS@@',()=>embed(JSON.parse(read('dist/bench/list.json')).map(({id,name,seat,air,count,plates})=>({id,name,seat,air,count,plates}))))
+ .replace('@@LIMITS@@',()=>embed(JSON.parse(read('../quality/assembly-limits.json'))))
  .replace('@@HOLDS@@',()=>embed(JSON.parse(read('../quality/holds.json')))))
 // Create the two public audit tables, then check the complete site including the new links.
 execFileSync(process.env.PYTHON||'python3',['-B','../tools/review.py','--reports',reviewRoot,'--site','dist'],{stdio:'inherit'})

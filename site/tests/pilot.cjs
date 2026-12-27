@@ -76,14 +76,11 @@ try{
  }
  await p.goto(root+'pilot/#HG-A4')
  await p.waitForSelector('#modal[open]')
- assert.equal(await p.locator('#body tr').count(),59)
- await p.click('#body a[href*="view=front"]')
- assert.equal((await ready()).layout,'kitHGA4')
- await p.waitForLoadState('networkidle')
- await p.selectOption('#chooser','X5')
- assert((await p.innerText('#details')).includes('HG-A4'))
+ assert.match(await p.innerText('#ref'),/On hold.*HG-A4/i)
+ assert.equal(await p.locator('#body a').count(),1)
+ assert.equal(await p.getAttribute('#body a','href'),'../bench/#pilot-HG-A4')
  await log('CDU')
  assert.deepEqual(errors,[])
- console.log('PASS CDU direct link and 58 controls. No page or HTTP errors.')
+ console.log('PASS held CDU archive link. No page or HTTP errors.')
 }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exit(1)})

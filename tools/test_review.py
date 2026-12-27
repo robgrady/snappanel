@@ -44,6 +44,23 @@ class ReviewTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'duplicate'):
             compare('LMFD', self.sheet['Controls'][1:]*2)
 
+    def test_packed_legacy_contacts_and_counts(self):
+        for k,edition in [('FP-04','b1'),('pilot-HG-02','b2')]:
+            item=json.loads((ROOT/'site'/edition/'data'/(k+'.json')).read_text())
+            index={item['kit']:(k,item['count'],item['plates'],'digest')}
+            check_module(item,item,index)
+            changes=[lambda s:s.pop('Wiring'),lambda s:s['Wiring'].pop(2),
+                     lambda s:s['Print'][1].__setitem__(1,s['Print'][2][1]),
+                     lambda s:s['Buy'][1].__setitem__(1,0)]
+            if edition=='b2':
+                changes.extend([lambda s:s['Wiring'][3].__setitem__(2,'A'),
+                                lambda s:s['Wiring'][1].__setitem__(5,'D8-A · 9'),
+                                lambda s:s['Wiring'][4].__setitem__(slice(3,5),['J1.X1','J2.X1'])])
+            for change in changes:
+                clone=deepcopy(item)
+                change(clone['sheets'])
+                with self.assertRaises(ValueError):check_module(clone,item,index)
+
     def test_stale_review(self):
         record={k:'review evidence' for k in ['scope','reviewer','sources','visual','digital','limitations','rollback']}
         record.update(tree='original',decision='publish',blockers=[])

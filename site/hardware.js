@@ -35,6 +35,11 @@ function show(reframe=true){
  for(const o of objects){
   const {key,name}=o.userData
   o.position.set(0,0,0);o.rotation.z=0
+  if(mode==='short'){
+   o.visible=['short','supports8','plug8'].includes(key)
+   if(key==='plug8')o.position.z=lift
+   continue
+  }
   if(sample){
     o.visible=key==='samples'&&name===(mode==='wing'?wingName():'SP-Stud-Check')
     if(mode==='wing')o.rotation.z=-Math.PI/2
@@ -50,7 +55,11 @@ function show(reframe=true){
  const n=1+(+$('extra').checked)+(+$('analog').checked)
  $('total').textContent=n+' '+(n===1?'pair':'pairs')+' · '+(4+n*3)+' ties including mounts'
  $('controls').hidden=sample||mode==='bed'
+ const short=mode==='short'
+ if(short)$('total').textContent='2 trays · 4 bars · 4.2 mm nominal gap'
+ for(const id of ['extra','analog'])$(id).closest('label').hidden=short
  const info={
+ short:['Two short bays','LI1 and LI2 use SP8-A with transverse bars. Raise the plugs to see the lead slots and bar tie openings. Check real latch access and wire bends.'],
  loaded:['Connector tray','Fit the marked pairs before seating them. The center A6 points the opposite way. Keep each controller on its own return.'],
  top:['Port locations','Forward is at the top. D8-A is on the left, D8-B on the right. The A6 panel plug faces aft. The slots at the ends are for lead ties.'],
  bed:['Tray and tie slots','Use four ties around the two support bars. Every pair gets a housing band and two separate lead ties. Leave unused seats clear.'],
@@ -58,14 +67,15 @@ function show(reframe=true){
  gauge:['Stud fit gauge','Try each 3 mm thick seat with the actual stud. The four openings are 6.5, 6.7, 6.9 and 7.1 mm. TAP tests a 2.5 mm pilot. M3 tests a 3.5 mm clearance hole.'],
  wing:[$('rows').value+' rows · '+$('bore').value+' mm bore','Use the selectors below to compare sizes. The larger holes accept the rail hardware. The two smaller pilots take the face screws. Rotate the second wing 180° in plane.']
  }[mode]
- $('cap').textContent=sample?'3 mm thick · Trial hardware':'12 rows · 146 × 110 mm'
- $('reportTrial').href='../roadmap/#'+new URLSearchParams({test:sample?'SP-01':'SP-02',part:mode==='gauge'?'SP-Stud-Check':mode==='wing'?wingName():'SP12-Tray'})
+ $('cap').textContent=short?'8 rows · 86 × 72 × 7 mm':sample?'3 mm thick · Trial hardware':'12 rows · 146 × 110 mm'
+ $('reportTrial').href='../roadmap/#'+new URLSearchParams({test:sample?'SP-01':'SP-02',part:short?'SP8-A':mode==='gauge'?'SP-Stud-Check':mode==='wing'?wingName():'SP12-Tray'})
  $('title').textContent=info[0];$('desc').textContent=info[1]
- $('warning').textContent=sample?'The trial bore is oversized for a removable, non-captive fit. Never flare a metal cup into the printed wing.':'Disconnect DC and USB first. Release the bands and lift the center pair out first. Operate the latches off the tray.'
+ $('warning').textContent=short?'Unpowered R3.7 bench trial only. The paired fit has not been tested with actual ties and service loops.':sample?'The trial bore is oversized for a removable, non-captive fit. Never flare a metal cup into the printed wing.':'Disconnect DC and USB first. Release the bands and lift the center pair out first. Operate the latches off the tray.'
  $('hint').textContent='Drag to rotate · Scroll or pinch to zoom'+(stack?' · Separation is illustrative':'')
  if(reframe){
   span=stack?236:sample?129:top?165:200
   depth=stack?236:sample?63:top?128:162
+  if(short){span=220;depth=193}
   orbit.target.set(0,0,sample?1.5:stack?107:77+lift*.35)
   cam.position.copy(orbit.target).add(top?new T.Vector3(0,-.01,450):mode==='wing'?new T.Vector3(0,-145,370):new T.Vector3(124,-310,stack?140:362))
   cam.zoom=1;orbit.update();resize()
@@ -90,4 +100,7 @@ for(const el of document.querySelectorAll('[data-mode]'))el.onclick=()=>activate
 for(const id of ['extra','analog','rise'])$(id).oninput=()=>show(false)
 for(const id of ['rows','bore'])$(id).onchange=()=>{files();if(mode==='wing')show()}
 $('reset').onclick=()=>activate(mode)
-files();activate('loaded')
+$('showPair').onclick=()=>{activate('short');v.scrollIntoView({block:'center'})}
+function openPair(){if(location.hash==='#short')activate('short')}
+document.querySelector('a[href="#short"]').onclick=()=>activate('short')
+files();activate('loaded');openPair();window.addEventListener('hashchange',openPair)

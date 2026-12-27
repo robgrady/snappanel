@@ -4,6 +4,8 @@ SnapPanel is an open-source panel system for home flight simulators. Plan a cock
 
 **[Open the 3D cockpit](https://robgrady.github.io/snappanel/)** · [Plan your consoles](https://robgrady.github.io/snappanel/planner/) · [Plan around a monitor](https://robgrady.github.io/snappanel/screen/) · [27″ prototype](https://robgrady.github.io/snappanel/frame/) · [Build a panel](https://robgrady.github.io/snappanel/build/) · [Browse by aircraft](https://robgrady.github.io/snappanel/aircraft/)
 
+**[Builder standard](quality/BUILD-STANDARD.md)** · [Try one strap and bar first](https://robgrady.github.io/snappanel/hardware/#short). Pause the original 06 tray instruction at LI1 and LI2. Use the SP8-A kit on an unpowered R3.7 bench only. Keep E1 and E2 separate from installed R3.7 trays. Recheck F27 adapters with revision 2. The SimFab surround requires bare R3.7 side tubes and excludes the FP 0.1 bridge.
+
 Choose your rig and aircraft in the cockpit. Use **Arrange** to move a panel, **Entry** to see the console lift or **More views** to inspect wiring and mounts.
 
 **These designs are prototypes.** Check fit and wiring on the bench. The lifting frame, locks and fall protection still need physical verification before occupied use. [Report a build test](https://robgrady.github.io/snappanel/roadmap/#test)
@@ -92,7 +94,7 @@ E2 carries the structure under the seat and at the ends of the opening. Choose *
 
 [Hardware B workshop](https://robgrady.github.io/snappanel/hardware/) · [Fit guide](https://robgrady.github.io/snappanel/hardware/Fit-guide.pdf) · [A-10C II wiring view](https://robgrady.github.io/snappanel/?rig=mts&aircraft=kitHG#view=wire)
 
-Test the 6.9 mm printed wings with the new stud gauge. The SP12-Tray holds up to two digital pairs and one analog pair under a 12-row side panel. Single-pair bays retain the original tray. Confirm fit and retention on actual hardware before use.
+Test the 6.9 mm printed wings with the new stud gauge. The SP12-Tray holds up to two digital pairs and one analog pair under a 12-row side panel. Keep the original single-pair tray for 10 or 12 rows. Use the SP8-A study for paired eight-row trials only. Confirm fit and retention on actual hardware before use.
 
 **[Replica workshop · 81 module guides](https://robgrady.github.io/snappanel/workshop/)** · [723-page PDF](https://robgrady.github.io/snappanel/workshop/SnapPanel-Workshop.pdf) · [All print and wiring kits](https://robgrady.github.io/snappanel/workshop/SnapPanel-Workshop.zip) · [Module standard](prototypes/R3.7/Pilot/Replica/Workshop/#the-module-standard)
 

@@ -14,7 +14,9 @@ for name in ['SP24-A.kicad_pcb','SP24-A.step','SP24-A-fit.stl','SP24-A.png','SP2
     shutil.copyfile(src/name,out/name)
 # Prevent closing the data tag with a label from a catalog.
 data=(out/'allocations.json').read_text().replace('<','\\u003c')
-page=Path('pcb.html').read_text()
+holds=(src.parents[2]/'quality/holds.json').read_text()
+page=Path('pcb.html').read_text().replace('@@HOLDS@@',holds.replace('<',r'\u003c'))
+assert set(json.loads(holds)) <= {r['key'] for r in records}
 assert page.count('@@DATA@@')==1
 (out/'index.html').write_text(page.replace('@@DATA@@',data))
 files={p.name:p.read_bytes() for p in out.iterdir() if p.suffix in {'.csv','.step','.stl','.png','.pdf','.md','.rpt','.kicad_pcb','.json'}}

@@ -5,11 +5,11 @@ const $=id=>document.getElementById(id)
 const views={host:'Rig',pilot:'Pilot',rear:'Rear',mount:'Mount',rails:'Rails',plates:'Carriers',bay:'Explode'}
 const hosts={desk:'Desk',mts:'MONSTERTECH MTS',sf:'SimFab'}
 const steps={
- desk:['Set two metal 4040 post clamps 595 mm apart on a suitable rear desk edge. Check the jaws against the actual top and apron.','Seat two 640 mm posts. The screen center is 380 mm above the worktop. Keep its stand independent.','Register the four inboard angle clips, then check edge strength and tipping resistance.'],
+ desk:['Set two metal 4040 post clamps 595 mm apart on a suitable rear desk edge. Check the jaws against the actual top and apron.','Seat two 640 mm posts. The screen center is 380 mm above the worktop. Keep the independent stand behind H1. This example leaves 17 mm between the upright and rail.','Register the four inboard angle clips, then check edge strength and tipping resistance.'],
  mts:['Retain both HOTAS supports, desk, towers, crossbars and central monitor plate. The view shows the standard desk footprint.','Check tower pitch of 595 mm and the inner front groove 20 mm behind the front face. Check available slot height.','Fit the rail clips around the existing crossbars. Sweep the sliding desk through its travel before using the rig.'],
- sf:['Check both lower tubes and stops. The reference is 32 mm square at 880 mm pitch. Stop on a mismatch.','Trial S1/S2 at 180 mm and 350 mm from the rear coupler center. Offset the 840 mm returns outboard.','Set 900 mm posts at 1000 mm pitch, 880 mm forward of that datum. Use a separate display stand. Check the seat and pedal area.']
+ sf:['Bare R3.7 only. Remove the FP 0.1 bridge from this plan. E2 has no side tubes here. The reference is 32 mm square at 880 mm pitch. Stop on a mismatch.','Trial S1/S2 at 180 mm and 350 mm from the rear coupler center. Offset the 840 mm returns outboard.','Set 900 mm posts at 1000 mm pitch, 880 mm forward of that datum. Use a separate display stand. Check the seat and pedal area.']
 }
-const note={desk:'Two metal edge clamps carry 4040 uprights. The center stand carries only the monitor.',mts:'Four angle clips meet the inner faces of the existing towers. Leave the VESA plate and HOTAS mounts in place.',sf:'Two metal saddles per side support offset returns. The square-tube dimensions are provisional. The monitor uses a separate stand.'}
+const note={desk:'Two metal edge clamps carry 4040 uprights. The monitor stands separately, 17 mm behind the rail at the support post.',mts:'Four angle clips meet the inner faces of the existing towers. Leave the VESA plate and HOTAS mounts in place.',sf:'Two metal saddles per side support offset returns. The square-tube dimensions are provisional. The monitor uses a separate stand.'}
 const base=location.protocol==='file:'?'https://robgrady.github.io/snappanel/':new URL('../',location.href).href
 $('base').href=$('home').href=base+'screen/'
 if(location.protocol==='file:')for(const id of ['manual','guide','get','bom'])$(id).href=base+'frame/'+$(id).getAttribute('href')
@@ -90,7 +90,7 @@ function show(reset=true){
  $('svgPlate').disabled=$('export').disabled=!!(f.issues.length||g.issues.length)
  const text={host:note[s.host],mount:steps[s.host][1],pilot:'The green carriers keep the rail pattern independent of the panel. Select a panel to change its hardware.',rear:'The amber clips pull the horizontal rails against the posts. The monitor stays on its own support.',plates:'Remove the faces to see the plate pattern. Amber plates have unresolved measurements.',rails:'Nine square profiles and twelve metal gussets. The upper or lower extension has two short posts.',bay:'Select a bay and move the slider. The printed trial uses a 4 mm carrier, a 12 mm spacer and a 3 mm face. Device graphics are illustrative.'}
  $('callout').innerHTML='<strong>'+hosts[s.host]+' · '+(s.profile==='custom'?mm(g.p):s.profile)+'</strong> &nbsp; '+text[view]
- const summary='Side gap '+mm(g.xgap)+' · Vertical gap '+mm(g.ygap)+(s.host==='sf'?' · Tube size unverified':' · '+mm(Math.abs(g.clear))+(g.clear<0?' below':' above')+' desk level')
+ const summary='Side gap '+mm(g.xgap)+' · Vertical gap '+mm(g.ygap)+(s.host==='sf'?' · Bare R3.7 only · Excludes E2 and the existing FP 0.1 bridge · Tube size unverified':' · '+mm(Math.abs(g.clear))+(g.clear<0?' below':' above')+' desk level')
  $('checks').textContent=[summary,...g.issues,groups.length?'Measure or revise '+groups.join(', ')+'.':''].join(' ')
  $('checks').classList.toggle('warn',!!(groups.length||g.issues.length))
  $('sceneLabel').textContent=view==='bay'?t+' · '+mm(f.w)+' × '+mm(f.h):'1160 mm wide · '+mm(g.height)+' high'

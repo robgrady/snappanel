@@ -19,6 +19,7 @@ dialog{width:min(960px,94vw);border:0;border-radius:15px;background:#fff;padding
 <p hidden id="heldPanels" style="background:#fff2da;padding:12px;color:#633509"><b>Reference only</b> · Hold off on printing or ordering for HG-X1, HG-X5, HG-A3 and HG-A4. The two MFCDs, UFC and CDU have control gaps. <a href="../quality/">Review evidence</a></p>
 <div class="line"><div><div class="cap">Pilot workshop &nbsp; / &nbsp; 02</div><h1 id="name">Loading pilot stations…</h1></div><div class="actions"><select aria-label="Host rig" id="rig"><option value="mts">MTS</option><option value="simfab">SimFab</option></select><a id="plan" class="btn">Open in 3D ↗</a><a class="btn main" download id="zip">Aircraft ZIP ↓</a></div></div>
 <div class="line" style="margin:12px 0;background:#def1e8;border-radius:10px;padding:14px 16px"><div><strong>Replica studies · Side and front</strong><br>Compare aircraft layouts, check seated reach and save a side plan as a PDF.</div><a id="study" class="btn main" href="../planner/">Open console planner ↗</a></div><h2>Compact simulator kit</h2><p id="story"></p><div id="deck"></div><div class="links" id="docs"></div>
+<p class="note"><b>LI1 and LI2</b> · Pause the original tray step for both eight-row bays. <a href="../hardware/#short">Review the paired trial</a>.</p>
 <div class="tools"><h2 id="count"></h2><div class="tabset" id="tabs"></div><input placeholder="Find a control or instrument" aria-label="Search" id="filter" type="search"></div><p id="status" class="note"></p><div class="grid" id="grid"></div>
 </main>
 <dialog id="modal"><div class="line"><small id="ref"></small><button id="close">Close</button></div><div id="body"></div></dialog>
@@ -35,7 +36,7 @@ function url(p){
    q.set('plan',ids.map(b=>b===p.station?p.id:panels.find(t=>t.station===b&&t.active).id).join('.'))
    hash.set('pick',p.id);hash.set('bay',p.station)
  }else if(p&&!p.active)q.set('panel',id+p.code.slice(3))
- if(p?.code==='BU-X3')hash.set('panel','kitBUcompact')
+ if(p?.active&&!p.rows&&active==='BU')hash.set('panel','kitBUcompact')
  return '../?'+q+'#'+hash
 }
 const file=(f,t)=>'<a href="'+active+'/'+f+'">'+t+'</a>'

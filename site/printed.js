@@ -38,6 +38,7 @@ function printPins(p){
 function sideTray(b){
  const p=printCatalog[b.unit]
  if(!p||b.status!=='Matching size')return ''
+ if(p.rows===8)return 'SP8-A (trial)'
  return p.rows===12&&p.ports.length>1?'SP12-Tray':'06_WAGO_tray'
 }
 function printSummary(b){

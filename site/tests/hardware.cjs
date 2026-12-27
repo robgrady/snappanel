@@ -28,6 +28,13 @@ try{
   A.equal(await p.getAttribute('#mf','href'),name+'.3mf')
   A(await p.evaluate(n=>JSON.parse(document.getElementById('raw').textContent).some(([g,v])=>g==='samples'&&v===n),name))
  }
+ await p.click('[data-mode=short]')
+ A.equal(await p.innerText('#title'),'Two short bays')
+ A(await p.isHidden('#analog'))
+ A(await p.isHidden('#extra'))
+ A.equal(await p.evaluate(()=>JSON.parse(document.getElementById('raw').textContent).filter(([g])=>g==='short').length),2)
+ await p.fill('#rise','100')
+ A.match(await p.innerText('#total'),/4.2 mm nominal gap/)
  await p.setViewportSize({width:375,height:812})
  A(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
  console.log('checks',errors)

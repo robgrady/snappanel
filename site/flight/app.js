@@ -1,3 +1,4 @@
+import {reference} from './reference.mjs'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {roster,readBin,instrument,stationLink} from './model.js'
@@ -148,7 +149,7 @@ async function show(){
  $('bom').href='../bench/bom/'+k+'.xlsx'
  $('d1').hidden=k!=='vdi';$('status').hidden=k==='vdi'
  for(const id of ['mts','simfab'])$(id).href=stationLink(p,v,id)
- $('source').href=p.source
+ $('source').href=reference(p,v)
  $('review').href='https://github.com/robgrady/snappanel/issues/new?'+new URLSearchParams({title:p.id+' · '+p.name,body:location.href+'\n\nRig and station\n\nPart ID and revision\n\nExpected / observed\n\nPhoto, measurement or reference\n\nRetest result'})
  $('features').hidden=true;$('feature').replaceChildren()
  $('hsd').hidden=true;$('readout').textContent='Loading solids…'

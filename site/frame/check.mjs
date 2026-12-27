@@ -46,3 +46,22 @@ assert.throws(()=>structure({...s,items:{...s.items,T1:make('win')}},spec))
 assert(structure({...s,w:650},spec).issues.length)
 assert(structure({...s,host:'sf',tube:35},spec).issues.length)
 console.log('F27 verified',combos.length,'host / section / row configurations and',combos.length*28,'rail screw positions')
+
+// A passing layout must reject the former stand and every outer post overlap.
+const old={...spec,deskStand:[['Stem',0,-190,-68,50,380,40]]}
+for(const profile of Object.keys(profiles)){
+ const desk={...fresh(),profile}
+ assert(structure(desk,old).issues.some(t=>t.startsWith('Stand intersects')))
+ const g=structure(desk,spec)
+ assert.deepEqual(g.issues,[])
+ const stem=g.stand.find(r=>r[0]==='Stem')
+ assert.equal(-93-(stem[3]+stem[6]/2),17)
+ for(const low of [false,true])for(const [id,w,px] of [['T1',220,200],['T3',220,200],['T12',456,440],['T23',456,440],['T123',696,678]]){
+  const test={...desk,low,items:{[id]:{...make('own'),w,h:180,d:20,px,py:96,hole:5.6,verified:true}}}
+  assert(fit(test,id).issues.some(t=>t.includes('access')),id)
+  assert.throws(()=>adapter(fit(test,id)))
+ }
+}
+const port={...make('own'),w:690,h:180,d:25,px:200,py:140,hole:5.6,cw:654,ch:58,verified:true}
+assert(fit({...fresh(),items:{T123:port}},'T123').issues.some(t=>t.includes('window reaches')))
+console.log('Stand regression and two-axis rear access checked in 40 layouts plus shared cable window')

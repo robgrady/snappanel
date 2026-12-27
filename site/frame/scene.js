@@ -85,9 +85,8 @@ export function scene(host,choose){
    const H=-380,d=state.desk
    box(0,H-d/2,197,1450,d,750,0x99694c,5)
    for(const s of [-1,1])for(const z of [-70,460])box(630*s,H-d-325,z,55,650,55,steel,5)
-   box(0,H+6,32,310,12,220,black,5)
-   box(0,H/2,-68,50,-H,40,steel,4)
-   box(0,0,-state.d-2,100,100,4,black,1)
+   // The display has its own stand. Keep the upright behind the lower H1.
+   for(const [id,x,y,z,w,h,t] of g.stand)box(x,y,z,w,h,t,id==='Foot'||id==='Back'?black:steel,1)
    box(0,H+11,347,412,22,146,black,5)
    for(let i=0;i<5;i++)for(let j=0;j<15;j++)box(-185+j*26,H+24,292+i*25,22,7,21,steel,2)
    return
@@ -107,7 +106,7 @@ export function scene(host,choose){
   if(sf){
    box(0,-733,-315,570,18,640,black,5)
    box(0,-290,-256,68,870,60,steel,5)
-   box(0,0,-(226+state.d)/2,62,55,226-state.d,steel)
+   box(0,0,-(232+state.d)/2,62,55,220-state.d,steel)
    box(0,0,-state.d-3,140,140,6,black)
   }
  }
@@ -214,6 +213,7 @@ export function scene(host,choose){
   root=new T.Group();world.add(root);hit=[];owned=new Map()
   const local=['bay','rails','plates','pilot','rear'].includes(v)
   if(!local)context()
+  else if(v==='rear'&&s.host==='desk')for(const [,x,y,z,w,h,t] of geo.stand)box(x,y,z,w,h,t,steel,1)
   if(!local||v==='rear')mounts()
   frame()
   if(!['rails','mount'].includes(v)){

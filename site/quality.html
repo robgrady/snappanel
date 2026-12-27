@@ -14,8 +14,18 @@
 <li><a href="../bench/#pilot-HG-A3">UFC</a> lacks six radio key positions. Some are inactive or configuration dependent.</li>
 <li><a href="../bench/#pilot-HG-A4">CDU</a> lacks three rockers and two blank keys. PG needs a two-way rocker. This layout also shares X5 with the right MFCD.</li></ul>
 <a href="Reference.csv">Compare all 145 positions (CSV)</a> &nbsp; · &nbsp; <a href="https://github.com/robgrady/snappanel/tree/main/quality">Sources and review procedure</a></article>
+<article class="alert"><h2>Assembly restrictions</h2>
+<ul><li><a href="../hardware/#short">LI1 and LI2</a> · Stop at the single-tray step. The original rotated tray covers the lead slots. Evaluate SP8-A on an unpowered R3.7 bench only.</li>
+<li>HG-tacan and HU-tacan · Pause W2 mounting purchases until the wing and legacy pad quantities are reconciled.</li>
+<li><a href="../entry/">E1 and E2</a> · The outer beams intersect the R3.7 trays. The entry motion study excludes the installed trays.</li>
+<li><a href="../frame/">27-inch frame</a> · Replace earlier adapter templates. Use revision 2 and recheck on hardware. The SimFab version excludes E2 and the FP 0.1 front bridge.</li></ul>
+<p>These restrictions apply to particular assemblies. The four design holds above concern missing or incorrect controls.</p></article>
+<article><h2>Before the first full print</h2>
+<p>Choose the exact part and revision. Print a small sample and try the actual hardware. Check its neighbors and removal path, then ask another builder to repeat the trial. Record any cleanup, binding or mismatch.</p>
+<p><a href="../hardware/#short">Start with one strap and bar</a> · <a href="https://github.com/robgrady/snappanel/blob/main/quality/BUILD-STANDARD.md">Builder standard and parts directory</a> · <a href="../roadmap/#test">Report a test</a></p>
+<p>Inspired by <a href="https://authentikit.org/printing-advice/">AuthentiKit’s fit calibration</a> and <a href="https://authentikit.org/caps/">community print checks</a>. SnapPanel retains its own connectors and fit dimensions.</p></article>
 <article id="listing"><h2>Find a design</h2>
-<div class="row"><input id="q" aria-label="Search modules" type="search" placeholder="Module, seat or ID"><select id="air" aria-label="Aircraft"><option value="">All aircraft</option></select><select id="scope" aria-label="Review status"><option value="">All statuses</option><option value="hold">On hold</option><option value="pending">Review pending</option></select><button id="clear" type="button">Reset</button></div>
+<div class="row"><input id="q" aria-label="Search modules" type="search" placeholder="Module, seat or ID"><select id="air" aria-label="Aircraft"><option value="">All aircraft</option></select><select id="scope" aria-label="Review status"><option value="">All statuses</option><option value="hold">On hold</option><option value="limited">Assembly restricted</option><option value="pending">Review pending</option></select><button id="clear" type="button">Reset</button></div>
 <div id="tally" role="status"></div>
 <div class="scroll" tabindex="0" aria-label="Module evidence"><table><thead><tr><th>Design</th><th>Aircraft</th><th class="desk">Pieces</th><th class="desk">Plates</th><th>Reference</th></tr></thead><tbody id="grid"></tbody></table></div>
 <a href="Catalog.csv">Download register with kit checksums (CSV)</a></article>
@@ -27,6 +37,7 @@
 <details><summary>Considering a commercial A-10C CDU?</summary><p>The <a href="https://github.com/landre-cerp/WCtrlDcsBiosBridge/wiki/A-10C">community bridge</a> documents ten display lines on the WINCTRL MCDU, PFP3N, PFP7 and PFP4. For direct DCS bindings, turn off bridge key forwarding and performance pages. Check every key for a single response. For bridge forwarding, follow its unbinding instructions. Measure a separate right-console support, including cable exit and hand clearance, before buying. SnapPanel has not tested a drop-in fit.</p></details>
 </main>
 <script>
+const limits=new Map(@@LIMITS@@.flatMap(g=>g.ids.map(id=>[id,g.message])))
 const items=@@ITEMS@@,holds=@@HOLDS@@,$=id=>document.getElementById(id)
 $('all').textContent=items.length
 $('held').textContent=Object.keys(holds).length
@@ -35,7 +46,7 @@ for(const a of [...new Set(items.flatMap(m=>m.air.split(' / ')))].sort())$('air'
 function render(){
  const q=$('q').value.trim().toLowerCase(),air=$('air').value,scope=$('scope').value
  const exact=items.some(i=>i.id.toLowerCase()===q)
- const ls=items.filter(m=>(!air||m.air.split(' / ').includes(air))&&(!scope||scope===(holds[m.id]?'hold':'pending'))&&(exact?m.id.toLowerCase()===q:[m.name,m.seat,m.id,m.air].join(' ').toLowerCase().includes(q)))
+ const ls=items.filter(m=>(!air||m.air.split(' / ').includes(air))&&(!scope||(scope==='limited'?limits.has(m.id):scope===(holds[m.id]?'hold':'pending')))&&(exact?m.id.toLowerCase()===q:[m.name,m.seat,m.id,m.air].join(' ').toLowerCase().includes(q)))
  $('grid').replaceChildren()
  for(const m of ls){
   const t=$('grid').insertRow(),link=document.createElement('a'),tag=document.createElement('small')
@@ -44,7 +55,15 @@ function render(){
   const crew=document.createElement('small');crew.textContent=m.seat;t.insertCell().append(m.air,crew)
   for(const k of ['count','plates']){const cell=t.insertCell();cell.textContent=m[k];cell.className='desk'}
   if(holds[m.id]){const b=document.createElement('b');b.textContent='On hold';t.insertCell().append(b)}
-  else t.insertCell().textContent='Pending'
+  else {
+   const cell=t.insertCell()
+   cell.textContent='Pending'
+   if(limits.has(m.id)){
+    const b=document.createElement('b')
+    b.textContent=limits.get(m.id)
+    cell.append(document.createElement('br'),b)
+   }
+  }
  }
  $('tally').textContent=ls.length+' of '+items.length+' designs'
 }

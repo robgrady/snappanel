@@ -1,0 +1,13 @@
+[
+  {
+    "message": "Hold mount purchase. Wing and pad schedules conflict.",
+    "ids": ["HU-tacan", "HG-tacan"]
+  },
+  {
+    "message": "Hold tray installation. Review SP8-A for LI1 and LI2.",
+    "ids": [
+      "pilot-HG-81", "pilot-HG-82", "pilot-HU-81", "pilot-HU-82",
+      "f16c-bay-LI1", "f16c-bay-LI2", "fa18c-bay-LI1", "fa18c-bay-LI2"
+    ]
+  }
+]

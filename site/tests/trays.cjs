@@ -25,7 +25,7 @@ const root=process.argv[2]||'http://127.0.0.1:18793/'
   await p.click('[data-v=arrange]')
   const rows=await csv()
   for(let [bay,row] of Object.entries(rows)){
-    A.equal(row[20],state.trays[bay]?'SP12-Tray':'06_WAGO_tray')
+    A.equal(row[20],state.trays[bay]?'SP12-Tray':bay.startsWith('LI')?'SP8-A (trial)':'06_WAGO_tray')
     if(state.trays[bay])A.equal(row[14],state.trays[bay].join(' + '))
   }
   await p.selectOption('#unit','HG02');await p.selectOption('#sidePick','L')

@@ -58,11 +58,14 @@ def check_nets(sheet):
     controls = {r[0]:r[2] for r in sheet.get('Controls',[])[1:]}
     require(len(controls)==len(sheet.get('Controls',[None]))-1, 'repeated actuator ID')
     used, seen, terminals, destinations = set(),set(),{},set()
+    pads=set()
+    if 'Ports' in sheet or any('SP24' in str(r[2]) for r in sheet.get('Buy',[])[1:]):
+        require(len(w)>1,'missing wiring for PCB or port schedule')
     for row in w[1:]:
         require(len(row)==len(w[0]), 'jagged route')
         if len(row)==11:
             _,ref,_,term,_,pcb,p,q,pin,host,_ = row
-            if not p.startswith('J1.'):continue
+            if not p and not q and not pin:continue
         elif len(row)==9:
             pcb,ref,term,_,p,q,pin,host,_ = row
         elif len(row)==8:
@@ -71,21 +74,30 @@ def check_nets(sheet):
             ref,term,p,q,pin,host,_ = row
             pcb='D1'
             if term=='Outer ring' and p=='No assignment' and q=='Open' and host=='No host' and row[-1]=='D1 static only':continue
-            if term=='OPEN / —' or (p==q=='None' and term in ('Optics only','Display gauge')):continue
+            if p==q=='None' and term in ('Optics only','Display gauge'):continue
+            term=term.split(' / ')[0]
         else:raise ValueError('unknown wiring format')
-        if term.upper()=='OPEN':continue
         require(re.fullmatch(r'J1\.[XYZ][1-8]',p) and q=='J2.'+p[3:], f'pad pair {p} / {q}')
-        require((pcb,p) not in used, f'duplicate PCB {pcb} {p}')
+        require((pcb,p) not in pads, f'duplicate PCB {pcb} {p}')
+        pads.add((pcb,p))
+        if pin=='A6 · ':
+            require(term=='OPEN' and p in ('J1.Z7','J1.Z8'),'invalid A6 blank')
+            pin=''
+        if pin not in ('','—',' · '):
+            require(pin not in seen and re.fullmatch(r'(?:D8-[A-Z] · [1-8]|A6(?:-[A-Z])? · [1-6])',pin),
+                    'bad or repeated plug pin '+pin)
+            require(p[-1]==pin[-1],'pad and plug contact disagree '+p+' / '+pin)
+            seen.add(pin)
+        if term.upper()=='OPEN':continue
+        require(pin not in ('','—',' · '),'unassigned active pin')
         used.add((pcb,p))
-        require(pin not in seen and re.search(r'\d$',pin), 'bad or repeated plug pin '+pin)
-        seen.add(pin)
         require(host.strip() not in ('','—','OPEN','Open'), 'missing destination '+str(ref))
         if controls:
             require(ref in controls, 'unknown actuator '+ref)
-            terminals.setdefault(ref,[]).append(term)
-            if term.lower() in ('press','up','down','no','push no','a','b','wiper','first throw','last throw'):
-                require(host not in destinations,'repeated input '+host)
-                destinations.add(host)
+        terminals.setdefault(ref,[]).append(term)
+        if term.lower() in ('press','up','down','no','push no','a','b','wiper','first throw','last throw','inner a','inner b','outer a','outer b','cam no','pull no','first','last'):
+            require(host not in destinations,'repeated input '+host)
+            destinations.add(host)
     for ref,kind in controls.items():
         if kind in ('Lamp','Inert'):continue
         z=terminals.get(ref,[])
@@ -93,6 +105,20 @@ def check_nets(sheet):
         require(any(t.lower().endswith(('com','common','return','c','ccw end')) for t in z), 'no return '+ref)
         if kind=='3-position':require({'up','down'}<=set(z), 'missing throw '+ref)
         if kind=='Pot':require('wiper' in [t.lower() for t in z], 'missing wiper '+ref)
+    # Older sheets identify each function by its terminal group. Require its
+    # mating contacts even when that revision has no separate Controls table.
+    for ref,terms in terminals.items():
+        present=set(terms)
+        require(len(terms)>=2 and len(terms)==len(present),'missing terminals or repeated role '+ref)
+        for prefix in ('','Inner ','Outer '):
+            if present & {prefix+'A',prefix+'B',prefix+'C'}:
+                require({prefix+'A',prefix+'B'}<=present and bool(present&{prefix+k for k in ['C','COM','return','common']}),'incomplete encoder '+ref)
+        for group in [{'CW end','Wiper','CCW end'},{'5 V reference','wiper','axis return'},
+                      {'First throw','Last throw'},{'First','First COM'},{'UP NO','UP NO COM','DN NO','DN NO COM'}]:
+            if present & group:require(group<=present,'missing terminals '+ref)
+        for role in ['Push NO','Pull NO','Cam NO','Reset NO']:
+            if present & {role,role+' COM'}:require({role,role+' COM'}<=present,'missing contact '+ref)
+        if 'NO' in present:require(bool(present & {'COM','NO COM'}),'missing return '+ref)
     return len(used)
 
 
@@ -181,6 +207,31 @@ def github(tag):
     return {a['browser_download_url']:a['digest'] for a in data['assets'] if a['state']=='uploaded' and a['size']}
 
 
+LIMITS = {k:g['message'] for g in json.loads((Q/'assembly-limits.json').read_text()) for k in g['ids']}
+
+
+def annotate_indices(d):
+    """Add use limits to the site copies, preserving release checksums and source files."""
+    holds=json.loads((Q/'holds.json').read_text())
+    for rev in ('B1','B2'):
+        path=d/(rev+'-index.csv')
+        with path.open(encoding='utf-8-sig',newline='') as f:
+            data=list(csv.DictReader(f))
+        for r in data:
+            k=r.get('ID') or r['Id']
+            if rev=='B1' and k in ('rio-ptid','rio-ptidaux'):
+                note='Superseded by B2. Do not combine revisions.'
+            elif k in holds:note='HOLD. Comparison only. '+holds[k]
+            elif k in LIMITS:note=LIMITS[k]
+            else:note='Reference review pending'
+            r['Review']=note
+        keys=[k for k in data[0] if k!='SHA-256']+['SHA-256']
+        with path.open('w',encoding='utf-8-sig',newline='') as f:
+            writer=csv.DictWriter(f,fieldnames=keys)
+            writer.writeheader()
+            writer.writerows(data)
+
+
 def indices(d, remote):
     checks={}
     for rev in ('B1','B2'):
@@ -208,6 +259,8 @@ def check_module(m, item, checks):
     require(all(isinstance(r[0],int) and r[0]>0 for r in s['Print'][1:]), 'print count')
     require(sum(r[0]for r in s['Print'][1:])==m['count']==sum(r[1]for r in s['Plates'][1:]),'quantity mismatch')
     require(len(s['Plates'])-1==m['plates'],'plate count')
+    require(len({r[1] for r in s['Print'][1:]})==len(s['Print'])-1,'duplicate printed part')
+    require(all(r[1]=='Fit' or (str(r[1]).isdigit() and int(r[1])>0) for r in s['Buy'][1:]),'buy quantity')
     nets=check_nets(s)
     return nets
 
@@ -247,11 +300,13 @@ def audit(d, remote=False, reports=None, kits=None):
     holds=json.loads((Q/'holds.json').read_text())
     require(set(holds)==set(GROUPS) and all(holds.values()),'on-hold notices disagree with reference scope')
     bench=d/'bench'
+    if reports:annotate_indices(bench)
     index=indices(bench,remote)
     items=json.loads((bench/'list.json').read_text())
     ids=[i['id'] for i in items]
     require(len(set(ids))==len(ids) and set(ids)=={v[0] for v in index.values()},'catalog drift')
     require(len(items)>=364 and set(GROUPS)<=set(ids),'current sets missing')
+    require(set(LIMITS)<=set(ids) and not set(holds)&set(LIMITS),'assembly restrictions disagree with catalog or holds')
     records=[]; controls=[]
     for i in items:
         k=i['id']
@@ -272,12 +327,12 @@ def audit(d, remote=False, reports=None, kits=None):
                 require(gaps==GAPS[group], 'reference change needs a new review and disclosure')
                 controls.extend([[k,*r]for r in checks])
                 status='Hold • known control gaps'
-            records.append([k,m['air'],m['seat'],m['name'],m['rev'],m['count'],m['plates'],nets,status,'Unverified','Unverified','Unverified',m['kit'],index[m['kit']][-1]])
+            records.append([k,m['air'],m['seat'],m['name'],m['rev'],m['count'],m['plates'],nets,status,LIMITS.get(k,''),'Unverified','Unverified','Unverified',m['kit'],index[m['kit']][-1]])
         except Exception as e:errors.append(k+' '+str(e))
     counts.update({'sets':len(records),'index digests':len(index),'reference positions':len(controls)})
     if reports and not errors:
         reports.mkdir(exist_ok=True,parents=True)
-        for name,header,rows in [('Catalog',['ID','Aircraft','Station','Module','Source','Pieces','Plates','Routed pads','Reference','Physical fit','Electrical','Simulator','Kit','SHA-256'],records),
+        for name,header,rows in [('Catalog',['ID','Aircraft','Station','Module','Source','Pieces','Plates','Routed pads','Reference','Assembly restriction','Physical fit','Electrical','Simulator','Kit','SHA-256'],records),
                                  ('Reference',['Module','Source ID','Expected type','B2 ref','B2 result'],controls)]:
             with (reports/(name+'.csv')).open('w',encoding='utf-8-sig',newline='')as f:
                 csv.writer(f).writerows([header,*rows])

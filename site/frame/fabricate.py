@@ -146,7 +146,9 @@ for host,x in [('Desk',297.5),('MTS',297.5),('SimFab',500)]:
     for i,(u,f) in enumerate(clamp):
      a=cq.Workplane('XZ').circle(3).extrude(65).translate((sign*(440+u),-665,z+f))
      part('ClampStud'+str(j)+'_'+str(i),a,'gray')
- if host=='Desk':beam('ReferenceTop',0,-395,197,1450,30,750,'tan')
+ if host=='Desk':
+  beam('ReferenceTop',0,-395,197,1450,30,750,'tan')
+  for tag,*dims in S['deskStand']:beam('Independent'+tag,*dims,'slategray')
  if host=='MTS':
   for j in [-85,85]:beam('StockTie'+str(j),0,j,-133,555,40,40)
   beam('Plate',0,0,-47,150,150,6)

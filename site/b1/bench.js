@@ -47,12 +47,15 @@ async function getfiles(m){
  return local
 }
 const fits=m=>m.air.split(' / ').includes(air.value)
-function options(wanted){
+function options(wanted,filtering=false){
  const visible=list.filter(m=>fits(m)&&m.seat===seat.value)
  const found=visible.filter(m=>(m.id+' '+m.name).toLowerCase().includes(search.value.trim().toLowerCase()))
  assign(pick,found.map(m=>[m.id,m.id+' · '+m.name]),wanted)
  pick.disabled=!found.length
  if(!found.length)pick.add(new Option('No matches',''))
+ else if(filtering&&found.length>1&&!found.some(m=>m.id===wanted)){
+  pick.add(new Option('Select a match · '+found.length,''),0);pick.value=''
+ }
 }
 function seats(wanted){
  assign(seat,Array.from(new Set(list.filter(fits).map(m=>m.seat))).map(v=>[v,v]),wanted)
@@ -65,7 +68,11 @@ function go(){
 air.onchange=()=>{search.value='';seats(seat.value);options(active?.id);go()}
 seat.onchange=()=>{search.value='';options();go()}
 pick.onchange=go
-search.oninput=()=>options(active?.id)
+search.oninput=()=>options(location.hash.slice(1).split('~')[0],true)
+$('readStandard').onclick=e=>{
+ e.preventDefault();$('standard').open=true;$('standard').scrollIntoView()
+ $('standard').querySelector('summary').focus({preventScroll:true})
+}
 search.onkeydown=e=>{if(e.key==='Enter')go()}
 search.onchange=()=>{if(pick.options.length===1&&pick.value&&pick.value!==active?.id)go()}
 function highlight(){
@@ -112,7 +119,7 @@ function inspect(n,scroll=false){
 function table(tab){
  sheet=tab
  const hints={Print:'Select a filename to rotate the part or download its STL. Quantities cover one passive assembly.',Buy:'Select one mounting route. Screen and Physical are alternative donor plans. Verify sizes before ordering.',Cut:'Measure on the bench. Stock dimensions and lead lengths use millimetres.',Assemble:'Use this order with the current print quantities. Keep power disconnected.',Plates:'3MF files in the kit. One run per plate. A1 estimate with a 0.4 mm nozzle, 0.2 mm layers and generic PLA.',Positions:'Selected part origins in mm. Z points toward the user. '+(active.rev==='R4'||active.b2?'Center origin. Y up. Positive angles counterclockwise.':'Top left origin. Y down. Positive angles clockwise.'),Options:'Select an optional STL to inspect it. These pieces are outside the default count.'}
- $('hint').textContent=hints[tab]||'Reference for a working version. Verify exact components and unpowered continuity before use.'
+ $('hint').textContent=holds[active.id]?'On hold · Archived information for identification only.':hints[tab]||'Reference for a working version. Verify exact components and unpowered continuity before use.'
  for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.textContent===tab)
  const t=document.createElement('table'),h=t.createTHead(),body=t.createTBody()
  for(const [i,row]of active.sheets[tab].entries()){
@@ -132,6 +139,9 @@ async function load(){
  const requestedTrace=new URLSearchParams(location.search).has('trace')
  const id=++revision,[key,part]=location.hash.slice(1).split('~')
  const m=list.find(v=>v.id===key)||list.find(v=>v.id==='FP-04')
+ for(const id of ['tabs','grid','hint','part','ref','size','note','notice'])$(id).replaceChildren()
+ $('report').removeAttribute('href')
+ active=null
  const variant=new URLSearchParams(location.search).get('variant')==='BU'?'F-14B(U)':'F-14B'
  air.value=m.air.split(' / ').includes(variant)?variant:m.air.split(' / ')[0]
  const v=air.value==='F-14B'?'B':'BU'
@@ -162,13 +172,20 @@ async function load(){
  $('mounted').textContent=m.b2&&m.rev!=='PTID'?'Aircraft view':'Mounted view'
  $('save').textContent=warning?'Archive STL ↓':'STL ↓'
  $('save').classList.toggle('primary',!warning)
+ const short=['LI1','LI2'].includes(m.region),tacan=['HG-tacan','HU-tacan'].includes(m.id)
+ $('short').hidden=!short
+ $('tacan').hidden=!tacan
+ $('channels').hidden=!(m.rev==='Compact'&&m.ports)
  $('status').textContent='Loading print files…';files=null;selected=null;$('save').removeAttribute('href')
  if(model){scene.remove(model);free(model);model=null;draw()}
  try{
+  if(key==='standard')$('readStandard').click()
   const res=await fetch(m.id+'.json'),json=await res.json()
   if(id!==revision)return
+  if(!res.ok||json.id!==m.id)throw Error('Kit identity mismatch')
   active=json
   $('notice').textContent=warning?'Earlier files remain available to identify existing builds. Use this version for visual comparison only.':m.b2?active.note:'Print each 3MF plate once or use the STL quantities. Check hardware and service clearance on an unpowered sample.'
+  if(active.region==='LI1'||active.region==='LI2')$('notice').textContent='Stop at the tray step. The supplied 06 tray blocks the ties in these short bays. Check the SP8-A trial under Hardware.'
   $('tabs').replaceChildren(...Object.keys(active.sheets).map(key=>{const b=document.createElement('button');b.textContent=key;b.onclick=()=>table(key);return b}))
   const n=decodeURIComponent(part||''),option=active.sheets.Options?.some(r=>r[2]===n)
   table(option?'Options':'Print')
@@ -317,5 +334,5 @@ $('recordtest').onclick=()=>{
  a.href=url;a.download='B2-'+active.id+'-input-check.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
 $('stoptest').onclick=stop
-window.addEventListener('popstate',load)
+window.addEventListener('popstate',()=>{if(location.hash==='#standard')$('readStandard').click();else load()})
 load()

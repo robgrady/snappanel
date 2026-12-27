@@ -4,6 +4,8 @@
 
 **Key contributor · Stewmanji** proposed a modular setup around a 27-inch monitor. This open simulator project explores a removable panel frame with a separate monitor support. The baseline puts the three central panels above the screen to leave room for the desk. Use the measured housing dimensions. A diagonal alone cannot establish fit.
 
+**Revision 2.** Discard earlier adapter exports. Recheck every pattern with both rail directions and corner brackets included. The former desk stem intersected the lower beam. The revised example uses a separate post with 17 mm of nominal clearance. Verify the actual stand, foot, rear arm, travel and cables. SimFab requires the bare R3.7 tubes. The existing FP 0.1 bridge interferes and E2 removes the required mount points.
+
 ## First build
 
 1. Read F27-Guide.pdf, especially the common clip and one applicable host page. The guide and Face-cards.pdf are included in the ZIP. Use Lists/BOM.csv and Lists/Cut-list.csv. Pick a single section and host. The ring has its own cut list. The earlier monitor planner used a smaller conceptual frame.

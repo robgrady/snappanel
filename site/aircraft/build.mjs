@@ -4,6 +4,7 @@ import {mkdirSync, readdirSync, readFileSync, writeFileSync, statSync} from 'nod
 import {resolve} from 'node:path'
 import {gzipSync} from 'node:zlib'
 import assert from 'node:assert/strict'
+import {reference} from '../flight/reference.mjs'
 import {fleet} from './fleet.mjs'
 import {aircraftControls, instruments, starters} from '../../prototypes/R3.7/Source/aircraft.js'
 import {pairs} from '../../prototypes/R3.7/Front-Panel/dials.js'
@@ -46,7 +47,7 @@ function compact(a,p,group,boards,sheets,index){
    }
    url+='&pick='+p.id+'&bay='+station
  }else if(!p.active)url=url.replace('#','&panel='+type+code.slice(3)+'#')
- if(code==='BU-X3')url+='&panel=kitBUcompact'
+ if(code.startsWith('BU-')&&p.active&&!rows)url+='&panel=kitBUcompact'
  const actions=[['model','In cockpit',url],
    ['print','STL',stl],['print','3MF',dir+(group?p.file:'Plates/'+code+'-Kit.3mf')],
    ['print',group?'STEP':'Blank STEP',dir+'STEP/'+code+(group?'':'-Blank')+'.step']]
@@ -77,10 +78,11 @@ function layout(a){
  for(const [i,id] of bays.entries())titles.set(id,aircraftControls[plan[i]]?.name||titles.get(plan[i]))
  for(const code of [...bays,'X1','X2','X3','X4','X5','F1','F2','F3','F4','F5']){
    const i=bays.indexOf(code),front=i===-1
+   const compact=layout==='f14'?'&panel=f14classic':''
    const view=front?'front':'arrange&pick='+plan[i]+'&bay='+code
    a.items.push({id:'bay-'+code,code,name:titles.get(code),area:front?'Front panel':side(code),collection:'Starter layout',
-     note:layout==='f14'&&code==='X3'?'The main cockpit previews the F-14B(U) display upgrade. Select the original starter for the earlier F-14B layout.':front?spec.note:starters[layout].note,layout:true,
-     actions:[['model',front?'Front panel':'Arrange bay',cockpit(layout,view)],['model','Pilot view',cockpit(layout,'pilot')],
+     note:layout==='f14'&&code==='X3'?'Compact F-14B starter. The detailed analog VDI is listed separately.':front?spec.note:starters[layout].note,layout:true,
+     actions:[['model',front?'Front panel':'Arrange bay',cockpit(layout,view+compact)],['model','Pilot view',cockpit(layout,'pilot'+compact)],
        ['extra','Station map','../stations.html?rig=RIG&aircraft='+layout+'#map=wire&station='+code]]})
  }
 }
@@ -198,7 +200,7 @@ export function publishAircraft(){
         ['wire','Wiring and pin map',dest+'&sheet=Wiring#'+id],
         ['guide','Build PDF',id==='hsd'?'../flight/HSD-Guide.pdf':'../flight/guides/'+id+'.pdf'],
         ['guide','BOM · Excel',id==='hsd'?'../flight/H1-hsd.xlsx':'../flight/bom/'+id+'.xlsx'],
-        ['extra','Cockpit reference ↗',p.source]]
+        ['extra','Cockpit reference ↗',reference(p,v)]]
        if(prior){
         for(const [cat,label,link] of prior.actions){
           if(id==='hsd'&&label!=='Planner')continue
@@ -227,7 +229,7 @@ export function publishAircraft(){
      const variant=a.id==='f14b'?'B':a.id==='f14bu'?'BU':''
      const path='../bench/'+(variant?'?variant='+variant:'')+'#'
      a.links=a.links.filter(([title])=>title!=='All instrument BOMs')
-     a.links.unshift(['B1 print sets',path+(variant?'hsd':'FP-04')],['B1 BOMs',downloads+'build-b1/B1-BOMs.zip'])
+     a.links.unshift(['B1 print sets',path+(variant?'hsd':'FP-04')],['B1 BOMs · check superseded parts','../bench/#standard'])
      for(const m of a.items){
        if(!m.r4&&!m.flight&&m.id!=='vdi')continue
        const row=releases.get(m.id)
@@ -246,6 +248,7 @@ export function publishAircraft(){
     p.note='B2 · '+q.count+' pieces on '+q.plates+' plates. '+(q.rev==='Layout'?'Starter adaptation. ':q.rev==='PTID'?(id==='rio-ptid'?'20 buttons and separate selector inputs. ':'Three momentary inputs. ')+'Replaces the earlier fit pattern. ':'')+p.note.replace(/^B1 · .*?plates\. /,'')
     p.actions=p.actions.filter(([t,n])=>!n.startsWith('B1')&&!n.includes('Browse B1')&&!['STL','3MF'].includes(n))
     p.actions.unshift(['model','B2 assembly',path],['print','Browse STLs',path],['print','B2 fit kit ZIP',q.kit],['guide','B2 build PDF','../bench/guides/'+id+'.pdf'],['guide','B2 BOM · Excel','../bench/bom/'+id+'.xlsx'])
+    if(['HG-tacan','HU-tacan'].includes(id))p.note='Pause mounting purchases. The W2 pad and wing schedules conflict. '+p.note
     if(holds[id]){
       p.hold=holds[id]
       p.note='Archived B2 layout. Use this version for visual comparison only.'
@@ -254,10 +257,14 @@ export function publishAircraft(){
     }
     if(q.ports&&!holds[id])p.actions.unshift(['wire','Trace inputs','../bench/?trace=1#'+id])
    }
-   if(a.items.some(m=>m.b2))a.links.unshift(['B2 print sets','../bench/#'+a.items.find(m=>m.b2).b2],['B2 BOMs',downloads+'build-b2/B2-BOMs.zip'])
+   if(a.items.some(m=>m.b2))a.links.unshift(['B2 print sets','../bench/#'+a.items.find(m=>m.b2).b2],['B2 BOMs · check holds','../bench/#standard'])
    assert(a.items.length&&a.items.every(p=>p.name&&p.area))
    assert.equal(new Set(a.items.map(p=>p.id)).size,a.items.length)
    if(a.featured)assert(a.items.some(p=>p.id===a.featured))
+   for(const p of a.items)if(['LI1','LI2'].includes(p.station)||['bay-LI1','bay-LI2'].includes(p.id)){
+    p.note='Hold the 06 tray installation in paired eight-row bays. '+p.note
+    p.actions.push(['extra','Short tray correction','../hardware/#short'])
+   }
    for(const p of a.items)for(const [kind,,href] of p.actions){assert(labels[kind]);check(href)}
    for(const [,href] of [...a.views,...a.links])check(href)
    return a

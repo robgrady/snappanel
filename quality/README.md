@@ -4,6 +4,10 @@
 
 This process covers the website, cockpit and standalone models, rig studies, kits, electrical designs, supplier suggestions, build guides, downloads, videos, screenshots, project documentation and release notes. Keep unfinished work local. Public GitHub branches and public pull requests are already visible.
 
+## Builder workflow
+
+Use the [builder standard and shared parts list](BUILD-STANDARD.md) before review. The [first short-bay trial](https://robgrady.github.io/snappanel/hardware/#short) uses a gauge, one strap and one bar. Preserve the four A-10C II design holds below. Separate installation restrictions apply to LI1/LI2, E1/E2 and F27. Hold the mounting purchase for W2 HG-tacan and HU-tacan until the two wings and legacy pads are reconciled. See the [current restrictions](https://robgrady.github.io/snappanel/quality/).
+
 ## What a builder can rely on
 
 | Status | Evidence required | Permitted use |

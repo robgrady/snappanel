@@ -2,6 +2,7 @@
 
 Read [AI_MEMORY.md](AI_MEMORY.md) for the design decisions, source map, aircraft coverage and outstanding checks. Compare its dated baseline with the current branch and the latest request before acting.
 
+- Apply the [builder standard](quality/BUILD-STANDARD.md) to new and revised components. Start with a part-specific fit sample and reusable parts, verify the installed neighbors, document failure recovery and keep independent physical replication separate from digital review.
 - Follow [publication QA](quality/) for all content before pushing to a public repository or publishing releases. Keep drafts local. Verify claims against an independent inventory, inspect the actual deliverables, record limitations, check the staged release fingerprint and verify live behavior separately. A passing build alone does not authorize publication. Keep known holds visible at the point of download.
 - Use the integrated R3.7 cockpit for current work. R3.8 and R3.9 are archived lift studies.
 - Apply the [aircraft fidelity criteria](prototypes/R3.7/Pilot/Replica/) to every aircraft side, front, sight and instrument module. Use the correct variant and seat. Preserve geometry across multiple bays and label adaptations accurately. Check seated reach, visibility, hand travel and exit before claiming fit.

@@ -15,12 +15,13 @@
 <main>
 <p><b>Building a replica?</b> <a href="../workshop/">Open all 81 replica PCB maps, WAGO plug views and guides ↗</a> The selector below covers the separate compact catalog.</p>
 <div class="pick"><label>Collection<select id="family"></select></label><label>Panel and default bay<select id="module"></select></label><button type="button" id="print">Print this map</button></div>
-<div class="links"><a id="mount" href="./carrier/">Mount the board in 3D ↗</a><a href="#procedure">Assembly &amp; files ↓</a><a href="#modules-VP-04">VP-04 starter</a><a href="#pilot-HG-02">HG-02 TACAN</a><a href="#pilot-HG-A4">HG-A4 CDU</a><a id="report">Log this test ↗</a></div>
-<div aria-live="polite" class="card"><h2 id="name"></h2><p id="stats"></p><p id="space"></p></div>
+<div class="links"><a id="mount" href="./carrier/">Mount the board in 3D ↗</a><a id="jump" href="#procedure">Assembly &amp; files ↓</a><a href="#modules-VP-04">VP-04 starter</a><a href="#pilot-HG-02">HG-02 TACAN</a><a href="#pilot-HG-A4">HG-A4 CDU</a><a id="report">Log this test ↗</a></div>
+<div aria-live="polite" class="card"><h2 id="name"></h2><p id="hold" style="background:#fff0d7;color:#763608;padding:12px" hidden></p><p id="stats"></p><p id="space"></p></div>
 <p id="intro" class="flag"><strong>Fit trial only.</strong> Disconnect power and controllers. Dry-fit the <a href="SP24-A-fit.stl" download>plastic gauge</a> with leads and ties before making hardware. The mounts, full wire bends and long-term reliability still need bench tests.</p>
-<p id="tip" class="meta">Check each box after measuring the route or verifying an empty position. Marks reset when you change panels or reload. Print to keep a record.</p>
+<p id="tip" class="meta">Host groups are logical allocations. Verify each signal and return against your controller pinout. Check each box after measuring the route or verifying an empty position. Marks reset when you change panels or reload. Print to keep a record.</p>
 <div id="tables"></div>
 <footer id="procedure">
+<p><strong>Archive warning</strong> · The combined downloads contain four A-10C II designs on hold. <a href="../quality/">Check status before use</a>.</p>
 <h2>Assembly &amp; files</h2>
 <ol>
 <li><strong>Start with a mock-up.</strong> Print the <a href="SP24-A.pdf">four-page guide</a> at actual size. An 88 mm × 22 mm board needs two insulated supports on 80 mm centers. Include tie heads, solder joints and the service loop. Use the <a href="./carrier/">C1 trial</a> for VP-04 and HG-02. Its printed posts replace loose stand-offs. Keep the panel and plugs supported.</li>
@@ -33,6 +34,8 @@
 <script type="application/json" id="records">@@DATA@@</script>
 <script>
 const $=id=>document.getElementById(id),data=JSON.parse($('records').textContent),family=$('family'),panel=$('module')
+const holds=@@HOLDS@@
+$('jump').onclick=e=>{e.preventDefault();$('procedure').scrollIntoView();$('procedure').tabIndex=-1;$('procedure').focus({preventScroll:true})}
 const group=d=>d.aircraft+' · '+(d.source==='modules'?'Side sets':'Pilot kit')
 const el=(kind,parent,txt='',cls='')=>{const e=document.createElement(kind);e.textContent=txt;e.className=cls;parent.appendChild(e);return e}
 for(const name of new Set(data.map(group))) family.add(new Option(name,name))
@@ -42,6 +45,11 @@ function choose(){
  panel.replaceChildren()
  for(const item of data.filter(q=>group(q)===family.value))panel.add(new Option(item.code+' · '+item.function+' / '+item.bay+(item.active?'':' · alternate'),item.key))
  panel.value=d.key
+ const warning=holds[d.key]
+ $('hold').hidden=!warning
+ $('hold').textContent=warning?'ON HOLD · '+warning+' Comparison only. Do not build or wire from this map.':''
+ $('print').disabled=!!warning
+ $('print').textContent=warning?'Map on hold':'Print this map'
  $('report').href='../roadmap/#'+new URLSearchParams({test:'SP-03',stage:'Inputs',part:d.code+' '+d.source+' SP24-A'})
  const count=d.maps.length
  $('mount').hidden=d.front
@@ -53,6 +61,7 @@ function choose(){
  $('tables').replaceChildren()
  for(const [index,ports] of d.maps.entries()){
   const a=el('article',$('tables'))
+  if(warning)el('p',a,'ON HOLD · '+d.code+' · Archived wiring. Do not build from this map.')
   el('p',a,d.code+'   /   '+group(d)+'   /   '+d.bay+'   /   SP24-A   /   DISCONNECTED BENCH TEST','selected')
   el('h3',a,'Board '+(index+1)+' of '+count+'    ·    '+ports.map((p,i)=>'XYZ'[i]+'  '+(p||'unused')).join('   /   '))
   el('p',a,'Solder J1 and J2 separately. OPEN leaves both pads and the clamp empty. Never join returns.','meta')

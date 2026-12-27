@@ -61,7 +61,8 @@ export function publishB2(){
  for(const title of ['F-4E','F-14B-U','A-10C-II','F-100D']){
   const name='SnapPanel-'+title+'-Pilot.zip',url=release+name
   unlinkSync(path+name);mkdirSync(path+name)
-  writeFileSync(path+name+'/index.html','<!doctype html><html lang="en"><meta charset="utf-8"><title>'+name+'</title><meta http-equiv="refresh" content="0;url='+url+'"><a href="'+url+'">Download '+name+'</a></html>')
+  const warning='<p>Archive for comparison only. Do not use the 06 tray for paired LI1 and LI2 bays.'+(title==='A-10C-II'?' Both MFCDs, the CDU and UFC are on hold.':'')+' <a href="../../quality/">Review restrictions</a></p>'
+  writeFileSync(path+name+'/index.html','<!doctype html><html lang="en"><meta charset="utf-8"><title>'+name+'</title><meta name="viewport" content="width=device-width">'+warning+'<a href="'+url+'">Download '+name+'</a></html>')
   html=html.replaceAll('href="'+name+'"','href="'+url+'"')
  }
  assert(html.includes("by('zip').href=group.zip"))

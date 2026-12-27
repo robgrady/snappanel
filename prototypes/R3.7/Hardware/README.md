@@ -1,10 +1,13 @@
 # SnapPanel · Hardware B
 
+**Eight-row correction** · Pause the original 06 tray step in LI1 and LI2. Keep both 150 × 10 × 3 mm bars transverse per bay. The older tray blocks four lead openings when rotated, or overlaps its neighbor by 1.8 mm inline. [Inspect SP8-A](https://robgrady.github.io/snappanel/hardware/#short) or [download the paired trial](SP8-A.zip). Use SP8-Q before printing two trays. The six STL and 3MF files produced toolpaths. Both tray solids and all 24 straight tie passages cleared in the simplified bench study. Check actual straps, head access, latches, service travel and removal. No installation approval. Exclude E1 and E2. The earlier Hardware B ZIP remains a separate reference.
+
+
 [3D workshop](https://robgrady.github.io/snappanel/hardware/) · [Fit guide](https://robgrady.github.io/snappanel/hardware/Fit-guide.pdf) · [Complete hardware](https://robgrady.github.io/snappanel/hardware/SnapPanel-Hardware-B.zip)
 
 Print **SP-Stud-Check** first and try your simulator's actual fasteners. SP8-Wing, SP10-Wing and SP12-Wing use 6.9 mm clearance holes in 3 mm thick printed wings. An alternate bore is identified in its filename. Keep the rail-side relief down. Retain the metal D5 preparation for hardware installation. The gauge tests clearance only. Do not swage the cup into plastic or rely on a print to hold an overhead or moving load.
 
-For each **12-row side bay** with more than one plug pair fit **SP12-Tray**. For a single digital pair use the original **06_WAGO_tray** and its hardware. Read Fit-guide.pdf before routing cables. BOM.csv covers one bay. Pilot Shopping.csv and the first collection Parts.csv give layout quantities. Front avionics, USB, separate power and backlighting need their own supports. The tray creates no new controller inputs.
+For each **12-row side bay** with more than one plug pair fit **SP12-Tray**. For a single digital pair in 10 or 12 rows use the original **06_WAGO_tray** and its hardware. Read Fit-guide.pdf before routing cables. BOM.csv covers one bay. Pilot Shopping.csv and the first collection Parts.csv give layout quantities. Front avionics, USB, separate power and backlighting need their own supports. The tray creates no new controller inputs.
 
 ## Contents and limits
 

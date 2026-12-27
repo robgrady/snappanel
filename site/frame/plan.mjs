@@ -35,13 +35,38 @@ export function validate(s){
 }
 export const span=(id)=>id.startsWith('T')?id.length-1:1
 export const occupied=id=>id[0]==='T'?id.slice(1).split('').map(i=>'T'+i):[id]
+// Check in the ring datum. A plate on a horizontal rail can also cross a post.
+// Reserve the full gusset bounding box for access, including the unused triangle.
+function access(s,id,p) {
+ const sign=s.low?-1:1
+ const origin={L1:[-445,65],L2:[-445,-120],R1:[445,65],R2:[445,-120]}
+ const [cx,cy]=origin[id]||[({T1:-238,T12:-119,T2:0,T23:119,T3:238,T123:0})[id],319*sign]
+ const blocks=members(p,sign)
+ const length=.86*p
+ for(const t of [-1,1])for(const j of [-1,1]){
+  for(const [a,b]of [[340,1],[550,-1]])blocks.push({x:t*(a+b*(p+length)/2),y:j*(214-(p+length)/2),w:length,h:length})
+  blocks.push({x:t*(340-(p+length)/2),y:sign*(319+j*(105-(p+length)/2)),w:length,h:length})
+ }
+ return (x,y,r,w=0,h=0)=>blocks.some(b=>Math.hypot(Math.max(0,Math.abs(cx+x-b.x)-(w+b.w)/2),Math.max(0,Math.abs(cy+y-b.y)-(h+b.h)/2))<r)
+}
+function members(p,sign){
+ const rails=[]
+ const add=(id,x,y,w,h)=>rails.push({id,x,y,w,h})
+ for(const t of [-1,1]){
+  add('H1',0,t*214,1160,p)
+  for(const x of [340,550])add('V1',t*x,0,p,428-p)
+  add('V2',t*340,sign*319,p,210-p)
+ }
+ add('H2',0,sign*424,760,p)
+ return rails
+}
 export function fit(s,id){
  const a=s.items[id]||make('proof'),small=['L2','R2'].includes(id),n=span(id)
  const w=230+(n-1)*238,h=small?120:230,dy=small?38:105,dx=w/2-10
  const through=[-dx,dx].flatMap(x=>[-dy,dy].map(y=>[x,y,5.6]))
  const proof=a.key==='proof',empty=a.key==='empty',holes=[],issues=[]
  if(proof||empty)return {w,h,through,a,issues,small,empty,proof,holes:empty?[]:[-70,70].flatMap(x=>[-1,1].map(z=>[x,z*(small?32:50),4.5]))}
- const slot=small||!id.startsWith('T')?'x':'y',section=profiles[s.profile]||s.custom
+ const obstructed=access(s,id,profiles[s.profile]||s.custom)
  const stacked=['diy','oem','shared'].includes(a.route)
  if(!a.name.trim()||!a.w||!a.h||!a.d)issues.push('Enter the device name and complete body dimensions.')
  if(stacked&&!a.stack)issues.push('Enter the added stack depth, including display or bezel and spacing.')
@@ -54,26 +79,30 @@ export function fit(s,id){
   const r=a.hole/2
   if(Math.abs(x)+r+5>w/2||Math.abs(y)+r+5>h/2)issues.push('Hole too close to the plate edge.')
   if(Math.abs(x)+r>a.w/2||Math.abs(y)+r>a.h/2)issues.push('Hole outside the measured device or bracket.')
-  if(Math.abs((slot==='x'?Math.abs(x)-dx:Math.abs(y)-dy))<section/2+Math.max(7,r+3))issues.push('Rear screw access intersects a rail.')
+  if(obstructed(x,y,Math.max(7,r+3)))issues.push('Rear screw access intersects a rail or gusset zone.')
   if(through.some(([i,j])=>Math.hypot(i-x,j-y)<r+10))issues.push('Pattern conflicts with rail fasteners.')
   if(a.cw&&a.ch&&Math.hypot(Math.max(0,Math.abs(x)-a.cw/2),Math.max(0,Math.abs(y)-a.ch/2))<r+6)issues.push('Cable window conflicts with holes.')
  }
  if(Math.min(a.px,a.py)<a.hole+6)issues.push('Leave at least 6 mm of web between holes.')
  if(Boolean(a.cw)!==Boolean(a.ch)||a.cw>w-50||a.ch>h-50)issues.push('Use both window dimensions with a 25 mm border, or set both to zero.')
+ if(a.cw&&a.ch&&obstructed(0,0,3,a.cw,a.ch))issues.push('Cable window reaches a rail or gusset zone.')
  if(!a.verified)issues.push('Compare the four centers and case datum directly with the actual device.')
  return {a,w,h,through,small,holes,issues:[...new Set(issues)],depth:a.d+(stacked?a.stack:0)}
 }
 export function structure(s,spec){
  validate(s)
  const p=profiles[s.profile]||s.custom,sign=s.low?-1:1
- const issues=[],rails=[],panels=[]
- const add=(id,x,y,w,h)=>rails.push({id,x,y,w,h})
- for(const t of [-1,1]){
-  add('H1',0,t*214,1160,p)
-  for(const x of [340,550])add('V1',t*x,0,p,428-p)
-  add('V2',t*340,sign*319,p,210-p)
+ const issues=[],rails=members(p,sign),panels=[]
+ const stand=s.host==='desk'?spec.deskStand.map(row=>{
+  const a=row.slice()
+  if(a[0]==='Back')a[3]=-s.d-2
+  if(a[0]==='Arm'){a[6]=Math.max(.1,106-s.d);a[3]=-110+a[6]/2}
+  return a
+ }):[]
+ for(const [,x,y,z,w,h,d] of stand)if(rails.some(r=>Math.abs(x-r.x)<(r.w+w)/2&&Math.abs(y-r.y)<(r.h+h)/2&&Math.abs(z+93-p/2)<(d+p)/2)){
+  issues.push('Stand intersects a rail. Stop and reposition the independent support.')
+  break
  }
- add('H2',0,sign*424,760,p)
  const seen=new Set()
  function push(id,x,y,type){
   for(const pos of occupied(id)){
@@ -98,7 +127,7 @@ export function structure(s,spec){
  if(s.host!=='sf'&&clear<10)issues.push('Less than 10 mm over the desk plane. Check travel or use the upper row.')
  if(s.host==='sf'&&s.tube!==32)issues.push('S1/S2 require the 32 mm trial tube. Redesign the saddle before use.')
  if(s.host==='mts'&&s.d!==44)issues.push('Reposition the independent display on the MTS plate. Recheck the sight line.')
- return {p,sign,rails,panels,issues,clear,xgap,ygap,front:-93+p,height:Math.max(434,424+p/2)+214+p/2}
+ return {p,sign,rails,stand,panels,issues,clear,xgap,ygap,front:-93+p,height:Math.max(434,424+p/2)+214+p/2}
 }
 export function adapter(f){
  if(f.proof||f.empty||f.issues.length)throw Error('Complete the measurement checks first.')
