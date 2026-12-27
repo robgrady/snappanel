@@ -1,6 +1,7 @@
 import {esc,svg} from './draw.mjs'
 import {mountModel} from './view.js'
 import {exportPDF} from './pdf.js'
+import {readConsolePlan,studyRails} from '../picker/console.mjs'
 const $=id=>document.getElementById(id),url=p=>location.protocol==='file:'?'https://robgrady.github.io/snappanel/'+p:new URL('../'+p,location.href).href
 const rails={LO:'Left outer',LI:'Left inner',RI:'Right inner',RO:'Right outer'},size={LO:72,LI:16,RI:20,RO:72},base={LO:12,LI:8,RI:10,RO:12},pitch=9.525
 const range=(s,n)=>'Rows '+(s+1)+'–'+(s+n),id=()=>Math.random().toString(36).slice(2),fmt=n=>Number(n.toFixed(1))+' mm',dim=p=>fmt(p.w)+' × '+fmt(p.h)
@@ -10,18 +11,12 @@ const blank=()=>({name:'My cockpit',items:[],fit:{},checks:[],notes:''})
 const maps={L:'Left console',R:'Right console',LV:'Left vertical',RV:'Right vertical',C:'Center',LF:'Left front',RF:'Right front',LK:'Left knee',RK:'Right knee'}
 function starter(k){
  let t=blank()
- if(k==='phantom'){
-  t.name='Phantom · F-4E pilot'
-  t.notes='Fit study. Keep the remaining left wall, lighting and audio controls on measured auxiliary supports. Verify HOTAS travel and both exit paths.'
-  for(const [r,parts] of Object.entries({LO:'anti oxygen outboard fuel vor afcs ics ale',LI:'inboard',RO:'tacan comm utility iff climate lighting',RI:'compass exterior'})){
+ if(k==='phantom'||k==='demo'){
+  t.name=k==='phantom'?'Phantom · F-4E pilot':'Tomcat · Pilot'
+  if(k==='phantom')t.notes='Fit study. Keep the remaining left wall, lighting and audio controls on measured auxiliary supports. Verify HOTAS travel and both exit paths.'
+  for(const [r,list] of Object.entries(k==='phantom'?studyRails.f4e:studyRails.f14bu)){
    let s=0
-   for(const suffix of parts.split(' ')){const key='PH-'+suffix;t.items.push({id:id(),key,r,s});s+=find[key].rows}
-  }
- }else if(k==='demo'){
-  t.name='Tomcat · Pilot'
-  for(const [r,list] of Object.entries({LO:['ramp','engine','uhf','tacan','ics','volume'],LI:['dfcs'],RO:['compass','ara','lights','ecs','test','env'],RI:['gen']})){
-   let s=0
-   for(const key of list){let m=find[key];t.items.push({id:id(),r,s,key});s+=m.rows}
+   for(const key of Object.keys(list)){t.items.push({id:id(),r,s,key});s+=find[key].rows}
   }
  }else if(k!=='empty'){
   let members=all.filter(p=>p.active&&p.collection==='Pilot'&&p.rows&&p.air===k)
@@ -304,6 +299,23 @@ async function setup(){
  }
  function initial(){
   const tag=location.hash.slice(1)
+  if(tag.startsWith('plan=')){
+   const next=readConsolePlan(tag,find)
+   focus(find[plan.items[0]?.key]||find.uhf)
+   if(!verify(next)){
+    modal('Cannot load this picker link','<p>The selection is incomplete, out of date or overlaps. Your current layout is unchanged. Return to the picker and review your console choices.</p>')
+    return
+   }
+   const list=next.items.map(a=>'<li>'+esc(find[a.key].name)+' · '+rails[a.r]+' · '+range(a.s,find[a.key].rows)+'</li>').join('')
+   modal('Review picker layout','<h3>'+esc(next.name)+'</h3><ol>'+list+'</ol><p>'+esc(next.notes)+'</p><p>Loading replaces the active layout and keeps a copy in My plans. Close to leave your current plan unchanged.</p><button class="primary" id="loadPicker">Load layout</button>')
+   $('loadPicker').onclick=()=>{
+    saved[id()]=structuredClone(plan)
+    $('air').value=find[next.items[0].key].family
+    load(next)
+    try{history.replaceState(null,'',location.href.split('#')[0])}catch{}
+   }
+   return
+  }
   if(tag==='PH-study'){focus(find['PH-comm']);$('start').click();return}
   let p=find[tag]||find.uhf
   if(tag&&p.matches?.length)p=find[p.matches[0]]

@@ -32,6 +32,7 @@ function context(){
   }
 }
 function resources(p){
+  $('startBuild').href='../picker/?rig='+rig.value+'#item/'+plane.id+'/'+p.id
   $('files').replaceChildren()
   if(p.hold){
     const alert=node('div',''),body=node('p',p.hold+' Hold off on printing or ordering parts.')

@@ -14,7 +14,7 @@ const base=process.argv[2]||'http://127.0.0.1:18764/'
     }
     await open('?rig=mts&aircraft=f14')
     const head=p.locator('.site-head'),nav=p.locator('#site-links')
-    const expected=['planner/','screen/','stations.html','front/','entry/','bench/','build/','workshop/','pilot/','modules/','parts.html','guide.pdf',...['f4e','f4n','f14b','f14bu','f16c','fa18c','f100d','a10cii'].map(id=>'aircraft/#'+id),'interface.html','roadmap/','https://github.com/robgrady/snappanel']
+    const expected=['picker/','planner/','screen/','stations.html','front/','entry/','bench/','build/','workshop/','pilot/','modules/','parts.html','guide.pdf',...['f4e','f4n','f14b','f14bu','f16c','fa18c','f100d','a10cii'].map(id=>'aircraft/#'+id),'interface.html','roadmap/','https://github.com/robgrady/snappanel']
     const paths=await nav.locator('a').evaluateAll(list=>list.map(a=>{
       const u=new URL(a.href)
       if(u.hostname==='github.com')return u.href
@@ -55,7 +55,7 @@ const base=process.argv[2]||'http://127.0.0.1:18764/'
     await plan.focus()
     await p.keyboard.press('Enter')
     await p.keyboard.press('Tab')
-    assert(await p.evaluate(()=>document.activeElement.getAttribute('href')==='./planner/'))
+    assert(await p.evaluate(()=>document.activeElement.getAttribute('href')==='./picker/'))
     await p.click('#strap',{force:true})
     assert.equal(await nav.locator('details[open]').count(),0)
     await p.click('[data-rig=simfab]')
@@ -75,6 +75,6 @@ const base=process.argv[2]||'http://127.0.0.1:18764/'
     await open('studies.html?rig=mts#view=direct')
     assert(await p.isVisible('[data-v=direct]'))
     assert.deepEqual(errors,[])
-    console.log('PASS all 23 destinations, keyboard, mobile, view switching, feedback, SimFab WSO, station map and study links')
+    console.log('PASS all '+expected.length+' destinations, keyboard, mobile, view switching, feedback, SimFab WSO, station map and study links')
   }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

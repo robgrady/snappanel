@@ -349,7 +349,8 @@ publishB1()
 import {publishB2} from './b2/build.mjs'
 publishB2()
 import {publishAircraft} from './aircraft/build.mjs'
-publishAircraft()
+import {buildPicker} from './picker/build.mjs'
+buildPicker(publishAircraft())
 
 import {buildScreen} from './screen/build.mjs'
 buildScreen()

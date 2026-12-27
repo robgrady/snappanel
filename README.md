@@ -2,6 +2,8 @@
 
 SnapPanel is an open-source panel system for home flight simulators. Plan a cockpit, print a module and connect it to a matching bay on a MONSTERTECH MTS, SimFab or desk setup.
 
+**[Start a build](https://robgrady.github.io/snappanel/picker/)** · [Try a builder scenario](https://robgrady.github.io/snappanel/picker/#examples) · [Picker guide](site/picker/)
+
 **[Open the 3D cockpit](https://robgrady.github.io/snappanel/)** · [Plan your consoles](https://robgrady.github.io/snappanel/planner/) · [Plan around a monitor](https://robgrady.github.io/snappanel/screen/) · [27″ prototype](https://robgrady.github.io/snappanel/frame/) · [Build a panel](https://robgrady.github.io/snappanel/build/) · [Browse by aircraft](https://robgrady.github.io/snappanel/aircraft/)
 
 **[Builder standard](quality/BUILD-STANDARD.md)** · [Try one strap and bar first](https://robgrady.github.io/snappanel/hardware/#short). Pause the original 06 tray instruction at LI1 and LI2. Use the SP8-A kit on an unpowered R3.7 bench only. Keep E1 and E2 separate from installed R3.7 trays. Recheck F27 adapters with revision 2. The SimFab surround requires bare R3.7 side tubes and excludes the FP 0.1 bridge.

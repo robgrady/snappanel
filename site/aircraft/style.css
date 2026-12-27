@@ -134,3 +134,5 @@ footer{border-top:1px solid var(--line);margin:24px 0 0;padding:18px 0 30px;flex
 }
 
 #files .qualityHold{display:block;padding:12px 14px;background:#fff2da;color:#633509;border-radius:7px;border-left:4px solid #a34d0d}#files .qualityHold p{margin:6px 0 8px;color:inherit;line-height:1.45}#files .qualityHold a{color:#693907;text-decoration:underline;background:none;padding:0;border:0}
+#startBuild{display:block;margin:0 0 15px;text-align:center;background:var(--teal);color:white;border-radius:7px;padding:10px 12px;text-decoration:none}
+#startBuild:hover{background:var(--pine)}

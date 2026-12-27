@@ -286,4 +286,5 @@ export function publishAircraft(){
    .replace('@@LICENSE@@',()=>[base+'Source/Three-license.txt',base+'Front-Panel/PH-X2/fflate-LICENSE.txt','phantom/open/LICENSE'].map(read).join('\n'))
  writeFileSync(directory+'index.html',html)
  console.log('Aircraft library',planes.map(a=>a.id+' '+a.items.length).join(', '))
+ return planes
 }

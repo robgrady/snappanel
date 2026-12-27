@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Pick a simulator part, plan a modular cockpit or start a full-scale replica. Check build holds and save your plan.">
+<link rel="icon" href="data:,">
+<title>Build picker · SnapPanel</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<header>
+ <div class="wrap top">
+  <a class="brand" id="home" href="../" aria-label="SnapPanel cockpit">@@ICON@@SnapPanel</a>
+  <nav aria-label="Build picker"><a href="#start">Build picker</a><a href="#examples">Scenarios</a><a href="#saved">My plans <span id="total">0</span></a></nav>
+  <a class="return" id="browse" href="../aircraft/">Aircraft library ↗</a>
+ </div>
+</header>
+<main id="app" class="wrap"><noscript>Enable JavaScript to choose a build. You can also browse the <a href="../aircraft/">aircraft library</a>.</noscript></main>
+<div id="message" role="status"></div>
+<div class="wrap" id="paper"></div>
+<footer class="wrap" id="foot"></footer>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>@@APP@@</script>
+</body></html>
