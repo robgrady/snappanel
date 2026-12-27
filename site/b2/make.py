@@ -56,8 +56,9 @@ def face():
    add('Slide-rail',rail,'Rail'+str(i),42.4*i,0,-3,'Slide the face between the lips. Secure on a measured frame with end stops.',-1,'steel','',180 if i<0 else 0)
   m['buy'].append(['Mount',6,'M3 fastener set','Rails at 90.8 mm centers. Use two removable end stops.'])
   m['cut'].append(['Stops',2,'Retaining bar stock','Trial 100 × 8 × 3 mm. Fit across rail ends on the support, clear of edge controls.'])
-def controls():
+def controls(custom=None):
  for c in m['controls']:
+  if custom and custom(c):continue
   t,x,y,ref,bore,s=[c[z]for z in ('type','x','y','ref','bore','label')]
   def part(n,o,z,desc,stage=2,col='black',top=''):add(n,o,ref,x,y,z,desc,stage,col,top)
   if t in ('P','E','D','R'):

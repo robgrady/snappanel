@@ -44,6 +44,12 @@ The [Eagle Dynamics A-10C II manual](https://www.digitalcombatsimulator.com/en/d
 
 The 145-position comparison flags 23 missing positions and one wrong actuator. These figures describe physical coverage. They do not count independent working simulator actions. The [community WINCTRL bridge](https://github.com/landre-cerp/WCtrlDcsBiosBridge/wiki/A-10C) is a separate commercial CDU route to evaluate. Use the device's own interface. Verify direct and forwarded bindings separately to prevent duplicate inputs. No mounting or electrical compatibility is established.
 
+## Parallel digital reviews
+
+The [four unpowered B3 trials](../site/hog/) restore the omitted positions and CDU PG rocker. The register retains the earlier kits and holds. The [H2C checks](../site/hog/H2C.md) cover the separate HG-Q exercise and 17 plates. Record physical measurements separately. No live electronics, donor, cockpit fit or DCS evidence has been accepted.
+
+The [E3 lift study](../site/entry3/) carries the trays and bars on redesigned MTS and SimFab frames. Its clearance results apply to the indicated boxes and motion order. Keep fabrication and occupied use on hold.
+
 ## Release procedure
 
 1. Work locally. Review the staged changes and run `python3 -B -m unittest discover -s tools`. In `site/`, run `npm ci --ignore-scripts --no-audit --no-fund` and `npm run build`. This builds the register. From the repository root, run `python3 -B tools/review.py --remote` to check published B1/B2 digests. Add `--kits /path/to/B1 /path/to/B2` to inspect the current release archives against the site. For a new release, inspect the proposed files locally first, keep uploads in draft and verify the actual asset digests before making the release public. Extend the parser and tests when adding a release format.

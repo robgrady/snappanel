@@ -156,6 +156,12 @@ async function load(){
  label.textContent=warning?'On hold · Reference only':'Passive fit study'
  status.classList.toggle('hold',!!warning)
  status.replaceChildren(label,(warning?warning+' Hold off on printing or ordering parts.':'Aircraft fidelity, installed fit, electrical operation and DCS behavior need independent checks.')+' ',audit)
+ if(warning&&m.air==='A-10C II'){
+  const trial=document.createElement('a')
+  trial.href='../hog/#'+m.id
+  trial.textContent='B3 passive review and H2C sample'
+  status.append(' · ',trial)
+ }
  $('kit').textContent=warning?'Archive ZIP ↓':'Fit kit ZIP ↓'
  $('kit').classList.toggle('primary',!warning)
  $('bom').textContent=warning?'Archived BOM':'BOM Excel ↓'

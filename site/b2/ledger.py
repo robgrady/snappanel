@@ -1,8 +1,8 @@
 from catalog import *
 import hashlib,math,re,numpy as np
 from collections import Counter
-out=site/'b2/data';out.mkdir(exist_ok=True)
-D=Path('plates')
+out=Path(os.environ.get('SNAP_RECORDS',site/'b2/data'));out.mkdir(exist_ok=True)
+D=Path(os.environ.get('SNAP_BEDS','plates'))
 data=[read(f)for f in sorted(Path('build').glob('*.json'))]
 base='https://github.com/robgrady/snappanel/releases/download/build-b2/'
 def save(f,m):f.write_text(json.dumps(m,ensure_ascii=False,separators=(',',':'))+'\n')
@@ -14,7 +14,7 @@ def produce(m):
  for n,t in q.items():assert t['qty']==len(t['refs'])
  jobs=[];grams=0;warnings=[]
  for file,num,span in p['plates']:
-  z=read('slices/'+file+'-OrcaSlicer.json')
+  z=read('slices/'+file+('-H2C' if m['kind']=='B3' else '-OrcaSlicer')+'.json')
   assert z['ok']and z['sha256']==digest(D/k/(file+'.3mf')),file
   grams+=float(z['grams']);jobs.append([file,num,span,float(z['grams']),z['time']])
   if z['warnings']:warnings.append(file+' '+str(z['warnings']))
@@ -50,14 +50,14 @@ def produce(m):
   step('Support the boards',f"Install {m['boards']} SP24-A carrier(s) on a separate backboard. Use the 96 × 24 mm fixing pattern and two 8 mm posts on 80 mm centers per board. Keep the solder joints clear. Secure the tails at the tie slots.")
   if any('Tray'in n or 'tray'in n for n in q):step('Fit the plug tray','Place the two support bars on the rig. Secure all four corners. Keep plug release and cable bends accessible. Trial mate one keyed pair at a time.')
   step('Wire by reference',f"Disconnect all power. Identify each switch terminal with a meter. Use Wiring to solder each lead at J1 and its separate plug tail at the matching J2 on the stated board. Label {len(ports)} plug pair(s). Insulate unused pins. Keep analog, contact and display circuits separate.")
-  if m['kind']in ('PTID','Layout'):step('Map host inputs','Each D8 has four signal and return pairs. Shared-contact groups take one common on the first return only. Leave OPEN pins isolated. Use compatible common-return input banks. Names refer to proposed logical inputs, so record actual controller terminals and bindings before use.')
+  if m['kind']in ('PTID','Layout','B3'):step('Map host inputs','Each D8 has four signal and return pairs. Shared-contact groups take one common on the first return only. Leave OPEN pins isolated. Use compatible common-return input banks. Names refer to proposed logical inputs, so record actual controller terminals and bindings before use.')
   if k=='rio-ptid':
    step('Check all 20 keys','Face the screen. Start at top right and go down PB01–07. Move right to left across PB08–13, then up the left PB14–20. With power off meter every NO and COM pair. Verify release and all neighbors. PB20 is MENU on TAC. Use the online button check with a mapped gamepad.')
    step('Check the upper controls','Bank PTID-2 handles six NAV detents, two encoder pairs for brightness, one for contrast and four PWR detents. PWR is a simulated selector only. Never switch display power through the dry contacts. Confirm each detent and both encoder directions independently.')
   if k=='rio-ptidaux':step('Check the three keys','Meter TCS, JAM STROBE and LAUNCH ZONE separately on AUX-1. Keep the FAULT lens unpowered. Check that no other pair closes on each press.')
   step('Check continuity','Meter from the device terminal through both solder points to the unplugged rig connector. Test press, release, throws and quadrature as applicable. Check adjacent pins for shorts. Verify host compatibility and record actual pin assignments before powered testing.')
  step('Record the trial','Check reach, line of sight, removal, cable slack and cockpit entry on your rig. Record the printed revision and measured clearances. Log fit, electrical tests and simulator bindings as separate results.')
- region=m['bay'];rev=m['kind'];props=dict(id=k,air=m['air'],seat=m['seat'],name=m['name'],region=region,rev=rev,kit=base+'B2-'+k+'.zip',url='https://robgrady.github.io/snappanel/bench/#'+k,count=count,plates=len(jobs),grams=math.ceil(grams),ports=len(ports),b2=True,assigned=m.get('assigned',''))
+ region=m['bay'];rev=m['kind'];props=dict(id=k,air=m['air'],seat=m['seat'],name=m['name'],region=region,rev=rev,kit=('B3-'+k+'.zip' if rev=='B3' else base+'B2-'+k+'.zip'),url=(m['source'] if rev=='B3' else 'https://robgrady.github.io/snappanel/bench/#'+k),count=count,plates=len(jobs),grams=math.ceil(grams),ports=len(ports),b2=rev!='B3',assigned=m.get('assigned',''))
  sheets=dict(Print=[['Qty','STL name','Ref','Size (mm)','Fit / finish']]+[[t['qty'],n,', '.join(t['refs']),t['size'],t['note']] for n,t in q.items()],Buy=buy,Cut=cut,Assemble=steps,Plates=[['Plate','Copies','Span (mm)','PLA (g)','Estimate'],*jobs])
  if m['controls']:sheets['Controls']=[['Ref','Function','Actuator','X mm','Y mm','Bore mm','Detail']]+[[c['ref'],c['label'],dict(T='Toggle',S='3-position',E='Encoder',P='Pot',D='Dual',K='Key',B='Button',R='Selector',L='Lamp',G='Guarded',H='Inert')[c['type']],round(c['x'],1),round(c['y'],1),c['bore'],' / '.join(c.get('positions',[]))or c.get('sub','')] for c in m['controls']]
  if active:sheets['Wiring']=checks

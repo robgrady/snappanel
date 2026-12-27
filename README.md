@@ -14,6 +14,11 @@ Choose your rig and aircraft in the cockpit. Use **Arrange** to move a panel, **
 
 **[Check quality and open issues before building](https://robgrady.github.io/snappanel/quality/)** · B2 A-10C II HG-X1, HG-X5, HG-A3 and HG-A4 are on hold for control gaps. Use those files for reference only. The [review procedure](quality/) covers every publication.
 
+## Current digital trials
+
+- [A-10C II pilot · B3](https://robgrady.github.io/snappanel/hog/) covers both MFCDs, the UFC and the CDU. Start with [HG-Q](https://robgrady.github.io/snappanel/hog/HG-Q.zip) and the [Bambu H2C settings](site/hog/H2C.md). The [four kits](site/hog/) are for unpowered fit review. Older cockpit placements and B2 holds remain unchanged.
+- [MTS](https://robgrady.github.io/snappanel/entry3/?rig=mts&side=R) · [SimFab](https://robgrady.github.io/snappanel/entry3/?rig=sf&side=L) · In the [E3 study](site/entry3/), lift the console and its beam, then swing the HOTAS. Choose **Fit notes** for the measurement card. Both concepts require a replacement chassis. Fabrication and occupied use remain on hold.
+
 ## Inspect a trial set
 
 [Browse the B2 kits](https://github.com/robgrady/snappanel/releases/tag/build-b2) · [B2 coverage and test procedure](site/b2/) · [Check the 20 PTID keys](https://robgrady.github.io/snappanel/bench/?trace=1#rio-ptid)

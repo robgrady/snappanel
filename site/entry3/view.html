@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E3 · Console lift and access | SnapPanel</title>
+<link rel="icon" href="data:,">
+<!-- @@LICENSE@@ -->
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f5f8f8;color:#163542;font:15px/1.46 system-ui,sans-serif}
+button,input,a,summary{cursor:pointer;font:inherit}button,a{font-size:14px;font-weight:620;color:inherit}button{border:0;background:none;padding:10px;border-radius:8px}
+a{text-underline-offset:3px;color:#056f72}button:hover{background:#d2e8e8}button[aria-pressed=true],.dark{background:#133d49;color:white}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #d78d28;outline-offset:2px}
+header,nav,.row,.tools,.transport,.value,.bar{display:flex;align-items:center;gap:12px}header,.value,.bar{justify-content:space-between}
+header{background:white;padding:11px 22px;border-bottom:1px solid #dae5e4}header a{text-decoration:none}
+.brand{font-size:21px;color:inherit;letter-spacing:-.8px}.brand span{font:700 12px monospace;background:#e3efef;border-radius:5px;padding:5px 7px;letter-spacing:1px}
+main{display:grid;grid-template-columns:308px 1fr;height:calc(100dvh - 64px);min-height:620px}
+aside{overflow-y:auto;padding:24px;background:#fff;border-right:1px solid #cfddde}
+h1{font-size:32px;line-height:1.08;letter-spacing:-1.2px;margin:8px 0 12px}
+p{margin:6px 0;color:#47616b;font-size:14px}h2,.tag,small{font:700 12px/1.5 ui-monospace,monospace;letter-spacing:.9px;text-transform:uppercase}
+h2{margin:21px 0 7px;color:#4e6672}.tag{color:#066d6b}.row{padding:4px;background:#ecf2f3;border-radius:10px;gap:3px}
+.row button{flex:1;white-space:nowrap;padding:9px 10px}
+label{display:flex;align-items:center;gap:6px;font-size:14px;margin:12px 0}input{accent-color:#097977}
+.note{margin-top:16px;padding:12px 14px;background:#fff3dc;border-radius:9px;color:#764b18;font-size:13px}
+.value{font-size:14px;line-height:1.8}.value b{font:600 14px ui-monospace,monospace}
+.reading{background:#e6f4f1;padding:14px;border-radius:10px;margin-top:19px;color:#0a5555}.reading strong{display:block;font-size:21px}.reading p{font-size:13px}
+section{display:flex;flex-direction:column;min-width:0}#stage{position:relative;flex:1;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#fbfcfb,#dae5e8)}
+#scene{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#scene:active{cursor:grabbing}
+.tools,.bar{position:absolute;left:16px;right:16px;flex-wrap:wrap;pointer-events:none}.tools{top:13px;justify-content:center}.bar{bottom:12px}
+.tools>*{pointer-events:auto}.tools .row,.tools label,.bar div{background:#fffffff0;border-radius:10px;border:1px solid #ccdcdf;box-shadow:0 3px 14px #112e4012}
+.tools label,.bar div{font-size:13px;padding:10px 13px;margin:0}.bar div{font-weight:600}.bar b{font-size:16px;display:block}
+.transport{padding:16px 22px;gap:20px;background:#fff;border-top:1px solid #ccdcdf}
+.transport>div{flex:1}.transport input{width:100%;margin:0;display:block}.stops{position:relative;height:24px}.stops button{position:absolute;top:0}.stops button:nth-child(2){left:38.5%;transform:translateX(-50%)}.stops button:nth-child(3){left:66%;transform:translateX(-50%)}.stops button:last-child{right:0}.stops button{font-size:13px;padding:4px 0}
+#play{background:#08756f;color:white;min-width:148px;padding:15px 10px}#play:hover{background:#105c5d}
+#fault{position:absolute;inset:35% 10% auto;background:white;border-radius:12px;padding:18px}
+dialog{color:inherit;width:min(665px,95vw);border:0;border-radius:12px;padding:28px}dialog::backdrop{background:#16354299}dialog form{float:right}dialog p,li{font-size:15px}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}td,th{border-bottom:1px solid #d5e1e1;padding:6px 4px}
+@media(max-width:1100px){main{grid-template-columns:276px 1fr}aside{padding:17px}.tools{gap:6px}.tools button{font-size:13px;padding:8px 7px}.bar div:last-child{display:none}}
+@media(max-width:850px){header{padding:8px 12px}.brand{font-size:17px}nav{gap:6px}nav a,nav button{font-size:12px;padding:6px}.wide{display:none}
+main{display:flex;flex-direction:column;height:auto;min-height:0}aside{display:contents}.picks{order:1;display:flex;gap:6px;padding:4px 8px 8px;background:white}.picks .row{flex:1}.picks h2{display:none}
+.lower{order:3;padding:0 16px 20px}section{order:2}#stage{flex:none;height:clamp(385px,60dvh,650px)}
+.tools{top:7px;left:5px;right:5px}.tools .row{width:100%}.row button{font-size:12px;padding:8px 5px}.tools label{padding:5px 10px;font-size:12px}.bar{left:8px;bottom:6px}.bar div{font-size:11px;padding:5px 10px}.bar b{font-size:13px}
+.transport{padding:10px;gap:10px}#play{font-size:12px;min-width:105px;padding:12px 4px}.transport input{height:24px}.stops button{font-size:11px}.note{margin-top:8px}.stops button:nth-child(2){left:36%}
+}
+@media(max-width:380px){.row{gap:0;padding:2px}.row button{font-size:11px;padding:7px 3px}.brand span{display:none}}
+@media print{header,main,dialog form,.noprint{display:none}dialog,dialog:modal{display:block;position:static;max-height:none;width:100%;margin:0;padding:0}dialog::backdrop{display:none}dialog p,li,td,th{font-size:12px}h2{margin:12px 0 6px}h1{font-size:23px}}
+</style></head>
+<body>
+<header><a class="brand" href="https://robgrady.github.io/snappanel/">SnapPanel <span>E3</span></a>
+<nav><a class="wide" href="https://robgrady.github.io/snappanel/entry/">Earlier E1 / E2 ↗</a><button id="info">Fit notes</button><a id="feedback" href="https://robgrady.github.io/snappanel/roadmap/#test=SP-08">Feedback ↗</a></nav></header>
+<main>
+<aside>
+<div class="wide"><div class="tag">E3 &nbsp; / &nbsp; Design review</div><h1>Console lift</h1>
+<p>Lift both rows and their support beam together. Swing the HOTAS clear, then check the path to the seat.</p></div>
+<div class="picks">
+<h2>Host</h2><div class="row" role="group" aria-label="Host"><button data-rig="mts">MTS</button><button data-rig="sf">SimFab</button></div>
+<h2>Entry side</h2><div class="row" role="group" aria-label="Entry side"><button data-side="L">Left</button><button data-side="R">Right</button><button data-side="both">Both</button></div>
+</div>
+<div class="lower">
+<p class="note"><b>Design review only.</b> Requires a replacement chassis. Keep fabrication and occupied use on hold.</p>
+<label id="deskRow"><input type="checkbox" id="big">Larger MTS desk</label>
+<p id="host"></p>
+<h2>Under the panels</h2>
+<div class="value">Outer · SP12-Tray <b>12 bays</b></div><div class="value">Inner · SP8-A <b>4 bays</b></div>
+<p>Both consoles combined. The right inner pair uses a short tray as a 10-row fit experiment. The 06 tray remains on hold.</p>
+<div class="reading"><small>Parked · model only</small><strong>378 mm opening</strong>
+<p>Tray to saddle. The marked lane covers 360 mm front to back. Personal clearance remains unknown.</p></div>
+</div></aside>
+<section>
+<div id="stage">
+<canvas id="scene" aria-label="Interactive cockpit. Drag to rotate and scroll to zoom."></canvas>
+<div class="tools">
+<div class="row" role="group" aria-label="Camera">
+<button data-view="entry">Full rig</button><button data-view="side">Side</button><button data-view="top">Top</button><button data-view="trays">Trays</button><button data-view="pivot">Pivot</button><button data-view="frame">Base</button>
+</div>
+<label><input type="checkbox" id="openTrays">Hide panel tops</label>
+</div>
+<div class="bar"><div ><b aria-live="polite" id="phase">Loading E3…</b><span id="detail"></span></div><div>Drag to orbit · Scroll to zoom</div></div>
+<div id="fault" hidden>WebGL 2 is unavailable. Open Fit notes for the motion sequence and measurement card.</div>
+</div>
+<div class="transport"><button id="play">▶ Open + test</button><div>
+<input type="range" min="0" max="1000" value="0" id="scrub" aria-label="Entry sequence">
+<div class="stops"><button data-stop="0">Flight</button><button data-stop="385">Lifted</button><button data-stop="660">Parked</button><button data-stop="1000">Test</button></div>
+</div></div></section>
+</main>
+<dialog id="notes"><form method="dialog"><button class="dark">Close</button></form>
+<div class="tag">SnapPanel &nbsp;/&nbsp; E3 &nbsp;·&nbsp; SP-08</div><h1>Entry review card</h1>
+<p>Review geometry only. Leave the existing rig intact. Record measurements on an unoccupied, stationary rig. Use a separate, supported bench sample for tray checks.</p>
+<h2>Follow the model</h2>
+<p><b>Flight.</b> The green 760 mm beam sits 38 mm lower than E2. The fixed front bridge stays in place. Choose <b>Trays</b> to see the compact inner pair, six outer carriers per side and the orange trunk. Drag the model to see the support bars below.</p>
+<p><b>Lifted.</b> Both rows and the armrest travel through 90° with the beam. <b>Parked.</b> The level HOTAS turns out 90°. Reversing the order collides with the rail. The viewer sequences this in software. Physical locks, damping, fall arrest and an interlock remain open.</p>
+<p><b>Test.</b> In Base view the shoe moves 530 mm sideways inside a 300 × 120 × 110 mm gauge. The 360 mm strip is screened to 1,600 mm above the floor. No body movement, turning or transfer to pedals has been checked.</p>
+<h2>Record the host and side</h2>
+<p>MTS · March 2025 concept. Record desk size, available travel against the assumed 160 mm forward shift, monitor crossbar, both HOTAS masts and seat position. The under-seat runners and revised lower brackets require a new frame.</p>
+<p>SimFab · Record the exact base, tube size and spacing, risers and pedal height. The substitute tube cradle differs from E1 by about 245 mm in floor-to-seat height. Pedal geometry is incomplete.</p>
+<p>Host / revision ____________ &nbsp; Side ________ &nbsp; Date __________</p>
+<svg viewBox="0 0 600 110" role="img" aria-label="Cross section through the tray and bar showing the 8 mm gap below the tie and 2 mm at the ends" style="display:block;width:100%;margin:10px 0">
+<g fill="#376379"><rect x="92" y="12" width="12" height="72"/><rect x="496" y="12" width="12" height="72"/><rect x="92" y="84" width="416" height="13"/><rect x="103" y="53" width="13" height="10"/><rect x="484" y="53" width="13" height="10"/></g>
+<rect x="113" y="22" width="374" height="20" fill="#0a766d"/><rect x="108" y="42" width="384" height="11" fill="#698897"/>
+<rect x="184" y="21" width="8" height="36" fill="#db861a"/>
+<path d="M188 57v27m-4-27h8m-8 27h8 M108 45L72 20H6" stroke="#82501a" fill="none"/>
+<g font-family="system-ui" font-weight="600" font-size="13" fill="#214754"><text x="7" y="16">2 mm</text><text x="208" y="74">8 mm under strap</text><text x="267" y="37" fill="white">Tray</text><text x="259" y="95" fill="white" font-size="11">Cross tie</text><text x="516" y="52">Bar end</text><text x="516" y="72">seat</text></g></svg>
+<p>Section sketch · dimensions are nominal. Real tie heads and fasteners need a separate check.</p>
+<table><thead><tr><th>Observation</th><th>Model</th><th>Measured / notes</th></tr></thead><tbody>
+<tr><td>Tray to saddle</td><td>378 mm</td><td>________ mm</td></tr>
+<tr><td>Outermost control from center</td><td>≈ 651 mm</td><td>________ mm</td></tr>
+<tr><td>Bar end to wall, each side</td><td>2 mm</td><td>________ mm</td></tr>
+<tr><td>Lowest strap to cross tie</td><td>8 mm</td><td>________ mm</td></tr>
+<tr><td>LI2 to filler</td><td>3.6 mm</td><td>________ mm</td></tr>
+<tr><td>Desk, seat and cable obstacles</td><td>Open</td><td>____________</td></tr>
+</tbody></table>
+<p>Record host revision, side, obstruction and photo under SP-08. Use “unknown” where a dimension cannot be observed. Stop at any contact. Do not modify members or substitute the held 06 tray.</p>
+<p>Checks sampled component boxes every 1°. The trunk is a space reservation. Cable loops, connector removal, tie heads, joint details, tolerances, structure, stability and occupied exit still need independent review.</p>
+<p class="noprint"><button class="dark" id="print">Print card / PDF</button> &nbsp; <a href="https://github.com/robgrady/snappanel/tree/main/site/entry3">Geometry and checks ↗</a></p>
+</dialog>
+<script id="model" type="application/json">@@DATA@@</script>
+<script>@@APP@@</script></body></html>

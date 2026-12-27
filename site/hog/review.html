@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A-10C II · Control review · SnapPanel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2ef;color:#15303b;font:15px/1.5 system-ui}
+header{background:#102e38;color:#fff;padding:15px 4%;display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+header a{color:white}header b{font-size:20px;margin-right:auto}header span{font-size:12px;font-weight:bold;color:#ffda98;letter-spacing:.08em}
+button,select{background:white;color:#214552;border:1px solid #b5c8c4;border-radius:6px;padding:9px 13px;cursor:pointer;font:inherit;font-weight:600}
+button[aria-pressed=true],button:hover{background:#116c62;color:white}button:focus-visible,select:focus-visible{outline:3px solid #c47614}
+main{margin:22px auto;width:92%;max-width:1440px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.split{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(340px,1fr);gap:18px}
+section,aside{background:white;border:1px solid #d1dbd7;padding:16px;border-radius:12px}
+canvas{width:100%;height:clamp(395px,63vh,820px);display:block;margin:12px 0;background:radial-gradient(#f3f6f5,#dfe6e5);border-radius:9px;touch-action:none}
+h1{letter-spacing:-.04em;line-height:1.1;margin:0;font-size:clamp(27px,4vw,40px)}p{margin:10px 0}#stats{margin:7px 0 18px;font-weight:600;color:#326360}#hint{color:#536b70}h3{margin:18px 0 6px;font-size:19px}
+#contact{width:100%}label{display:block;text-transform:uppercase;letter-spacing:.09em;font-size:12px;font-weight:bold;margin:18px 0 4px}
+code{display:block;font:13px/1.5 ui-monospace,monospace;padding:8px;background:#eaf3f2;margin:5px 0;border-radius:5px}aside .row{margin-top:22px}
+a{font-weight:600;color:#106a62}.hold{background:#fff1d7;color:#70420f;border-left:4px solid #b76716;padding:10px 13px;border-radius:5px}#probe{margin:14px 0 6px;border-block:1px solid #d3ddd9;padding:12px 0}#probe p{font-size:14px;overflow-wrap:anywhere}#buy{padding:14px;background:#f0f4f3;border-radius:6px;margin-top:16px}summary{cursor:pointer;font-weight:bold}footer{padding:15px 0;font-size:13px;color:#4b6269}#reset{margin-left:auto}
+@media(max-width:850px){.split{grid-template-columns:1fr}main{width:94%}header span{font-size:11px}canvas{height:46vh}button,select{font-size:13px;padding:8px}section{padding:10px}}
+.print{border-top:1px solid #c0d3d0;margin-top:15px;padding-top:13px;font-size:14px}.print summary,#probe summary,#buy summary{font-weight:700;cursor:pointer}.print p{color:#405960}#plates div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 10px;padding:7px;background:#ebf4f2;margin-bottom:4px;border-radius:4px}#plates strong{color:#14655c}.actions{margin-top:12px}.actions button{font-size:14px}#sample{color:white;background:#11675c}aside,section{min-width:0}button:hover#sample{background:#095146}select{max-width:100%}#details code{overflow-wrap:anywhere}
+</style>
+<header><b><a style="color:white" href="https://robgrady.github.io/snappanel/aircraft/#a10cii">SnapPanel</a> &nbsp; / &nbsp; A-10C II</b><span>B3 &nbsp; • &nbsp; PASSIVE FIT REVIEW</span><select id="module" aria-label="Choose design"><option value="pilot-HG-A4">CDU</option><option value="pilot-HG-A3">UFC</option><option value="pilot-HG-X1">Left MFCD</option><option value="pilot-HG-X5">Right MFCD</option></select></header>
+<main><h1 id="name"></h1><div id="stats"></div><div class="split"><section>
+<div class="row"><button data-mode="face">Face</button><button data-mode="explode">Exploded</button><button data-mode="loom">Rear wiring</button><button data-mode="service">Board supports</button><button id="reset">Reset</button></div>
+<canvas id="view" aria-label="Interactive unpowered model"></canvas><div id="hint"></div>
+<details open class="print"><summary>H2C print settings &nbsp; / &nbsp; 0.4 mm nozzle</summary>
+<p>Start with the 80 × 30 × 3 mm HG-Q strip. Use Generic PLA, 0.2 mm Standard and your actual build plate. Slice from geometry at 100%. The preview used a Cool Plate. The 3MF files do not set the printer or supports.</p>
+<div id="plates"></div><p>Inspect every stroke and support in Preview. Bambu Studio logged tool IDs T1001, T65535 and T65279 in its templates. Stop on unresolved warnings. No machine code is supplied.</p></details></section>
+<aside><div class="hold"><b>Unpowered fit review.</b> Do not order or drill from these trials. Printed actuators are static. Real switches, display, installed clearances and DCS inputs are untested.</div>
+<p id="about"></p>
+<div class="row actions"><button id="sample">Get HG-Q sample</button><button id="guide">Save guide</button><button id="download">Save review ZIP</button><button id="book">Save BOM</button></div>
+<p><a id="report" href="https://robgrady.github.io/snappanel/roadmap/#test">Report a fit result ↗</a> · <a href="https://robgrady.github.io/snappanel/entry3/">Compare the E3 lifts ↗</a></p>
+<label for="contact">Inspect an input</label><select id="contact"></select><div id="details" aria-live="polite"></div>
+<details id="probe"><summary>Check controller input</summary>
+<p>Select the controller mapped to this logical bank. Press and release once to wake it, then rescan. Start in neutral and operate one contact at a time. Compare the physical control with the name shown.</p>
+<label for="bank">Proposed input bank</label><select style="width:100%" id="bank"></select>
+<label for="device">Browser gamepad</label><select style="width:100%" id="device"></select>
+<p id="result" aria-live="polite"></p>
+<div class="row"><button id="rescan">Rescan</button><button id="log">Save check CSV</button><button id="wipe">Clear results</button></div>
+<p>IN01 maps to browser button 1 in each bank. A cycle shows the host input only. Meter checks, key labels, center sensing and DCS actions need separate verification. Save results before changing modules.</p></details>
+
+<details id="buy"><summary>Already have a WINCTRL CDU?</summary><p>The <a href="https://github.com/landre-cerp/WCtrlDcsBiosBridge/wiki/A-10C">community bridge</a> documents ten lines on MCDU, PFP3N, PFP7 and PFP4. Try one route for key events. Disable forwarding and performance pages for direct bindings or follow the bridge unbinding instructions. Use the device’s own connection and measure a separate support above the AAP. Check every key for a single response.</p></details>
+</aside></div>
+<footer>References &nbsp; / &nbsp; <a href="https://www.digitalcombatsimulator.com/en/downloads/documentation/dcs-warthog_2_flight_manual_en/">Eagle Dynamics manual</a> &nbsp; · &nbsp; <a href="@@REF@@">DCS-Skunkworks controls</a> &nbsp; · &nbsp; <a href="https://robgrady.github.io/snappanel/quality/">Published B2 holds</a> &nbsp; · &nbsp; <a href="https://github.com/robgrady/snappanel/blob/main/site/hog/H2C.md">H2C settings and results</a><p>Proposed logical inputs include spare and inactive positions. Each ZIP contains the exact STL set shown, plate files, a printable guide, a workbook and check sheets.</p></footer></main>
+<script type="application/json" id="db">@@DB@@</script><script type="text/plain" id="coupon">@@COUPON@@</script><script>@@JS@@</script><!-- @@LIC@@ --></html>

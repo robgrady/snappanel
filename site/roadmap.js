@@ -197,6 +197,10 @@ function openForm(id='',opts={}){
   if(opts[k]&&String(opts[k]).length<=75&&(k!=='stage'||Object.hasOwn(stages,opts[k])))$(k).value=opts[k]
  }
  view=''
+ if((opts.build==='B3'&&id==='SP-14')||(opts.build==='E3'&&id==='SP-08')){
+  $('revision').value=opts.build
+  $('goal').textContent=opts.build==='B3'?'Record a disconnected sample or panel fit. Include the plate, nozzle, material, actual dimensions and any cleanup.':'Record the stationary host geometry, exact rig revision, side, obstruction and measured clearance. No occupied or loaded trials.'
+ }
  const max={'VP-04':44,'HG-02':83}
  if(Object.hasOwn(max,opts.build)&&/^[1-9][0-9]?$/.test(opts.step)&&Number(opts.step)<=max[opts.build]){
   const url='https://robgrady.github.io/snappanel/build/'+(opts.build==='HG-02'?'HG-02.html':'')+'#s'+opts.step

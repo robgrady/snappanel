@@ -23,27 +23,33 @@ def route(m):
     b,pad,port,pin,c,t,board,host=[p[z]for z in ('copy','pad','port','pin','ref','role','board','input')]
     s.append([b,c,t,'J1.'+pad,'J2.'+pad,port+' · '+str(pin),' '.join([str(board),str(host)]).strip()or 'Open','Pending'])
  else:
-  pt=k=='rio-ptid';aux=k=='rio-ptidaux'
+  pt=k=='rio-ptid';aux=k=='rio-ptidaux';trial=m['kind']=='B3';bank=32 if trial else 20
   index=0
   for c in m['controls']:
    ref,t,name=c['ref'],c['type'],c['label']
    if t=='H':continue
-   item={'T':'Maintained toggle','G':'Guarded NO pushbutton','B':'NO pushbutton','K':'Normally open momentary button','E':'Incremental A/B encoder','D':'Dual concentric A/B encoder','R':'Single-pole rotary • %d positions'%len(c.get('positions',[]))}[t]
+   item={'S':'Momentary SPDT (ON)-OFF-(ON) rocker','T':'Maintained toggle','G':'Guarded NO pushbutton','B':'NO pushbutton','K':'Normally open momentary button','E':'Incremental A/B encoder','D':'Dual concentric A/B encoder','R':'Single-pole rotary • %d positions'%len(c.get('positions',[]))}[t]
+   if trial and t=="R":item="Maintained SPDT ON-OFF-ON rotary, NT at center"
    buy.append(['Inputs',1,item,ref+' '+name+' • Ø'+str(c['bore'])+' mm trial hole. Confirm bushing, nut, actuator travel and 3 mm grip.'])
    groups=[['A','B'],['A','B']]if t=='D'else [c.get('positions',['A','B']if t=='E'else ['NO'])]
    for i,terms in enumerate(groups):
     prefix=('Outer 'if i==0 else 'Inner ')if t=='D'else ''
     for j,term in enumerate(terms):
      board=index//12+1;base='XYZ'[index//4%3];pin=1+2*(index%4);plug='D8-'+chr(65+index//4)
-     host='PTID'if pt else 'AUX'if aux else m['bay']
-     target=host+'-'+str(1+index//20)+' IN%02d'%(index%20+1)
+     host=m['code']if trial else 'PTID'if pt else 'AUX'if aux else m['bay']
+     target=host+'-'+str(1+index//bank)+' IN%02d'%(index%bank+1)
      for a,role,endpoint in [(pin,prefix+term,target),(pin+1,prefix+'COM'if not j else 'OPEN',target+' return'if not j else 'OPEN')]:
       s.append([board,ref,role,'J1.'+base+str(a),'J2.'+base+str(a),plug+' · '+str(a),endpoint,'Pending'if endpoint!='OPEN'else 'Isolate'])
      index+=1
   m['boards']=(index+11)//12
   pairs=(index+3)//4
+  if trial:
+   for n in range(2*index,8*pairs):
+    plug='D8-'+chr(65+n//8)
+    pad='XYZ'[n//8%3]+str(1+n%8)
+    s.append([n//24+1,'—','OPEN','J1.'+pad,'J2.'+pad,plug+' · '+str(1+n%8),'OPEN','Isolate'])
   if pairs:
-   buy.extend([['Inputs',pairs,'WAGO 231-608 + 231-108/037-000','Matched D8 pairs. Unique coding, labels and strain relief per port.'],['Host',index,'Dry-contact input channels','Logical banks of 20. Provide a common return within each selector or encoder group. Assign actual board pins before power.']])
+   buy.extend([['Inputs',pairs,'WAGO 231-608 + 231-108/037-000','Matched D8 pairs. Unique coding, labels and strain relief per port.'],['Host',index,'Dry-contact input channels',f'Logical banks of {bank}. Provide a common return within each selector or encoder group. Assign actual board pins before power.']])
   if m['rows']:buy.extend([['Mount',4,'M3 low head screws','Try 6 mm. Check thread engagement.'],['Mount',4,'Stud + receptacle','Check Ø6.9 mm wing bores on coupon.']])
   else:buy.append(['Mount',4,'M3 hardware'if m['mounts'][0][2]<4 else 'Stud and receptacle','Use matching support. Measure grip on actual stack.'])
  if m['boards']:

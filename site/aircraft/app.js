@@ -20,6 +20,7 @@ const address=p=>'#'+plane.id+'/'+p.id
 const addLinks=(el,links)=>el.replaceChildren(...links.map(pair=>link(...pair)))
 function context(){
   $('views').replaceChildren(...plane.views.map(pair=>link(...pair)))
+  if(plane.id==='a10cii')$('views').prepend(link('B3 · Four updated controls in 3D','../hog/'))
   const scope=[plane.id==='a10cii'?'B2 hold on both MFCDs, the UFC and CDU. See Quality review before using earlier files.':null,plane.note,rig.value==='desk'?'Full cockpit views use MTS. A desk holds only four side bays.':null].filter(Boolean)
   $('scope').hidden=!scope.length
   $('scope').textContent=scope.join(' ')
@@ -38,6 +39,7 @@ function resources(p){
     const alert=node('div',''),body=node('p',p.hold+' Hold off on printing or ordering parts.')
     alert.className='qualityHold'
     alert.append(node('strong','On hold · Reference only'),body,link('Review evidence','../quality/#'+p.b2))
+    if(plane.id==='a10cii')alert.append(' · ',link('Open the B3 passive trial','../hog/#'+p.b2))
     $('files').append(alert)
   }
   for(const key of ['model','print','wire','guide','extra']){

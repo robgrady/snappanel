@@ -126,7 +126,7 @@ function routeStudy(){
 if(location.protocol!=='file:'){routeStudy();addEventListener('hashchange',routeStudy)}
 </script>`)
 cockpit=insert(cockpit,'<h3>Entry position</h3>',`<h3>Entry position</h3>
-<p><a href="./entry/">Open floor in 3D · Compare chassis and test the approach ↗</a></p>
+<p><a href="./entry/">Open floor in 3D · Compare chassis and test the approach ↗</a> <a href="./entry3/">E3 · Lift with trays ↗</a></p>
 <div class="line" id="motion"><button id="wholeRight">Play right entry</button><button id="checkMts">Check MTS fit</button></div>`)
 cockpit=insert(cockpit,'<p id="gearStatus"',`<div class="line"><button id="rightFit">Right HOTAS detail</button><button id="assembled">Overview</button></div>
 <p id="gearStatus"`)
@@ -341,6 +341,10 @@ planner()
 execFileSync(process.env.PYTHON||'python3',['-B','../prototypes/R3.7/Pilot/Replica/Workshop/publish.py','dist/workshop'],{stdio:'inherit'})
 import {gauges} from './gauges/build.mjs'
 gauges()
+import {buildEntry3} from './entry3/build.mjs'
+import {buildHog} from './hog/package.mjs'
+buildEntry3()
+buildHog()
 import {entry} from './entry/build.mjs'
 entry()
 import {phantom} from './phantom/build.mjs'
